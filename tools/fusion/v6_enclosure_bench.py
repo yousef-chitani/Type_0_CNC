@@ -133,13 +133,16 @@ def _build_enclosure(root, design, apps):
 
     _paint(frame_bodies, apps["alu"])
 
-    # Clear PC fixed panels (4 mm thick, seated in 2020 centre plane)
+    # Clear PC fixed panels (4 mm thick, sides & rear only; roof is opaque 4 mm ACP/ply)
     pc_bodies = []
     pt = 4.0
     pc_bodies.append(_box(comp, x0 + 8, x0 + 8 + pt, y0 + t, y1 - t, z0 + t, z1 - t, "PC Side Panel Left (4mm)"))
     pc_bodies.append(_box(comp, x1 - 8 - pt, x1 - 8, y0 + t, y1 - t, z0 + t, z1 - t, "PC Side Panel Right (4mm)"))
     pc_bodies.append(_box(comp, x0 + t, x1 - t, y1 - 8 - pt, y1 - 8, z0 + t, z1 - t, "PC Rear Panel (4mm)"))
-    pc_bodies.append(_box(comp, x0 + t, x1 - t, y0 + t, y1 - t, z1 - 8 - pt, z1 - 8, "PC Roof Panel (4mm)"))
+
+    # Opaque roof panel (4 mm ACP / sealed ply — not PC)
+    roof = _box(comp, x0 + t, x1 - t, y0 + t, y1 - t, z1 - 8 - pt, z1 - 8, "Opaque Roof Panel (4mm ACP/Ply)")
+    _paint([roof], apps["steel"])
 
     # Double French swing doors (6 mm clear PC, front face flush at Y = y0)
     dt = 6.0

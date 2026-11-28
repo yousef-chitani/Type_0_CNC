@@ -29,7 +29,7 @@ All items for the 14-tool back-to-back sliding ATC rack (`168 mm` stroke, parked
 | # | Item | Exact spec | Qty | Notes |
 |---|---|---|---|---|
 | 10 | **`6 mm` solid clear polycarbonate (splash tub + French doors)** | Cut-to-size `6 mm` clear PC: splash tub (`2 × 709×160`, `1 × 638×160`, `1 × 638×68`, D-398) + 2× French doors (`2 × 518×776`, D-401) + PC solvent cement (`Tensol 70` / `Weld-On 4`) | 1 lot (~1.18 m²) | Glued 4-sided splash tub bolted to `YFrame` + frameless French swing doors |
-| 11 | **`4 mm` solid clear polycarbonate (enclosure fixed panels)** | Cut-to-size `4 mm` clear PC: sides (`2 × 910×780`), rear (`1 × 1040×780`), roof (`1 × 1040×910`) (D-401) | 1 lot (~3.18 m²) | Fits `2020` T-slot glazing seal |
+| 11 | **`4 mm` solid clear PC (sides/rear) + opaque roof panel** | Cut-to-size `4 mm` clear PC: sides (`2 × 910×780`), rear (`1 × 1040×780`, ~`2.23 m²`) + `1 × 1040×910×4 mm` opaque ACP / Dibond or sealed ply roof (not PC, D-401) | 1 lot | Fits `2020` T-slot glazing seal |
 | 12 | **`2020` aluminium extrusion frame + hardware** | `2020` slot-6 extrusion (~`11.5 m`: `4×820`, `4×1040`, `5×910 mm`) + corner brackets, M5 T-nuts, `6× 2020` door hinges, magnetic catches, slot-6 glazing seal, EPDM bench gasket | 1 lot | Waterproof enclosure frame (`1080 W × 950 D × 820 H` outside, D-401) |
 | 13 | **EG pouring mould stock (`18 mm` melamine + `12 mm` MDF)** | `18 mm` white melamine-faced chipboard (1 sheet `2440×1220` or B&Q shelves) + `12 mm` MDF (1 half-sheet) | 1 lot | 22 straight-cut table-saw boards for the sloped single-drain EG base mould (D-397) |
 
