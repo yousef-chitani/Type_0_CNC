@@ -176,11 +176,12 @@ def _build_bench_and_sump(root, design, apps):
     comp.name = "V6 Bench & Under-Bench Sump (1220x1220, D-402)"
 
     # Bench coordinates in Type_0_v6 world (mm):
-    # CNC + enclosure aligned flush back (Y = +830) and flush left (X = -470) on 1220 x 1220 top
-    # -> 270 mm front workbench ledge (Y = -390..-120) and 140 mm right side ledge (X = +610..+750)
+    # Shifted +45 mm right (X = -425..+795, Y = -390..+830, still 1220 x 1220) so the 500x500x200
+    # Electronics Stack v3 sits upright on the right bench top (X=+585..+785, Y=+180..+680, Z=+104..+604),
+    # 28.8 mm clear of the inline X motor (+556.2) and 5.5 mm clear on the left of X_min (-419.5).
     # Top surface Z = 74.0 (matches 6mm steel bottom plate bottom, D-399)
     # Workshop floor Z = 74.0 - 785.0 = -711.0 (D-75)
-    bx0, bx1 = -470.0, 750.0   # 1220 W, flush left with enclosure (X = -470)
+    bx0, bx1 = -425.0, 795.0   # 1220 W
     by0, by1 = -390.0, 830.0   # 1220 D, flush back with enclosure (Y = +830)
     z_top = 74.0
     z_floor = z_top - 785.0    # -711.0
@@ -235,16 +236,13 @@ def _build_bench_and_sump(root, design, apps):
         cls_bodies.append(_box(comp, xin0, xin1, ya, ya + aw, z_apron0, z_frame, f"{fb} Apron (38x89)"))
         cls_bodies.append(_box(comp, xin0, xin1, ya, ya + aw, z_rail0, z_shelf0, f"{fb} Rail (38x63)"))
 
-    # Two doubled 76 x 89 joists under YFrame tubes (Left: X=-384..-308 clear of left leg; Right: X=+327..+403)
-    cls_bodies.append(_box(comp, -384.0, -308.0, by0 + inset + aw, by1 - inset - aw, z_apron0, z_frame, "Joist Left (under Y1)"))
+    # Two doubled 76 x 89 joists under YFrame tubes (Left: X=-339..-263 clear of left leg; Right: X=+327..+403)
+    cls_bodies.append(_box(comp, -339.0, -263.0, by0 + inset + aw, by1 - inset - aw, z_apron0, z_frame, "Joist Left (under Y1)"))
     cls_bodies.append(_box(comp, 327.0, 403.0, by0 + inset + aw, by1 - inset - aw, z_apron0, z_frame, "Joist Right (under Y2)"))
 
-    # Cabinet stands (2 x 38x89 on shelf under E12 cabinet in Front Dry Bay)
-    cx0, cy0 = -380.0, -340.0
-    cw, cd, ch = 600.0, 200.0, 400.0
-    cab_z0 = z_shelf1 + 89.0  # -502.0
-    cls_bodies.append(_box(comp, cx0, cx0 + aw, cy0, cy0 + cd, z_shelf1, cab_z0, "Cabinet Stand L"))
-    cls_bodies.append(_box(comp, cx0 + cw - aw, cx0 + cw, cy0, cy0 + cd, z_shelf1, cab_z0, "Cabinet Stand R"))
+    # Two 30 mm tall battens ON TOP of the right bench surface (Z = 74..104) under the 500x500x200 electronics cabinet
+    cls_bodies.append(_box(comp, 585.0, 785.0, 180.0, 218.0, z_top, z_top + 30.0, "Cabinet Top Batten Front (30mm)"))
+    cls_bodies.append(_box(comp, 585.0, 785.0, 642.0, 680.0, z_top, z_top + 30.0, "Cabinet Top Batten Rear (30mm)"))
     _paint(cls_bodies, apps["cls"])
 
     # 4 x T02 levelling feet
@@ -254,11 +252,8 @@ def _build_bench_and_sump(root, design, apps):
             feet.append(_cyl_z(comp, fx, fy, 25.0, z_floor, z_foot1, f"T02 Foot {sx}{fb}"))
     _paint(feet, apps["dark"])
 
-    # --- Front Dry Bay (Full Width, Y = -342..-100): Electrical Cabinet + Mini-PC ---
-    cab = _box(comp, cx0, cx0 + cw, cy0, cy0 + cd, cab_z0, cab_z0 + ch, "E12 Electrical Cabinet (600x200x400, D-37)")
-    _paint([cab], apps["steel"])
-
-    mini_pc = _box(comp, 280.0, 460.0, -320.0, -120.0, z_shelf1, z_shelf1 + 50.0, "E02 Mini-PC (Front Dry Bay)")
+    # --- Front Dry Bay (Full Width, Y = -342..-100): Mini-PC + Dry Storage (Cabinet moved onto bench top, D-405) ---
+    mini_pc = _box(comp, -280.0, -100.0, -320.0, -120.0, z_shelf1, z_shelf1 + 50.0, "E02 Mini-PC (Front Dry Bay)")
     _paint([mini_pc], apps["dark"])
 
     # --- Rear Unified Wet Section (Y = -88..+782, Direct +X Side Access): Sump + 20L Spindle Bucket ---

@@ -1,6 +1,6 @@
 # Next session
 ## Context (≤5 lines)
-60th session completed the `Type_0_v6` compact inboard accordion-bellows enclosure (`690 × 910 × 820`, **D-404**), `1220 × 1220` timber bench + straight watertight cross-partition + stationary side-accessed 3-stage Euro-box sump (**D-402**), unlinked import of owner's `Electronics Stack v3` + `4 × CL57T-V41` (`cad/vendor/cl57t_v41.step`) + custom `Mesa 7I76EU` DIN plate (**D-403**), park-Y check (**D-392 `513 / 578 mm`**), and `bom.csv` + `price-check-task-19.md` refresh. `Type_0_v6` is **unsaved** (owner saves). Last D-number: **D-404**.
+60th session completed the `Type_0_v6` compact inboard accordion-bellows enclosure (`690 × 910 × 820`, opaque white splash shields & ACP panels, clear `6 mm` PC French doors only, **D-404**), `1220 × 1220` timber bench (`X = -425..+795`, `Y = -390..+830`, straight vertical `Ø50` drain into side-accessed Euro-box sump, **D-402**), and unlinked `Electronics Stack v3` + `4 × CL57T-V41` + `Mesa 7I76EU` DIN plate mounted **on the right bench top** (`X = +585..+785`, `28.8 mm` clear of X motor, **D-403/D-405**). `Type_0_v6` is **unsaved** (owner saves). Last D-number: **D-405**.
 
 ## Do this bundle: Type_0_v6 BOM consolidation, V6 rail/screw lengths & Wave 1 order sheet
 - [ ] **1. Apply any owner prices returned from `docs/price-check-task-19.md` and Dyfed Steels (`docs/supplier-messages.md §8`)** into `docs/bom.csv` (with date, VAT basis & URL).
