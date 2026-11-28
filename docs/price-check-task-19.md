@@ -19,8 +19,8 @@ All items for the 14-tool back-to-back sliding ATC rack (`168 mm` stroke, parked
 ## C. Flood coolant loop & KSS 80mm Coolant Ring fittings (D-397, D-400 — B&Q / Screwfix / AliExpress)
 | # | Item | Exact spec | Qty | Notes |
 |---|---|---|---|---|
-| 5 | **Stainless sink basket strainer (`Ø50 mm`)** | **1× `Ø50 mm`** (1.5"/2" UK waste) stainless basket strainer with removable perforated basket + `Ø50 mm` `45°` elbow & drop pipe | 1 | Single rear-centre drain at `(0, 660)` (`Ø72 × 3` recess in EG base, `Ø65` bench cutout); replaces `3 × Ø36` drains (D-397) |
-| 6 | **Euro-box sump tank (`600 × 400 × 250 mm`)** | Solid-wall heavy-duty Euro container `600 × 400 × 250 mm` (~45 L gross / ~30 L working) | 1 | Pull-out 3-stage baffled sump in front-right wet bay (D-397, D-402) |
+| 5 | **Stainless sink basket strainer (`Ø50 mm`)** | **1× `Ø50 mm`** (1.5"/2" UK waste) stainless basket strainer with removable perforated basket + straight `Ø50 mm` vertical drop pipe | 1 | Single rear-centre drain at `(0, 660)` (`Ø72 × 3` recess in EG base, `Ø65` bench cutout) dropping straight vertically into Stage 1 (D-397, D-402) |
+| 6 | **Euro-box sump tank (`600 × 400 × 250 mm`)** | Solid-wall heavy-duty Euro container `600 × 400 × 250 mm` (~45 L gross / ~30 L working) | 1 | Stationary 3-stage baffled sump on lower shelf in rear wet bay, accessed directly from `+X` right side (no slides needed, D-397, D-402) |
 | 7 | **`100–200 µm` nylon filter sock + ceramic magnet** | Washable aquarium / biodiesel filter sock (`~Ø100 × 200 mm`) + bar magnet | 2 socks + 1 magnet | Stage 1 settling chamber under `Ø50` drop pipe |
 | 8 | **Coolant pump** | 40–60 W submersible (15–25 L/min, 2.5–3 m head) or 1/8 HP CNC coolant pump (`240 V`) | 1 | Stage 3 clean chamber; switched by LinuxCNC `M8/M9` relay (`E23`) |
 | 9 | **KSS 80mm Coolant Ring fittings (`G1/8"` + `3 × 1/4"`)** | **`1 × G1/8"`** male to `8 mm` push-in/barb inlet + **`3 × 1/4"`** swivel / Loc-Line nozzles (`~100 mm` flexible segments + `3 mm`/`4 mm` round tips) + `8 mm` bypass throttle ball valve | 1 set | Feeds P1S-printed PETG `KSS 80mm Coolant Ring` (`240°` C-gallery, D-400) + sump aeration bypass |
