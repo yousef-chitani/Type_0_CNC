@@ -173,10 +173,12 @@ def _build_bench_and_sump(root, design, apps):
     comp.name = "V6 Bench & Under-Bench Sump (1220x1220, D-402)"
 
     # Bench coordinates in Type_0_v6 world (mm):
+    # CNC + enclosure aligned flush back (Y = +830) and flush left (X = -470) on 1220 x 1220 top
+    # -> 270 mm front workbench ledge (Y = -390..-120) and 140 mm right side ledge (X = +610..+750)
     # Top surface Z = 74.0 (matches 6mm steel bottom plate bottom, D-399)
     # Workshop floor Z = 74.0 - 785.0 = -711.0 (D-75)
-    bx0, bx1 = -540.0, 680.0   # 1220 W, centred on enclosure X_mid = +70
-    by0, by1 = -220.0, 1000.0  # 1220 D (100 front ledge, 170 rear margin)
+    bx0, bx1 = -470.0, 750.0   # 1220 W, flush left with enclosure (X = -470)
+    by0, by1 = -390.0, 830.0   # 1220 D, flush back with enclosure (Y = +830)
     z_top = 74.0
     z_floor = z_top - 785.0    # -711.0
     z_frame = z_top - 36.0     # +38.0 (below 2 x 18mm ply)
@@ -194,20 +196,22 @@ def _build_bench_and_sump(root, design, apps):
     # Top 2 x 18 mm plywood layers
     top1 = _box(comp, bx0, bx1, by0, by1, z_frame, z_frame + 18.0, "Bench Top Layer 1 (18mm Ply)")
     top2 = _box(comp, bx0, bx1, by0, by1, z_frame + 18.0, z_top, "Bench Top Layer 2 (18mm Ply)")
-    # Cut Ø65 mm drain hole at (X=0, Y=660) through both top layers
+    # Cut Ø65 mm drain hole at (X=0, Y=660) through both top layers (89.5 mm clear of rear apron Y=782)
     _cut_cyl_z(comp, 0.0, 660.0, 32.5, z_frame - 2.0, z_top + 2.0, [top1, top2])
     ply_bodies.extend([top1, top2])
 
     # Lower shelf (between legs)
-    xin0, xin1 = bx0 + inset + lw, bx1 - inset - lw  # -454 .. +594 (1048 mm)
-    yin0, yin1 = by0 + inset, by1 - inset            # -210 .. +990
+    xin0, xin1 = bx0 + inset + lw, bx1 - inset - lw  # -384 .. +664 (1048 mm)
+    yin0, yin1 = by0 + inset, by1 - inset            # -380 .. +820
     ply_bodies.append(_box(comp, xin0, xin1, yin0, yin1, z_shelf0, z_shelf1, "Lower Shelf (18mm Ply)"))
 
-    # Watertight 12 mm ply partition separating Left Dry Zone (X=-454..+162) from Right Wet Sump Bay (X=+174..+594)
-    part_body = _box(comp, 162.0, 174.0, yin0 + aw, yin1 - aw, z_shelf1, z_frame, "Watertight Partition (12mm Sealed Ply)")
-    ply_bodies.append(part_body)
+    # Sealed 12 mm plywood L-shaped watertight partition isolating Front-Left Dry Bay
+    # (X = -384..+232, Y = -342..-100) from Unified Wet Section (rear + front-right) — zero pipe penetrations!
+    part_side = _box(comp, 232.0, 244.0, yin0 + aw, -88.0, z_shelf1, z_frame, "Watertight Partition Side (12mm Sealed Ply)")
+    part_back = _box(comp, xin0, 232.0, -100.0, -88.0, z_shelf1, z_frame, "Watertight Partition Rear (12mm Sealed Ply)")
+    ply_bodies.extend([part_side, part_back])
 
-    # Back panel & left/right outer panels (12 mm ply; right panel stops at rear of wet bay or open for access, keep back & left solid)
+    # Back panel & left/right outer panels (12 mm ply)
     ply_bodies.append(_box(comp, bx0 + inset, bx1 - inset, yin1, yin1 + 12.0, z_foot1, z_frame, "Bench Back Panel (12mm Ply)"))
     ply_bodies.append(_box(comp, bx0 + inset - 12.0, bx0 + inset, yin0, yin1, z_foot1, z_frame, "Bench Side Panel L (12mm Ply)"))
     ply_bodies.append(_box(comp, bx1 - inset, bx1 - inset + 12.0, yin0, yin1, z_foot1, z_frame, "Bench Side Panel R (12mm Ply)"))
@@ -227,12 +231,12 @@ def _build_bench_and_sump(root, design, apps):
         cls_bodies.append(_box(comp, xin0, xin1, ya, ya + aw, z_apron0, z_frame, f"{fb} Apron (38x89)"))
         cls_bodies.append(_box(comp, xin0, xin1, ya, ya + aw, z_rail0, z_shelf0, f"{fb} Rail (38x63)"))
 
-    # Two doubled 76 x 89 joists directly under YFrame tubes (X = ±365 -> ±327..±403), clear of (0, 660) drain
-    for nm, xc in [("Joist Left (under Y1)", -365.0), ("Joist Right (under Y2)", 365.0)]:
-        cls_bodies.append(_box(comp, xc - 38.0, xc + 38.0, by0 + inset + aw, by1 - inset - aw, z_apron0, z_frame, nm))
+    # Two doubled 76 x 89 joists under YFrame tubes (Left: X=-384..-308 clear of left leg; Right: X=+327..+403)
+    cls_bodies.append(_box(comp, -384.0, -308.0, by0 + inset + aw, by1 - inset - aw, z_apron0, z_frame, "Joist Left (under Y1)"))
+    cls_bodies.append(_box(comp, 327.0, 403.0, by0 + inset + aw, by1 - inset - aw, z_apron0, z_frame, "Joist Right (under Y2)"))
 
-    # Cabinet stands (2 x 38x89 on shelf under E12 cabinet)
-    cx0, cy0 = -446.0, -162.0
+    # Cabinet stands (2 x 38x89 on shelf under E12 cabinet in Front-Left Dry Bay)
+    cx0, cy0 = -380.0, -340.0
     cw, cd, ch = 600.0, 200.0, 400.0
     cab_z0 = z_shelf1 + 89.0  # -502.0
     cls_bodies.append(_box(comp, cx0, cx0 + aw, cy0, cy0 + cd, z_shelf1, cab_z0, "Cabinet Stand L"))
@@ -246,23 +250,26 @@ def _build_bench_and_sump(root, design, apps):
             feet.append(_cyl_z(comp, fx, fy, 25.0, z_floor, z_foot1, f"T02 Foot {sx}{fb}"))
     _paint(feet, apps["dark"])
 
-    # --- Dry Zone Equipment (Front-Left) ---
+    # --- Front-Left Dry Bay: Electrical Cabinet + Mini-PC ---
     cab = _box(comp, cx0, cx0 + cw, cy0, cy0 + cd, cab_z0, cab_z0 + ch, "E12 Electrical Cabinet (600x200x400, D-37)")
     _paint([cab], apps["steel"])
 
-    mini_pc = _box(comp, -420.0, -240.0, 120.0, 320.0, z_shelf1, z_shelf1 + 50.0, "E02 Mini-PC")
+    # Mini-PC right at the front on the shelf underneath the cabinet (39 mm air gap below cabinet)
+    mini_pc = _box(comp, -320.0, -140.0, -330.0, -130.0, z_shelf1, z_shelf1 + 50.0, "E02 Mini-PC (Front Dry Bay)")
     _paint([mini_pc], apps["dark"])
 
-    bucket = _cyl_z(comp, -220.0, 620.0, 155.0, z_shelf1, z_shelf1 + 370.0, "S05 Spindle Cooling Bucket (20L)")
-    _paint([bucket], apps["blue"])
-
-    # --- Wet Zone: Pull-Out 400 x 600 x 250 mm 3-Stage Euro-Box Sump (Front-Right) ---
-    # Wet bay X = +174 .. +594 (420 mm). Box X = +184 .. +584 (400 W), Y = +180 .. +780 (600 D), Z = -581 .. -331 (250 H)
-    sx0, sx1 = 184.0, 584.0
-    sy0, sy1 = 180.0, 780.0
+    # --- Unified Wet Section: Pull-Out 400x600x250 Coolant Sump + 20L Spindle Bucket ---
+    # Wet bay front-right pull-out lane: X = +244..+664 (420 W).
+    # Sump box: X = +254..+654 (400 W), Y = +140..+740 (600 D), Z = -581..-331 (250 H)
+    sx0, sx1 = 254.0, 654.0
+    sy0, sy1 = 140.0, 740.0
     sz0, sz1 = z_shelf1 + 10.0, z_shelf1 + 260.0  # -581 .. -331 (10mm HDPE slide strips)
 
-    # HDPE slide strips
+    # Spindle cooling bucket (S05, 20 L, Ø310 x 370) in the same wet section behind the dry partition
+    bucket = _cyl_z(comp, -160.0, 300.0, 155.0, z_shelf1, z_shelf1 + 370.0, "S05 Spindle Cooling Bucket (20L, Wet Section)")
+    _paint([bucket], apps["blue"])
+
+    # HDPE slide strips running to front apron so Euro box slides straight out the front-right
     strips = [
         _box(comp, sx0 + 20, sx0 + 60, by0 + inset + aw, sy1 + 20, z_shelf1, sz0, "Sump Slide Strip L (HDPE)"),
         _box(comp, sx1 - 60, sx1 - 20, by0 + inset + aw, sy1 + 20, z_shelf1, sz0, "Sump Slide Strip R (HDPE)"),
@@ -272,7 +279,6 @@ def _build_bench_and_sump(root, design, apps):
     # Hollow Euro box (6 mm walls/floor)
     wt = 6.0
     sump_outer = _box(comp, sx0, sx1, sy0, sy1, sz0, sz1, "Euro-Box Sump 400x600x250 (D-397)")
-    # Hollow interior
     sk = comp.sketches.add(comp.xYConstructionPlane)
     sk.sketchCurves.sketchLines.addTwoPointRectangle(_pt(sx0 + wt, sy0 + wt, 0), _pt(sx1 - wt, sy1 - wt, 0))
     inp = comp.features.extrudeFeatures.createInput(sk.profiles.item(0), adsk.fusion.FeatureOperations.CutFeatureOperation)
@@ -282,28 +288,23 @@ def _build_bench_and_sump(root, design, apps):
     comp.features.extrudeFeatures.add(inp)
 
     # 3-stage baffles inside sump
-    baffle1 = _box(comp, sx0 + wt, sx1 - wt, 574.0, 580.0, sz0 + 45.0, sz1 - 15.0, "Sump Baffle 1 (Under-Weir)")
-    baffle2 = _box(comp, sx0 + wt, sx1 - wt, 374.0, 380.0, sz0 + wt, sz0 + 175.0, "Sump Baffle 2 (Over-Weir)")
+    baffle1 = _box(comp, sx0 + wt, sx1 - wt, 534.0, 540.0, sz0 + 45.0, sz1 - 15.0, "Sump Baffle 1 (Under-Weir)")
+    baffle2 = _box(comp, sx0 + wt, sx1 - wt, 334.0, 340.0, sz0 + wt, sz0 + 175.0, "Sump Baffle 2 (Over-Weir)")
     _paint([sump_outer, baffle1, baffle2], apps["blue"])
 
     # Stage 1 filter sock (Ø100 x 200) & Stage 3 submersible pump
-    sock = _cyl_z(comp, 280.0, 660.0, 50.0, sz0 + 50.0, sz1 - 10.0, "Stage 1 Filter Sock (100-200um)")
-    pump = _box(comp, 320.0, 450.0, 220.0, 340.0, sz0 + wt, sz0 + 130.0, "Stage 3 Coolant Pump (M8/M9)")
+    sock = _cyl_z(comp, 340.0, 660.0, 50.0, sz0 + 50.0, sz1 - 10.0, "Stage 1 Filter Sock (100-200um)")
+    pump = _box(comp, 390.0, 520.0, 180.0, 300.0, sz0 + wt, sz0 + 130.0, "Stage 3 Coolant Pump (M8/M9)")
     _paint([sock], apps["pc"])
     _paint([pump], apps["dark"])
 
-    # Ø50 mm Drain Pipe from (0, 660, Z=74) straight down through bench top then 45° chute to Stage 1 (280, 660, Z=-270)
-    # Vertical drop stub: (0, 660), Z = -30 .. +74
-    pipe_vert = _cyl_z(comp, 0.0, 660.0, 25.0, -30.0, 74.0, "Drain Stub Ø50 (Vertical)")
-    # 45-degree angled chute along X-Z at Y = 660 from (X=0, Z=-10) to (X=280, Z=-290)
-    # Build via XZ sketch sweep/extrude or loft between two circles; simplest clean B-Rep: pipe along 3D line
-    sk_p = comp.sketches.add(comp.xZConstructionPlane)
-    # Note: Fusion XZ plane maps sketch (u, v) -> world (x=u, y=0, z=-v) or similar; safer: use 3D sketch line!
+    # Ø50 mm Drain Pipe from (0, 660, Z=74) straight down through bench top then 45° chute to Stage 1 (310, 660, Z=-300)
+    # Entirely inside the wet section (no penetration through watertight dry-bay partition!)
+    pipe_vert = _cyl_z(comp, 0.0, 660.0, 25.0, -10.0, 74.0, "Drain Stub Ø50 (Vertical)")
     sk3 = comp.sketches.add(comp.xYConstructionPlane)
     sk3.is3D = True
-    l1 = sk3.sketchCurves.sketchLines.addByTwoPoints(_pt(0.0, 660.0, -10.0), _pt(280.0, 660.0, -290.0))
+    l1 = sk3.sketchCurves.sketchLines.addByTwoPoints(_pt(0.0, 660.0, +10.0), _pt(310.0, 660.0, -300.0))
     path = comp.features.createPath(l1)
-    # Plane perpendicular to line at start
     pi = comp.constructionPlanes.createInput()
     pi.setByDistanceOnPath(l1, adsk.core.ValueInput.createByReal(0.0))
     pln = comp.constructionPlanes.add(pi)
@@ -315,8 +316,6 @@ def _build_bench_and_sump(root, design, apps):
     sw_feat = comp.features.sweepFeatures.add(sw_inp)
     pipe_chute = sw_feat.bodies.item(0)
     pipe_chute.name = "Drain Chute Ø50 (45 deg to Stage 1)"
-
-    # Cut Ø60 clearance hole in watertight partition where 45° chute passes through (X=162..174 -> Z = -10 - 168 = -178)
     _paint([pipe_vert, pipe_chute], apps["steel"])
 
     return occ
