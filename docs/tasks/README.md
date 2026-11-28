@@ -11,7 +11,7 @@ The project is split into small tasks so each can be done in a fresh session wit
 - Write plainly and briefly. Do not merge branch `claude/awesome-ramanujan-by9kds` (old design).
 
 ## State in five lines
-- **V6 (D-383 on): PrintNC 450×450 moving gantry on a monolithic upside-down EG base (`32.81 L`, flood-coolant moat + 3×Ø36 drains), Dyfed Steels tubes (`120×80×6.3`, `80×80×3`, `120×120×8`), 14-tool sliding rear ATC (`CD85N20-175` + `350 mm` HGR15), `1:1` Y belt drives (`HTD 5M-300`, `6 mm` steel plates, PETG covers, front `BK12`), inline X `HM12-60` + `24HS40`.**
+- **V6 (D-383 on): PrintNC 450×450 moving gantry on a monolithic upside-down EG base (`650 × 708.8`, `18.60 L` since D-393, `YFrame` on the 6 mm bottom plate; flood-coolant drains, D-384 to be re-checked), Dyfed Steels tubes (`120×80×6.3`, `80×80×3`, `120×120×8`), 14-tool back-to-back sliding rear ATC (`CY3B10-200` rodless + `350 mm` HGR15, 14/14 PASS), `1:1` Y belt drives (`HTD 5M-300`, `6 mm` steel plates, PETG covers, front `BK12`), inline X `HM12-60` + `24HS40`.**
 - **The CAD is the Fusion 360 document `Type_0_v6`** (plus `v6_Base`; not in git; only the owner saves them). `Type_0_v5` and `Type_0_v4` are prior versions.
 - **Now:** `Type_0_v6` core mechanical layout (base, moat, fixture plate, 14-tool ATC, splash shields, Y belt drives/BK12/covers, X `HM12-60` + `24HS40`) is modelled (`1325` timeline items, `0` errors; unsaved). Next: owner saves, runs `docs/price-check-task-19.md` & Dyfed Steels quote (`docs/supplier-messages.md` §8), mounts real `CD85N20-175` STEP.
 - Phase 1 priced **£4,386.61** against £4,200 (awaiting Dyfed Steels + `price-check-task-19.md` live prices to replace V4 steel/plate lines). Wave 1 order: 4 Jan 2027.
