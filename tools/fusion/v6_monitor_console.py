@@ -130,29 +130,44 @@ def run(_context: str):
     panel = _box(comp, 415.0, 775.0, -104.0, -40.0, 94.0, 250.0, "Lower Control Panel Box (360x156)")
     _paint([panel], steel)
 
-    # 63A Rotary Isolator (left: X=472.5, Z=172)
-    iso_plate = _box(comp, 440.0, 505.0, -108.0, -104.0, 139.5, 204.5, "63A Isolator Yellow Plate")
-    iso_knob = _box(comp, 464.5, 480.5, -132.0, -108.0, 152.0, 192.0, "63A Isolator Red Handle")
-    _paint([iso_plate], yellow)
-    _paint([iso_knob], red)
+    # Place REAL Switch Plate (HY VFD, E-Stop, Stop, Start) and REAL RS PRO 466-138 63A Isolator
+    # from V6 Electronics Enclosure (never stand-ins, per CLAUDE.md!)
+    if elec_occ:
+        sp_occ = iso_occ = None
+        for sub in elec_occ.component.allOccurrences:
+            sn = sub.name.lower()
+            if sn.startswith("switch plate:"):
+                sp_occ = sub
+            elif sn.startswith("rs pro 466-138"):
+                iso_occ = sub
 
-    # Red Mushroom E-Stop (centre-left: X=560, Z=172)
-    es_plate = _box(comp, 535.0, 585.0, -108.0, -104.0, 147.0, 197.0, "E-Stop Yellow Surround")
-    es_stem = _cyl_y(comp, 560.0, 172.0, 11.0, -122.0, -108.0, "E-Stop Stem")
-    es_head = _cyl_y(comp, 560.0, 172.0, 20.0, -136.0, -122.0, "E-Stop Red Mushroom")
-    _paint([es_plate], yellow)
-    _paint([es_stem], dark)
-    _paint([es_head], red)
+        def full_world(sub):
+            res = adsk.core.Matrix3D.create()
+            cur = sub
+            while cur is not None:
+                res.transformBy(cur.transform2)
+                cur = cur.assemblyContext
+            res.transformBy(elec_occ.transform2)
+            return res
 
-    # Green Reset + Red Stop buttons (X=625, Z=192 / 152)
-    btn_reset = _cyl_y(comp, 625.0, 192.0, 11.0, -116.0, -104.0, "Green Reset Button (E21)")
-    btn_stop = _cyl_y(comp, 625.0, 152.0, 11.0, -116.0, -104.0, "Red Stop Button")
-    _paint([btn_reset], green)
-    _paint([btn_stop], red)
+        def make_delta(tx_mm, ty_mm, tz_mm):
+            m = adsk.core.Matrix3D.create()
+            m.setWithCoordinateSystem(
+                adsk.core.Point3D.create(tx_mm / 10.0, ty_mm / 10.0, tz_mm / 10.0),
+                adsk.core.Vector3D.create(0, 0, -1),
+                adsk.core.Vector3D.create(1, 0, 0),
+                adsk.core.Vector3D.create(0, -1, 0),
+            )
+            return m
 
-    # HY VFD Remote Keypad (right: X=677..733, Z=133..210)
-    vfd_kp = _box(comp, 677.0, 733.0, -116.0, -104.0, 133.5, 210.5, "HY VFD Remote Keypad")
-    _paint([vfd_kp], dark)
+        if sp_occ:
+            m_sp = full_world(sp_occ)
+            m_sp.transformBy(make_delta(185.0, 494.0, 862.0))
+            comp.occurrences.addExistingComponent(sp_occ.component, m_sp)
+        if iso_occ:
+            m_iso = full_world(iso_occ)
+            m_iso.transformBy(make_delta(-131.1, 501.0, 861.5))
+            comp.occurrences.addExistingComponent(iso_occ.component, m_iso)
 
     tl_after = design.timeline.count
     unhealthy_after = sum(
