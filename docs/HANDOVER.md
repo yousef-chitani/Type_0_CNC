@@ -9,8 +9,9 @@
 ## 28 Nov 2026 (58th session): decision log cleanup
 - **State at start:** D-383..D-393 logged; older rows not marked where newer ones changed them; recent Reason cells held only "Owner, date (source)".
 - **Done (docs only, no design change, no new D-number):** `docs/decisions.md`: rule under the title (an amended entry now also gets an *Amended by* / *Replaced by* note); notes on D-07 (coolant now flood, D-378/D-384), D-383 and D-385 (D-393), D-386 (D-391, D-392, D-393); the reason each row already stated moved into the Reason cell of D-391 and D-393. Spec detail kept as is (rows are the written record while `Type_0_v6` is unsaved). `docs/tasks/README.md` V6 state line brought up to D-393.
-- **Left (owner to answer, listed in `.claude/NEXT_PROMPT.md`):** does D-384's drainage still stand after D-393; D-387 shields against the 650 base; D-386 vs D-392 park Y (525/605 vs 513/578: same reference?); reasons for D-383, D-385, D-387..D-390; and three design concerns Claude raised (D-393 base mass, flood coolant vs D-37 cabinet and enclosure, CY3B10 slider in a chip well).
-- **Exact next step:** `.claude/NEXT_PROMPT.md` (owner questions first, then the `Type_0_v6` envelope bundle).
+- **Decided (owner, Q&A):** **D-394** the sump is to be redone (amends D-384); **D-395** the splash shields are to be redone (amends D-387). D-386 vs D-392 park Y (525/605 vs 513/578): check in Fusion. Claude's three design concerns (D-393 base mass, flood coolant vs D-37 cabinet, CY3B10 slider in the chip well): **on hold**.
+- **Left:** reasons for D-383, D-385, D-387..D-390 (asked, not yet answered); park-Y check in Fusion.
+- **Exact next step:** `.claude/NEXT_PROMPT.md` (park-Y check, then the `Type_0_v6` envelope bundle).
 
 ## 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. 28 Nov 2026 (57th session): `Type_0_v6` Y belt drives, front BK12s, X HM12-60 + motor, PETG belt covers & BOM update
 - **State at start:** Live Fusion design `Type_0_v6` with 56th session base/ATC/splash shields (`1283` timeline items, `0` errors).
