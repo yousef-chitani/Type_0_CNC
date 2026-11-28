@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,386.61** (budget £4,200, D-127). Not priced yet: M15, M16, F30, F31, F33, G10, X24, X25, G16. No eBay.
+**Phase 1 priced total: £4,386.61** (budget £4,200, D-127). Not priced yet: F10, M15, M16, F30, F31, F33, G10, X24, X25, G16. No eBay.
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -21,14 +21,14 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | ID | Item | Qty | £ |
 |---|---|---|---|
 | F01 | Main EG epoxy: Ampreg 30 + slow hardener, 2 x 4.66 kg packs | 2 4.66 kg packs | £208.39 |
-| F02 | Epoxy for the Type_0_v6 monolithic EG base and test bricks (in F01) | 7.4 kg | £0.00 |
+| F02 | Epoxy for the Type_0_v6 monolithic EG base and test bricks (in F01) | 5.4 kg | £0.00 |
 | F03 | Coarse aggregate: quartz 2-5 mm | 2 25 kg bags | £29.04 |
 | F04 | Medium + fine: kiln-dried sand 0-1 mm | 2 20 kg bags | £12.76 |
 | F06 | Filler: whiting (calcium carbonate powder) | 1 25 kg bag | £20.42 |
 | F07 | Steel flat bar 40 x 10 + 25 x 10 (v3 tub strips/bars, dropped: D-305, D-317) | 0 lot | £0.00 |
 | F08 | M12 threaded rod 2 × 1 m + nuts (dropped: D-159) | 1 lot | £0.00 |
 | F09 | Steel or PVC tube for M12 bolt sleeves (dropped with the portal joint: D-154) | 2 m | £0.00 |
-| F10 | MDF sheets for moulds (floors + walls) (dropped: D-305) | 0 sheet | £0.00 |
+| F10 | EG pouring mould stock: 18 mm melamine + 12 mm MDF (Type_0_v6 table-saw mould) | 1 lot | to price |
 | F11 | CLS timber 38 x 63 x 2400 (mould bracing) (dropped: D-305) | 0 lengths | £0.00 |
 | F12 | Release agents (Easy Composites) | 1 set | £14.90 |
 | F13 | Plasticine fillets (dropped: use silicone fillets) | 1 set | £0.00 |
@@ -141,8 +141,8 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | T02 | Anti-vibration feet | 4 pcs | £12.19 |
 | T03 | CLS timber 38 x 89 x 2.4 m (bench frame) | 6 lengths | £39.90 |
 | T04 | CLS timber 38 x 63 x 2.4 m (bench rails) | 2 lengths | £7.94 |
-| T05 | Hardwood plywood 18 mm 2440 x 1220 (bench top, shelf, back) | 2 sheets | £74.60 |
-| T06 | Hardwood plywood 12 mm 2440 x 1220 (bench side panels) | 1 sheet | £27.65 |
+| T05 | Hardwood plywood 18 mm 2440 x 1220 (bench top 1220x1220, shelf) | 2 sheets | £74.60 |
+| T06 | Hardwood plywood 12 mm 2440 x 1220 (bench panels + watertight sump partition) | 1 sheet | £27.65 |
 | T07 | M8 x 120 bolts + nuts, washers, M8 barrel nuts | 20 sets | £28.59 |
 | T08 | Joist hangers (not needed: joists bolted, D-99) | 0 pcs | £0.00 |
 | T09 | M10 x 24 hex-drive threaded inserts, stainless | 4 pcs | £10.56 |

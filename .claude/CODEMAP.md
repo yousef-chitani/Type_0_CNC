@@ -29,15 +29,15 @@ cad/  (183 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
   vendor/  (32 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (10 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (133 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (135 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   img/  (2 files)
-  sketches/  (3 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (5 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (26 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (29 files)  # calc scripts, BOM generators, hook
+tools/  (30 files)  # calc scripts, BOM generators, hook
   fusion/  (6 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
@@ -166,6 +166,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   main()
 - `tools/v5_sizes.py` (160) V5 sizing script (PrintNC moving gantry, 16-tool rack behind the bed). All lengths in mm.  
   up(x, steps), up_step(x, step), critical_rpm(length, dia, k, safety), rack_row_span(), rack_y_depth(), screw_for_rail(rail), sizes()
+- `tools/v6_sump_sketch.py` (397) Type_0_v6 flood-coolant drip pan & 3-stage sump engineering sketch (D-397).  
+  dim_h(ax, x0, x1, y, label, color, offset, fontsize), dim_v(ax, x, y0, y1, label, color, offset, fontsize, rot), draw_plan(ax), draw_side_section(ax), draw_sump_detail...
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()
 <!-- /AUTO:scripts -->

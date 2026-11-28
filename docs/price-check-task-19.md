@@ -1,30 +1,37 @@
-# Price check task 19: Type_0_v6 sliding ATC pneumatics & slide hardware (27 Nov 2026)
+# Price check task 19: Type_0_v6 ATC pneumatics, flood-coolant loop, mould & enclosure (28 Nov 2026)
 
-**Project:** Type 0 CNC (`Type_0_v6` + `v6_Base`). Buyer in **Swansea, SA2**. No eBay. Only prices seen on a live page (or given by the owner), with the date, VAT basis, pack size and delivery. Don't buy.
+**Project:** Type 0 CNC (`Type_0_v6`). Buyer in **Swansea, SA2**. No eBay. Only prices seen on a live page (or given by the owner), with the date, VAT basis, pack size and delivery. Don't buy.
 
-## A. AliExpress (owner's browser — curl blocked)
-All items for the 14-tool sliding ATC rack (`170 mm` travel, `CD85N20` ISO 6432 Ø20 mm magnetic cylinder).
+## A. AliExpress — Sliding ATC pneumatics (D-391, D-392; `CY3B10-200` already priced at £39.39 in `A12`)
+All items for the 14-tool back-to-back sliding ATC rack (`168 mm` stroke, parked `Y = 513 / 578 mm`, SMC-spec `CY3B10-200` rodless cylinder).
 
 | # | Item | Exact spec to select | Qty | Price seen / notes |
 |---|---|---|---|---|
-| 1 | **Pneumatic cylinder** (ISO 6432, stainless, magnetic piston) | **`CD85N20`**, **Stroke `175 mm`** (NOT `CD85N10` and NOT non-magnetic `C85N`) | 1 | Owner screenshot 27 Nov showed `CD85N10-175` at £15.59 inc VAT (AFR Brand, Black Friday); check `CD85N20-175` price + delivery |
-| 2 | **Magnetic reed/Hall sensors + Ø20 mm band clamps** | `D-C73` or `CS1-U` / `D-M9B` (24 V DC, NPN or 2-wire reed for Mesa 7I76EU) + **`BM2-020` / Ø20 band clamp** | 2 | End-position feedback (`rack-extended` & `rack-retracted`) |
-| 3 | **G1/8 speed-control exhaust throttle fittings** | **G1/8 (1/8" BSP)** male to **6 mm** or **8 mm** push-in tube, meter-out flow control | 2 | Prevents rack slamming into front hard stops |
-| 4 | **5/2-way 24 V DC solenoid valve** | **`4V210-08`** (24 V DC coil, G1/4 or G1/8 ports) + 2 × silencers + push-in fittings | 1 | Fired from Mesa 7I76EU output (`M6` remap) |
-| 5 | **ISO 6432 Ø20 mounting hardware** | Rear clevis/pivot bracket (`Ø20` ISO 6432) + **`M8 × 1.25` rod-end clevis or ball joint** | 1 set | Self-aligns rod so it never binds the HGR15 rails |
+| 1 | **Magnetic reed/Hall sensors for `CY3B10`** | `D-A93` / `D-M9B` or `CS1-F` (24 V DC, 2-wire reed or 3-wire PNP for Mesa 7I76EU) + **`CY3B10` mounting rail/clips** | 2 | End-position feedback (`rack-extended` & `rack-retracted`); replaces `CD85N20` band clamps (D-391) |
+| 2 | **`M5` speed-control exhaust throttle fittings** | **`M5 × 0.8`** male to **6 mm** push-in tube, meter-out flow control (elbow) | 2 | `CY3B10-200` has `M5` ports (D-391); prevents rack slamming into front hard stops |
+| 3 | **5/2-way 24 V DC solenoid valve** | **`4V210-08`** (24 V DC coil, G1/4 or G1/8 ports) + 2 × silencers + 6 mm push-in fittings | 1 | Fired from Mesa 7I76EU output (`M6` remap) |
 
 ## B. Linear slide hardware (LiMo or AliExpress, owner's browser)
 | # | Item | Exact spec | Qty | Notes |
 |---|---|---|---|---|
-| 6 | **ATC linear rails + blocks** | **`HGR15` × `350 mm`** (or `400 mm` if keeping parked `Y = 525/605` with full `170 mm` stroke) + **`4 × HGH15CA`** blocks | 1 set (2 rails + 4 blocks) | Check LiMo alongside Wave 1 rail order (or AliExpress) |
+| 4 | **ATC linear rails + blocks** | **`HGR15` × `350 mm`** (exact length confirmed for D-392 `513/578` park Y + `168 mm` stroke) + **`4 × HGH15CA`** blocks | 1 set (2 rails + 4 blocks) | Check LiMo alongside Wave 1 rail order (or AliExpress) |
 
-## C. Flood coolant loop (optional — check B&Q / Screwfix / AliExpress when convenient)
+## C. Flood coolant loop & KSS 80mm Coolant Ring fittings (D-397, D-400 — B&Q / Screwfix / AliExpress)
 | # | Item | Exact spec | Qty | Notes |
 |---|---|---|---|---|
-| 7 | **Stainless sink basket strainers** | 38–40 mm waste fitting with removable perforated basket | 3 | For the 3 × Ø36–40 mm rear cast-in drains |
-| 8 | **100–200 µm nylon filter sock** | Washable aquarium / biodiesel filter sock (~Ø100 × 200 mm) | 2 | Clamped on 40 mm return manifold inside sump |
-| 9 | **Coolant pump** | 40–60 W submersible (15–25 L/min, 2.5–3 m head) or 1/8 HP CNC coolant pump (240 V) | 1 | Switched by LinuxCNC `M8/M9` relay |
-| 10 | **1/4" Loc-Line nozzle kit + G1/8–G1/4 ball valve** | 2 × 1/4" nozzles + bypass throttle ball valve | 1 set | Delivery + sump aeration bypass |
+| 5 | **Stainless sink basket strainer (`Ø50 mm`)** | **1× `Ø50 mm`** (1.5"/2" UK waste) stainless basket strainer with removable perforated basket + `Ø50 mm` `45°` elbow & drop pipe | 1 | Single rear-centre drain at `(0, 660)` (`Ø72 × 3` recess in EG base, `Ø65` bench cutout); replaces `3 × Ø36` drains (D-397) |
+| 6 | **Euro-box sump tank (`600 × 400 × 250 mm`)** | Solid-wall heavy-duty Euro container `600 × 400 × 250 mm` (~45 L gross / ~30 L working) | 1 | Pull-out 3-stage baffled sump in front-right wet bay (D-397, D-402) |
+| 7 | **`100–200 µm` nylon filter sock + ceramic magnet** | Washable aquarium / biodiesel filter sock (`~Ø100 × 200 mm`) + bar magnet | 2 socks + 1 magnet | Stage 1 settling chamber under `Ø50` drop pipe |
+| 8 | **Coolant pump** | 40–60 W submersible (15–25 L/min, 2.5–3 m head) or 1/8 HP CNC coolant pump (`240 V`) | 1 | Stage 3 clean chamber; switched by LinuxCNC `M8/M9` relay (`E23`) |
+| 9 | **KSS 80mm Coolant Ring fittings (`G1/8"` + `3 × 1/4"`)** | **`1 × G1/8"`** male to `8 mm` push-in/barb inlet + **`3 × 1/4"`** swivel / Loc-Line nozzles (`~100 mm` flexible segments + `3 mm`/`4 mm` round tips) + `8 mm` bypass throttle ball valve | 1 set | Feeds P1S-printed PETG `KSS 80mm Coolant Ring` (`240°` C-gallery, D-400) + sump aeration bypass |
+
+## D. Splash tub, EG mould stock & 2020 + PC enclosure (D-397, D-398, D-401 — B&Q / plasticsheets.com / KJN)
+| # | Item | Exact spec | Qty | Notes |
+|---|---|---|---|---|
+| 10 | **`6 mm` solid clear polycarbonate (splash tub + French doors)** | Cut-to-size `6 mm` clear PC: splash tub (`2 × 709×160`, `1 × 638×160`, `1 × 638×68`, D-398) + 2× French doors (`2 × 518×776`, D-401) + PC solvent cement (`Tensol 70` / `Weld-On 4`) | 1 lot (~1.18 m²) | Glued 4-sided splash tub bolted to `YFrame` + frameless French swing doors |
+| 11 | **`4 mm` solid clear polycarbonate (enclosure fixed panels)** | Cut-to-size `4 mm` clear PC: sides (`2 × 910×780`), rear (`1 × 1040×780`), roof (`1 × 1040×910`) (D-401) | 1 lot (~3.18 m²) | Fits `2020` T-slot glazing seal |
+| 12 | **`2020` aluminium extrusion frame + hardware** | `2020` slot-6 extrusion (~`11.5 m`: `4×820`, `4×1040`, `5×910 mm`) + corner brackets, M5 T-nuts, `6× 2020` door hinges, magnetic catches, slot-6 glazing seal, EPDM bench gasket | 1 lot | Waterproof enclosure frame (`1080 W × 950 D × 820 H` outside, D-401) |
+| 13 | **EG pouring mould stock (`18 mm` melamine + `12 mm` MDF)** | `18 mm` white melamine-faced chipboard (1 sheet `2440×1220` or B&Q shelves) + `12 mm` MDF (1 half-sheet) | 1 lot | 22 straight-cut table-saw boards for the sloped single-drain EG base mould (D-397) |
 
 ## How to record
 Fill in live price (ex/inc VAT), delivery to SA2, date, and URL — then pass back to record in `docs/bom.csv` and run the BOM generators.
