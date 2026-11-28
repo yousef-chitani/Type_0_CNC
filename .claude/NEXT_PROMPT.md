@@ -1,23 +1,25 @@
 # Next session
 ## Context (≤5 lines)
-58th session cleaned up `docs/decisions.md` only (back-marks on D-07, D-383, D-385, D-386; stated reasons moved into D-391 and D-393's Reason cells; no design change). Owner answered the log questions (D-394, D-395).
-57th session finished the `Type_0_v6` Y1/Y2 belt drives (`6 mm` steel plates, `1:1` `20T` `HTD 5M-300`, real `BK12` blocks, continuous sculpted PETG belt covers bolted to bottom M6 holes), real `HM12-60` (upright on `Z=455` riser) + inline `24HS40` at `+X`, SMC-spec zero-overhang **`CY3B10-200`** rodless cylinder (£39.39 AliExpress), **Back-to-Back `2 × 7` ATC rack** (`ATC Monolithic Arched Bridge Frame` + `ATC Continuous 14-Tool Fork Comb` from owner's `ISO20_Toolholders.f3d`, **14/14 PASS**), and seated `YFrame` directly on the `6 mm` steel bottom plate with narrowed open-perimeter **`650×708.8`** EG base (`18.60 L` / ~41.8 kg, min `30 mm` floor / `60 mm` plinths, zero thin perimeter rim walls) → **true spindle nose `29.1..249.1 mm` above fixture plate**, ATC `+17.8 mm` in Z stroke & `+16.0 mm` under gantry (D-389..D-393). Timeline: **1346 items, 0 errors** (**not saved** — owner saves). Last D-number: **D-393**.
+58th session cleaned up `docs/decisions.md` only (back-marks on D-07, D-383, D-385, D-386; stated reasons moved into D-391 and D-393's Reason cells; no design change). Owner answered the log questions (D-394, D-395). A later commit (`50d351a`) restructured the log: subsystem index at the top, eras, back-marks on every amended entry, D-295..D-297 closed, Era 5 rows shortened (coordinates and prices dropped: the full text is in commit `f7c986c`), and added **D-396** (X and Z motors stay inline) and **D-397** (single rear-centre drain, sloped floor, pull-out sump). Last D-number: **D-397**.
+57th session finished the `Type_0_v6` Y1/Y2 belt drives (`6 mm` steel plates, `1:1` `20T` `HTD 5M-300`, real `BK12` blocks, continuous sculpted PETG belt covers bolted to bottom M6 holes), real `HM12-60` (upright on `Z=455` riser) + inline `24HS40` at `+X`, SMC-spec zero-overhang **`CY3B10-200`** rodless cylinder (£39.39 AliExpress), **Back-to-Back `2 × 7` ATC rack** (`ATC Monolithic Arched Bridge Frame` + `ATC Continuous 14-Tool Fork Comb` from owner's `ISO20_Toolholders.f3d`, **14/14 PASS**), and seated `YFrame` directly on the `6 mm` steel bottom plate with narrowed open-perimeter **`650×708.8`** EG base (`18.60 L` / ~41.8 kg, min `30 mm` floor / `60 mm` plinths, zero thin perimeter rim walls) → **true spindle nose `29.1..249.1 mm` above fixture plate**, ATC `+17.8 mm` in Z stroke & `+16.0 mm` under gantry (D-389..D-393). Timeline: **1346 items, 0 errors** (**not saved** — owner saves).
 
-## Owner answers (28 Nov 2026, logged)
-- D-394: the sump is to be redone (owner: "the sump needs to be redone"; confirm with the owner whether the cast-in channels and ports change too). D-395: splash shields to be redone.
-- [ ] Check in Fusion: D-386 park `Y 525 / 605` vs D-392 `513 / 578`, same reference? If D-392 replaces them, add it to D-386's note.
-- Still open: reasons for D-383, D-385, D-387..D-390. On hold (do not reopen unasked): D-393 base mass, flood coolant vs D-37 cabinet, `CY3B10-200` slider in the chip well.
+## Ask the owner first
+- [ ] Were D-396 and D-397 decided by the owner (both signed "Owner, 28 Nov 2026", made in a session this one did not see)?
+- [ ] The Reason cells of D-383..D-390 were filled in by `50d351a` and signed "Owner"; the owner had not given them in the 58th session. Confirm or correct them.
+- [ ] Check in Fusion: D-386 parked the rack at `Y 525 / 605`, D-392 at `513 / 578` (both now only in commit `f7c986c`): same reference point?
+- On hold (do not reopen unasked): D-393 base mass, flood coolant vs D-37 cabinet, `CY3B10-200` slider in the chip well.
 
 ## Do this bundle: Type_0_v6 envelope, spindle shroud, drainage & enclosure
-- [ ] **1. Assess the value of folding back the X and Z motors:** Quantify the exact X/Z envelope savings (for the enclosure) vs belt/plate/pulley cost & complexity on `Type_0_v6` (`X` `24HS40` currently protrudes `+151 mm` past `X = +405` to `X = +556`; `Z` motor height at top of stroke). Present trade-offs and ask owner to decide before modelling.
+- [x] **1. Decided by D-396 (both stay inline).** Was: assess the value of folding back the X and Z motors: Quantify the exact X/Z envelope savings (for the enclosure) vs belt/plate/pulley cost & complexity on `Type_0_v6` (`X` `24HS40` currently protrudes `+151 mm` past `X = +405` to `X = +556`; `Z` motor height at top of stroke). Present trade-offs and ask owner to decide before modelling.
 - [ ] **2. Spindle shroud:** Design a flood-coolant / chip shroud around the `Jianken JGL-80/2.2R24` nose & clamp that clears the back-to-back `2 × 7` ATC tool changes (`+7.18 mm` X / `+16.18 mm` Y clearances) and integrates coolant nozzle(s) / air-blast.
-- [ ] **3. Drainage system:** Detail the flood-coolant drainage path from the `3 × Ø36` rear drains in the `650×708.8` EG base through the `6 mm` bottom plate into a 3-stage sump tank, mesh pre-filter, return pump, and Loc-Line manifold (and check sealing along the `YFrame` inner faces / 3-sided splash shields).
-- [ ] **4. Enclosure:** Size and lay out the `Type_0_v6` flood-coolant enclosure around the final machine envelope (including the X/Z motor fold decision, full Y gantry travel, front doors, sump cabinet underneath, and cable/pneumatic bulkheads).
+- [ ] **3. Drainage system (layout decided by D-397; model it in `Type_0_v6`):** single rear-centre `Ø40–50` drop, 1–2 % sloped EG floor, pull-out 3-stage sump, watertight enclosure pan. Old wording: detail the path from the `3 × Ø36` rear drains in the `650×708.8` EG base through the `6 mm` bottom plate into a 3-stage sump tank, mesh pre-filter, return pump, and Loc-Line manifold (and check sealing along the `YFrame` inner faces / 3-sided splash shields).
+- [ ] **4. Enclosure:** Size and lay out the `Type_0_v6` flood-coolant enclosure around the final machine envelope (motors inline per D-396; splash shields redone per D-395; full Y gantry travel, front doors, sump cabinet underneath, and cable/pneumatic bulkheads).
 
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`
 - `docs/HANDOVER.md:9-22` — 58th and 57th session summaries
-- `docs/decisions.md:386-398` — D-383 to D-395 (`Type_0_v6` specs)
+- `docs/decisions.md:5-18` — live `Type_0_v6` decisions by subsystem
+- `docs/decisions.md:420-439` — Era 5, D-383 to D-397 (short form; full specs: `git show f7c986c:docs/decisions.md`, lines 386-398)
 - `docs/price-check-task-19.md` — ATC pneumatics & coolant loop items
 - `docs/supplier-messages.md:143-168` — Dyfed Steels `Type_0_v6` cut list
 
@@ -28,7 +30,7 @@
 - Never save Fusion documents; the owner saves them. `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`.
 
 ## Done when
-- X/Z motor fold assessment decided, spindle shroud, drainage system, and enclosure laid out/modelled in `Type_0_v6`, decisions logged, `python tools/codemap.py --check` prints "up to date".
+- Spindle shroud, drainage system, and enclosure laid out/modelled in `Type_0_v6`, decisions logged, `python tools/codemap.py --check` prints "up to date".
 
 ## Then
 Hand over (`CLAUDE.md`), tick `TASKS.md`, write the next `.claude/NEXT_PROMPT.md` with the template at the bottom of `.claude/TASKS.md`.

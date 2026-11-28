@@ -10,7 +10,8 @@
 - **State at start:** D-383..D-393 logged; older rows not marked where newer ones changed them; recent Reason cells held only "Owner, date (source)".
 - **Done (docs only, no design change, no new D-number):** `docs/decisions.md`: rule under the title (an amended entry now also gets an *Amended by* / *Replaced by* note); notes on D-07 (coolant now flood, D-378/D-384), D-383 and D-385 (D-393), D-386 (D-391, D-392, D-393); the reason each row already stated moved into the Reason cell of D-391 and D-393. Spec detail kept as is (rows are the written record while `Type_0_v6` is unsaved). `docs/tasks/README.md` V6 state line brought up to D-393.
 - **Decided (owner, Q&A):** **D-394** the sump is to be redone (amends D-384); **D-395** the splash shields are to be redone (amends D-387). D-386 vs D-392 park Y (525/605 vs 513/578): check in Fusion. Claude's three design concerns (D-393 base mass, flood coolant vs D-37 cabinet, CY3B10 slider in the chip well): **on hold**.
-- **Left:** reasons for D-383, D-385, D-387..D-390 (asked, not yet answered); park-Y check in Fusion.
+- **After this session's commits:** another session's commit `50d351a` restructured `docs/decisions.md` (subsystem index, eras, all back-marks, D-295..D-297 closed, Era 5 shortened; full specs kept in commit `f7c986c`) and added D-396 (X/Z motors inline) and D-397 (single rear-centre drain, pull-out sump). It did not update this file or `.claude/NEXT_PROMPT.md`; this entry and the prompt now do.
+- **Left:** owner to confirm D-396, D-397 and the D-383..D-390 reasons signed "Owner" by `50d351a`; park-Y check in Fusion.
 - **Exact next step:** `.claude/NEXT_PROMPT.md` (park-Y check, then the `Type_0_v6` envelope bundle).
 
 ## 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. 28 Nov 2026 (57th session): `Type_0_v6` Y belt drives, front BK12s, X HM12-60 + motor, PETG belt covers & BOM update
