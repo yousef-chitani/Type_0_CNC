@@ -37,8 +37,8 @@ docs/  (137 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (32 files)  # calc scripts, BOM generators, hook
-  fusion/  (7 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (33 files)  # calc scripts, BOM generators, hook
+  fusion/  (8 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -137,6 +137,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
 - `tools/fusion/v6_enclosure_bench.py` (347) Type_0_v6 enclosure (2020 extrusion + clear PC, French doors) & 1220x1220 bench + pull-out sump.  
+  run(_context)
+- `tools/fusion/v6_inboard_enclosure.py` (206) Remodel V6 Enclosure as compact Datron-style 690 x 910 x 820 mm inboard wet-zone box  
   run(_context)
 - `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
