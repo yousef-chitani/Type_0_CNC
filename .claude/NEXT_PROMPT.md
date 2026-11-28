@@ -1,6 +1,6 @@
 # Next session
 ## Context (≤5 lines)
-60th session completed the `Type_0_v6` flood-coolant enclosure (**D-401**), `1220 × 1220` timber bench + watertight partition + pull-out 3-stage Euro-box sump (**D-402**), park-Y check (confirmed **D-392 `513 / 578 mm`**), and `bom.csv` + `price-check-task-19.md` refresh. `tools/fusion/v6_enclosure_bench.py` ran cleanly in `Type_0_v6`: **1636 timeline items, 0 new errors** (**unsaved** — owner saves). Last D-number: **D-402**.
+60th session completed the `Type_0_v6` flood-coolant enclosure (**D-401**), `1220 × 1220` timber bench + straight watertight cross-partition + stationary side-accessed 3-stage Euro-box sump (**D-402**), unlinked import of owner's `Electronics Stack v3` (`500×500×200`, `EDR-120-24`, **D-403**), park-Y check (confirmed **D-392 `513 / 578 mm`**), and `bom.csv` + `price-check-task-19.md` refresh. `Type_0_v6` is **unsaved** (owner saves). Last D-number: **D-403**.
 
 ## Do this bundle: Type_0_v6 BOM consolidation, V6 rail/screw lengths & Wave 1 order sheet
 - [ ] **1. Apply any owner prices returned from `docs/price-check-task-19.md` and Dyfed Steels (`docs/supplier-messages.md §8`)** into `docs/bom.csv` (with date, VAT basis & URL).
