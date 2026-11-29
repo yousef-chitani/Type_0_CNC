@@ -37,8 +37,8 @@ docs/  (139 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (36 files)  # calc scripts, BOM generators, hook
-  fusion/  (10 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (37 files)  # calc scripts, BOM generators, hook
+  fusion/  (11 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -143,6 +143,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v6_inboard_enclosure.py` (206) Remodel V6 Enclosure as compact Datron-style 690 x 910 x 820 mm inboard wet-zone box  
   run(_context)
 - `tools/fusion/v6_monitor_console.py` (177) Build V6 HMI Console (27-inch portrait monitor, 15 mm bezel + Isolator/E-Stop/VFD control panel  
+  run(_context)
+- `tools/fusion/v6_real_2020_and_hinges.py` (309) Replace all 28 enclosure extrusions using the REAL vendor STEP (cad/vendor/2020_alu_section.step)  
   run(_context)
 - `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)

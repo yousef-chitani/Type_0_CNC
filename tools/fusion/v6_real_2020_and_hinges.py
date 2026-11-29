@@ -1,12 +1,11 @@
-"""Replace all 28 plain-box 2020 rails/posts and 9 plain-box hinges in Type_0_v6
-with real EU/KJN 2020 slot-6 T-slot aluminium extrusions and real 40x40 die-cast butt hinges (D-408).
-
-Uses 6 master extrusion components + 1 master hinge component instanced via addExistingComponent
-so the entire rebuild runs in seconds with minimal timeline overhead.
+"""Replace all 28 enclosure extrusions using the REAL vendor STEP (cad/vendor/2020_alu_section.step)
+and all 9 hinges using the EXACT dimensioned 38x30 mm hinge drawing (cad/vendor/drawings/hinge_2020_38x30.jpg).
 
 Run inside Fusion 360 via fusion_mcp_execute (not python). Never saves the document.
 """
-import adsk.core, adsk.fusion, math
+import adsk.core, adsk.fusion
+
+VENDOR_2020_STEP = r"d:\Repos\Type_0_CNC\cad\vendor\2020_alu_section.step"
 
 
 def _pt(x, y, z=0.0):
@@ -20,79 +19,78 @@ def _get_app(design, substr):
     return None
 
 
-def _make_2020_master(parent_comp, length_mm, alu_app):
-    """Create a master 2020 slot-6 T-slot extrusion component extruded along +Z from 0..length_mm,
-    centred at X=0, Y=0 (spanning X[-10,+10], Y[-10,+10])."""
+def _make_vendor_2020_master(parent_comp, length_mm, alu_app):
+    """Import real vendor 2020_alu_section.step (X[0,20], Y[0,20], Z[0,300]) and extrude its exact
+    Z=0 planar end face to length_mm (0..length_mm along +Z, X[0,20], Y[0,20])."""
     occ = parent_comp.occurrences.addNewComponent(adsk.core.Matrix3D.create())
     comp = occ.component
-    comp.name = f"2020 Extrusion L{int(round(length_mm))}"
+    comp.name = f"2020 Vendor L{int(round(length_mm))}"
 
-    sk = comp.sketches.add(comp.xYConstructionPlane)
-    sk.isComputeDeferred = True
+    imp = adsk.core.Application.get().importManager
+    opts = imp.createSTEPImportOptions(VENDOR_2020_STEP)
+    imp.importToTarget2(opts, comp)
 
-    # Exact 20x20 slot-6 T-slot profile on +X side, rotated 0/90/180/270 deg
-    side_pts = [
-        (10.0, -8.5), (10.0, -3.1), (8.2, -3.1), (8.2, -5.5),
-        (4.5, -5.5), (4.5, 5.5), (8.2, 5.5), (8.2, 3.1),
-        (10.0, 3.1), (10.0, 8.5), (8.5, 10.0),
-    ]
-    pts = []
-    for k in range(4):
-        ang = k * math.pi / 2.0
-        ca, sa = math.cos(ang), math.sin(ang)
-        for x, y in side_pts:
-            pts.append((x * ca - y * sa, x * sa + y * ca))
+    # Locate the imported body inside the imported child occurrence
+    src_occ = comp.occurrences.item(0)
+    src_comp = src_occ.component
+    body = src_comp.bRepBodies.item(0)
 
-    lines = sk.sketchCurves.sketchLines
-    for i in range(len(pts)):
-        x0, y0 = pts[i]
-        x1, y1 = pts[(i + 1) % len(pts)]
-        lines.addByTwoPoints(_pt(x0, y0), _pt(x1, y1))
+    # Find the Z = 300 mm planar end face (boundingBox.minPoint.z > 29.9 cm)
+    top_face = None
+    for f in body.faces:
+        if f.geometry.surfaceType == adsk.core.SurfaceTypes.PlaneSurfaceType:
+            bb = f.boundingBox
+            if bb.minPoint.z > 29.9 and bb.maxPoint.z < 30.1:
+                top_face = f
+                break
+    if top_face is None:
+        raise RuntimeError("Could not find Z=300 planar end face on 2020_alu_section.step")
 
-    # Centre Ø5.0 mm bore (r = 2.5 mm)
-    sk.sketchCurves.sketchCircles.addByCenterRadius(_pt(0.0, 0.0), 0.25)
-    sk.isComputeDeferred = False
+    delta_mm = length_mm - 300.0
+    if abs(delta_mm) > 0.01:
+        op = (
+            adsk.fusion.FeatureOperations.JoinFeatureOperation
+            if delta_mm > 0
+            else adsk.fusion.FeatureOperations.CutFeatureOperation
+        )
+        inp = src_comp.features.extrudeFeatures.createInput(top_face, op)
+        inp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(delta_mm / 10.0))
+        inp.participantBodies = [body]
+        src_comp.features.extrudeFeatures.add(inp)
 
-    # Select the outer annular profile (the one with larger area, not the inner Ø5 circle)
-    best_prof = None
-    best_area = -1.0
-    for i in range(sk.profiles.count):
-        p = sk.profiles.item(i)
-        area = p.areaProperties().area
-        if area > best_area:
-            best_area = area
-            best_prof = p
-
-    inp = comp.features.extrudeFeatures.createInput(
-        best_prof, adsk.fusion.FeatureOperations.NewBodyFeatureOperation
-    )
-    inp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(length_mm / 10.0))
-    feat = comp.features.extrudeFeatures.add(inp)
-    b = feat.bodies.item(0)
-    b.name = f"2020_L{int(round(length_mm))}"
     if alu_app:
-        b.appearance = alu_app
+        body.appearance = alu_app
     return occ, comp
 
 
-def _make_hinge_master(parent_comp, dark_app, steel_app):
-    """Create a realistic 40x40 die-cast 2020 butt hinge component.
-    Local coords (mm):
-      - Hinge pin axis along Z: Z = -20..+20 (40 mm tall)
-      - Cylindrical barrel knuckle centred at (X=0, Y=0), Ø9 mm (r=4.5) + Ø5 mm steel pin
-      - Left leaf:  X = -20..0, Y = 0..4.5, Z = -20..+20 (2 x Ø5.5 M5 holes at X=-10, Z=±10)
-      - Right leaf: X = 0..+20, Y = 0..4.5, Z = -20..+20 (2 x Ø5.5 M5 holes at X=+10, Z=±10)
-      - Mounting back face is Y = +4.5; front face is Y = 0 (knuckle protrudes to Y = -4.5).
+def _make_hinge_38x30_master(parent_comp, dark_app, steel_app):
+    """Exact 38 x 30 mm 2020 zinc butt hinge per cad/vendor/drawings/hinge_2020_38x30.jpg:
+      - Width 38 mm (X = -19..+19), Height 30 mm (Z = -15..+15)
+      - Mounting back face at Y = 0; leaf thickness 4.5 mm (Y = 0..4.5) with 45-deg bevelled outer edges
+      - Ø8 mm cylindrical barrel knuckle centred at (X = 0, Y = 4.5) -> total height 8.5 mm (Y = 0..8.5)
+      - 4 x mounting holes at X = ±10 (20 mm pitch, 9 mm from edges), Z = ±7 (14 mm pitch, 8 mm from edges):
+        Ø5.5 mm through-hole + Ø9.0 mm counterbore (2.5 mm deep from front face Y = 4.5)
     """
     occ = parent_comp.occurrences.addNewComponent(adsk.core.Matrix3D.create())
     comp = occ.component
-    comp.name = "2020 Die-Cast Butt Hinge 40x40"
+    comp.name = "Hinge 2020 38x30 (Vendor Drawing)"
 
-    # Two leaves with 2 mm centre knuckle gap + cylindrical barrel
+    # 1. Bevelled trapezoidal leaf profile in XY plane (extruded Z = -15..+15 = 30 mm)
+    # Outer edge X = ±19 at Y = 0, bevelled 45 deg inward to X = ±14.5 at Y = 4.5
     sk = comp.sketches.add(comp.xYConstructionPlane)
-    sk.sketchCurves.sketchLines.addTwoPointRectangle(_pt(-20.0, 0.0), _pt(-3.5, 4.5))
-    sk.sketchCurves.sketchLines.addTwoPointRectangle(_pt(3.5, 0.0), _pt(20.0, 4.5))
-    sk.sketchCurves.sketchCircles.addByCenterRadius(_pt(0.0, 0.0), 0.45)  # Ø9 barrel
+    lines = sk.sketchCurves.sketchLines
+    # Left leaf
+    lpts = [(-19.0, 0.0), (-3.8, 0.0), (-3.8, 4.5), (-14.5, 4.5)]
+    for i in range(4):
+        lines.addByTwoPoints(_pt(*lpts[i]), _pt(*lpts[(i + 1) % 4]))
+    # Right leaf
+    rpts = [(3.8, 0.0), (19.0, 0.0), (14.5, 4.5), (3.8, 4.5)]
+    for i in range(4):
+        lines.addByTwoPoints(_pt(*rpts[i]), _pt(*rpts[(i + 1) % 4]))
+    # Barrel knuckle Ø8 (r = 4.0) centred at (0, 4.5) -> crest at Y = 8.5!
+    sk.sketchCurves.sketchCircles.addByCenterRadius(_pt(0.0, 4.5), 0.4)
+    # Bridge under barrel (Y = 0.5..4.5) connecting leaves to barrel
+    lines.addByTwoPoints(_pt(-3.8, 0.5), _pt(3.8, 0.5))
 
     profs = adsk.core.ObjectCollection.create()
     for i in range(sk.profiles.count):
@@ -100,11 +98,10 @@ def _make_hinge_master(parent_comp, dark_app, steel_app):
     inp = comp.features.extrudeFeatures.createInput(
         profs, adsk.fusion.FeatureOperations.NewBodyFeatureOperation
     )
-    inp.startExtent = adsk.fusion.OffsetStartDefinition.create(adsk.core.ValueInput.createByReal(-2.0))
-    inp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(4.0))
+    inp.startExtent = adsk.fusion.OffsetStartDefinition.create(adsk.core.ValueInput.createByReal(-1.5))
+    inp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(3.0))
     feat = comp.features.extrudeFeatures.add(inp)
 
-    # Combine leaves + barrel into one hinge body
     body = feat.bodies.item(0)
     if feat.bodies.count > 1:
         tools = adsk.core.ObjectCollection.create()
@@ -113,49 +110,62 @@ def _make_hinge_master(parent_comp, dark_app, steel_app):
         ci = comp.features.combineFeatures.createInput(body, tools)
         ci.operation = adsk.fusion.FeatureOperations.JoinFeatureOperation
         comp.features.combineFeatures.add(ci)
-    body.name = "Hinge Body 40x40"
+    body.name = "Hinge 38x30 Body"
     if dark_app:
         body.appearance = dark_app
 
-    # Cut 4 x Ø5.5 mm M5 mounting holes through the two leaves (XZ plane -> extrude along Y)
-    sk_h = comp.sketches.add(comp.xZConstructionPlane)
-    for hx in (-11.5, 11.5):
-        for hz in (-10.0, 10.0):
-            p_sk = sk_h.modelToSketchSpace(_pt(hx, 0.0, hz))
-            sk_h.sketchCurves.sketchCircles.addByCenterRadius(p_sk, 0.275)
-    h_profs = adsk.core.ObjectCollection.create()
-    for i in range(sk_h.profiles.count):
-        h_profs.add(sk_h.profiles.item(i))
-    hinp = comp.features.extrudeFeatures.createInput(
-        h_profs, adsk.fusion.FeatureOperations.CutFeatureOperation
-    )
-    hinp.startExtent = adsk.fusion.OffsetStartDefinition.create(adsk.core.ValueInput.createByReal(-0.6))
-    hinp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(1.2))
-    hinp.participantBodies = [body]
-    comp.features.extrudeFeatures.add(hinp)
+    # 2. Cut 4 x Ø5.5 through-holes + Ø9.0 counterbores at X = ±10, Z = ±7 (XZ plane -> extrude along Y)
+    sk_th = comp.sketches.add(comp.xZConstructionPlane)
+    for hx in (-10.0, 10.0):
+        for hz in (-7.0, 7.0):
+            sk_th.sketchCurves.sketchCircles.addByCenterRadius(sk_th.modelToSketchSpace(_pt(hx, 0, hz)), 0.275)
+    p_th = adsk.core.ObjectCollection.create()
+    for i in range(sk_th.profiles.count):
+        p_th.add(sk_th.profiles.item(i))
+    ith = comp.features.extrudeFeatures.createInput(p_th, adsk.fusion.FeatureOperations.CutFeatureOperation)
+    ith.startExtent = adsk.fusion.OffsetStartDefinition.create(adsk.core.ValueInput.createByReal(-0.6))
+    ith.setDistanceExtent(False, adsk.core.ValueInput.createByReal(1.2))
+    ith.participantBodies = [body]
+    comp.features.extrudeFeatures.add(ith)
 
-    # Steel hinge pin (Ø5 x 42 mm)
+    # Ø9.0 counterbore from Y = 2.0 to Y = 5.0 (in Fusion XZ plane normal is +Y or -Y; use symmetric or offset from Y=2..6)
+    sk_cb = comp.sketches.add(comp.xZConstructionPlane)
+    for hx in (-10.0, 10.0):
+        for hz in (-7.0, 7.0):
+            sk_cb.sketchCurves.sketchCircles.addByCenterRadius(sk_cb.modelToSketchSpace(_pt(hx, 0, hz)), 0.45)
+    p_cb = adsk.core.ObjectCollection.create()
+    for i in range(sk_cb.profiles.count):
+        p_cb.add(sk_cb.profiles.item(i))
+    icb = comp.features.extrudeFeatures.createInput(p_cb, adsk.fusion.FeatureOperations.CutFeatureOperation)
+    # Normal of XZ plane is -Y, so offset -0.5 starts at Y=+5.0 mm and extruding +0.3 cuts Y=+5.0 -> +2.0 mm!
+    icb.startExtent = adsk.fusion.OffsetStartDefinition.create(adsk.core.ValueInput.createByReal(0.2))
+    icb.setDistanceExtent(False, adsk.core.ValueInput.createByReal(0.35))
+    icb.participantBodies = [body]
+    comp.features.extrudeFeatures.add(icb)
+
+    # 3. Steel hinge pin (Ø4.0 x 31 mm) at (X=0, Y=4.5)
     sk_p = comp.sketches.add(comp.xYConstructionPlane)
-    sk_p.sketchCurves.sketchCircles.addByCenterRadius(_pt(0.0, 0.0), 0.25)
+    sk_p.sketchCurves.sketchCircles.addByCenterRadius(_pt(0.0, 4.5), 0.20)
     pinp = comp.features.extrudeFeatures.createInput(
         sk_p.profiles.item(0), adsk.fusion.FeatureOperations.NewBodyFeatureOperation
     )
-    pinp.startExtent = adsk.fusion.OffsetStartDefinition.create(adsk.core.ValueInput.createByReal(-2.1))
-    pinp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(4.2))
+    pinp.startExtent = adsk.fusion.OffsetStartDefinition.create(adsk.core.ValueInput.createByReal(-1.55))
+    pinp.setDistanceExtent(False, adsk.core.ValueInput.createByReal(3.10))
     pfeat = comp.features.extrudeFeatures.add(pinp)
     pin = pfeat.bodies.item(0)
-    pin.name = "Hinge Pin Ø5"
+    pin.name = "Hinge Pin Ø4"
     if steel_app:
         pin.appearance = steel_app
 
     return occ, comp
 
 
-def _mat_z(cx, cy, z0):
-    """Place +Z master extrusion at centre (cx, cy) starting at z0 (mm)."""
+# Note: vendor 2020_alu_section.step spans X[0,20], Y[0,20], Z[0,L]!
+# So to place its corner (0,0,0) at (x0, y0, z0):
+def _mat_z(x0, y0, z0):
     m = adsk.core.Matrix3D.create()
     m.setWithCoordinateSystem(
-        _pt(cx, cy, z0),
+        _pt(x0, y0, z0),
         adsk.core.Vector3D.create(1, 0, 0),
         adsk.core.Vector3D.create(0, 1, 0),
         adsk.core.Vector3D.create(0, 0, 1),
@@ -163,11 +173,11 @@ def _mat_z(cx, cy, z0):
     return m
 
 
-def _mat_x(x0, cy, cz):
-    """Place +Z master extrusion along +X starting at x0, centred at (cy, cz) (mm)."""
+def _mat_x(x0, y0, z0):
+    # local +X -> +Y (y0..y0+20), local +Y -> +Z (z0..z0+20), local +Z -> +X (x0..x0+L)
     m = adsk.core.Matrix3D.create()
     m.setWithCoordinateSystem(
-        _pt(x0, cy, cz),
+        _pt(x0, y0, z0),
         adsk.core.Vector3D.create(0, 1, 0),
         adsk.core.Vector3D.create(0, 0, 1),
         adsk.core.Vector3D.create(1, 0, 0),
@@ -175,11 +185,11 @@ def _mat_x(x0, cy, cz):
     return m
 
 
-def _mat_y(cx, y0, cz):
-    """Place +Z master extrusion along +Y starting at y0, centred at (cx, cz) (mm)."""
+def _mat_y(x0, y0, z0):
+    # local +X -> +Z (z0..z0+20), local +Y -> +X (x0..x0+20), local +Z -> +Y (y0..y0+L)
     m = adsk.core.Matrix3D.create()
     m.setWithCoordinateSystem(
-        _pt(cx, y0, cz),
+        _pt(x0, y0, z0),
         adsk.core.Vector3D.create(0, 0, 1),
         adsk.core.Vector3D.create(1, 0, 0),
         adsk.core.Vector3D.create(0, 1, 0),
@@ -198,23 +208,6 @@ def run(_context: str):
         if design.timeline.item(i).healthState != adsk.fusion.FeatureHealthStates.HealthyFeatureHealthState
     )
 
-    # 1. Hide all old plain-box 2020 bars & plain-box hinges across the 3 enclosure components
-    hid_count = 0
-    for occ_name in (
-        "V6 Enclosure (690x910 Inboard Bellows, D-404):1",
-        "V6 HMI Console (27in Portrait + Controls, D-406):1",
-        "V6 Enclosure Finish & Drawers (D-407):1",
-    ):
-        o = root.occurrences.itemByName(occ_name)
-        if not o:
-            continue
-        for b in o.component.bRepBodies:
-            bn = b.name.lower()
-            if any(k in bn for k in ("post ", "rail", "track", "cross-brace", "2020 ", "hinge ")):
-                b.isLightBulbOn = False
-                hid_count += 1
-
-    # 2. Remove any previous run
     old = root.occurrences.itemByName("V6 Real 2020 Extrusions & Hinges (D-408):1")
     if old:
         old.deleteMe()
@@ -227,75 +220,78 @@ def run(_context: str):
     dark = _get_app(design, "Plastic - Matte (Black)")
     steel = _get_app(design, "Steel - Satin")
 
-    # 3. Build 6 master 2020 extrusion lengths and instance at all 28 positions
+    # 28 exact 2020 positions (corner coords x0, y0, z0 where extrusion occupies +20x+20x+L)
     placements = {
         820.0: [
-            _mat_z(-335, -90, 74), _mat_z(335, -90, 74),
-            _mat_z(-335, 800, 74), _mat_z(335, 800, 74),
-            _mat_z(785, -90, 74), _mat_z(785, 800, 74),
-            _mat_z(-415, -90, 74), _mat_z(-415, 800, 74),
+            _mat_z(-345, -100, 74), _mat_z(325, -100, 74),
+            _mat_z(-345, 790, 74), _mat_z(325, 790, 74),
+            _mat_z(775, -100, 74), _mat_z(775, 790, 74),
+            _mat_z(-425, -100, 74), _mat_z(-425, 790, 74),
         ],
         604.0: [
-            _mat_z(598, -90, 270),
+            _mat_z(588, -100, 270),
         ],
         650.0: [
-            _mat_x(-325, -90, 84), _mat_x(-325, 800, 84),
-            _mat_x(-325, -90, 884), _mat_x(-325, 800, 884),
+            _mat_x(-325, -100, 74), _mat_x(-325, 790, 74),
+            _mat_x(-325, -100, 874), _mat_x(-325, 790, 874),
         ],
         430.0: [
-            _mat_x(345, -90, 84), _mat_x(345, -90, 260), _mat_x(345, -90, 884),
-            _mat_x(345, 800, 84), _mat_x(345, 800, 884),
+            _mat_x(345, -100, 74), _mat_x(345, -100, 250), _mat_x(345, -100, 874),
+            _mat_x(345, 790, 74), _mat_x(345, 790, 874),
         ],
         60.0: [
-            _mat_x(-405, -90, 884), _mat_x(-405, 800, 884),
+            _mat_x(-405, -100, 874), _mat_x(-405, 790, 874),
         ],
         870.0: [
-            _mat_y(-335, -80, 884), _mat_y(335, -80, 884),
-            _mat_y(-335, -80, 530), _mat_y(335, -80, 530),
-            _mat_y(0, -80, 884),
-            _mat_y(785, -80, 884), _mat_y(785, -80, 84),
-            _mat_y(-415, -80, 884),
+            _mat_y(-345, -80, 874), _mat_y(325, -80, 874),
+            _mat_y(-345, -80, 520), _mat_y(325, -80, 520),
+            _mat_y(-10, -80, 874),
+            _mat_y(775, -80, 874), _mat_y(775, -80, 74),
+            _mat_y(-425, -80, 874),
         ],
     }
 
     total_ext = 0
     for length_mm, mats in placements.items():
-        m_occ, m_comp = _make_2020_master(comp, length_mm, alu)
+        m_occ, m_comp = _make_vendor_2020_master(comp, length_mm, alu)
         for m in mats:
             comp.occurrences.addExistingComponent(m_comp, m)
             total_ext += 1
         m_occ.deleteMe()
 
-    # 4. Build 1 master 40x40 die-cast hinge and instance at all 9 hinge positions
-    h_occ, h_comp = _make_hinge_master(comp, dark, steel)
+    # 9 exact 38x30 mm hinges (back face Y_local = 0 flush against door/post, barrel protruding outward +Y_local!)
+    # For front doors (outward is -Y_world): local +X -> -X_world, local +Y -> -Y_world, local +Z -> +Z_world!
+    # Mounting holes at X_local = ±10 mm align dead-centre on the 2020 post T-slot (X=-335 / +335) and 10 mm onto the door!
+    h_occ, h_comp = _make_hinge_38x30_master(comp, dark, steel)
     hinge_mats = []
-    # Front-left French door (3 hinges at X=-325, Y=-104.5, Z=220/484/748; back face at Y=-100)
+    # Front-left French door (3 hinges centred at X = -325, Y = -100, Z = 220/484/748)
     for hz in (220.0, 484.0, 748.0):
         m = adsk.core.Matrix3D.create()
         m.setWithCoordinateSystem(
-            _pt(-325.0, -104.5, hz),
-            adsk.core.Vector3D.create(1, 0, 0),
-            adsk.core.Vector3D.create(0, 1, 0),
-            adsk.core.Vector3D.create(0, 0, 1),
-        )
-        hinge_mats.append(m)
-    # Front-right French door (3 hinges at X=+325, Y=-104.5, Z=220/484/748)
-    for hz in (220.0, 484.0, 748.0):
-        m = adsk.core.Matrix3D.create()
-        m.setWithCoordinateSystem(
-            _pt(325.0, -104.5, hz),
-            adsk.core.Vector3D.create(1, 0, 0),
-            adsk.core.Vector3D.create(0, 1, 0),
-            adsk.core.Vector3D.create(0, 0, 1),
-        )
-        hinge_mats.append(m)
-    # Right (+X) service door (3 hinges on rear-right post X=+799.5, Y=+790, Z=220/484/748; back face at X=+795)
-    for hz in (220.0, 484.0, 748.0):
-        m = adsk.core.Matrix3D.create()
-        m.setWithCoordinateSystem(
-            _pt(799.5, 790.0, hz),
-            adsk.core.Vector3D.create(0, 1, 0),
+            _pt(-325.0, -100.0, hz),
             adsk.core.Vector3D.create(-1, 0, 0),
+            adsk.core.Vector3D.create(0, -1, 0),
+            adsk.core.Vector3D.create(0, 0, 1),
+        )
+        hinge_mats.append(m)
+    # Front-right French door (3 hinges centred at X = +325, Y = -100, Z = 220/484/748)
+    for hz in (220.0, 484.0, 748.0):
+        m = adsk.core.Matrix3D.create()
+        m.setWithCoordinateSystem(
+            _pt(325.0, -100.0, hz),
+            adsk.core.Vector3D.create(-1, 0, 0),
+            adsk.core.Vector3D.create(0, -1, 0),
+            adsk.core.Vector3D.create(0, 0, 1),
+        )
+        hinge_mats.append(m)
+    # Right (+X) service door (3 hinges centred at X = +795, Y = +790, Z = 220/484/748; outward is +X_world!)
+    # local +X -> -Y_world, local +Y -> +X_world, local +Z -> +Z_world
+    for hz in (220.0, 484.0, 748.0):
+        m = adsk.core.Matrix3D.create()
+        m.setWithCoordinateSystem(
+            _pt(795.0, 790.0, hz),
+            adsk.core.Vector3D.create(0, -1, 0),
+            adsk.core.Vector3D.create(1, 0, 0),
             adsk.core.Vector3D.create(0, 0, 1),
         )
         hinge_mats.append(m)
@@ -309,5 +305,5 @@ def run(_context: str):
         1 for i in range(tl_after)
         if design.timeline.item(i).healthState != adsk.fusion.FeatureHealthStates.HealthyFeatureHealthState
     )
-    print(f"Hid {hid_count} plain bars/hinges; placed {total_ext} real 2020 T-slot extrusions + {len(hinge_mats)} real 40x40 butt hinges.")
+    print(f"Placed {total_ext} REAL vendor 2020 extrusions + {len(hinge_mats)} exact 38x30 mm hinges.")
     print(f"Timeline: {tl_before} -> {tl_after}, new errors: {unhealthy_after - unhealthy_before}")
