@@ -29,15 +29,15 @@ cad/  (189 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
   vendor/  (38 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (11 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (141 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (143 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   img/  (2 files)
-  sketches/  (11 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (13 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (26 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (39 files)  # calc scripts, BOM generators, hook
+tools/  (40 files)  # calc scripts, BOM generators, hook
   fusion/  (12 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
@@ -184,6 +184,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, hatch, zorder), dim_h(ax, x0, x1, y, label, color, off, fs), dim_v(ax, x, y0, y1, label, color, off, fs), build()
 - `tools/v6_monitor_console_sketch.py` (208) True-scale 3-view sketch of the 27-inch vertical (portrait) monitor (15 mm bezel)  
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), dim_h(ax, x0, x1, y, label, color, off, fs), dim_v(ax, x, y0, y1, label, color, off, fs), build()
+- `tools/v6_pneumatics_sketch.py` (236) Pneumatic Schematic & Physical Layout for Type_0_v6 (Jianken JGL-80/2.2R24 ATC + Flood Coolant).  
+  box(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), line(ax, pts, color, lw, ls, zorder, label), arrow(ax, p0, p1, color, lw, zorder), build()
 - `tools/v6_sump_sketch.py` (397) Type_0_v6 flood-coolant drip pan & 3-stage sump engineering sketch (D-397).  
   dim_h(ax, x0, x1, y, label, color, offset, fontsize), dim_v(ax, x, y0, y1, label, color, offset, fontsize, rot), draw_plan(ax), draw_side_section(ax), draw_sump_detail...
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
