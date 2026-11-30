@@ -176,7 +176,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   main()
 - `tools/v5_sizes.py` (160) V5 sizing script (PrintNC moving gantry, 16-tool rack behind the bed). All lengths in mm.  
   up(x, steps), up_step(x, step), critical_rpm(length, dia, k, safety), rack_row_span(), rack_y_depth(), screw_for_rail(rail), sizes()
-- `tools/v6_cabinet_wiring_sketch.py` (235) True-scale 500x500 mm Electronics Cabinet Layout with STRICT 3-Zone Isolation:  
+- `tools/v6_cabinet_wiring_sketch.py` (244) True-scale 500x500 mm Electronics Cabinet Layout with STRICT 3-Zone Isolation:  
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), wire(ax, pts, color, lw, ls, label, zorder), build()
 - `tools/v6_inboard_enclosure_sketch.py` (219) True-scale 3-view sketch comparing the compact inboard gantry-slot enclosure  
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, hatch, zorder), dim_h(ax, x0, x1, y, label, color, off, fs), dim_v(ax, x, y0, y1, label, color, off, fs), build()

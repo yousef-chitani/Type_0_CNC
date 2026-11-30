@@ -39,9 +39,9 @@ def build():
     ax.set_xlim(-130, 645)
     ax.set_ylim(-85, 595)
     ax.set_xlabel("Cabinet Width — along Bench Y (mm)   [Left = Front HMI Side (-Y), Right = Rear Side (+Y)]", fontsize=9.5)
-    ax.set_ylabel("Cabinet Height — along Z (mm)   [Bottom = Bench Top +30 mm, Top = E02 Mini-PC]", fontsize=9.5)
+    ax.set_ylabel("Cabinet Height — along Z (mm)   [Bottom = Flush on Bench Top Z=74, Top = E02 Mini-PC]", fontsize=9.5)
     ax.set_title(
-        "Type_0_v6 Electronics Cabinet (500 × 500 × 200 mm): Strict 3-Zone Isolation (3φ VFD | 1φ 230V AC | Pure DC)",
+        "Type_0_v6 Electronics Cabinet (500 × 500 × 200 mm): Strict 3-Zone Isolation + Diagonal Push-Pull Cooling",
         fontsize=12.5, fontweight="bold", pad=12
     )
     ax.grid(True, linestyle=":", alpha=0.25)
@@ -139,18 +139,25 @@ def build():
     ax.text(455, 121, "Mesa\n7I76EU\n(Side DIN)\n\nTB2 5V\nTB6 24V\nRJ45\n(>360 mm\nfrom VFD)", ha="center", va="center",
             fontsize=6.8, color="#fff", fontweight="bold", zorder=5)
 
-    # Bottom 2 x 120 mm filtered intake fans
-    add_rect(ax, 85, -16, 205, 0, fc="#34495e", ec="#111", lw=1.0, zorder=4)
-    add_rect(ax, 275, -16, 395, 0, fc="#34495e", ec="#111", lw=1.0, zorder=4)
-    ax.text(145, -24, "120mm Intake Fan 1 (filtered)", ha="center", va="top", fontsize=7, color="#2c3e50")
-    ax.text(335, -24, "120mm Intake Fan 2 (filtered)", ha="center", va="top", fontsize=7, color="#2c3e50")
+    # Push-pull 120 mm filtered fans (cabinet sits flush on bench top — no bottom fans or battens!)
+    # 1. Intake fan on lower-right (+Y rear wall, Y = 55..175)
+    add_rect(ax, 500, 55, 518, 175, fc="#1f618d", ec="#111", lw=1.1, zorder=4)
+    ax.text(526, 115, "120mm Intake Fan\n(filtered, cool air in)", ha="left", va="center", fontsize=7.2, color="#154360", fontweight="bold")
+    # 2. Exhaust fan on top roof directly above HY VFD (X = 40..160)
+    add_rect(ax, 40, 500, 160, 518, fc="#c0392b", ec="#111", lw=1.1, zorder=4)
+    ax.text(100, 526, "120mm Exhaust Fan\n(hot VFD/PSU air out)", ha="center", va="bottom", fontsize=7.2, color="#922b21", fontweight="bold")
 
-    # Top: E02 Mini-PC + blanked old cutouts
-    add_rect(ax, 40, 500, 240, 550, fc="#212f3d", ec="#111", lw=1.2, zorder=4)
-    ax.text(140, 525, "E02 Mini-PC (on top of cabinet)\nEthernet → 7I76EU | USB-RS485 → VFD",
-            ha="center", va="center", fontsize=7.5, color="#fff", fontweight="bold", zorder=5)
-    add_rect(ax, 270, 500, 460, 508, fc="#95a5a6", ec="#2c3e50", lw=1.0, zorder=4)
-    ax.text(365, 514, "Blanked old cutouts + top exhaust grille", ha="center", va="bottom", fontsize=7, color="#555")
+    # Subtle diagonal airflow arrows (bottom-right intake -> across drives/PSUs/VFD -> top-left exhaust)
+    for (p0, p1) in [((498, 115), (390, 145)), ((340, 185), (230, 275)), ((185, 315), (100, 498))]:
+        ax.annotate("", xy=p1, xytext=p0,
+                    arrowprops=dict(arrowstyle="->", color="#3498db", lw=2.2, alpha=0.45), zorder=3)
+
+    # Top-right: E02 Mini-PC sitting on solid roof directly above Mesa 7I76EU (clean arbitrary cutouts)
+    add_rect(ax, 250, 500, 450, 550, fc="#212f3d", ec="#111", lw=1.2, zorder=4)
+    ax.text(350, 525, "E02 Mini-PC (on top-right roof)\nEthernet ↓ 7I76EU | USB-RS485 → VFD",
+            ha="center", va="center", fontsize=7.3, color="#fff", fontweight="bold", zorder=5)
+    ax.text(250, -18, "Cabinet sits FLUSH on bench top (Z = +74..+574, no 30 mm battens needed)",
+            ha="center", va="top", fontsize=7.5, color="#2c3e50", style="italic")
 
     # External Gland Ports (strictly separated by voltage class!)
     add_rect(ax, -122, 248, -18, 315, fc="#f5eef8", ec="#7d3c98", lw=1.2, zorder=4)
@@ -200,14 +207,14 @@ def build():
     wire(ax, [(47, 62), (47, 38), (-18, 38)], "#1e8449", lw=2.0)
     for dx in (95, 143, 191):
         wire(ax, [(dx, 62), (dx, 38), (47, 38)], "#1e8449", lw=1.6)
-    # Ethernet Mini-PC -> Mesa 7I76EU (along right edge, zero VFD proximity) & USB-RS485 -> VFD
-    wire(ax, [(215, 500), (215, 492), (492, 492), (492, 200)], "#16a085", lw=1.9, ls="--")
-    wire(ax, [(90, 500), (90, 453)], "#16a085", lw=1.9, ls=":")
+    # Ethernet Mini-PC (top-right) -> Mesa 7I76EU (straight down!) & USB-RS485 -> VFD
+    wire(ax, [(430, 500), (430, 490), (492, 490), (492, 200)], "#16a085", lw=1.9, ls="--")
+    wire(ax, [(270, 500), (270, 488), (110, 488), (110, 453)], "#16a085", lw=1.9, ls=":")
 
     ax.legend(loc="lower center", bbox_to_anchor=(0.48, -0.15), ncol=2, frameon=True, fontsize=8)
 
     notes = (
-        "3-ZONE ISOLATION SUMMARY:\n"
+        "3-ZONE ISOLATION & COOLING:\n"
         "1. 3-PHASE (Zone 1, Top-Left):\n"
         "   VFD + <60 mm shielded spindle exit.\n"
         "   Grounded steel EMC fin at X = 171.\n"
@@ -216,10 +223,12 @@ def build():
         "   stay strictly above Y = 330 mm.\n"
         "3. PURE DC (Zone 3, Bottom Half):\n"
         "   Zero 230V AC or 3φ wires anywhere.\n"
-        "   PSUs straddle AC↑ / DC↓ boundary.\n"
-        "   Mesa 7I76EU sits >360 mm from VFD."
+        "   Mesa 7I76EU sits >360 mm from VFD.\n"
+        "4. COOLING (Diagonal Push-Pull):\n"
+        "   120mm intake (lower-right) → drives/\n"
+        "   PSUs/VFD → 120mm exhaust (top-left)."
     )
-    ax.text(512, 195, notes, ha="left", va="center", fontsize=7.5, color="#1c2833",
+    ax.text(516, 255, notes, ha="left", va="center", fontsize=7.4, color="#1c2833",
             bbox=dict(boxstyle="round,pad=0.5", fc="#fdfefe", ec="#2c3e50", lw=1.0), zorder=10)
 
     plt.tight_layout()
