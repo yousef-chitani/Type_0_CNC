@@ -21,13 +21,13 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (186 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (189 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  vendor/  (35 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
+  vendor/  (38 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (11 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
 docs/  (141 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   img/  (2 files)
@@ -37,8 +37,8 @@ docs/  (141 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (38 files)  # calc scripts, BOM generators, hook
-  fusion/  (11 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (39 files)  # calc scripts, BOM generators, hook
+  fusion/  (12 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -136,6 +136,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(dx_mm), turn_about_y(x_mm, z_mm), placed(t1, extra), run(_context)
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
+- `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
+  mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_enclosure_bench.py` (341) Type_0_v6 enclosure (2020 extrusion + clear PC, French doors) & 1220x1220 bench + pull-out sump.  
   run(_context)
 - `tools/fusion/v6_enclosure_finish.py` (126) Add final enclosure & bench finishing touches in Type_0_v6 (D-407):  
