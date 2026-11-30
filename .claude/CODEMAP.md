@@ -29,8 +29,8 @@ cad/  (197 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
   vendor/  (46 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (11 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (147 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
-  img/  (2 files)
+docs/  (155 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+  img/  (8 files)
   sketches/  (17 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (26 files)  # one file per task + README.md (task table, rules, state)
@@ -236,6 +236,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
+- LinkedIn post draft and its screenshots → `docs/linkedin-post.md`, `docs/img/linkedin/`
 - Printed parts and settings → `docs/printed-parts.md`
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 
