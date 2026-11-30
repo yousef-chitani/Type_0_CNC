@@ -37,8 +37,8 @@ docs/  (145 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (44 files)  # calc scripts, BOM generators, hook
-  fusion/  (15 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (45 files)  # calc scripts, BOM generators, hook
+  fusion/  (16 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -148,6 +148,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_mount_pneumatic_panel.py` (184) Mount the Zero-Stand-In SMC Pneumatic Panel onto Type_0_v6 (Option 2: Right Bench Exterior, D-410).  
   mm(v), panel_to_world(lx, ly, lz), matrix_panel_aligned(lx, ly, lz), matrix_valve_on_panel(cx_l, cy_l, base_z_l, native_x_mid), run(_context)
+- `tools/fusion/v6_open_backplate_design.py` (215) Build the 820 x 310 mm Open-Backplate 3-Zone Electronics Assembly in the active Untitled design.  
+  mm(v), rot_matrix(x_vec, y_vec, z_vec), place_by_bbox(root, comp, rot_vecs, min_x, min_y, min_z, cx, cy, cz), make_din35_rail(comp, name, x0, x1, yc), run(_context)
 - `tools/fusion/v6_pneumatic_panel.py` (187) Assemble the Type_0_v6 External Pneumatic Panel (320 x 320 x 4 mm) from official SMC STEP files.  
   mm(v), set_occ_matrix(occ, m), make_trans(dx_mm, dy_mm, dz_mm), make_valve_matrix(cx_mm, cy_mm, base_z_mm, native_x_mid_mm), run(_context)
 - `tools/fusion/v6_real_2020_and_hinges.py` (309) Replace all 28 enclosure extrusions using the REAL vendor STEP (cad/vendor/2020_alu_section.step)  
