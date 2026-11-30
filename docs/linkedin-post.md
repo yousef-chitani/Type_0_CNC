@@ -9,21 +9,17 @@ I'm designing a CNC mill to build in my shed. Meet Type 0.
 
 The goal: machine small, precise parts in aluminium, brass and steel, to a target of ±0.02 mm. The bed is sized to take mechanical keyboard cases, from 40% up to 1800 layout.
 
-The motion system is adapted from the open PrintNC V4 Metalcutter. This is the sixth version of the design, and every version taught me what to drop. V4 relied on too many commissioned parts. V5 moved to a gantry I can make mostly from stock steel tube. V6 turns it into a complete machine:
+The motion system is adapted from the open PrintNC V4 platform. This is the sixth iteration, and each one taught me something about DFM and DFA. V4 relied on too many commissioned parts. V5 moved to a gantry I can make mostly from stock steel tube. V6 brings it together into a viable design:
 
-🔹 Cast epoxy-granite base on a steel plate, with the coolant slope and drain cast in
-🔹 Moving steel gantry, ballscrews on every axis, closed-loop NEMA 24 steppers
-🔹 450 × 280 mm fixture plate with an M8 grid and dowel holes
-🔹 Flood coolant, with the sump under the bench (Phase 2)
-🔹 2.2 kW water-cooled spindle to start, then an ATC spindle with a 14-tool rack that slides out only for tool changes (also Phase 2; the renders show the finished machine)
-🔹 LinuxCNC on a Mesa 7I76EU, with electronics split into three zones to keep VFD noise away from the signals
-🔹 A bench and enclosure in a 1220 × 1000 mm footprint (enclosure in Phase 2)
+- Cast epoxy-granite base on a steel plate, with the coolant slope and drain cast in
+- Moving steel gantry, with ballscrews and closed-loop NEMA 24 steppers on every axis
+- 450 × 280 mm fixture plate with an M8 grid and dowel holes
+- Flood coolant, with the sump under the bench
+- 2.2 kW water-cooled ATC spindle, with a 14-tool rack that slides out only for tool changes
 
-The biggest lesson so far has little to do with CAD. I write down every decision and the reason for it. I'm at 412. When a change breaks something three systems away, that log tells me why it was that way in the first place.
+The biggest lesson so far has little to do with CAD: write down every decision and the reason for it. I'm at over 400. When a change breaks something three systems away, the log tells me why it was that way in the first place.
 
-Nothing is cut yet. The first orders are planned for January 2027, and I'm aiming for a machine moving under LinuxCNC by July.
-
-If you've cast epoxy granite or built a PrintNC: what would you check before pouring?
+Next up: ordering parts in January, with the aim of a machine moving under LinuxCNC by July 2027.
 
 #CNC #MechanicalEngineering #LinuxCNC #PrintNC #Fusion360 #MakerProjects
 

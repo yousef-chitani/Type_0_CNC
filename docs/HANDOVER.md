@@ -9,7 +9,8 @@
 ## 30 Nov 2026 (63rd session): LinkedIn post and screenshots
 - **Done:** 6 screenshots of live `Type_0_v6` in `docs/img/linkedin/` (2400 × 1800) and a draft post in `docs/linkedin-post.md`. Component visibility was switched for the shots and restored (checked: all light bulbs as before, timeline 2084); camera restored. Not saved. No design change, no new D-number.
 - **Then (owner asked):** `README.md` and `docs/requirements.md` rewritten for V6 (read-only model check of rails, blocks, screws, beam). No decision made; 7 conflicts are listed under "Not settled for V6" in `docs/requirements.md`.
-- **Left:** owner edits and posts the LinkedIn draft, and settles items 1 (screw lead) and 2 (HGW20CC or HGH20CA) before the wave 1 LiMo order on 4 Jan 2027.
+- **LinkedIn draft:** owner edited it, polished and saved in `docs/linkedin-post.md`.
+- **Left:** owner posts it, and settles items 1 (screw lead) and 2 (HGW20CC or HGH20CA) before the wave 1 LiMo order on 4 Jan 2027.
 - **Next step:** unchanged, `.claude/NEXT_PROMPT.md`.
 
 ## 30 Nov 2026 (62nd session): `Type_0_v6` D-412 open-backplate adoption, `E02` on `2020 L604`, rear louvre, V6 BOM consolidation & bench cut-list
