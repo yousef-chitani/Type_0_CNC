@@ -12,19 +12,19 @@ Full list: [bom.csv](bom.csv). **162 line items, 147 priced.** Prices were read 
 | Spindle | 11 | 10 | £1,533.95 |
 | Tool changer | 10 | 8 | £185.08 |
 | Pneumatics | 6 | 6 | £110.22 |
-| Electronics | 25 | 25 | £843.75 |
+| Electronics | 25 | 25 | £858.35 |
 | Enclosure | 4 | 2 | £2.74 |
 | Stand | 17 | 17 | £243.36 |
 | Metrology | 8 | 8 | £264.65 |
 | Fixings | 18 | 16 | £117.67 |
-| **All** | **162** | **147** | **£5,765.23** |
+| **All** | **162** | **147** | **£5,779.83** |
 
-**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£5,765.23**. Not priced yet: F10, M15, M16, A10, A11, N01, N02, F30, F31, F33, G10, X24, X25, G16, S10.
+**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£5,779.83**. Not priced yet: F10, M15, M16, A10, A11, N01, N02, F30, F31, F33, G10, X24, X25, G16, S10.
 
 ## Phase totals (D-66, D-86)
 | Phase | What | GBP priced |
 |---|---|---|
-| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £4,386.61 |
+| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £4,401.21 |
 | 2 | ATC spindle + holders, air, mist, enclosure, tool wheel (D-86) | £1,378.62 |
 
 Lines still TO PRICE: see the list above.
@@ -134,7 +134,7 @@ Lines still TO PRICE: see the list above.
 | E25 | 1 | TVS diode for the Z brake coil | 10 pcs (1 pack) | Bidirectional TVS, 600 W, about 33 V (P6KE33CA or similar), across the brake coil | [product](https://uk.rs-online.com/web/p/tvs-diodes/4864656) | £2.14 ex / £2.57 inc VAT per pack of 10 (RS 486-4656, ST P6KE33CA) | 2.57 | D-98: full match (bidirectional, 600 W, DO-15). Smallest RS pack is 10 (1 used + spares). Across the Z brake coil (D-93) |
 | E26 | 1 | Bench-front e-stop box (3D printed) | 1 pcs | Yellow PETG box for one XB2-BS544 (E08): 76 x 76 x 78, 22.5 mm hole with anti-turn notch, M20 gland hole, 2 wood-screw holes; 4 x T11 4 x 30 screws for the lid (cad/v2/out/print/E26_*.stl). Inside depth 75: CHECK against the button | [product]() | 3D printed, owner filament | 0.00 | D-100. Fills a gap: E08 are bare operators. About 130 g PETG |
 | E27 | 1 | Homing sensor brackets + trigger flags (3D printed, design pending) | 4 sets | PETG clamps for the LJ12A3 M12 sensors (E10) and their flags, from the model once the axes are detailed | [product]() | 3D printed, owner filament | 0.00 | D-100. Designed with the axis detailing |
-| E06 | 1 | E-stop safety relay Schneider Preventa XPSAC5121 | 1 pcs | 24 V AC/DC, e-stop monitoring, 1 or 2 channel, manual reset | [product](https://www.aliexpress.com/item/1005012583131933.html) | £84.39 inc VAT, free shipping (AliExpress, 107 sold) | 84.39 | D-84: premium accepted (no eBay). Genuine part not verified. Wire each e-stop's 2 NC contacts as two channels; reset button to the reset input; safety outputs to the E07 coil |
+| E06 | 1 | E-stop safety relay Schneider Preventa XPSAC5121 | 1 pcs | 24 V AC/DC, e-stop monitoring, 1 or 2 channel, manual reset | [product](https://www.aliexpress.com/item/1005012583131933.html) | £98.99 inc VAT (owner-confirmed 30 Nov 2026; was £84.39 on 8 Nov, +£14.60 / +17.3%) | 98.99 | D-84: premium accepted (no eBay). Genuine part not verified. Wire each e-stop's 2 NC contacts as two channels; reset button to the reset input; safety outputs to the E07 coil |
 | E07 | 1 | Contactor with 24 V coil | 1 pcs |  | [product](https://www.aliexpress.com/item/1005005356561757.html) | £26.29 inc VAT, free shipping (AliExpress, logged in) | 26.29 | Schneider LC1D09BDC 24 V DC coil. Genuine not verified |
 | E08 | 1 | E-stop buttons 2 NC (×5) | 1 set | XB2-BS544 22 mm, 2 NC, twist release (2 NC for the dual-channel relay) | [product](https://www.aliexpress.com/item/1005008293871583.html) | £12.39 inc VAT for 5, free shipping (AliExpress, option BS544-2NC) | 12.39 | D-84: 2 NC needed for dual-channel E06 |
 | E09 | 1 | MCBs / main isolator / EMC filter for VFD | 1 set |  | [product](https://www.aliexpress.com/item/1005010519550019.html) | £10.39 inc VAT, free shipping (AliExpress) | 10.39 | CW4L2-20A-S. MCBs and isolator NOT priced |

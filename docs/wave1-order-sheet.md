@@ -26,11 +26,11 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (VAT?) (StepperOnline) | 59.22 | 2026-11-05 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | Was backorder from the China warehouse; VAT basis and shipping not shown |
 | ☐ | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £28.75 (VAT?) + £5.47 DE warehouse (StepperOnline) | 34.22 | 2026-11-05 | [page](https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41) | No UK stock (DE warehouse); VAT basis unclear |
 
-## AliExpress (log in, UK delivery): £665.85
+## AliExpress (log in, UK delivery): £680.45
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
-| ☐ | E06 | E-stop safety relay Schneider Preventa XPSAC5121 | 1 pcs | £84.39 inc VAT, free shipping (AliExpress, 107 sold) | 84.39 | 2026-11-08 | [page](https://www.aliexpress.com/item/1005012583131933.html) | Genuine part not verified |
+| ☐ | E06 | E-stop safety relay Schneider Preventa XPSAC5121 | 1 pcs | £98.99 inc VAT (owner-confirmed 30 Nov 2026; was £84.39 on 8 Nov, +£14.60 / +17.3%) | 98.99 | 2026-11-30 | [page](https://www.aliexpress.com/item/1005012583131933.html) | Genuine part not verified |
 | ☐ | E07 | Contactor with 24 V coil | 1 pcs | £26.29 inc VAT, free shipping (AliExpress, logged in) | 26.29 | 2026-11-08 | [page](https://www.aliexpress.com/item/1005005356561757.html) | Genuine part not verified |
 | ☐ | E08 | E-stop buttons 2 NC (×5) | 1 set | £12.39 inc VAT for 5, free shipping (AliExpress, option BS544-2NC) | 12.39 | 2026-11-08 | [page](https://www.aliexpress.com/item/1005008293871583.html) |  |
 | ☐ | E09 | MCBs / main isolator / EMC filter for VFD | 1 set | £10.39 inc VAT, free shipping (AliExpress) | 10.39 | 2026-11-08 | [page](https://www.aliexpress.com/item/1005010519550019.html) | Basket clean-up (open question 2) |
@@ -61,4 +61,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 |---|---|---|---|---|---|---|---|---|
 | ☐ | S05 | Spindle cooling loop (DIY) | 1 pcs | 20 L bucket £10.00 (owner, Amazon, 15 Nov 2026) + barbs £2.38, clamps £17.89 + flow switch £12.51 (AliExpress) + 8 mm ID hose £8.99 (B&Q marketplace, free delivery) | 51.77 | 2026-11-15 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Remove the 6 mm ID tube from the basket (open question 2). Flow switch contact rating not stated. Hose is from another shop (link in bom.csv notes) |
 
-**Wave 1 total: £1,982.05** (29 lines, 0 not priced; phase1-schedule.md says £1,982.05)
+**Wave 1 total: £1,996.65** (29 lines, 0 not priced; phase1-schedule.md says £1,982.05)

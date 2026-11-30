@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,386.61** (budget £4,200, D-127). Not priced yet: F10, M15, M16, F30, F31, F33, G10, X24, X25, G16. No eBay.
+**Phase 1 priced total: £4,401.21** (budget £4,200, D-127). Not priced yet: F10, M15, M16, F30, F31, F33, G10, X24, X25, G16. No eBay.
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -10,11 +10,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Motion | £1,108.78 |
 | Gantry | £336.65 |
 | Spindle | £477.09 |
-| Electronics | £820.03 |
+| Electronics | £834.63 |
 | Stand | £243.36 |
 | Metrology | £264.65 |
 | Fixings | £117.67 |
-| **Total** | **£4,386.61** |
+| **Total** | **£4,401.21** |
 
 ## Frame
 
@@ -119,7 +119,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E25 | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.57 |
 | E26 | Bench-front e-stop box (3D printed) | 1 pcs | £0.00 |
 | E27 | Homing sensor brackets + trigger flags (3D printed, design pending) | 4 sets | £0.00 |
-| E06 | E-stop safety relay Schneider Preventa XPSAC5121 | 1 pcs | £84.39 |
+| E06 | E-stop safety relay Schneider Preventa XPSAC5121 | 1 pcs | £98.99 |
 | E07 | Contactor with 24 V coil | 1 pcs | £26.29 |
 | E08 | E-stop buttons 2 NC (×5) | 1 set | £12.39 |
 | E09 | MCBs / main isolator / EMC filter for VFD | 1 set | £10.39 |
