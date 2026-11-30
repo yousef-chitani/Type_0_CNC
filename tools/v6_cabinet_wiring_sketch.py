@@ -169,6 +169,9 @@ def build():
     add_rect(ax, -122, 48, -18, 175, fc="#eafaf1", ec="#1e8449", lw=1.2, zorder=4)
     ax.text(-70, 111, "DC Glands\n(Lower -X/-Y)\n• 4× Motor+Enc\n• HMI E-Stop\n• Homing/Flow\n• Z-Brake 24V", ha="center", va="center", fontsize=6.8, color="#145a32", fontweight="bold", zorder=5)
 
+    add_rect(ax, 518, 22, 632, 92, fc="#d1f2eb", ec="#117864", lw=1.2, zorder=4)
+    ax.text(575, 57, "Pneumatic 24V Gland\n(→ Right Bench Panel)\n• 5× Solenoid Coils\n• ISE30A + 2× Reeds", ha="center", va="center", fontsize=6.5, color="#0e6251", fontweight="bold", zorder=5)
+
     # =========================================================================
     # COLOR-CODED ISOLATED WIRE ROUTING (ZERO AC/DC CROSSOVERS!)
     # =========================================================================
@@ -198,6 +201,7 @@ def build():
     wire(ax, [(266, 172), (266, 232), (366, 232), (366, 356)], "#2980b9", lw=1.6, ls="--")  # 24V coil to E23 / Contactor (pure 24V coil)
     wire(ax, [(266, 232), (266, 352)], "#2980b9", lw=1.6, ls="--")                  # XPSAC5121 13-14 -> Contactor coil
     wire(ax, [(-18, 155), (20, 155), (20, 48), (266, 48), (266, 70)], "#2980b9", lw=1.7, ls="-.")  # HMI E-stop & Reset
+    wire(ax, [(486, 57), (518, 57)], "#117864", lw=2.1, ls="-")                    # Mesa TB6 24V -> Pneumatic Panel (Option 2)
 
     # 5. GREEN: 5V Differential Step/Dir, Encoders, Ethernet & USB-RS485 (pure low-voltage!)
     wire(ax, [(424, 121), (400, 121), (400, 209), (47, 209), (47, 178)], "#27ae60", lw=2.0, label="5V Diff. Step/Dir (TB2→CL57T) + Encoders + Eth/RS485")
