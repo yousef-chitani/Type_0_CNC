@@ -37,8 +37,8 @@ docs/  (143 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (42 files)  # calc scripts, BOM generators, hook
-  fusion/  (14 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (43 files)  # calc scripts, BOM generators, hook
+  fusion/  (15 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -152,6 +152,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   mm(v), set_occ_matrix(occ, m), make_trans(dx_mm, dy_mm, dz_mm), make_valve_matrix(cx_mm, cy_mm, base_z_mm, native_x_mid_mm), run(_context)
 - `tools/fusion/v6_real_2020_and_hinges.py` (309) Replace all 28 enclosure extrusions using the REAL vendor STEP (cad/vendor/2020_alu_section.step)  
   run(_context)
+- `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
+  mm(v), run(_context)
 - `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
 - `tools/gen_phase1_cost.py` (29) Regenerate docs/phase1-cost.md from docs/bom.csv (Phase 1 lines only).
