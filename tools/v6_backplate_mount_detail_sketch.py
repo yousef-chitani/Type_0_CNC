@@ -63,38 +63,39 @@ def build():
     ax1.set_ylabel("World Z (mm)", fontsize=9)
     ax1.set_title("A. Top Mount Detail (Z = 800..915 mm)", fontsize=10.5, fontweight="bold", pad=8)
 
-    # Existing Top Rail Right (X=325..345, Z=874..894)
-    draw_2020(ax1, 325, 874)
-    ax1.text(335, 900, "Existing 2020\nTop Rail Right\n(X=325..345, Z=874..894)",
-             ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#2c3e50")
+    # Existing Top Rail Right upgraded to vertical 2040 (X=325..345, Z=854..894)
+    draw_2020(ax1, 325, 874, fc="#abebc6", ec="#145a32")
+    draw_2020(ax1, 325, 854, fc="#abebc6", ec="#145a32")
+    ax1.text(335, 900, "2040 Top Rail Right\n(X=325..345, Z=854..894)\nReplaces 2020 — 2× stiffer!",
+             ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#145a32")
 
-    # Existing ACP HMI Bay Roof (4mm) occupying +X T-slot at Z=882..886!
+    # Existing ACP HMI Bay Roof (4mm) occupying UPPER +X T-slot at Z=882..886!
     rect(ax1, 342, 882, 455, 886, fc="#aed6f1", ec="#1b4f72", lw=1.3, zorder=5)
-    ax1.text(405, 891, "ACP HMI Bay Roof (4 mm, Z=882..886)\nSits in +X slot — UNTOUCHED!",
+    ax1.text(405, 891, "ACP HMI Bay Roof (4 mm, Z=882..886)\nSits in UPPER +X slot — UNTOUCHED!",
              ha="center", va="bottom", fontsize=7.0, color="#1b4f72", fontweight="bold")
 
-    # Existing ACP Upper Side Right (4mm) occupying -Z T-slot at X=333..337!
-    rect(ax1, 333, 795, 337, 877, fc="#d6eaf8", ec="#1b4f72", lw=1.3, zorder=5)
-    ax1.text(318, 835, "ACP Upper Side Right\n(4 mm, X=333..337)\nSits in -Z slot — UNTOUCHED!",
-             ha="center", va="center", fontsize=6.8, color="#1b4f72", rotation=90, fontweight="bold")
+    # Existing ACP Upper Side Right (4mm) occupying -Z T-slot at X=333..337, Z=540..854!
+    rect(ax1, 333, 795, 337, 857, fc="#d6eaf8", ec="#1b4f72", lw=1.3, zorder=5)
+    ax1.text(318, 825, "ACP Upper Side Right\n(4 mm, Z=540..854)\nSits in -Z slot",
+             ha="center", va="center", fontsize=6.7, color="#1b4f72", rotation=90, fontweight="bold")
 
-    # NEW 2020x870 Horizontal Mounting Bar (X=345..365, Z=854..874) — 8 mm clear below roof!
-    draw_2020(ax1, 345, 854, fc="#abebc6", ec="#145a32")
-    ax1.annotate("NEW 2020 × 870 Mounting Bar\n(X=345..365, Z=854..874)\n• Bolted at both ends into Front & Rear\n  2020 posts (Y=-90 & Y=+800)\n• 8 mm clear below Roof ACP!",
-                 xy=(355, 864), xytext=(382, 822),
-                 fontsize=7.0, color="#145a32", fontweight="bold",
-                 bbox=dict(boxstyle="round,pad=0.35", fc="#eafaf1", ec="#1e8449", lw=1.0),
-                 arrowprops=dict(arrowstyle="->", color="#1e8449", lw=1.6), zorder=8)
+    # 20 mm Aluminum Spacer (X=345..365, Z=856..872) in LOWER +X T-slot (Z=864) — IDENTICAL to bottom!
+    rect(ax1, 345, 856, 365, 872, fc="#f9e79f", ec="#7d6608", lw=1.2, zorder=5)
+    ax1.annotate("4× 20 mm Alu Spacer\n(X=345..365, Z=864)\n• Uses OPEN LOWER +X slot of 2040!\n• Identical hardware to bottom mount\n• Zero roof cutouts, zero extra bar!",
+                 xy=(355, 856), xytext=(380, 814),
+                 fontsize=6.9, color="#7d6608", fontweight="bold",
+                 bbox=dict(boxstyle="round,pad=0.35", fc="#fef9e7", ec="#b7950b", lw=1.0),
+                 arrowprops=dict(arrowstyle="->", color="#b7950b", lw=1.6), zorder=8)
 
-    # 2 mm Steel Backplate (X=365..367, Z=520..874) bolted straight onto +X T-slot of new 2020 bar!
+    # 2 mm Steel Backplate (X=365..367, Z=520..874) bolted straight onto lower +X T-slot via 20mm spacer!
     rect(ax1, 365, 795, 367.5, 874, fc="#2c3e50", ec="#111", lw=1.2, zorder=6)
-    # M5 cap screw + T-nut at Z=864
-    rect(ax1, 361, 861.5, 372, 866.5, fc="#e74c3c", ec="#922b21", lw=1.0, zorder=7)
-    ax1.annotate("4× M5×10 + T-Nut\n(Z = 864)", xy=(372, 864), xytext=(395, 864),
-                 ha="left", va="center", fontsize=7.2, color="#922b21", fontweight="bold",
+    # M5 x 30 cap screw + T-nut at Z=864
+    rect(ax1, 341, 861.5, 372, 866.5, fc="#e74c3c", ec="#922b21", lw=1.0, zorder=7)
+    ax1.annotate("4× M5×30 + T-Nut\nin OPEN lower +X slot\n(Z = 864)", xy=(372, 864), xytext=(395, 864),
+                 ha="left", va="center", fontsize=7.0, color="#922b21", fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.5), zorder=8)
 
-    # Show 8 mm clearance gap between new 2020 bar top (Z=874) and roof bottom (Z=882)
+    # Show 10 mm clearance gap between top of backplate (Z=874) and roof bottom (Z=882)
     ax1.annotate("", xy=(355, 882), xytext=(355, 874),
                  arrowprops=dict(arrowstyle="<->", color="#1e8449", lw=1.4), zorder=7)
     ax1.text(358, 878, "8 mm clear", ha="left", va="center", fontsize=6.4, color="#145a32", fontweight="bold")
