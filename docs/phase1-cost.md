@@ -1,20 +1,20 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,401.21** (budget £4,200, D-127). Not priced yet: F10, M15, M16, F30, F31, F33, G10, X24, X25, G16. No eBay.
+**Phase 1 priced total: £3,466.57** (budget £4,200, D-127). Not priced yet: F10, M15, M16, E12, G16. No eBay.
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
 | Subsystem | £ |
 |---|---|
-| Frame | £1,018.38 |
-| Motion | £1,108.78 |
-| Gantry | £336.65 |
+| Frame | £567.36 |
+| Motion | £1,102.56 |
+| Gantry | £0.00 |
 | Spindle | £477.09 |
-| Electronics | £834.63 |
+| Electronics | £725.59 |
 | Stand | £243.36 |
 | Metrology | £264.65 |
-| Fixings | £117.67 |
-| **Total** | **£4,401.21** |
+| Fixings | £85.96 |
+| **Total** | **£3,466.57** |
 
 ## Frame
 
@@ -44,15 +44,15 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | F23 | Tent heater: 500 W oil-filled radiator | 1 pcs | £20.99 |
 | F24 | Thermostat controller with remote probe | 1 pcs | £33.19 |
 | G06 | Steel plate 80 x 10 x 690, wall tops (D-256) (dropped: D-311) | 0 pcs | £0.00 |
-| F25 | Base extrusion: KJN 90 x 90 H profile, 4 x 500, ends tapped M16 | 4 pcs | £301.15 |
-| F26 | Base end plates: steel flat bar 90 x 20, 2 x 670 | 2 pcs | £55.86 |
-| F27 | Base end plate bolts M16 socket cap (profile ends to end plates) | 8 pcs | £12.83 |
-| F28 | Pocket bottom sheet 500 x 670 x 3 (laser steel) + 12 x M6 T-nut fixings | 1 lot | £9.14 |
-| F29 | Rail seat bars: bright flat bar 50 x 20 (Y 2 x 670) | 1 lot | £68.96 |
-| F30 | Shop surface grinding: 2 Y rail bars, the X front plate and 2 X screw pads | 5 pcs | to price |
-| F31 | Y screw bellows covers (2) | 2 pcs | to price |
-| F32 | Y rail drip skirts (PETG printed, 4 pcs) + M4 x 10 screws + printed rail wipers | 1 lot | £3.08 |
-| F33 | X screw bellows covers (2) | 2 pcs | to price |
+| F25 | Base extrusion: KJN 90 x 90 H profile, 4 x 500, ends tapped M16 | 0 pcs | £0.00 |
+| F26 | Base end plates: steel flat bar 90 x 20, 2 x 670 | 0 pcs | £0.00 |
+| F27 | Base end plate bolts M16 socket cap (profile ends to end plates) | 0 pcs | £0.00 |
+| F28 | Pocket bottom sheet 500 x 670 x 3 (laser steel) + 12 x M6 T-nut fixings | 0 lot | £0.00 |
+| F29 | Rail seat bars: bright flat bar 50 x 20 (Y 2 x 670) | 0 lot | £0.00 |
+| F30 | Shop surface grinding: 2 Y rail bars, the X front plate and 2 X screw pads | 0 pcs | £0.00 |
+| F31 | Y screw bellows covers (2) | 0 pcs | £0.00 |
+| F32 | Y rail drip skirts (PETG printed, 4 pcs) + M4 x 10 screws + printed rail wipers | 0 lot | £0.00 |
+| F33 | X screw bellows covers (2) | 0 pcs | £0.00 |
 | F34 | Y1/Y2 PETG belt covers (2x, Type_0_v6) | 2 pcs | £0.00 |
 | G16 | Type_0_v6 Dyfed Steels frame & plate pack (tubes, bottom plate, Y pads, ATC strips, Y belt plates) | 1 lot | to price |
 
@@ -60,20 +60,20 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 
 | ID | Item | Qty | £ |
 |---|---|---|---|
-| M01 | HGR20 rail set Y: 2 × 500 mm + 4 blocks | 2 pcs | £27.43 |
-| M02 | HGR20 rail set X: 2 × 850 mm + 4 blocks | 2 pcs | £34.65 |
-| M03 | HGR20 rail set Z: 2 × 350 mm + 4 blocks | 2 pcs | £24.34 |
+| M01 | HGR20 rail set Y: 2 × 625 mm (order 650 mm) + 4 blocks (Type_0_v6) | 2 pcs | £27.43 |
+| M02 | HGR20 rail set X: 2 × 625 mm (order 650 mm) + 4 blocks (Type_0_v6) | 2 pcs | £34.65 |
+| M03 | HGR15 rail set Z: 2 × 350 mm + 4 HGH15CA blocks (Type_0_v6) | 2 pcs | £24.34 |
 | M04 | HGH20CA carriages (in the rail kits) | 12 pcs | £0.00 |
-| M05 | DFU1605 C5 ballscrew sets X 865 / Y 600 / Z 350 | 3 pcs | £390.78 |
+| M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 725 (1610/1605) / Z 300 (1204) | 4 pcs | £390.78 |
 | M06 | BK12 + BF12 end supports, C5 (in the screw sets) | 3 sets | £0.00 |
 | M07 | Steel nut housings (in the screw sets) | 3 pcs | £0.00 |
 | M08 | Flexible coupling D25L35, 10 mm to 10 mm (X, Z, Y) | 3 pcs | £6.56 |
-| M09 | NEMA 24 closed-loop stepper + driver about 4 Nm | 2 sets | £112.71 |
+| M09 | NEMA 24 closed-loop stepper + driver about 4 Nm (X, Y1, Y2 — Type_0_v6) | 3 sets | £112.71 |
 | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 |
 | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £34.22 |
 | M15 | HTD-5M timing pulleys 20T, 15 mm belt, 10 mm bore (Type_0_v6 Y1/Y2 belt drives) | 4 pcs | to price |
 | M16 | HTD 300-5M-15 timing belts, 15 mm wide, 60T (Type_0_v6 Y1/Y2 belt drives) | 2 pcs | to price |
-| M17 | Fold stub-shaft bearings (4 x 6000-2RS), circlips, and Ø16 bright bar for 2 stub shafts | 1 lot | £6.22 |
+| M17 | Fold stub-shaft bearings (4 x 6000-2RS), circlips, and Ø16 bright bar for 2 stub shafts | 0 lot | £0.00 |
 | M11 | Table fixture plate 6082 450 × 280 × 25 (Type_0_v6) | 1 pcs | £221.33 |
 | M12 | 6082-T6 CNC-milled plates: Z fixed, Z moving, 2 Z risers, X nut bracket, 2 fold plates | 1 lot | £165.26 |
 | M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | £26.06 |
@@ -82,17 +82,17 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 
 | ID | Item | Qty | £ |
 |---|---|---|---|
-| G01 | Gantry beam: steel SHS 120 × 120 × 8, 890 long | 1 pcs | £71.60 |
+| G01 | Gantry beam: steel SHS 120 × 120 × 8, 890 long | 0 pcs | £0.00 |
 | G03 | Gantry foot blocks 268 × 140 × 40, 6061, pocketed (dropped: D-242) | 2 pcs | £0.00 |
 | G05 | Roller steel: X roller tube, 2 X roller angles, 2 Y roller tubes, 2 Y roller braces (dropped: D-305) | 0 lot | £0.00 |
-| G07 | Uprights: steel flat bar 150 x 50, 2 x 325 | 2 pcs | £112.92 |
-| G08 | Dowels for the upright joints (2 per upright) | 4 pcs | £5.96 |
-| G09 | Upright and beam bolts M12 socket cap | 12 pcs | £10.43 |
-| G10 | Upright joint faces: ground or epoxy-shimmed | 1 lot | to price |
-| G11 | X rail front plate + 2 pads: steel flat bar 160 x 20, one length 980 (890 + 90) | 1 pcs | £72.64 |
-| G12 | Beam end cap plates (EG dams): steel flat bar 120 x 5, 2 x 120 | 2 pcs | £3.34 |
-| G13 | Rear shear plates: steel flat bar 200 x 10, 2 x 445 | 2 pcs | £41.22 |
-| G14 | Beam rear spacers: steel flat bar 80 x 25, 2 x 200 | 2 pcs | £18.54 |
+| G07 | Uprights: steel flat bar 150 x 50, 2 x 325 | 0 pcs | £0.00 |
+| G08 | Dowels for the upright joints (2 per upright) | 0 pcs | £0.00 |
+| G09 | Upright and beam bolts M12 socket cap | 0 pcs | £0.00 |
+| G10 | Upright joint faces: ground or epoxy-shimmed | 0 lot | £0.00 |
+| G11 | X rail front plate + 2 pads: steel flat bar 160 x 20, one length 980 (890 + 90) | 0 pcs | £0.00 |
+| G12 | Beam end cap plates (EG dams): steel flat bar 120 x 5, 2 x 120 | 0 pcs | £0.00 |
+| G13 | Rear shear plates: steel flat bar 200 x 10, 2 x 445 | 0 pcs | £0.00 |
+| G14 | Beam rear spacers: steel flat bar 80 x 25, 2 x 200 | 0 pcs | £0.00 |
 
 ## Spindle
 
@@ -124,7 +124,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E08 | E-stop buttons 2 NC (×5) | 1 set | £12.39 |
 | E09 | MCBs / main isolator / EMC filter for VFD | 1 set | £10.39 |
 | E10 | Inductive proximity switches 24 V | 6 pcs | £13.74 |
-| E12 | Electrical cabinet RS PRO 600 × 400 × 200 IP66 | 1 set | £109.04 |
+| E12 | Open electronics backplate 820 × 310 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412) | 1 set | to price |
 | E13 | DIN rail, terminals, end stops, ferrules + crimper, wire | 1 lot | £52.26 |
 | E14 | Cable chain and shielded motor cables | 1 lot | £15.79 |
 | E17 | Isolator + MCBs | 1 set | £16.15 |
@@ -186,7 +186,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X20 | Rail screws M5 x 16 socket cap (X and Y rails into the ground bars) | 44 pcs | £5.06 |
 | X21 | V4 frame, HM12/BK12/BF12, front-plate and fold-plate joint screws (from Type_0_v4) | 1 lot | £18.75 |
 | X22 | Plate jack screws M6 x 20 set screw DIN 913 (dropped: D-311) | 0 pcs | £0.00 |
-| G15 | Rear shear plate screws | 1 lot | £20.94 |
-| X23 | Rail bar fixing: M8 socket cap screws and T-nuts | 1 lot | £10.77 |
-| X24 | Delivery charges for the V4 frame steel and extrusion | 1 lot | to price |
-| X25 | Machining of the V4 steel: counterbore, tap, ream (end plates, uprights, beam) | 1 lot | to price |
+| G15 | Rear shear plate screws | 0 lot | £0.00 |
+| X23 | Rail bar fixing: M8 socket cap screws and T-nuts | 0 lot | £0.00 |
+| X24 | Delivery charges for the V4 frame steel and extrusion | 0 lot | £0.00 |
+| X25 | Machining of the V4 steel: counterbore, tap, ream (end plates, uprights, beam) | 0 lot | £0.00 |

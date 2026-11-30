@@ -29,11 +29,11 @@ Castings are planned for April–May: the epoxy needs about **20 °C** to cure, 
 
 | Wave | Order in week | Date | What | £ |
 |---|---|---|---|---|
-| 1 | 1 | 04 Jan 2027 | Electrical, motors, **spindle kit and cooling loop** (bench-test indoors): E01, E04, E05, E06, E07, E08, E09, E10, E12, E13, E14, E17, E18, E21, **E23, E24, E25**, S04, **S08, S05**, M09, M10, M14, **M01, M02, M03, M05, M08, M13** (LiMo motion parts, C5, DDP sea, D-136) | £1,982.05 (25 Nov 2026: + second HM12-60 on X, D-320. 24 Nov 2026, V4: X 850 / Y 500 rail sets, X 900 / Y 600 / Z 350 screws, 3 couplings, 2 NEMA 24 sets, no Y2, D-305; LiMo shipping $129 is the 17 Nov figure, to re-check) |
-| 2 | 7 | 15 Feb 2027 | Bench, moulds, local items (motion parts moved to wave 1, D-136): F10, F11, F17, F18, F09, X03, **X11**, T02, **T03–T07, T09–T13** (bench, D-99: B&Q Swansea with in-store ply cutting, Screwfix, B&Q marketplace, AliExpress), **F07** (flat bars, Metal Store; F20 dropped, D-159) | £514.42 (X11 motor plate screws added, D-190; F08, F20 dropped, D-159; M15–M17 dropped, D-182) |
+| 1 | 1 | 04 Jan 2027 | Electrical, motors, **spindle kit and cooling loop** (bench-test indoors): E01, E04, E05, E06, E07, E08, E09, E10, E12, E13, E14, E17, E18, E21, **E23, E24, E25**, S04, **S08, S05**, M09, M10, M14, **M01, M02, M03, M05, M08, M13** (LiMo motion parts, C5, DDP sea, D-136) | £1,887.61 (30 Nov 2026: E06 updated to £98.99 (+£14.60, D-409); E12 RS PRO box £109.04 retired & replaced by D-411/D-412 820×310×2 mm steel open backplate [PRICE PENDING]; Type_0_v6 LiMo basket to refresh for Y/X 625→650 mm HGR20, Z 350 mm HGR15, 4× ballscrews Y1/Y2/X 725 + Z 300, and 3rd M09 NEMA 24 kit) |
+| 2 | 7 | 15 Feb 2027 | Bench, moulds, local items (motion parts moved to wave 1, D-136): F10, F11, F17, F18, F09, X03, **X11**, T02, **T03–T07, T09–T13** (bench, D-99/D-408: `docs/v6-bench-cutlist.md`, B&Q Swansea with in-store ply cutting, Screwfix, B&Q marketplace, AliExpress) | £453.53 (F07/X11 retired; F10 Type_0_v6 EG mould stock PRICE PENDING) |
 | 3 | 9 | 01 Mar 2027 | Casting materials, test kit, curing tent and measuring tools: F01, F02, F12, F03, F04, F06, X01, X02, **X05–X10** (straightedge, feeler gauges, grinder; X07 dropped D-161; PPE, engineer's square), **F22–F24** (PIR board, heater, thermostat) | £910.84 (X07 dropped, D-161) |
 | 4 | 13 | 29 Mar 2027 | Aluminium plates and ER20 collets: M11, M12, S09 | £438.63 |
-| | | | **Total** | **£3,976.44** (+£13.03, D-320) (excluding 4 lines not priced: G01–G04, JLC gantry, not in a wave yet) |
+| | | | **Total** | **£3,466.57** confirmed Phase 1 in `docs/bom.csv` (30 Nov 2026: 23 V4-only lines retired; excludes pending `G16` Dyfed Steels, `F10` mould stock, `E12` backplate steel, `M15`/`M16` Y belt parts) |
 
 3D-printed parts (D-100, docs/printed-parts.md): fan grills, cable grommet and e-stop box can be printed any time before the bench is fitted out (week 8).
 

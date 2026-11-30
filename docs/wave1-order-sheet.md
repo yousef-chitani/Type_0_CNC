@@ -8,12 +8,12 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E01 | Mesa 7i76EU | 1 pcs | €309.31 = £257.74 incl. import VAT (owner-confirmed price, not yet bought) | 257.74 | 2026-11-05 | [page](https://store.mesanet.com/index.php?route=product/product&product_id=399) |  |
 
-## RS Components (free delivery over £60): £263.10
+## RS Components (free delivery over £60): £154.06
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E04 | 48 V PSU Mean Well SDR-480-48 (DIN) | 1 pcs | £113.38 ex / £136.06 inc VAT (RS 042-4868) | 136.06 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/switching-power-supplies/0424868) |  |
-| ☐ | E12 | Electrical cabinet RS PRO 600 × 400 × 200 IP66 | 1 set | £90.87 ex / £109.04 inc VAT (RS 775-5817) | 109.04 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/wall-boxes/7755817) |  |
+| ☐ | E12 | Open electronics backplate 820 × 310 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412) | 1 set | PRICE PENDING: 2 mm galv/mild steel sheet + standoffs (replaces £109.04 RS PRO box) | to price | 2026-11-30 | [page](https://uk.rs-online.com/web/p/wall-boxes/7755817) |  |
 | ☐ | E23 | Coolant pump relay (DIN interface relay, 24 V DC coil) | 1 pcs | £12.86 ex / £15.43 inc VAT (RS 358-8301, Phoenix Contact PLC-RSC-24DC/21, relay + DIN base) | 15.43 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/interface-relays/3588301) |  |
 | ☐ | E25 | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.14 ex / £2.57 inc VAT per pack of 10 (RS 486-4656, ST P6KE33CA) | 2.57 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/tvs-diodes/4864656) |  |
 
@@ -22,7 +22,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E05 | 24 V DC PSU, DIN rail (Mean Well HDR-150-24) | 1 pcs | £27.62 (VAT?), pre-order (StepperOnline, read 2026-11-05) | 27.62 | 2026-11-08 | [page](https://www.omc-stepperonline.com/hdr-150-24-mean-well-24vdc-5-31a-127-4w-115vac-6-25a-150w-230vac-ultra-slim-step-shape-din-rail-power-supply-hdr-150-24) | Was pre-order: check stock |
-| ☐ | M09 | NEMA 24 closed-loop stepper + driver about 4 Nm | 2 sets | £51.34 (VAT?) per set x 2 + £10.03 UK warehouse (StepperOnline, 5 Nov; shipping for 2 not re-checked) | 112.71 | 2026-11-05 | [page](https://www.omc-stepperonline.com/ts-series-4-0-nm-566-56oz-in-1-axis-closed-loop-stepper-cnc-kit-nema-24-motor-driver-1-cl57t-s40-v41) | VAT basis unclear |
+| ☐ | M09 | NEMA 24 closed-loop stepper + driver about 4 Nm (X, Y1, Y2 — Type_0_v6) | 3 sets | £51.34 (VAT?) per set x 2 + £10.03 UK warehouse (StepperOnline, 5 Nov; shipping for 2 not re-checked) | 112.71 | 2026-11-05 | [page](https://www.omc-stepperonline.com/ts-series-4-0-nm-566-56oz-in-1-axis-closed-loop-stepper-cnc-kit-nema-24-motor-driver-1-cl57t-s40-v41) | VAT basis unclear |
 | ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (VAT?) (StepperOnline) | 59.22 | 2026-11-05 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | Was backorder from the China warehouse; VAT basis and shipping not shown |
 | ☐ | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £28.75 (VAT?) + £5.47 DE warehouse (StepperOnline) | 34.22 | 2026-11-05 | [page](https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41) | No UK stock (DE warehouse); VAT basis unclear |
 
@@ -48,10 +48,10 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
-| ☐ | M01 | HGR20 rail set Y: 2 × 500 mm + 4 blocks | 2 pcs | $40.30 less 10 % (LiMo HGH20CA 500 set, page read 24 Nov 2026) | 27.43 | 2026-11-24 | [page](https://limobearing.com/) | Rail accuracy class (6a) |
-| ☐ | M02 | HGR20 rail set X: 2 × 850 mm + 4 blocks | 2 pcs | $50.90 less 10 % (LiMo HGH20CA 850 set, page read 24 Nov 2026) | 34.65 | 2026-11-24 | [page](https://limobearing.com/) |  |
-| ☐ | M03 | HGR20 rail set Z: 2 × 350 mm + 4 blocks | 2 pcs | $35.76 less 10 % (LiMo, owner basket) | 24.34 | 2026-11-17 | [page](https://limobearing.com/) |  |
-| ☐ | M05 | DFU1605 C5 ballscrew sets X 865 / Y 600 / Z 350 | 3 pcs | $177.57 (900) + $141.57 (600) + $111.57 (350) less 10 % + DDP sea $129 (Checkout7 shipping, NOT re-checked) (LiMo C5 set page read 24 Nov 2026) | 390.78 | 2026-11-24 | [page](https://limobearing.com/) | Standard BK12 ends on X, Y and Z, no drawing (D-157, D-182); HGH20CA 600 price and a corrected checkout (Checkout6 still has HGH15CA 600 × 2 and D25L35 × 1); LiMo 6a answers; steel housing size; code 10OFF |
+| ☐ | M01 | HGR20 rail set Y: 2 × 625 mm (order 650 mm) + 4 blocks (Type_0_v6) | 2 pcs | $40.30 less 10 % (LiMo HGH20CA 500 set, page read 24 Nov 2026) | 27.43 | 2026-11-24 | [page](https://limobearing.com/) | Rail accuracy class (6a) |
+| ☐ | M02 | HGR20 rail set X: 2 × 625 mm (order 650 mm) + 4 blocks (Type_0_v6) | 2 pcs | $50.90 less 10 % (LiMo HGH20CA 850 set, page read 24 Nov 2026) | 34.65 | 2026-11-24 | [page](https://limobearing.com/) |  |
+| ☐ | M03 | HGR15 rail set Z: 2 × 350 mm + 4 HGH15CA blocks (Type_0_v6) | 2 pcs | $35.76 less 10 % (LiMo, owner basket) | 24.34 | 2026-11-17 | [page](https://limobearing.com/) |  |
+| ☐ | M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 725 (1610/1605) / Z 300 (1204) | 4 pcs | $177.57 (900) + $141.57 (600) + $111.57 (350) less 10 % + DDP sea $129 (Checkout7 shipping, NOT re-checked) (LiMo C5 set page read 24 Nov 2026) | 390.78 | 2026-11-24 | [page](https://limobearing.com/) | Standard BK12 ends on X, Y and Z, no drawing (D-157, D-182); HGH20CA 600 price and a corrected checkout (Checkout6 still has HGH15CA 600 × 2 and D25L35 × 1); LiMo 6a answers; steel housing size; code 10OFF |
 | ☐ | M08 | Flexible coupling D25L35, 10 mm to 10 mm (X, Z, Y) | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | Basket must have 4 (D-182) |
 | ☐ | M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | 2 x $19.14 less 10 % (LiMo HM12-60 C7, owner basket 17 Nov 2026) | 26.06 | 2026-11-17 | [page](https://limobearing.com/) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
 
@@ -61,4 +61,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 |---|---|---|---|---|---|---|---|---|
 | ☐ | S05 | Spindle cooling loop (DIY) | 1 pcs | 20 L bucket £10.00 (owner, Amazon, 15 Nov 2026) + barbs £2.38, clamps £17.89 + flow switch £12.51 (AliExpress) + 8 mm ID hose £8.99 (B&Q marketplace, free delivery) | 51.77 | 2026-11-15 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Remove the 6 mm ID tube from the basket (open question 2). Flow switch contact rating not stated. Hose is from another shop (link in bom.csv notes) |
 
-**Wave 1 total: £1,996.65** (29 lines, 0 not priced; phase1-schedule.md says £1,982.05)
+**Wave 1 total: £1,887.61** (29 lines, 1 not priced; phase1-schedule.md says £1,887.61)

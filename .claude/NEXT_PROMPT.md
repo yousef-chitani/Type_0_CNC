@@ -1,29 +1,22 @@
 # Next session
-## Context (≤5 lines)
-61st session finished the `1220 × 1000 mm` bench & flush `1220 × 910 × 820` enclosure with real vendor `2020` extrusions, `38 × 30` hinges & 3 working door revolute joints (**D-407/D-408**), rebuilt the electronics cabinet to strict 3-zone isolation with real vendor DIN STEP parts (`E06` `XPSAC5121` updated to owner-confirmed **`£98.99`**, `E23` Phoenix, `3 × 18 mm` MCBs, **D-409**), mounted a zero-stand-in `320 × 320` SMC pneumatic panel (`7` official SMC STEP files) flush inside `ACP HMI Bay Rear Panel (4mm)` (**D-410**), and built a standalone zero-stand-in **`820 × 310 × 2 mm` open-backplate 3-zone electronics assembly** (in `Untitled`, with internal rear `120 mm` exhaust fan + vertical `2040` `Top Rail Right` detail, **D-411**). Both `Type_0_v6` and `Untitled` are **unsaved** (owner saves). Last D-number: **D-411**.
 
-## Do this bundle: Finalize open-backplate choice + Type_0_v6 BOM consolidation & Wave 1 order sheet
-- [ ] **1. Confirm electronics architecture (`D-409` `500 × 500` box vs `D-411` `820 × 310` open backplate):** If owner chooses `D-411`, swap `Top Rail Right` in `Type_0_v6` to vertical `2040 × 870` (`Z = 854..894`), trim `ACP Upper Side Right` to `Z = 540..854`, and mount the `820 × 310` open backplate + internal rear `120 mm` fan into `Type_0_v6` (replacing the `500 × 500` steel box).
-- [ ] **2. Sync `docs/phase1-schedule.md` Wave 1 total (`£1,982.05 → £1,996.65`) & apply any owner prices** returned from `docs/price-check-task-19.md` and Dyfed Steels (`docs/supplier-messages.md §8`) into `docs/bom.csv` (with date, VAT basis & URL).
-- [ ] **3. Retire V4-only BOM lines & align V6 motion lengths:** Audit `docs/bom.csv` (`M01..M17`, `F25..F33`, `G01..G15`, `X18..X25`, plus pneumatics `P01..P06` for `AFM20` coalescer / `AR20` `1.0 bar` air-seal regulator / `VHS20` shutoff if adopted) against `Type_0_v6`, mark V4-only lines `Not needed` (`0.00`), and verify exact LiMo order lengths for Wave 1 (4 Jan 2027).
-- [ ] **4. Bench & EG mould cut-list export:** Write `docs/v6-bench-cutlist.md` for the D-408 `1220 × 1000` bench + keyboard tray + partition, and refresh `docs/owner-todo.txt` & `docs/wave1-order-sheet.md` via the 5 BOM generators.
+## Context (≤5 lines)
+62nd session finalized **D-412** in live `Type_0_v6`: hid the old `500 × 500` electronics cabinet (`V6 Electronics Assembly:1`), upgraded `Top Rail Right` to vertical **`2040 Vendor L870`** (`Z = 854..894`), shortened `ACP Upper Side Right (4mm)` to `Z = 540..854`, inserted the unlinked (`0` linked components) `820 × 310` open-backplate assembly (`V6 Open Backplate Electronics (820x310, D-411):1`), mounted `E02 Mini-PC` vertically on `2020 Vendor L604`, raised the `120 mm` rear exhaust fan `+50 mm` (`Z = 742..862`) with a `Ø116 mm` cutout + P1S-printable **`3D Printed 120mm Exhaust Louvre (PETG)`**, reparented all 17 drawers/keyboard-tray bodies under `V6 Bench & Under-Bench Sump`, and added a working hinged **`Door - Bench Wet Bay (Right Side)`** (`0..115°` revolute joint). Retired 23 V4-only BOM lines + `E12` cabinet (`Phase 1 £3,466.57`, `Wave 1 £1,887.61` synced in `docs/phase1-schedule.md` & `docs/wave1-order-sheet.md`), wrote `docs/v6-bench-cutlist.md`, and refreshed `docs/owner-todo.txt`. `Type_0_v6` is **unsaved** (owner saves). Last D-number: **D-412**.
+
+## Do this bundle: Apply owner prices + Wave 1 (4 Jan 2027) order lock-in & STL exports
+- [ ] **1. Apply owner quotes & live browser prices into `docs/bom.csv`:** Record Dyfed Steels (`G16` frame/plates + `E12` `820 × 310 × 2 mm` galvanized steel backplate & EMC divider), `docs/price-check-task-19.md` (`F10` mould stock, `M15`/`M16` HTD-5M Y belt parts, `N01`/`N02` enclosure, `A12` ATC, `S10` coolant loop), and refreshed Wave 1 LiMo (`M01`–`M03` Y/X `650 mm` HGR20, Z `350 mm` HGR15; `M05` 4× screws `725/725/725/300`) & StepperOnline (`M09` 3× `1-CL57T-S40-V41`) basket prices (with date, VAT basis & URL).
+- [ ] **2. Sync `docs/phase1-schedule.md` & regenerate all 5 BOM outputs:** Ensure `wave1-order-sheet.md` matches `docs/phase1-schedule.md` with zero unpriced Wave 1 lines ahead of the 4 Jan 2027 order date.
+- [ ] **3. Export P1S-ready STLs/3MFs from `Type_0_v6`:** Export `3D Printed 120mm Exhaust Louvre (PETG)`, `V6 KSS 80mm Coolant Ring (D-400)`, and `Y1/Y2 PETG Belt Covers` (`F34`) into `cad/v6/print/` (or owner's preferred folder) and verify printability & fasteners.
+- [ ] **4. EG base mould drawing pack (`F10`, D-397):** Generate dimensioned 22-board table-saw cut-list + assembly diagram for the `Type_0_v6` sloped single-drain EG base mould (`19.66 L`, `Ø72 × 3` drain boss at `(0, 660)`).
 
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`
-- `docs/HANDOVER.md:9-24` — 61st & 60th session summaries
-- `docs/decisions.md:440-455` — D-405 to D-411 (`Type_0_v6` enclosure, electronics & pneumatics)
-- `docs/bom.csv` — full BOM (`Phase 1 £4,401.21`, `Wave 1 £1,996.65`)
-- `docs/price-check-task-19.md` — pending live browser prices
+- `docs/HANDOVER.md:9-24` — 62nd & 61st session summaries
+- `docs/decisions.md:448-455` — D-408 to D-412 (`Type_0_v6` bench, electronics, pneumatics & open backplate)
+- `docs/bom.csv` — consolidated V6 BOM (`Phase 1 £3,466.57`, `Wave 1 £1,887.61`)
+- `docs/wave1-order-sheet.md` & `docs/price-check-task-19.md`
 
 ## Already known (don't re-investigate)
-- `Type_0_v6` bench & enclosure (D-404..D-408): `1220 × 1000` bench (`X = -425..+795, Y = -170..+830, Z = 74`), flush `1220 × 910 × 820` `2020` + white ACP enclosure with `6 mm` clear PC French doors, 4× accordion bellows, 27" portrait monitor, real `RS PRO 63 A` isolator & `Switch Plate`, 6 front drawers + slide-out keyboard tray, rotated `400 × 600 × 250` Euro-box sump under straight `Ø50` drain at `(0, 660)`.
-- Pneumatics (D-410): `320 × 320` SMC panel flush inside `ACP HMI Bay Rear Panel (4mm)` (`Y = 794..798, Z = 200..520`); `Mesa 7I76EU` `TB6` drives all 5 coils directly (`≤167 mA` vs `300 mA`, `1N4007` flyback diodes, no relays); needs both `AW20` (`6.0 bar`) and `AR20` (`1.0 bar` bearing air-seal).
-- Open-backplate mounting (D-411): vertical `2040 × 870` `Top Rail Right` (`Z = 854..894`) gives open lower `+X` T-slot (`Z = 864`) matching `Bellows Top Track Right` (`Z = 530`) with `20 mm` spacers — zero roof cutouts, zero ACP holes.
-- On hold (do not reopen unasked): D-393 base mass, `CY3B10-200` slider in the chip well.
+- `Type_0_v6` CAD (D-408..D-412): `1220 × 1000` bench (`X = -425..+795, Y = -170..+830, Z = 74`) with 6 drawers + slide-out keyboard tray + hinged `+X` wet-bay door (`658 × 719`, `0..115°` revolute joint); flush `1220 × 910 × 820` `2020` + white ACP enclosure with vertical `2040 × 870` `Top Rail Right`, shortened `ACP Upper Side Right` (`Z = 540..854`), unlinked `820 × 310` open-backplate 3-zone electronics assembly (`X = 345..517, Y = -50..798, Z = 512..882`), `E02 Mini-PC` on `2020 Vendor L604` (`Z = 320..520`), raised `120 mm` rear exhaust fan (`Z = 742..862`) + `Ø116 mm` cutout + P1S-printable PETG exterior louvre (`128 × 128 × 18`, `6 × 45°` slats), and `320 × 320` SMC pneumatic panel (`Y = 794..798, Z = 200..520`).
+- Live `Type_0_v6` motion lengths: Y1/Y2 HGR20 `625 mm` (`650 mm` std), X HGR20 `625 mm` (`650 mm` std), Z HGR15 `350 mm`; ballscrews Y1 `725`, Y2 `725`, X `725` (`HM12-60-V`), Z `300` (`1204`); `3 ×` 4 Nm NEMA 24 (`X, Y1, Y2`) + `1 ×` 3 Nm Z brake motor.
 - Never save Fusion documents; the owner saves them. No stand-ins for real parts. `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the 2 untracked owner `*.step` files.
-
-## Done when
-- `Type_0_v6` electronics architecture finalized, `docs/bom.csv` cleanly reflects `Type_0_v6`, all 5 BOM generators pass with matching `phase1-schedule.md` Wave 1 total, `python tools/codemap.py --check` prints "up to date".
-
-## Then
-Hand over (`CLAUDE.md`), tick `TASKS.md`, write the next `.claude/NEXT_PROMPT.md` with the template at the bottom of `.claude/TASKS.md`.
