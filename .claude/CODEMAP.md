@@ -21,13 +21,13 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (189 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (196 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  vendor/  (38 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
+  vendor/  (45 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (11 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
 docs/  (143 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   img/  (2 files)
@@ -37,8 +37,8 @@ docs/  (143 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (40 files)  # calc scripts, BOM generators, hook
-  fusion/  (12 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (41 files)  # calc scripts, BOM generators, hook
+  fusion/  (13 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -146,6 +146,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_monitor_console.py` (177) Build V6 HMI Console (27-inch portrait monitor, 15 mm bezel + Isolator/E-Stop/VFD control panel  
   run(_context)
+- `tools/fusion/v6_pneumatic_panel.py` (187) Assemble the Type_0_v6 External Pneumatic Panel (320 x 320 x 4 mm) from official SMC STEP files.  
+  mm(v), set_occ_matrix(occ, m), make_trans(dx_mm, dy_mm, dz_mm), make_valve_matrix(cx_mm, cy_mm, base_z_mm, native_x_mid_mm), run(_context)
 - `tools/fusion/v6_real_2020_and_hinges.py` (309) Replace all 28 enclosure extrusions using the REAL vendor STEP (cad/vendor/2020_alu_section.step)  
   run(_context)
 - `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
