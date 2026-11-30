@@ -173,16 +173,15 @@ def _build_enclosure(root, design, apps):
 def _build_bench_and_sump(root, design, apps):
     occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
     comp = occ.component
-    comp.name = "V6 Bench & Under-Bench Sump (1220x1220, D-402)"
+    comp.name = "V6 Bench & Under-Bench Sump (1220x1000, D-402)"
 
     # Bench coordinates in Type_0_v6 world (mm):
-    # Shifted +45 mm right (X = -425..+795, Y = -390..+830, still 1220 x 1220) so the 500x500x200
-    # Electronics Stack v3 sits upright on the right bench top (X=+585..+785, Y=+180..+680, Z=+104..+604),
-    # 28.8 mm clear of the inline X motor (+556.2) and 5.5 mm clear on the left of X_min (-419.5).
+    # 1220 W x 1000 D top (X = -425..+795, Y = -170..+830): flush with left Y1 shroud (-425),
+    # right service door (+795), and rear (+830); 70 mm front margin clearing 27" monitor (-144).
     # Top surface Z = 74.0 (matches 6mm steel bottom plate bottom, D-399)
     # Workshop floor Z = 74.0 - 785.0 = -711.0 (D-75)
     bx0, bx1 = -425.0, 795.0   # 1220 W
-    by0, by1 = -390.0, 830.0   # 1220 D, flush back with enclosure (Y = +830)
+    by0, by1 = -170.0, 830.0   # 1000 D, flush back with enclosure (Y = +830)
     z_top = 74.0
     z_floor = z_top - 785.0    # -711.0
     z_frame = z_top - 36.0     # +38.0 (below 2 x 18mm ply)
@@ -209,17 +208,17 @@ def _build_bench_and_sump(root, design, apps):
     yin0, yin1 = by0 + inset, by1 - inset            # -380 .. +820
     ply_bodies.append(_box(comp, xin0, xin1, yin0, yin1, z_shelf0, z_shelf1, "Lower Shelf (18mm Ply)"))
 
-    # Single straight 12 mm plywood watertight cross-partition separating Front Dry Bay
-    # (Y = -342..-100, full 1048 mm width: E12 cabinet + E02 Mini-PC) from Rear Unified Wet Section
-    # (Y = -88..+782: straight-drop Euro-box sump + S05 20L spindle bucket, accessed from +X right side)
-    part_cross = _box(comp, xin0, xin1, -100.0, -88.0, z_shelf1, z_frame, "Watertight Cross-Partition (12mm Sealed Ply)")
+    # Single straight 12 mm plywood watertight cross-partition at Y = +148..+160 separating
+    # Front Dry Drawer Bay (Y = -122..+148, 270 mm deep x 1048 mm wide) from Rear Unified Wet Section
+    # (Y = +160..+782: 400x600x250 straight-drop Euro-box sump + S05 20L spindle bucket beside it on +X)
+    part_cross = _box(comp, xin0, xin1, 148.0, 160.0, z_shelf1, z_frame, "Watertight Cross-Partition (12mm Sealed Ply)")
     ply_bodies.append(part_cross)
 
-    # Back panel & left outer panel (12 mm ply); right side panel covers only the front dry bay
+    # Back panel & left outer panel (12 mm ply); right side panel covers only the front drawer bay
     # so the rear wet section (sump + spindle bucket) is completely open for direct +X side access
     ply_bodies.append(_box(comp, bx0 + inset, bx1 - inset, yin1, yin1 + 12.0, z_foot1, z_frame, "Bench Back Panel (12mm Ply)"))
     ply_bodies.append(_box(comp, bx0 + inset - 12.0, bx0 + inset, yin0, yin1, z_foot1, z_frame, "Bench Side Panel L (12mm Ply)"))
-    ply_bodies.append(_box(comp, bx1 - inset, bx1 - inset + 12.0, yin0, -88.0, z_foot1, z_frame, "Bench Side Panel R Dry Bay (12mm Ply)"))
+    ply_bodies.append(_box(comp, bx1 - inset, bx1 - inset + 12.0, yin0, 160.0, z_foot1, z_frame, "Bench Side Panel R Dry Bay (12mm Ply)"))
     _paint(ply_bodies, apps["ply"])
 
     # CLS timber frame (legs, aprons, joists, lower rails, cabinet stands)
@@ -256,19 +255,19 @@ def _build_bench_and_sump(root, design, apps):
     mini_pc = _box(comp, -280.0, -100.0, -320.0, -120.0, z_shelf1, z_shelf1 + 50.0, "E02 Mini-PC (Front Dry Bay)")
     _paint([mini_pc], apps["dark"])
 
-    # --- Rear Unified Wet Section (Y = -88..+782, Direct +X Side Access): Sump + 20L Spindle Bucket ---
-    # 600 W x 400 D x 250 H Euro-box sump sits directly on shelf under (0, 660) vertical drain — no slides needed!
-    sx0, sx1 = -100.0, 500.0   # 600 W (Stage 1 under X=0, Stage 2 middle, Stage 3 pump right by +X side)
-    sy0, sy1 = 360.0, 760.0    # 400 D (22 mm clear of rear apron Y=782)
+    # --- Rear Unified Wet Section (Y = +160..+782, Direct +X Side Access): Sump + 20L Spindle Bucket ---
+    # 400 W x 600 D x 250 H Euro-box sump sits directly on shelf under (0, 660) vertical drain — no slides needed!
+    sx0, sx1 = -100.0, 300.0   # 400 W (directly under X=0 drain)
+    sy0, sy1 = 160.0, 760.0    # 600 D (Stage 1 rear Y=560..760, Stage 2 middle 360..560, Stage 3 pump 160..360)
     sz0, sz1 = z_shelf1, z_shelf1 + 250.0  # -591 .. -341
 
-    # Spindle cooling bucket (S05, 20 L, Ø310 x 370) in the same wet section, right by the open +X side
-    bucket = _cyl_z(comp, 360.0, 130.0, 155.0, z_shelf1, z_shelf1 + 370.0, "S05 Spindle Cooling Bucket (20L, Wet Section)")
+    # Spindle cooling bucket (S05, 20 L, Ø310 x 370) right beside the sump on the open +X side
+    bucket = _cyl_z(comp, 520.0, 560.0, 155.0, z_shelf1, z_shelf1 + 370.0, "S05 Spindle Cooling Bucket (20L, Wet Section)")
     _paint([bucket], apps["blue"])
 
     # Hollow Euro box (6 mm walls/floor)
     wt = 6.0
-    sump_outer = _box(comp, sx0, sx1, sy0, sy1, sz0, sz1, "Euro-Box Sump 600x400x250 (D-397)")
+    sump_outer = _box(comp, sx0, sx1, sy0, sy1, sz0, sz1, "Euro-Box Sump 400x600x250 (D-397)")
     sk = comp.sketches.add(comp.xYConstructionPlane)
     sk.sketchCurves.sketchLines.addTwoPointRectangle(_pt(sx0 + wt, sy0 + wt, 0), _pt(sx1 - wt, sy1 - wt, 0))
     inp = comp.features.extrudeFeatures.createInput(sk.profiles.item(0), adsk.fusion.FeatureOperations.CutFeatureOperation)
@@ -277,14 +276,14 @@ def _build_bench_and_sump(root, design, apps):
     inp.participantBodies = [sump_outer]
     comp.features.extrudeFeatures.add(inp)
 
-    # 3-stage baffles along X (Stage 1: X=-100..+100 under drain; Stage 2: +100..+300; Stage 3 pump: +300..+500)
-    baffle1 = _box(comp, 97.0, 103.0, sy0 + wt, sy1 - wt, sz0 + 45.0, sz1 - 15.0, "Sump Baffle 1 (Under-Weir)")
-    baffle2 = _box(comp, 297.0, 303.0, sy0 + wt, sy1 - wt, sz0 + wt, sz0 + 175.0, "Sump Baffle 2 (Over-Weir)")
+    # 3-stage baffles along Y (Stage 1: Y=560..760 under drain; Stage 2: 360..560; Stage 3 pump: 160..360)
+    baffle1 = _box(comp, sx0 + wt, sx1 - wt, 557.0, 563.0, sz0 + 45.0, sz1 - 15.0, "Sump Baffle 1 (Under-Weir)")
+    baffle2 = _box(comp, sx0 + wt, sx1 - wt, 357.0, 363.0, sz0 + wt, sz0 + 175.0, "Sump Baffle 2 (Over-Weir)")
     _paint([sump_outer, baffle1, baffle2], apps["blue"])
 
-    # Stage 1 filter sock (Ø100 x 200) directly under (0, 660) & Stage 3 submersible pump on +X side
+    # Stage 1 filter sock (Ø100 x 200) directly under (0, 660) & Stage 3 submersible pump
     sock = _cyl_z(comp, 0.0, 660.0, 50.0, sz0 + 50.0, sz1 - 10.0, "Stage 1 Filter Sock (100-200um)")
-    pump = _box(comp, 340.0, 460.0, 500.0, 630.0, sz0 + wt, sz0 + 130.0, "Stage 3 Coolant Pump (M8/M9)")
+    pump = _box(comp, 40.0, 170.0, 200.0, 320.0, sz0 + wt, sz0 + 130.0, "Stage 3 Coolant Pump (M8/M9)")
     _paint([sock], apps["pc"])
     _paint([pump], apps["dark"])
 

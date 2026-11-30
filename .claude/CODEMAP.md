@@ -21,14 +21,14 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (184 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (186 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  vendor/  (33 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
-    drawings/  (10 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
+  vendor/  (35 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
+    drawings/  (11 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
 docs/  (139 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   img/  (2 files)
   sketches/  (9 files)  # SVG sketches from tools/task28_sketches.py
@@ -136,7 +136,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(dx_mm), turn_about_y(x_mm, z_mm), placed(t1, extra), run(_context)
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
-- `tools/fusion/v6_enclosure_bench.py` (342) Type_0_v6 enclosure (2020 extrusion + clear PC, French doors) & 1220x1220 bench + pull-out sump.  
+- `tools/fusion/v6_enclosure_bench.py` (341) Type_0_v6 enclosure (2020 extrusion + clear PC, French doors) & 1220x1220 bench + pull-out sump.  
   run(_context)
 - `tools/fusion/v6_enclosure_finish.py` (126) Add final enclosure & bench finishing touches in Type_0_v6 (D-407):  
   run(_context)

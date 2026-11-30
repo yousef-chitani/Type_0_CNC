@@ -73,8 +73,8 @@ def run(_context: str):
         xm = (xa + xb) / 2.0
         for rn, za, zb in rows:
             zm = (za + zb) / 2.0
-            drawer_fronts.append(_box(comp, xa, xb, -358.0, -340.0, za, zb, f"Drawer Front {cn}-{rn}"))
-            drawer_handles.append(_box(comp, xm - 65.0, xm + 65.0, -376.0, -358.0, zm - 8.0, zm + 8.0, f"Drawer Pull {cn}-{rn}"))
+            drawer_fronts.append(_box(comp, xa, xb, -138.0, -120.0, za, zb, f"Drawer Front {cn}-{rn}"))
+            drawer_handles.append(_box(comp, xm - 65.0, xm + 65.0, -156.0, -138.0, zm - 8.0, zm + 8.0, f"Drawer Pull {cn}-{rn}"))
     _paint(drawer_fronts, ply)
     _paint(drawer_handles, dark)
 
