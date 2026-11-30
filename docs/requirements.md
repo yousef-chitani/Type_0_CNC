@@ -1,17 +1,37 @@
-# Requirements (updated 26 Nov 2026, V4 frozen: D-305 to D-336)
+# Requirements (updated 30 Nov 2026, V6: D-383 to D-412)
+
+The V4 version (fixed gantry) is in git history, commit `a003892`. "Measured" means read from the live `Type_0_v6` model. Lengths in mm.
 
 | Item | Requirement | Notes |
 |---|---|---|
-| Work envelope | **400 × 250 mm** in X and Y (`D-79`, table `460 × 330`). Axis travels: **X 620** (`-215` to `+405`: `430` over table + `190` right-side ATC reach), **Y 300** (`±150`), **Z 150** | Table top (`Z = 0`) to spindle nose: **25 to 175 mm** (`D-267`); over the ATC wheel (`X > 265`), soft-limited to `nose >= 70` at pickup (`D-316`, `D-317`) |
-| Materials | Aluminium, brass, mild/alloy steel | Small, high-precision parts |
-| Part accuracy | ±0.02 mm | LiMo C5 ground DFU1605 double-nut ballscrews (`D-136`) + HGR20 ZA rails on shop-ground steel seats (`D-311`, `D-312`) + LinuxCNC screw compensation |
-| Layout | **Fixed gantry, moving table (`D-305`, frozen `D-324`)** | Table (`M11`, `460 × 330 × 25` 6082) moves in Y directly on 4 HGH20CA blocks (`D-313`); spindle moves in X and Z on the gantry |
-| Frame | Bolted KJN `90 × 90 H` aluminium extrusion base tray (`4 × 500`) + `20 mm` steel end plates (`D-308`); `50 × 150 × 325` steel uprights (`D-309`); `SHS 120 × 120 × 8 × 890` steel beam (`D-306`); `10 mm` steel rear shear plates + spacers (`D-323`); base pockets + beam filled with `23.5 L` lean EG (`~54 kg`, `D-310`, `D-315`, `D-336`) | No structural casting, no welding. Rail seats: `2 × 50 × 20 × 670` bright bars on Y and one `160 × 20 × 890` plate on X, shop surface-ground (`F30`) |
-| Drives | Closed-loop NEMA 24 steppers (`CL57T V4.1`): Y inline at rear (`24HS40`), X and Z belt-folded 1:1 (`HTD 250-5M-15` at `75 mm` centres) onto `Ø10` stub shafts in `HM12-60-V` mounts (`D-320`, `D-325`–`D-327`, `D-331`); 24 V brake on Z (`24HS34-B280`, `D-322`) | Overall machine envelope incl. ATC wheel: **`954 × 805 × 880 mm`** (`X -403.7..+550.0, Y -335.0..+470.0, Z -278.0..+601.7`) |
-| Spindle | Phase 1: G-Penny 2.2 kW ER20 water-cooled (`S08`, `D-78`); Phase 2: Jianken JGL-80/2.2R24-20 ISO20 ATC (`S01`, `D-39`) | 24,000 rpm, 80 mm split clamp + tram blocks on Z moving plate (`D-247`) |
-| Tool changer | **12 tools on a vertical wheel outside the right side (`+X`, Phase 2, `D-307`, `D-314`–`D-318`)** | Axis along X (`Y = 0, Z = -82`), pickup at `X = 402`, inboard 6082 hub block on `End plate X+` with FK12, 1:3 GT2 belt drive, SHF12 hub and laser-cut 6 mm 5083 spoked disc. Hangs `110 mm` below base bottom (overhangs bench right edge) |
-| Control | LinuxCNC on **Mesa 7i76EU** (`E01`, `D-31`) | Dual-channel safety relay (`E06`), RS-485 Modbus to VFD (`D-92`) |
-| Coolant | Mist / MQL (`P04`) | Side-mounted printed PETG drip skirts (`F32`, `D-335`) shield the Y rails; blind M6 table grid (`D-334`) keeps coolant off the Y screw |
-| Enclosure | Full MDF + polycarbonate enclosure (`Phase 2`, `N01`–`N04`) | Must clear `954 × 805 × 880 mm` plus Y table travel and cable loops |
-| Site & Mass | Garage, on owner-built timber stand (`T01`–`T17`) | Total machine mass **~205 kg** (extrusion + end plates 40, EG fill 54, uprights + rear plates + spacers 54, beam + front plate + pads 48, table + Z + motors + spindle ~30; stand-in pieces all carriable before assembly) |
-| Budget | **Phase 1 target ≤ £4,200 (`D-127`)** | Currently over target before shop quotes (`docs/phase1-cost.md`); owner makes simple saw/drill/tap steel parts (`D-329`), shops quote laser, mill, grind and lathe sub-packs (`D-330`, Task 29) |
+| Work area | **400 × 250** in X and Y (`D-79`, `D-344`) | Fixture plate 450 × 280 × 25 takes keyboard cases from 40 % to 1800 layout (`D-385`) |
+| Axis travel | **X 450, Y 450 nominal; Z 220** (`D-388`) | X and Y are the model's `XCuttingArea` and `YCuttingArea`; real travel between stops is not checked yet. Y includes reaching the tool rack |
+| Nose above plate | **29 to 249** (`D-393`) | With the Phase 2 JGL-80 spindle. Not worked out for the Phase 1 spindle |
+| Materials | Aluminium, brass, mild and alloy steel | Small, high-precision parts |
+| Part accuracy | **±0.02 target** | C5 ground LiMo ballscrews (`D-136`, `D-343`), HGR20 ZA rails, LinuxCNC screw compensation |
+| Layout | **Moving gantry, fixed bed** (`D-341`) | PrintNC V4 Metalcutter, re-sized |
+| Base | Monolithic epoxy-granite casting, 650 × 708.8, on a 6 mm steel plate (`D-383`, `D-393`, `D-397`) | 19.66 L, about 44 kg (BOM `F01`). 60 mm plinths under the fixture plate and rack rails |
+| Frame | YFrame 120 × 80 × 6.3 RHS, YRoller 80 × 80 × 3 SHS, XGantry 120 × 120 × 8 SHS (`D-388`) | Y tubes sit on the base plate (`D-393`). X rails on the beam's top and bottom faces (measured) |
+| Rails | Y 2 × HGR20 × 625, X 2 × HGR20 × 625 (measured); Z 2 × HGR15 × 350 (`D-388`) | X and Y ordered as 650 (BOM `M01`, `M02`) |
+| Ballscrews | Y1 725, Y2 725, X 725, Z 300 (measured) | BOM `M05` |
+| Drives | 3 × 4 Nm NEMA 24 closed-loop (X, Y1, Y2) + 3 Nm brake motor on Z, CL57T V4.1 drives (`M09`, `M10`, `M14`) | X and Z inline (`D-390`, `D-396`); Y by 1:1 HTD 5M belt at the front (`D-389`) |
+| Spindle | Phase 1: G-Penny 2.2 kW ER20, water-cooled (`S08`, `D-78`). Phase 2: Jianken JGL-80/2.2R24-20 ISO20 ATC (`S01`, `D-39`) | 24,000 rpm, 80 mm clamp, 20 L bucket cooling (`D-135`) |
+| Tool changer | **Phase 2: 14 tools (2 × 7), sliding rear rack**, 168 stroke, CY3B10-200 rodless cylinder (`D-386`, `D-391`, `D-392`) | Parked behind the work, comes forward only for tool changes |
+| Control | LinuxCNC on Mesa 7I76EU (`E01`, `D-31`) | Safety relay XPSAC5121 (`E06`); VFD by USB-RS485 and `hy_vfd` (`D-92`) |
+| Electronics | Open backplate 820 × 310 × 2, three zones (VFD / 230 V AC / DC), grounded divider (`D-411`, `D-412`) | In the enclosure's right bay, with a 27" portrait monitor (`D-406`) |
+| Pneumatics | Phase 2: SMC panel 320 × 320, 6 bar, with 1 bar bearing air seal (`D-410`) | Five solenoids on the 7I76EU |
+| Coolant | **Flood** (`D-397` to `D-400`) | Phase 2 (`S10`): sloped base, one Ø50 rear drain, 3-stage sump under the bench, 3-jet printed ring on the spindle |
+| Enclosure | 1220 W × 910 D × 820 H, 2020 extrusion and 4 mm white ACP, clear 6 mm PC front doors, bellows at the gantry openings (`D-404`, `D-407`) | Phase 2 (`N01`, `N02`). Rails, screws and Y motors stay outside the wet box |
+| Bench | Timber, 1220 × 1000, top 785 above the floor (`D-408`) | `docs/v6-bench-cutlist.md`. With the enclosure: about 1605 tall |
+| Site and mass | Shed for now (`D-90`) | Total mass not re-added for V6 |
+| Budget | **Phase 1 ≤ £4,200** (`D-127`) | £3,466.57 priced on 30 Nov 2026; `F10`, `M15`, `M16`, `E12`, `G16` not priced yet (`docs/phase1-cost.md`) |
+
+## Not settled for V6
+
+1. **X and Y screw lead:** the model has 1610, `D-343` says 1605, and BOM `M05` says "1610/1605".
+2. **X and Y rail blocks:** the model has HGW20CC (wide flange), BOM `M01` and `M02` say HGH20CA.
+3. **Rail seats:** poured epoxy first (`D-342`, pass marks `D-371`), but the V6 model has the Y rails straight on the tubes, with no 3 mm seat (`D-363`).
+4. **Coolant:** mist (`P04`) is still a Phase 2 line beside flood (`S10`).
+5. **Travel between stops** on X and Y, and the nose range with the Phase 1 spindle.
+6. **LinuxCNC config:** X 570, Y 250, Z 150 and 3 joints, from an older version. V6 needs 4 joints (X, Y1, Y2, Z).
+7. **Schedule:** some build weeks in `docs/phase1-schedule.md` still describe the old base and portal castings.

@@ -14,10 +14,10 @@ The motion system is adapted from the open PrintNC V4 Metalcutter. This is the s
 🔹 Cast epoxy-granite base on a steel plate, with the coolant slope and drain cast in
 🔹 Moving steel gantry, ballscrews on every axis, closed-loop NEMA 24 steppers
 🔹 450 × 280 mm fixture plate with an M8 grid and dowel holes
-🔹 Flood coolant, with the sump under the bench
-🔹 2.2 kW water-cooled spindle to start, then an ATC spindle with a 14-tool rack that slides out only for tool changes (Phase 2, shown in the renders)
+🔹 Flood coolant, with the sump under the bench (Phase 2)
+🔹 2.2 kW water-cooled spindle to start, then an ATC spindle with a 14-tool rack that slides out only for tool changes (also Phase 2; the renders show the finished machine)
 🔹 LinuxCNC on a Mesa 7I76EU, with electronics split into three zones to keep VFD noise away from the signals
-🔹 A bench and enclosure in a 1220 × 1000 mm footprint
+🔹 A bench and enclosure in a 1220 × 1000 mm footprint (enclosure in Phase 2)
 
 The biggest lesson so far has little to do with CAD. I write down every decision and the reason for it. I'm at 412. When a change breaks something three systems away, that log tells me why it was that way in the first place.
 

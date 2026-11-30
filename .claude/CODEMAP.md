@@ -5,8 +5,8 @@ rest by hand. Line numbers in `AUTO:where` are exact; docs are indexed by headin
 because they grow every session.
 
 ## Overview
-- A DIY CNC mill in planning. **The live CAD is the Fusion 360 document `Type_0_v5`** (PrintNC V4
-  Metalcutter, re-sized; D-338 on). It is **not in git** and is often unsaved: only the owner saves it.
+- A DIY CNC mill in planning. **The live CAD is the Fusion 360 document `Type_0_v6`** (PrintNC V4
+  Metalcutter, re-sized; V6 from D-383). It is **not in git** and is often unsaved: only the owner saves it.
 - The repo holds the decisions, BOM, design notes, price checks, calc scripts (Python 3.13) and the
   LinuxCNC config. `cad/v2`, `cad/type0_*.py`, `cad/v4` are history (fixed gantry, V4).
 - No build. Scripts: `python tools/<script>.py` (PowerShell: set `$env:PYTHONUTF8=1` first; stdlib; some need numpy/scipy/
