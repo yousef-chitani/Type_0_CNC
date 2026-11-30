@@ -2,6 +2,12 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 28 Nov 2026 (59th session): `Type_0_v6` X/Z motor fold verdict, sloped single-drain EG cast base + table-saw mould, 4-sided PC splash tub, bottom plate fix & KSS 80mm coolant ring
+- **State at start:** `Type_0_v6` open (`1346` timeline items); D-394 (sump redo) and D-395 (splash shields redo) open; X/Z motor fold assessment, spindle shroud, drainage & enclosure bundle next.
+- **Decided (owner, Q&A / live Fusion):** **D-396** X and Z motors stay inline (`X_max = +556.2`, `Z ≈ 810–825`); **D-397** single rear-centre `Ø50 mm` vertical drain (`X = 0, Y = 660`) + sloped EG floor feeding a pull-out under-bench 3-stage sump (`600 × 400 × 250 mm` Euro box, `~30 L`); **D-398** glued 4-sided `6 mm` PC splash tub seated flush on the sloped EG floor bolted directly into `YFrame`; **D-399** separate under-machine drip pan & `12 mm` spacer pads dropped; **D-400** P1S-printed PETG `KSS 80mm Coolant Ring` mounted under the JGL-80 clamp (`Z = 462.8..487.8`).
+- **Done (Fusion, NOT saved — owner saves):** Built sloped single-drain EG base (`19.66 L`), `6 mm` steel bottom plate (`12 × M8` studs), 4-sided PC splash shields, `V6 KSS 80mm Coolant Ring`, and standalone refined KSS ring + table-saw mould.
+- **Done (docs & sketches):** `tools/v6_sump_sketch.py` → `docs/sketches/v6_drip_pan_sump.svg` / `.png`; logged D-396..D-400 in `docs/decisions.md`.
+
 ## 28 Nov 2026 (58th session): decision log cleanup
 - **State at start:** D-383..D-393 logged; older rows not marked where newer ones changed them; recent Reason cells held only "Owner, date (source)".
 - **Done (docs only, no design change, no new D-number):** `docs/decisions.md`: rule under the title (an amended entry now also gets an *Amended by* / *Replaced by* note); notes on D-07 (coolant now flood, D-378/D-384), D-383 and D-385 (D-393), D-386 (D-391, D-392, D-393); the reason each row already stated moved into the Reason cell of D-391 and D-393. Spec detail kept as is (rows are the written record while `Type_0_v6` is unsaved). `docs/tasks/README.md` V6 state line brought up to D-393.
