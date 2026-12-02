@@ -8,20 +8,14 @@ Nothing is built yet.
 
 Type 0 update: I've sealed the electronics off from the machine.
 
-After my last post, people in the PrintNC Discord pointed out a real problem. With flood coolant, mist and hot chips don't stay in the work area. They get past the bellows on the right-hand side, and on my design that led straight to the stepper drivers, PSUs and VFD.
+After my last post, people on the PrintNC forum pointed out an oversight. With flood coolant, mist and hot chips don't stay in the work area. They get past the right-hand bellows, and on my design that led straight to the stepper drivers, PSUs and VFD.
 
 So the right-hand bay is now two compartments:
 
-- Upper: stepper drivers, power supplies, VFD and the control PC, above a sealed floor.
-- Lower: the X motor and the air panel, parts that can live with a bit of coolant mist.
-- Each bay has its own door. I can get to the pneumatics without opening the electronics bay.
-- One 120 mm fan exhausts out the back through a 3D-printed louvre angled down against splashes.
+- Upper: stepper drivers, power supplies, VFD and the PC, above a sealed floor panel.
+- Lower: the X motor and the air panel.
 
-Every wire that crosses the floor goes through a bolted plate of sealed connectors: Deutsch DT for motors, encoders and sensors, Neutrik PowerCON for mains in and coolant pump out, and an EMC gland for the spindle cable. None of them are bare holes.
-
-That plate does a second job. Unplug it and the electronics are disconnected from the machine in one go, so I can test the controls on the bench and still end up with one machine, not a box on a cable.
-
-Every connector in the model is the maker's own CAD, not a placeholder box. The plate clears the X motor by 18.8 mm and the air filter by 11.2 mm, and those numbers only mean something because the parts are the real size.
+Every cable that crosses the floor goes through a sealed connector: Deutsch DT for motors, encoders and sensors, Neutrik PowerCON for mains in and coolant pump out, and an EMC gland for the spindle cable.
 
 Decision 413 in the log. Thanks to everyone who took the time to pick holes in it.
 
@@ -42,6 +36,6 @@ Design log (D-413 for this change), BOM and CAD notes: https://github.com/yousef
 | `5-rear-exhaust-louvre.png` | Rear of the enclosure with the 3D-printed exhaust louvre over the 120 mm fan |
 
 ## Notes for the owner
-- Check the "after my last post" line: D-413 says the feedback came from Discord, not who or when. Edit to match.
+- Post text is the owner's edit (2 Dec 2026), lightly polished.
 - The images were taken from the unsaved live `Type_0_v6` (D-413 state). If you change the model before saving, retake them.
 - Optional: drop image 5 if you want four images; the first three tell the story.
