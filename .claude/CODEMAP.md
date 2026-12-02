@@ -242,7 +242,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
-- LinkedIn post draft and its screenshots → `docs/linkedin-post.md`, `docs/img/linkedin/`
+- LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/img/linkedin/`
 - Printed parts and settings → `docs/printed-parts.md`
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 

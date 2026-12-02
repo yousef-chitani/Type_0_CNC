@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 30 Nov 2026 (63rd session): LinkedIn post and screenshots
+- **Done:** 6 screenshots of live `Type_0_v6` in `docs/img/linkedin/` (2400 × 1800) and a draft post in `docs/linkedin-post.md`. Component visibility was switched for the shots and restored (checked: all light bulbs as before, timeline 2084); camera restored. Not saved. No design change, no new D-number.
+- **Then (owner asked):** `README.md` and `docs/requirements.md` rewritten for V6 (read-only model check of rails, blocks, screws, beam). No decision made; 7 conflicts are listed under "Not settled for V6" in `docs/requirements.md`.
+- **LinkedIn draft:** owner edited it, polished and saved in `docs/linkedin-post.md`.
+- **Left:** owner posts it, and settles items 1 (screw lead) and 2 (HGW20CC or HGH20CA) before the wave 1 LiMo order on 4 Jan 2027.
+- **Next step:** unchanged, `.claude/NEXT_PROMPT.md`.
+
 ## 30 Nov 2026 (62nd session): `Type_0_v6` D-412 open-backplate adoption, `E02` on `2020 L604`, rear louvre, V6 BOM consolidation & bench cut-list
 - **State at start:** `Type_0_v6` & `Untitled` open in Fusion (unsaved); D-411 open-backplate concept ready for decision; `docs/bom.csv` still carrying 23 V4 fixed-gantry lines (`Phase 1 £4,401.21`).
 - **Decided (owner, live Fusion):** **D-412** adopts the `820 × 310 × 2 mm` open backplate in `Type_0_v6` (retiring `E12` `£109.04` RS PRO box), upgrades `Top Rail Right` to vertical **`2040 Vendor L870`** (`Z = 854..894`), shortens `ACP Upper Side Right (4mm)` to `Z = 540..854`, mounts `E02 Mini-PC` vertically on `+Y` of `2020 Vendor L604:2` (`Z = 320..520`), raises `120mm Rear Exhaust Fan` `+50 mm` (`Z = 742..862`), cuts `Ø116 mm` bore + `4 × Ø4.5 mm` M4 holes in `ACP HMI Bay Rear Panel (4mm)`, and adds a P1S-printable **`3D Printed 120mm Exhaust Louvre (PETG)`** (`128 × 128 × 18 mm`, `6 × 45°` slats).
