@@ -21,23 +21,23 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (197 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (210 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  vendor/  (46 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
-    drawings/  (11 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (155 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+  vendor/  (59 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
+    drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
+docs/  (161 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   img/  (8 files)
-  sketches/  (17 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (23 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (26 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (46 files)  # calc scripts, BOM generators, hook
+tools/  (49 files)  # calc scripts, BOM generators, hook
   fusion/  (16 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
@@ -198,6 +198,12 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), wire(ax, pts, color, lw, ls, label, zorder), build()
 - `tools/v6_pneumatics_sketch.py` (236) Pneumatic Schematic & Physical Layout for Type_0_v6 (Jianken JGL-80/2.2R24 ATC + Flood Coolant).  
   box(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), line(ax, pts, color, lw, ls, zorder, label), arrow(ax, p0, p1, color, lw, zorder), build()
+- `tools/v6_rack_mount_sketch.py` (267) True-Scale Concept Sketch: 19" Rack-Mount Slide-Out Electronics (3U DC + 4U AC/VFD)  
+  rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), build()
+- `tools/v6_sealed_upper_bay_sketch.py` (376) True-Scale Concept Sketch: Sealed Upper Electronics Compartment (Part 1 Option 1)  
+  rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), draw_2020(ax, x0, z0, fc, ec, zorder), build()
+- `tools/v6_slideout_options_sketch.py` (269) True-Scale Comparison Sketch: Slide-Out Backplate Options for Type_0_v6 Sealed Upper Cabinet.  
+  rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), build()
 - `tools/v6_sump_sketch.py` (397) Type_0_v6 flood-coolant drip pan & 3-stage sump engineering sketch (D-397).  
   dim_h(ax, x0, x1, y, label, color, offset, fontsize), dim_v(ax, x, y0, y1, label, color, offset, fontsize, rot), draw_plan(ax), draw_side_section(ax), draw_sump_detail...
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
