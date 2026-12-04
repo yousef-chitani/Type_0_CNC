@@ -6,18 +6,16 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 4 Dec 2026 (66th session): ATC LinkedIn post and screenshots
+- **Done:** 5 screenshots of the D-421/D-422 ATC (bent 304SS rack, 7 bolt-on fork shoes, dual on-carriage `CY3B10-200`) isolated from `Type_0_v6` in `docs/img/linkedin/2026-12-04-atc/`, and a short draft post in `docs/linkedin-post-2026-12-04-atc.md` (credits Jacob, per owner Q&A). Visibility and camera restored (12 root components visible as before), not saved. No design change, no new D-number.
+- **Not touched:** the uncommitted D-414..D-422 BOM/decision/CAD work in the working tree (another session's); not included in this commit.
+- **Left:** owner edits and posts it.
+- **Next step:** unchanged, `.claude/NEXT_PROMPT.md`.
+
 ## 2 Dec 2026 (65th session): D-413 LinkedIn update post and screenshots
 - **Done:** 5 screenshots of the D-413 state of live `Type_0_v6` in `docs/img/linkedin/2026-12-02/` (2400 × 1800, light background like the 30 Nov set) and a draft update post in `docs/linkedin-post-2026-12-02.md` (why: Discord coolant-mist/chip feedback; what: sealed upper bay, split doors, bulkhead connector plate, rear louvre). For the shots the two right doors were opened and other components hidden; all restored (doors 0°, 17 root components visible as before, timeline 2226, camera restored). Not saved. No design change, no new D-number.
 - **Left:** owner edits and posts it (check the "after my last post" line). Owner still saves `Type_0_v6`.
 - **Next step:** unchanged, `.claude/NEXT_PROMPT.md`.
-
-## 2 Dec 2026 (64th session): `Type_0_v6` D-413 sealed upper electronics bay, hybrid bulkhead connectors, square standoffs & split right doors
-- **State at start:** `Type_0_v6` open (D-412); owner shared Discord feedback on coolant aerosol/chip ingress past the right bellows and bench-testing modularity while keeping a monolithic machine.
-- **Decided (owner, live Fusion):** **D-413** seals the upper electronics bay (`Z = 528..886`) from the lower mechanical/pneumatic bay (`Z = 74..520`) via an upgraded vertical **`2040 Vendor L870`** `Bellows Top Track Right` (`Z = 520..560`), matching outer `2020` bulkhead rail (`X = 775..795, Z = 520..540`), `4 mm` ACP sealed floor (`Z = 528..532`), and a removable bolted **`820 × 170 × 3 mm` Alu hybrid connector sub-plate** (`X = 575..745`) carrying **16 real vendor STEP connectors & 14 mating plugs** (`Zone 3`: `4 × DT04-4P` steppers, `6 × DT04-6P` encoders/HMI/spare, `1 × DT04-08PA` solenoids/brake, `1 × DT04-12PA` limits/probe/interlock, `1 × Neutrik NAHDMI` [wireless dongle, no USB cutout]; `Zone 2`: `2 × Neutrik PowerCON True1` mains IN / pump OUT; `Zone 1`: `1 × M20 × 1.5` 360° EMC brass gland [RS-485 stays internal]); replaces the 8 protruding backplate ears with **8 compact `16 × 16 × 20 mm` square standoffs** (`Z = 550` & `Z = 864`) on an `820 × 330 mm` plate; moves `E02 Mini-PC` up into the sealed bay (`Z = 570..770`); centers rear `120 mm` fan + PETG louvre + `Ø116 mm` rear ACP bore at `(X = 560, Z = 707)` with a solid front wall behind the 27" monitor; and splits the right service door into **`Door - Upper Electronics Bay (Right)`** (`Z = 542..872`, hinges `Z = 600 & 815`) and **`Door - Lower Mechanical Bay (Right)`** (`Z = 96..518`, hinges `Z = 220 & 484`), both with working `0..115°` outward revolute joints.
-- **Done (Fusion, NOT saved — owner saves):** Built and iterated sealed upper bay, slide-out & 19" `3U+4U` rack concepts in `Untitled`, then integrated **D-413** cleanly into live **`Type_0_v6`** (all clearances verified: `18.8 mm` clear of inline X-motor `X ≤ 556.2`, `11.2 mm` clear above `AW20-02BG-D` FRL, zero floor penetration, old static right-door/hinge bodies in `V6 Enclosure Finish Panels` removed).
-- **Done (vendor CAD, sketches & docs):** Archived 12 real vendor STEP files (`deutsch_dt04_{4p,6p,08pa,12pa}_l012.step`, `deutsch_dt06_{4s,6s,08sa,12s}.step`, `neutrik_nahdmi.step`, `neutrik_nac3fpx_1.step`, `neutrik_nac3mx_w_top.step`, `emc_gland_m20x1.5.step`) + `neutrik_nahdmi_d_series.jpg` in `cad/vendor/`; generated 3 concept sketches (`v6_sealed_upper_bay_hybrid`, `v6_slideout_options`, `v6_rack_mount_3u4u`) in `docs/sketches/`; logged **D-413** in `docs/decisions.md`; ran `tools/codemap.py`.
-- **Left:** Owner saves `Type_0_v6`; add D-413 bulkhead connectors (Deutsch DT, PowerCON True1 `NAC3MPX-TOP`/`NAC3FPX-TOP`, `NAHDMI`, `M20` EMC gland, extra `2040`/`2020` rail & `1` extra hinge) to `docs/bom.csv` during the next BOM pass; plus existing Wave 1 bundle (`.claude/NEXT_PROMPT.md`).
-- **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
