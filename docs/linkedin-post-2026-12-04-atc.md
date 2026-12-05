@@ -7,15 +7,15 @@ saved `Type_0_v6`. Kept short, in the style of the owner's 2 Dec edit: overview 
 
 Type 0 update: the tool changer.
 
-Talking the design through with my friend and fellow student Jacob, a few weak points came up in the automatic tool changer, so I've reworked it.
+Talking the design through with my friend and fellow student Jacob, we found a few optimisations for the automatic tool changer, so I've reworked it.
 
-- The rack is now a single 3 mm stainless steel sheet, cut and bent, with no welds.
-- The tool forks are 7 replaceable shoes, each holding a front and back pair of ISO20 holders on two bolts. A crash into the rack costs one shoe, not the whole rack.
-- One central air cylinder became two, one on each rail carriage. Pushing from both sides stops the rack twisting as it slides, and keeps the middle of the base clear for coolant to drain.
+- The rack is now a shallow U-channel formed from sheet steel.
+- The tool forks are 7 replaceable shoes, each holding a front and back pair of ISO20 holders.
+- A pair of pneumatic cylinders now drives the rack, as opposed to a single one.
 
 The rack parks behind the fixture plate and only slides out for tool changes.
 
-Thanks Jacob for the questions.
+Thanks Jacob for the fresh perspective.
 
 #CNC #MechanicalEngineering #PrintNC #Fusion360 #SheetMetal #DesignForManufacture
 
@@ -30,5 +30,6 @@ Thanks Jacob for the questions.
 | `5-atc-in-the-base.png` | The tool changer parked behind the fixture plate inside the splash-shielded cast base |
 
 ## Notes for the owner
+- Post text is the owner's edit (5 Dec 2026), lightly polished.
 - Tag Jacob on LinkedIn if he's there.
 - Images 1–3 and 5 tell the story; 4 is optional.
