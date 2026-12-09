@@ -1,0 +1,169 @@
+# Income plan: £1,000 in six months from Type 0 (written 9 Dec 2026)
+
+Goal from the owner: **£1,000 of income over six months.** This plan reads it as **£1,000 of sales (gross)**, with
+material costs paid from that. Profit is shown separately.
+
+Each piece of evidence is marked: **[checked]** = page fetched and read this session; **[search]** = from a web-search
+summary, page not opened; **[assumption]** = my judgement, not yet tested. No prices are estimated: anything not yet
+priced says "to price".
+
+## 1. When the six months can start
+
+- The schedule ends on **22 July 2027** with "the machine moves under LinuxCNC" (`docs/phase1-schedule.md`). That
+  is not the same as cutting parts to sell. Phase 1 has no enclosure and no flood coolant (both Phase 2), accuracy
+  is not proven yet, and the mill's first job is its own aluminium parts (D-272).
+- So the **six earning months are Sept 2027 to Feb 2028**, after one month (Aug 2027) of commissioning and test cuts.
+- **Jan to Jul 2027 costs nothing and is not wasted:** it is for finding customers and proving demand before the
+  machine runs (section 5, Phase 0).
+- If you meant the six months starting now: the mill cannot earn before late July 2027. The only route would be
+  P1S prints or outsourced parts, which is a different plan.
+
+## 2. What the machine is good for (from `docs/requirements.md`)
+
+Work area 400 × 250, Z travel 220, 2.2 kW 24,000 rpm ISO20 spindle, ±0.02 target, fixture plate with a dowel grid.
+That makes it a **small, accurate, fast aluminium mill.** It suits parts that fit in a shoebox, one-offs and small
+batches.
+
+| Material | Verdict | Why |
+|---|---|---|
+| **Aluminium 6082 / 6061** | **Lead material** | Cuts fast at 24k rpm. The UK's common grade (6082) is easy to buy. Most one-off requests found are aluminium [checked: MyCNCUK list below; search: Parallel Precision, Denton] |
+| **Brass (CZ121)** | **Second** | Machines very easily and looks premium. Suits weights, plaques, model-engineering fittings [assumption] |
+| **Acetal / nylon / HDPE** | **Good filler** | Easy to cut; bushes, spacers, jigs, repro plastic parts [assumption] |
+| Mild / alloy steel | Later only | Possible, but slow on a small high-rpm spindle, hard on cutters, and fab shops are cheaper for simple steel [assumption] |
+| Wood / sheet goods | No | The real requests are for 8 × 4 routers (2 of the 20 MyCNCUK posts); the bed is far too small [checked] |
+
+**Never take:** brake, steering, suspension, lifting or pressure parts. One failure is a liability claim that wipes
+out the year.
+
+## 3. The evidence
+
+### Demand
+1. **Machinist job boards are nearly empty.** [checked] The MyCNCUK "Projects, Jobs & Requests" board, fetched
+   9 Dec 2026: the newest 20 threads run from **June 2020 to August 2025**, about one post a year since 2021, and
+   almost none has a reply. The ones in our size range: a 49 × 49 × 11 brass or aluminium part, two 70 × 260 × 4
+   6082 plates, an aluminium plate set, flanged aluminium spacers, a billet motorcycle headlamp, surface-planing
+   cast tooling plate. **Lesson: the work exists, but buyers do not go to machinist forums. Go where the buyers are.**
+2. **Buyers ask in their hobby's own forums.** [search] Singletrack (mountain bikes) has several "rough cost of a
+   CNC machined part?" and "anyone got parts CNC'd?" threads. Retrobike has a thread asking who can copy 1990s CNC
+   parts that are "virtually impossible to get hold of today". UKHillwalking and AVForums have one-off CNC requests.
+3. **Obsolete classic parts are an established trade.** [search] Rimmer Bros remanufactures obsolete parts. Kingpin
+   Components began making small batches of hard-to-find motorcycle parts. Other firms advertise one-offs for
+   classic cars and bikes. People pay for parts they cannot buy.
+4. **Keyboard cases, your own field.** [search] UK group-buy kits cost £175 to £360 (Prototypist, Thocc Exchange).
+   A 60 % CNC aluminium case lists at £155 (£124 on sale; Mork Blade, an Australian shop). A UK hobbyist could not
+   find UK anodising or laser cutting, which suggests few UK makers. **But** these are anodised products from known
+   brands. Nothing yet shows that a bare case from a new maker sells. **Unproven: test before cutting metal.**
+
+### Price
+5. **One-off price, old data.** [search] A UK machinist on Singletrack (2014 thread, so old) priced a one-off at
+   about £75 to £100 by hand or £140 by CNC: about an hour to program plus an hour to machine, plus material.
+   Present-day check needed: see Phase 0, step 3.
+6. **Your competition is instant-quote sites.** [search] Xometry, Protolabs, Hubs and JLCCNC quote online from a
+   CAD file. JLCCNC is cheap but quotes are reviewed by hand, and parts ship from China.
+   **Where you win:** customers with **no CAD file** (a broken part or a sketch), parts needed **this week**,
+   **one-offs too small** for anyone to care about, and talking to a person nearby (Swansea area).
+
+### Channels you could add later
+7. **Xometry Partner Network** [search]: free to join, but you need a test part checked for machining and
+   inspection, and job visibility depends on certification. Not for the first six months; maybe in year 2.
+8. **Machining-4U** [search, site not readable by curl]: customers post jobs and machinists quote. Worth an account
+   once the machine runs; demand on it is unchecked.
+9. **eBay and Etsy sold data:** eBay blocked the fetch (a 1.7 KB challenge page) and the project rule bars eBay
+   anyway; Etsy was not tried. **Gap:** no sold-volume data for products.
+
+### Tax
+10. **Trading allowance.** [search: GOV.UK policy paper] £1,000 of gross trading income a year needs no tax or
+   Self Assessment. The government plans **£3,000 from 6 April 2027**, but that is announced, not yet law. Either
+   way, **£1,000 gross over six months is covered.** It is one allowance shared across all your side income. Check
+   GOV.UK before you file.
+
+## 4. The money target, worked through
+
+About **5 h a week**, the same budget the build uses: about 130 h over Sept 2027 to Feb 2028.
+
+| Stream | Jobs | Price each | Sales | Hours (all in: CAD, CAM, set-up, cut, deburr, post) |
+|---|---|---|---|---|
+| A. One-off repairs and repro parts, aluminium, brass, plastic | 8 | about £75 (floor £50) | **£600** | 8 × 3 h = 24 h |
+| B. One small product, sold again and again (section 6) | 10 | about £40 | **£400** | 15 h design + 10 × 1.5 h = 30 h |
+| Marketing: forum posts, photos, replies | | | | 25 h |
+| **Total** | 18 | | **£1,000** | **79 h of 130 h** |
+
+- The plan has about 50 h spare: first jobs always take longer than planned.
+- **Profit** = £1,000 minus stock, cutters, insurance and postage. Those costs are **to price** (project rule: no
+  estimates). Material for small parts is usually a small share of a £75 job; check it per quote.
+- **Spend before the first sale (to price):** a basic set of aluminium end mills and an engraving cutter, a
+  6082 / CZ121 / acetal offcut stock, public and product liability insurance. The ISO20 holders, collets
+  (S06, S07) and fixture plate (M11) are already in Wave 4.
+- **Charge for your time, not only the cutting.** Floor £50 a job. Ask for payment in advance from strangers.
+
+## 5. Plan by month
+
+### Phase 0: Jan to Jul 2027, machine not running (no spend)
+1. **Join 3 buyer communities** and read their "anyone CNC?" threads: Retrobike, Singletrack, and one classic-bike
+   or car club or forum, plus local Swansea / South Wales Facebook groups for makers and motorists. Keep a list of
+   every request you see: part, material, size, what they offered to pay. **Target: 20 requests logged by July.**
+   This list is your real demand evidence.
+2. **Product interest check.** Print the product idea (section 6) on the P1S, post photos with "would you buy this
+   in aluminium or brass at £X?" Count yes replies. **Go only if 10 or more people say yes.**
+3. **Live price benchmark.** Draw 2 typical parts from your list. Get instant quotes from Xometry UK, Protolabs and
+   JLCCNC (with delivery). Set your price a bit under the UK quotes. Save them with the date.
+4. Get a liability-insurance quote. Set up a simple sales record (a spreadsheet is enough).
+
+### Aug 2027: commissioning (no sales)
+5. Cut the mill's own aluminium parts first (D-272). Measure them: this proves the accuracy you will sell.
+6. Make 3 **showcase pieces**: a repro part from the list, a brass piece, the product prototype. Good photos are
+   your shop window.
+
+### Sept 2027 to Feb 2028: the six earning months
+
+| Month | Do | Running sales target |
+|---|---|---|
+| Sept | Contact the people on your July list: "I can make this now." First 2 one-offs | £100 |
+| Oct | 2 more one-offs. Launch the product to the people who said yes | £300 |
+| Nov | Christmas push for the product (gifts). 2 one-offs | £550 |
+| Dec | Product orders, 1 one-off | £700 |
+| Jan | 1 to 2 one-offs from referrals. Sign up to Machining-4U | £850 |
+| Feb | Finish the last jobs. Review: what paid best per hour? | **£1,000** |
+
+**Check every month:** if sales are more than £100 behind target, drop the weaker stream and put its hours into the
+better one.
+
+## 6. Product ideas: pick one, after the interest check
+
+Ranked by evidence and fit; **none is proven.**
+1. **A repro part a community keeps asking for**, such as an obsolete retro-bike or classic-bike part. Demand is
+   shown in their forums (evidence 2 and 3). Best fit if the July list shows one part asked for several times.
+2. **Keyboard brass weights or bare aluminium 60 % cases.** You know the field, and the fixture plate is sized for
+   cases (D-385). The case price band is £124 to £155 (evidence 4), but buyers expect anodising, so a bare or
+   bead-blasted case sells for less. **Do not machine a case until the interest check passes.**
+3. **Engraved brass or aluminium nameplates and house numbers.** Simple, a good Christmas product, one request on
+   MyCNCUK (copper house number). Weak evidence, low skill bar.
+
+## 7. Risks
+
+- **The build runs late.** Each month late takes a month from the earning window. Phase 0 still leaves you with a
+  customer list.
+- **Chips and coolant in the shed** without the Phase 2 enclosure: run air blast or mist, keep cuts light, keep it
+  tidy.
+- **Unproven accuracy:** quote ±0.05 on paper until test parts measure better.
+- **Cheap online competition:** do not compete on price for CAD-ready parts. Compete on no-CAD, speed, and talk.
+- **Liability:** no safety-critical parts; insurance before the first stranger's job.
+
+## Sources
+- MyCNCUK Projects, Jobs & Requests, fetched 9 Dec 2026: https://www.mycncuk.com/forums/194-Projects-Jobs-amp-Requests
+- Singletrack, one-off cost: https://singletrackworld.com/forum/topic/rough-cost-of-a-cnc-machined-part-any-ideas/
+- Singletrack, "anyone got parts CNC'd": https://singletrackworld.com/forum/bike-forum/anyone-got-parts-cnced/
+- Retrobike, repro CNC parts: https://www.retrobike.co.uk/threads/repro-cnc-parts.389418
+- UKHillwalking, one-off CNC: https://www.ukhillwalking.com/forums/off_belay/one-off_cnc_machining-748828
+- Rimmer Bros remanufacturing: https://rimmerbros.com/c/Remanufacturing-Efforts
+- Classic & Sports Car, Heritage Engineering: https://www.classicandsportscar.com/features/specialist-heritage-engineering-ltd
+- Prototypist group buys: https://prototypist.net/products/group-buy-sonoma-65-keyboard-kit
+- Thocc Exchange AKB Caerdroia: https://thoccexchange.com/products/akb-caerdroia-tkl-group-buy
+- Mork Blade MK60 case: https://dangerfield.com.au/en-gb/products/mk60-case-p-pink-case
+- Deskthority, UK anodising: https://deskthority.net/viewtopic.php?p=113857
+- Xometry partner FAQ: https://community.xometry.com/kb/articles/840-partner-network-faqs
+- Xometry test part: https://community.xometry.com/kb/articles/838-test-part-program
+- Machining-4U overview: https://www.electronicspecifier.com/news/analysis/uk-maker-community-gains-access-to-professionally-machined-parts
+- JLCCNC ordering guidelines: https://jlccnc.com/help/article/cnc-machining-ordering-guidelines
+- GOV.UK, trading allowance to £3,000: https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance
+- LITRG, trading allowance: https://www.litrg.org.uk/tax-guides/self-employment/what-trading-allowance
