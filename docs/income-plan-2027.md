@@ -224,6 +224,47 @@ groups.
 **Rules:** no brand logos (trademarks). Club crests only with the club's written OK. Posting costs (Royal Mail
 large letter) are to price.
 
+## 6c. Product list across hobbies (9 Dec 2026)
+
+**Screen every item must pass:** fits the 400 × 250 bed; one or two set-ups on the mill (no lathe needed); aluminium,
+brass, acetal or small titanium; and **if it fails, nobody gets hurt**: at worst a part or a gadget is lost.
+
+Price key: **live** = read today from the maker's own Shopify feed (`/products.json`, curl, 9 Dec 2026; USD shops
+marked $); **to price** = no live price yet.
+
+| Hobby | Item | Material | Work | Price seen (who) | Notes |
+|---|---|---|---|---|---|
+| Cycling | Headset top cap, personalised, colour inlay | Alu, Ti blanks | Engrave + fill | £16.99–24.99 Ti (Superstar), £12.50–24.95 custom (6b) | **Lead product** (6a, 6b) |
+| Cycling | Headset spacers, set with cap | Alu | 2D | $5.95–19.95 (Wolf Tooth) | Add-on |
+| Cycling | Out-front computer mount | Alu | 3D, 2 sides | £49.99 Ti printed (Superstar) | Bought-in Garmin-type insert |
+| Cycling | Bottle opener | Ti, Alu | 2D + engrave | £29.99–34.99 Ti (Superstar) | Gift item |
+| Keyboards | Rotary encoder knob | Alu, brass | 3D small | £37.50 (Prototypist, artisan) | Your field; fits the cap fixture idea |
+| Keyboards | Case weight / badge | Brass, steel | 2D + engrave | $18.80 steel weight bar (KBDfans) | Brass looks premium; to fit a known case |
+| Coffee | WDT tool / distributor parts | Alu, brass | 2D / 3D | $49.99 WDT tool (Normcore) | Big espresso hobby; food contact = food-safe finish only |
+| Coffee | Dosing ring / funnel | Alu | Circle pocket | Normcore parts $12.99–19.99 | Tampers need a lathe: skip those |
+| Tabletop games | Metal dice, D20 / D6 | Alu, brass | Engrave each face, 6 set-ups | $17.50 Alu D20 (Norse Foundry, clearance) | Fixture-heavy; label 14+ (small parts) |
+| Tabletop games | Game coins / tokens | Brass, Alu | Engrave | $15 for 10 (Norse Foundry) | Easy batch job |
+| EDC | Lanyard bead | Ti, brass | Small 3D | $25 Ti (Bigi Design) | Tiny, high value per gram |
+| EDC | Mini pry bar | Ti | 2D | $25 mini, $80 full (Bigi Design) | **UK law:** sell as a tool, no blade, no sharp tip |
+| Woodworking | Bench dog (brass top) | Brass, Alu | Circle + engrave | $25 (Benchcrafted) | Workshop people like brass |
+| Woodworking | Knobs, marking gauge parts | Brass, Alu | 3D small | $16 vise knob (Benchcrafted) | |
+| Music | Guitar pedal enclosure drilling + engraving | Bought Alu box | Drill + engrave | to price | Buy-blank-add-value again; pedal builders need it |
+| Music | Amp / pedal / guitar knobs, truss-rod cover | Alu, brass | Small 3D, engrave | to price | |
+| Photography | Arca-Swiss plate, cold-shoe mount | Alu | 2D + dovetail cutter | to price | A failure drops a camera, not a person; test the clamp fit |
+| 3D printing | Printer upgrade parts (brackets, plates) | Alu | 2D / 3D | to price | You know this field (P1S, PETG parts in this repo) |
+| Model railway / heritage | Loco nameplates, number plates | Brass | Engrave + fill | to price | Colour-fill method as 6b |
+| Golf | Ball markers | Brass, Alu | Engrave | to price | Personalised gift, batch of 20 on one plate |
+| Pets | Engraved ID tags | Brass, Alu | Engrave | to price | Dogs in public must wear owner's name and address (Control of Dogs Order 1992) [assumption: check]; laser shops compete |
+| Home | House numbers, plaques, coasters | Brass, Alu | Engrave + fill | to price | Christmas gifts |
+
+**Ranking for the first six months** (most evidence, least set-up first): top caps → keyboard knobs → bottle openers
+and lanyard beads → game coins and golf markers → pedal enclosures. Dice, mounts and Arca plates need more fixture
+work: later.
+
+**Never make (safety-critical or legal risk):** brakes, steering, stems, bars, seat clamps or bolts on bikes;
+climbing, lifting, rigging or diving parts; anything holding pressure; vehicle suspension and brakes; firearm or
+airgun parts; knife blades; medical items; children's toys under 14.
+
 ## 7. Risks
 
 - **The build runs late.** Each month late takes a month from the earning window. Phase 0 still leaves you with a
@@ -261,5 +302,6 @@ large letter) are to price.
 - Oakdene Designs cap: https://Notonthehighstreet.com/oakdenedesigns/product/bike-headset-cap-for-cyclists
 - buycycle custom 7075 cap: https://buycycle.com/en-ie/product/headset-top-cap-custom-7075-anodized-aluminum-road-bike
 - Colour fill on engraved aluminium: https://discuss.inventables.com/t/color-fill-for-engraved-aluminum/12491 and https://www.signs101.com/threads/epoxy-fill-for-aluminum.116137
+- Shopify feeds fetched 9 Dec 2026 (`/products.json`): https://prototypist.net, https://kbdfans.com, https://normcorewares.com, https://www.norsefoundry.com, https://www.bigidesign.com, https://www.benchcrafted.com
 - GOV.UK, trading allowance to £3,000: https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance
 - LITRG, trading allowance: https://www.litrg.org.uk/tax-guides/self-employment/what-trading-allowance
