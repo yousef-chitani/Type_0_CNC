@@ -131,6 +131,8 @@ better one.
 ## 6. Product ideas: pick one, after the interest check
 
 Ranked by evidence and fit; **none is proven.**
+0. **Personalised headset top caps, aluminium then titanium (section 6a).** Now first: live UK prices, a simple
+   part, and room to beat big brands on personalisation.
 1. **A repro part a community keeps asking for**, such as an obsolete retro-bike or classic-bike part. Demand is
    shown in their forums (evidence 2 and 3). Best fit if the July list shows one part asked for several times.
 2. **Keyboard brass weights or bare aluminium 60 % cases.** You know the field, and the fixture plate is sized for
@@ -138,6 +140,45 @@ Ranked by evidence and fit; **none is proven.**
    bead-blasted case sells for less. **Do not machine a case until the interest check passes.**
 3. **Engraved brass or aluminium nameplates and house numbers.** Simple, a good Christmas product, one request on
    MyCNCUK (copper house number). Weak evidence, low skill bar.
+
+## 6a. Cycling accessories and titanium (owner's idea, checked 9 Dec 2026)
+
+### Live prices [checked: Shopify `/products.json`, 9 Dec 2026]
+| Part | Superstar Components (UK, GBP) | Others |
+|---|---|---|
+| Jockey wheels, aluminium + ceramic bearings | **£29.99 to £49.99** | Kogel (USD) from $127.49 |
+| Jockey wheels, **grade 5 titanium** + ceramic | **£139.99 to £169.99** | Kogel $191 to $276; CeramicSpeed far higher |
+| Headset top cap, titanium | **£16.99 and £24.99** | Wolf Tooth top / stem caps $24.95 |
+| Headset spacers | (none) | Wolf Tooth $5.95 to $19.95 |
+| Garmin steerer mount, 3D-printed titanium | **£49.99** | Garmin plastic insert sold as a £9.99 spare |
+| Titanium stem bolts, 6 pack | £15.99 to £19.99 | |
+
+### Can this machine cut titanium? Yes, but only small parts, slowly
+- Spindle S01: **0.87 Nm**, with the VFD floor set at **6,000 rpm** (S02, `docs/bom.csv`). At 6,000 rpm that is
+  about **550 W** of cutting power.
+- Grade 5 is milled at about **41 to 76 m/min** [search: Kennametal quote and vendor pages]. At 6,000 rpm that means
+  **cutters of about 2 to 4 mm only.** Larger cutters would run too fast and burn.
+- So titanium works for **small parts with 3 to 4 mm cutters, light adaptive (trochoidal) cuts and long cycle
+  times.** Top caps and pulleys fit; bigger pockets do not.
+- **Coolant is needed, and flood is Phase 2.** Use a water-based mist or spray, never neat oil: most titanium fires
+  start in the oil. Clear the chips after every job, and keep a **Class D extinguisher** or dry sand. Never use
+  water on burning titanium [search: MMS Online, MSC].
+- "I can machine Ti" stays **[assumption]** until a test top cap is cut and measured in August 2027.
+
+### Verdict by part
+| Part | Verdict | Why |
+|---|---|---|
+| **Headset top caps** (aluminium, then titanium) | **Best first product** | Simple, quick, not safety-critical. Titanium ones sell at £16.99 to £24.99. **Personalised engraving** (name, logo, club crest) is something big brands do not offer. This is stream B in section 4 |
+| **Out-front computer mount** (aluminium) | **Good second** | A failure loses a computer, not a rider. Buy the Garmin-type insert in, do not machine it. Market crowded; compete on custom and club versions |
+| **Headset spacers** | Add-on only | Low price ($5.95 up); sell them with top caps as a set |
+| **Titanium jockey wheels** | **Later, high value** | £140 to £170 retail, but tooth profile, 6 mm width and bearing fit must be exact, or shifting suffers. Bearings to price. Try after the machine proves ±0.02 |
+| Aluminium jockey wheels | Skip | £29.99 to £49.99 retail **with ceramic bearings**; no margin for a one-person shop |
+| **Titanium bolts** | **No** | Made on lathes with rolled threads, sold at £15.99 for 6, and stem bolts are safety-critical |
+
+**Fit with the £1,000 target:** about **20 personalised top caps at about £20** (the titanium band above) gives
+stream B's £400. Titanium stock price is **to price**. The one live UK listing seen (Bottom Line Marine, £24.49, size
+not shown) was out of stock. Phase 0 interest check: post P1S-printed top-cap mock-ups in Singletrack and local club
+groups.
 
 ## 7. Risks
 
@@ -165,5 +206,11 @@ Ranked by evidence and fit; **none is proven.**
 - Xometry test part: https://community.xometry.com/kb/articles/838-test-part-program
 - Machining-4U overview: https://www.electronicspecifier.com/news/analysis/uk-maker-community-gains-access-to-professionally-machined-parts
 - JLCCNC ordering guidelines: https://jlccnc.com/help/article/cnc-machining-ordering-guidelines
+- Superstar Components feed (GBP), fetched 9 Dec 2026: https://www.superstarcomponents.com/products.json
+- Kogel feed (USD), fetched 9 Dec 2026: https://www.kogel.cc/products.json
+- Wolf Tooth feed (USD), fetched 9 Dec 2026: https://www.wolftoothcomponents.com/products.json
+- Titanium fire safety: https://mmsonline.com/articles/the-case-for-supplementary-fire-suppression and https://www.mscdirect.com/betterMRO/node/1006
+- Titanium speeds: https://climbtheladder.com/how-to-machine-titanium-speeds-feeds-and-coolant/
+- Bottom Line Marine Ti bar: https://bottomlinemarine.com/prod_cat/P_titanium-round-bar-8mm--100mm--rod--model-engineer--ti-6al-4v--grade-5_7980.shtml
 - GOV.UK, trading allowance to £3,000: https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance
 - LITRG, trading allowance: https://www.litrg.org.uk/tax-guides/self-employment/what-trading-allowance
