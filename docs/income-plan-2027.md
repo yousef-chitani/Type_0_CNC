@@ -180,6 +180,50 @@ stream B's £400. Titanium stock price is **to price**. The one live UK listing 
 not shown) was out of stock. Phase 0 interest check: post P1S-printed top-cap mock-ups in Singletrack and local club
 groups.
 
+## 6b. Buy blank top caps, add the value: engraving plus a colour ("enamel") inlay (owner's idea, 9 Dec 2026)
+
+### Blanks are a cheap mass product [checked: AliExpress search, curl, 9 Dec 2026]
+- Search "headset top cap blank": about 45 listings. Several aluminium caps show **1K+ to 3K+ sold** (EVOSID,
+  KRSEC, Ride or Die), and a MUQZI **titanium** cap shows **585 sold**.
+- The prices shown, **£0.30 to £4.30**, are mostly **new-shopper welcome prices** (see the S06 note in
+  `docs/bom.csv`). **Real unit and bulk prices are to price**: the owner reads the product pages while logged in.
+- **Lesson:** a plain cap is worth pennies. **All the value is the customising**, so buying blanks rather than
+  making them is the right call.
+
+### Competition: UK custom caps already sell [search]
+- **Kapz (UK):** custom laser-etched, engraved or full-colour caps, **£24.95** (articles are a few years old).
+- **Oakdene Designs** (Not On The High Street): personalised aluminium cap, **£12.50**.
+- **Slicy:** UV-printed custom caps. A maker on buycycle: engraved 7075 cap, **€15**.
+- These are **laser or UV print**. A **CNC-engraved recess with a colour fill** looks deeper and more premium.
+  That is your difference.
+
+### What "enamel" can mean here
+- **Real (kiln) enamel: no.** Vitreous enamel is fired at about 750 to 850 °C; aluminium melts at 660 °C
+  [assumption: standard material data].
+- **Soft enamel = coloured two-part epoxy: yes.** Engrave a shallow recess, overfill with tinted epoxy, cure, then
+  face flush [search: Inventables, Signs101 and Sawmill Creek forums]. Known troubles: bubbles (use a slow epoxy)
+  and sanding back flush. **Facing flush on the mill** (one light pass) beats sanding. Recess depth and UV life
+  are not in any source found: **test them.**
+
+### Why this suits Type 0 well
+- Engraving uses **tiny cutters at high rpm**, which is what a 24,000 rpm spindle does best.
+- **Titanium blanks become easy:** a 0.5 mm cutter at 24,000 rpm cuts at about 38 m/min, inside titanium's range
+  (section 6a). No big titanium cuts needed.
+- One fixture: an aluminium plate with **8 or more M6 tapped seats**, each cap bolted down by its own centre hole.
+  Load 8, engrave 8, fill, cure overnight, face 8.
+- Facing an **anodised** blank leaves a bright silver face around the coloured inlay: two-tone for free.
+
+### Steps
+1. **Phase 0 (now):** order **10 aluminium and 2 titanium blanks** (flat top, no logo) and a slow tinted epoxy.
+   Owner's purchase; prices to record when bought. Post P1S mock-ups or renders for an interest check at about £20.
+2. **Aug 2027:** make the fixture, then test recess depths (about 0.2 / 0.3 / 0.5 mm) and two epoxies. Time one
+   batch of 8 from start to finish. Leave one cap outside for a month (UV, washing).
+3. **Sept 2027 onward:** sell **personalised colour-filled caps at about £15 to £25** (the UK band above), with a
+   titanium version higher [assumption: price to test]. **20 caps = stream B's £400.**
+
+**Rules:** no brand logos (trademarks). Club crests only with the club's written OK. Posting costs (Royal Mail
+large letter) are to price.
+
 ## 7. Risks
 
 - **The build runs late.** Each month late takes a month from the earning window. Phase 0 still leaves you with a
@@ -212,5 +256,10 @@ groups.
 - Titanium fire safety: https://mmsonline.com/articles/the-case-for-supplementary-fire-suppression and https://www.mscdirect.com/betterMRO/node/1006
 - Titanium speeds: https://climbtheladder.com/how-to-machine-titanium-speeds-feeds-and-coolant/
 - Bottom Line Marine Ti bar: https://bottomlinemarine.com/prod_cat/P_titanium-round-bar-8mm--100mm--rod--model-engineer--ti-6al-4v--grade-5_7980.shtml
+- AliExpress search "headset top cap blank", fetched 9 Dec 2026: https://www.aliexpress.com/w/wholesale-headset-top-cap-blank.html
+- Kapz custom caps: https://www.bikeradar.com/news/kapz-customised-headset-caps-first-look
+- Oakdene Designs cap: https://Notonthehighstreet.com/oakdenedesigns/product/bike-headset-cap-for-cyclists
+- buycycle custom 7075 cap: https://buycycle.com/en-ie/product/headset-top-cap-custom-7075-anodized-aluminum-road-bike
+- Colour fill on engraved aluminium: https://discuss.inventables.com/t/color-fill-for-engraved-aluminum/12491 and https://www.signs101.com/threads/epoxy-fill-for-aluminum.116137
 - GOV.UK, trading allowance to £3,000: https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance
 - LITRG, trading allowance: https://www.litrg.org.uk/tax-guides/self-employment/what-trading-allowance
