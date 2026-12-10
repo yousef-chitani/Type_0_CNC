@@ -19,6 +19,9 @@ FAST_COMP = 'Mod X-Roller Fasteners'
 FIXED = ('Gantry & X drive (fixed)', 'Travel limits (fixed)')
 INTO_EXTRA = {'HGW20CC': 'X HGW20CC(Mirror)'}      # 'into' that is not a plate -> occurrence name prefix
 REUSED_OCC = 'M6x12 (11):1'                        # old sensor/chain screws into Back_Wall
+# the DFU1605 grease nipple touches the nut plate face by 0.20 mm3, exactly as on the old PrintNC
+# nut plate (model geometry, measured 77th session): allowed up to this volume only
+PRE_EXISTING = ('M6-1.0 90 Grease Fitting (2):1', 0.25)
 STEP = 5.0
 TOL = 0.01      # mm3 / mm
 
@@ -74,9 +77,13 @@ def run(_context):
                 others.append((occ.fullPathName, occ.name, b))
     new = list(plates.items()) + list(screws.items())
     groups = {f['group']: f['into'] for f in data['FASTENERS']}
+    into, cnt = {}, {}
+    for f in data['FASTENERS']:
+        cnt[f['group']] = cnt.get(f['group'], 0) + 1
+        into['%s #%d' % (f['group'], cnt[f['group']])] = f['into']
 
     def into_of(name):
-        return groups[name.rsplit(' #', 1)[0]] if name in screws else None
+        return into.get(name)
 
     # 2 static clash
     n_pairs = 0
@@ -100,7 +107,8 @@ def run(_context):
             n_pairs += 1
             t = into_of(nn)
             allowed = (t in INTO_EXTRA and oname.startswith(INTO_EXTRA[t])) or \
-                (nn == 'Back_Wall' and oname == REUSED_OCC)
+                (nn == 'Back_Wall' and oname == REUSED_OCC) or \
+                (nn == 'End_Plus_X' and oname == PRE_EXISTING[0] and v <= PRE_EXISTING[1])
             if not allowed:
                 fails.append('clash %s x %s|%s %.2f mm3' % (nn, path, ob.name, v))
     print('2 static: %d overlapping pairs checked, %d not allowed' % (n_pairs, sum('clash' in f for f in fails)))
@@ -163,8 +171,6 @@ def run(_context):
 
     # 6 DFA reach (report only)
     blocked = {}
-    for f_i, f in enumerate(data['FASTENERS']):
-        pass
     fl = data['FASTENERS']
     count = {}
     for f in fl:
