@@ -158,7 +158,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_mod_x_roller_build.py` (165) Build the V6 Mod X-Roller plates and fasteners in Type_0_v6_Mod_X_Roller (task 35; D-429, D-430).  
   build_plate(tb, data, name), build_screw(tb, data, f), run(_context)
-- `tools/fusion/v6_mod_x_roller_check.py` (195) Read-only checks of the V6 Mod X-Roller in Type_0_v6_Mod_X_Roller (task 35, plan Task 3).  
+- `tools/fusion/v6_mod_x_roller_check.py` (201) Read-only checks of the V6 Mod X-Roller in Type_0_v6_Mod_X_Roller (task 35, plan Task 3).  
   run(_context)
 - `tools/fusion/v6_mod_x_roller_import.py` (161) Make a new design for a plate-built X roller (like the V6 Mod Y-Rollers, D-425) with the  
   run(_context)
