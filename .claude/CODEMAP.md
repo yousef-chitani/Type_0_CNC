@@ -21,13 +21,13 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (251 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (258 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  v6/  (41 files)
+  v6/  (48 files)
   vendor/  (59 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
 docs/  (183 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
@@ -39,8 +39,8 @@ docs/  (183 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (53 files)  # calc scripts, BOM generators, hook
-  fusion/  (20 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (55 files)  # calc scripts, BOM generators, hook
+  fusion/  (21 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -152,6 +152,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   make_low_shcs(tb, origin_mm, dir_vec, size, length_mm), pt(x, y, z), cyl(tb, p1, p2, r_mm), cone(tb, p1, r1_mm, p2, r2_mm), make_shcs(tb, origin_mm, dir_vec, size, len...
 - `tools/fusion/v6_inboard_enclosure.py` (206) Remodel V6 Enclosure as compact Datron-style 690 x 910 x 820 mm inboard wet-zone box  
   run(_context)
+- `tools/fusion/v6_mod_y_roller_export.py` (146) Export the V6 Mod Y-Roller plates from Type_0_v6 as JLCCNC STEPs (P2 step 1d, D-424..D-427).  
+  run(_context)
 - `tools/fusion/v6_monitor_console.py` (177) Build V6 HMI Console (27-inch portrait monitor, 15 mm bezel + Isolator/E-Stop/VFD control panel  
   run(_context)
 - `tools/fusion/v6_mount_pneumatic_panel.py` (184) Mount the Zero-Stand-In SMC Pneumatic Panel onto Type_0_v6 (Option 2: Right Bench Exterior, D-410).  
@@ -178,6 +180,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/open_links_template.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
   firefox_cmd(), open_tabs(ff, urls, batch), main()
 - `tools/portal_overhang.py` (48) Portal beam overhang check (open question 11). Hand calculation, no FEA.
+- `tools/step_to_mm.py` (40) Rewrite STEP files in millimetres (in place) and check them, for JLCCNC uploads.  
+  convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
 - `tools/v4_frame_stiffness.py` (549) V4 frame options (Task 2): mass and hand stiffness of the base tray and upright choices.  
@@ -282,6 +286,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `SEAT = 3` in `v5_y1_place.py` must match user parameter `YRailSeat` (joints Rigid 2/202 lift PrintNC's rails). A new occurrence's `transform2` set in its creating call does not hold: pass the matrix at creation. DFU1605 occurrence transforms never hold (Move feature on Y1, copied bodies on Y2).
 - Fusion: a Move feature made from the root applies its matrix in WORLD space, even on a nested
   component's bodies: use `M_world * W^-1` (see `tools/fusion/v6_dfu1605_swap.py`).
+- Fusion: STEP exported from an unsaved scratch document is always in CM (display units do not
+  change it); rewrite with `python tools/step_to_mm.py <files>`. `design.unitsManager` has no
+  settable distanceDisplayUnits (use `fusionUnitsManager`). A script that raises after closing a
+  scratch doc leaves another open doc active: re-activate the source doc in `finally`.
 - Windows: set `PYTHONUTF8=1` (bash) or `$env:PYTHONUTF8=1` (PowerShell); use `encoding="utf-8"` in new scripts.
 - The two untracked `*.step` files in the root and `cad/v2/` are the owner's: do not commit them.
 - Do not merge branch `claude/awesome-ramanujan-by9kds` (old design).

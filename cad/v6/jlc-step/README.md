@@ -24,7 +24,7 @@ Exported 4 Dec 2026 from live `Type_0_v6` (one solid per file, units mm, min cor
 
 ## `V6 Mod Y-Roller` edge holes (drilled and tapped by the owner through a printed jig, D-426)
 
-Read from live `Type_0_v6` on 10 Dec 2026 (P2 step 1c). The JLCCNC plates are ordered **face-only**: these holes are not in their STEPs. **Y1 and Y2 are the same**, and each plate's holes are mirror-symmetric across its 64 mm width, so one jig per plate type serves both edges and both rollers.
+Read from live `Type_0_v6` on 10 Dec 2026 (P2 step 1c). The JLCCNC plates are ordered **face-only**: these holes are not in their STEPs (`special-deal/ModYRoller_*_FaceOnly_6061.step`, exported 10 Dec 2026; see `special-deal/README.md`). **Y1 and Y2 are the same**, and each plate's holes are mirror-symmetric across its 64 mm width, so one jig per plate type serves both edges and both rollers.
 
 Coordinates are plate-local, as exported: origin = the plate's min corner; `x` across the 64 width (holes go in from the `x = 0` and `x = 64` edge faces, along x); `y` / `z` as in the model (`y` = machine Y, `z` = up). Hole size is the tap drill; depth is the drilled depth from the edge face.
 

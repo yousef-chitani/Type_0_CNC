@@ -31,3 +31,22 @@ Quota: **10 pcs / month** (shown on your account). Every file below is a verifie
 | `ATC_CY3B10_Front_Mount_D423_81x49x18_6061.step` | 2 | `80.9 × 49.0 × 18.0` | 48.8 | `100×90×55` | D-423 stepped ATC front hard-stop/cylinder mount (currently P1S PETG) |
 | `ATC_CY3B10_Rear_Mount_L_D423_86x65x49_6061.step` | 1 | `86.0 × 65.0 × 49.0` | 147.4 | `100×90×55` | D-423 stepped ATC rear mount Left (currently P1S PETG; check DFM for sharp internal corners) |
 | `ATC_CY3B10_Rear_Mount_R_D423_86x65x49_6061.step` | 1 | `86.0 × 65.0 × 49.0` | 147.4 | `100×90×55` | D-423 stepped ATC rear mount Right (currently P1S PETG) |
+
+## V6 Mod Y-Roller plates (10 pcs, 7 files; P2 step 1d, D-424..D-427)
+Exported 10 Dec 2026 from saved `Type_0_v6` (74th session) by `tools/fusion/v6_mod_y_roller_export.py`, then rewritten in mm by `tools/step_to_mm.py`. One solid per file, mm, min corner at origin, axes as in the model (`x` across the roller, `y` = machine Y, `z` up). **No prices yet: the owner quotes these on JLCCNC.**
+
+**Face-only (D-426):** `Bottom`, `Front` and `Back` have their edge tap holes removed in these files only (the live model keeps them). The owner drills and taps them through the printed jig; positions are in `../README.md`, last section. Threads are not modelled: tap-drill holes are plain.
+
+| File | Qty | Size (mm) | Vol (cm³) | Holes the owner taps (face) | Notes |
+|---|---:|---|---:|---|---|
+| `ModYRoller_Bottom_Plate_64x170x15_FaceOnly_6061.step` | 2 | `64 × 170 × 15` | 124.9 | none | Y1 = Y2. `8× Ø6.5` through (M6×25 to `HGW20CC`), ballnut trough (curved floor), `2× Ø8` blind holes |
+| `ModYRoller_Front_Plate_64x10x185_FaceOnly_6061.step` | 2 | `64 × 10 × 185` | 108.4 | `6× Ø4.2` → M5 (DFU1605 flange, PCD 38) | Y1 = Y2. `Ø29` nut bore, `4× Ø6.5 / Ø10.5` cbore (M6 to `XGantry`) |
+| `ModYRoller_Back_Plate_64x10x175_FaceOnly_6061.step` | 2 | `64 × 10 × 175` | 105.0 | none | Y1 = Y2. `Ø24` screw bore, `4× Ø6.5 / Ø10.5` cbore (M6 to `XGantry`) |
+| `ModYRoller_Y1_Sideplate_Inner_8x170x190_6061.step` | 1 | `8 × 170 × 190` | 118.3 | none | Mirror of Y2 inner (counterbores on the other face): not interchangeable |
+| `ModYRoller_Y2_Sideplate_Inner_8x170x190_6061.step` | 1 | `8 × 170 × 190` | 118.3 | none | Mirror of Y1 inner |
+| `ModYRoller_Y1_Sideplate_Outer_8x170x190_6061.step` | 1 | `8 × 170 × 190` | 118.0 | `2× Ø5.0` → M6 (sensor) | |
+| `ModYRoller_Y2_Sideplate_Outer_8x170x190_6061.step` | 1 | `8 × 170 × 190` | 117.7 | `4× Ø5.0` → M6 (cable chain + sensor) | |
+
+All 4 sideplates: `8× Ø4.5 / Ø7.5` cbore (M4×12 to Front/Back edges), `4× Ø5.5 / Ø9` cbore (M5×14 low-head to Bottom edges), `3× Ø8` through. Checked: Y1 and Y2 `Bottom`/`Front`/`Back` match in volume, area and centre of mass; face-only volumes rose by exactly the healed holes (`+1.385`, `+0.753`, `+0.753 cm³`).
+
+**Promo quota:** these 10 pieces plus the 5 `M12` candidates (D-424) are 15 against the 10-piece January allowance: the owner decides the split (P3).
