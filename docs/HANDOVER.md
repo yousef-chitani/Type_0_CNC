@@ -6,24 +6,21 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 10 Dec 2026 (78th session): task 35 Mod X-Roller approved, exported, priced lines, jigs, ported
+- **Owner:** approved the model as built; the open top gets a **printed PETG press-fit lid** (**D-431**; a chip/coolant cover, not structural: torsion stays as D-429 says).
+- **Lid:** `cad/v6/mod_x_roller_lid.py` → `cad/v6/print/ModXRoller_Lid.step/.stl` (165 × 127.5 × 8; 2 mm skin on the wall tops Z 540..542, 6 mm hollow plug, 6 crush ribs 0.25 mm). Fusion: nothing else in X −322..+307, Y 548..677, Z 540..560, so it is clear over all X travel.
+- **STEPs:** `tools/fusion/v6_mod_x_roller_export.py` → 5 files `cad/v6/jlc-step/special-deal/ModXRoller_*.step` (mm via `tools/step_to_mm.py`; Floor/Front_Wall/Back_Wall face-only, volumes up by exactly the healed holes). README section added; `M12_XRoller_Shim` row marked dropped.
+- **BOM:** `M12` −shim (£241.74 → £229.31; shipping held at the quoted £108.10); `M12_2Z_Tram_Plate` stays (it is the kept 145 × 125 `2Z Tram Plate`, not the dropped bar). `G16` −XRollers 160 mm on the YFrame bar (£436.55 → £427.86). New **`M18`** (5 X plates, not priced: owner quotes on JLCCNC). `X21` +34 SHCS (not in the held £18.75). Phase 1 **£5,011.89** (M17, M18 unpriced); Wave 1 unchanged £3,159.41.
+- **Edge jigs:** `cad/v6/mod_x_roller_jigs.py` → `cad/v6/print/ModXRoller_{Floor_End,Floor_Back,Front_Wall,Back_Wall}_EdgeJig` (4 jigs: the Floor has holes on 2 faces). Fit-checked on the real STEPs, both ends; Floor_End has a key in the rebate; wall jigs have a Ø5.3 check hole (drill shank into the plate's own hole = right way up); Floor_Back is label-only (−X end = no trough). Use: `docs/printed-parts.md`.
+- **Port (Fusion `Type_0_v6`, modified, NOT saved: the owner saves it):** `tools/fusion/v6_mod_x_roller_port.py` (run with `Type_0_v6_Mod_X_Roller` active; `run('')` = dry run) added `V6 Mod X-Roller (6061-T6)`, `Mod X-Roller Fasteners`, `Mod X-Roller Lid (PETG, D-431)` (copies match to 0.00000 mm COM) and hid 10 occurrences (XRollers + shim, nut/fill plates + M5 tie rods, `M6x12 (1):2` top-block screws, `M6x12 (2)`, `M6x20 Top Roller`, tram bar + 2 screws). Clash check on the whole `Type_0_v6`: only the expected overlaps (8 M6×25 in block threads, 4 reused M6×12 in back-wall taps, grease nipple 0.196 mm³). Timeline: 0 errors (49 warnings were already there).
+- **Left:** owner saves `Type_0_v6` (and `Type_0_v6_Mod_X_Roller` if wanted), quotes `M18` with `M17` on JLCCNC, prints 4 jigs + lid. Then P3/P4.
+- **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
+
 ## 10 Dec 2026 (77th session): task 35 Mod X-Roller designed and modelled
 - **Done:** design doc approved (**D-429**). Owner answers (**D-430**): tram bar dropped (it sat inside the roller and clashed with the old shim and tube), stray `M6x12 (2)` removed, Z plate joint = **6× M6** (X −267/−203 × Z 477/501/525). Plan: `docs/superpowers/plans/2026-12-10-mod-x-roller.md`.
 - **Built (Fusion `Type_0_v6_Mod_X_Roller`, NOT saved: the owner saves it):** `V6 Mod X-Roller (6061-T6)` (Floor 145×118×15 with front rebate, 8× Ø6.5 block holes and 32×5 R4 nut trough; Front_Wall 145×10×75 with 6× M6; Back_Wall 145×10×80 with 4× M6 for sensor/chain + 2 CB; End_Minus_X Ø24; End_Plus_X Ø29 + 6× M5 flange) and `Mod X-Roller Fasteners` (34 SHCS: 8 M6×25, 6 M6×16, 10 M5×18, 10 M4×16; plus 4 old M6×12 reused). All data in `cad/v6/mod_x_roller.py` (`--check` passes); build `tools/fusion/v6_mod_x_roller_build.py`; checks `tools/fusion/v6_mod_x_roller_check.py` (read-only): 0 disallowed overlaps, front wall bears on the floor (1450 + 1448 mm²), inside old envelope, X travel −4.1..+459.1 mm 0 clashes. All plates face-only for JLCCNC; 14 edge holes for the owner's jigs.
 - **For the owner to review:** the model. Stiffness (section only): torsion GJ 2.3 % of the old RHS (open top), vertical bending 47 %, horizontal 103 %; a lid would close it (owner's call, D-429). Front wall pull-off (−Y) is held only by the 4× M4 into its ends. Z plate screws must go in before the spindle clamp / `2Z Tram Plate` / coolant ring (as PrintNC). If `M12_2Z_Tram_Plate` in the BOM is the dropped bar, it leaves `M12` (the `2Z Tram Plate` part is a different, kept part).
 - **Left:** owner review of the model; then STEP exports (face-only), BOM (`M12` loses the shim; new line for the X plates; fasteners in `X21`), edge jigs, port into `Type_0_v6`. Then P3/P4.
-- **Next step:** `.claude/NEXT_PROMPT.md`.
-
-## 10 Dec 2026 (76th session): new design `Type_0_v6_Mod_X_Roller` with the X roller's surroundings
-- **Done (Fusion, NOT saved: the owner saves it):** owner asked for a new design holding the geometry needed to design a plate-built X roller like the Mod Y-Rollers (D-425). New document **`Type_0_v6_Mod_X_Roller`**, made by `tools/fusion/v6_mod_x_roller_import.py` (run with `Type_0_v6` active; it only copies visible bodies, `Type_0_v6` stayed unmodified). World coordinates = `Type_0_v6`, units mm, 120 components / 453 bodies, timeline healthy, every copy's centre of mass within 0.003 mm of its source.
-  - `Reference (Type_0_v6)` / **Gantry & X drive (fixed)**: `XGantry` tube (Y 556.5..676.5, Z 310..430), both `X HGR20` (top Z 430..448, bottom Z 292..310), X 1610 screw, BF12 + riser, coupler, X motor + HM12-60 + riser, endcaps, trigger mount, chain support, gantry fasteners.
-  - **Travel limits (fixed)**: both Mod Y-Rollers (plates + 98 SHCS, up to Z 420 at X ±325), ATC covers (top cover Z 268 = the floor).
-  - **Carried by X roller**: 4 `X HGW20CC` (+ grease fittings), `X DFU1605 Nut`, X sensor + `XRoller Sensor Mount`, X chain travel end, the whole Z axis (`2Z 350mm ZPlate` at Y 536.5..548.5, HGR15/HGH15CA, 1204 screw, NEMA23, nut block, tram parts, spindle clamp, JGL-80 spindle), KSS coolant ring.
-  - `Old PrintNC X roller (to replace)`, **hidden**: `XRollers` tube + `XRollerShim`, `M12_XRoller_Bottom` (304SS), `X 1610 Nut/Fill Plate`, `XRoller Fasteners`, the 2Z bottom/top roller screws.
-  - Gotcha: occurrence and body bounding boxes are not tight on rotated curved bodies (1.7 mm on a grease fitting), so the script gates on high-accuracy centre of mass + volume.
-- **Owner Q&A (same session):** X roller before P3. Why: RHS/SHS sourcing is dearer and more tedious than JLCCNC milled plates. **Keep the bent 304SS bottom** (`M12_XRoller_Bottom`) and the Z plate. Approach: **A, a 5-plate closed box** in the old tube's envelope (floor, front, back, −X end, +X nut end; face-only plates + printed edge jigs). The owner first said B (3 plates), then switched to A.
-- **Design doc:** `docs/superpowers/specs/2026-12-10-mod-x-roller-design.md` (all measured interfaces, scope), builder-checked. **Not yet approved**; no D-number yet.
-- **Owner answered the stiffness question:** either is fine; the aim is minimum complexity, simple to assemble, cheap to machine. So 5 plates, open top (in the doc). Doc still needs the owner's approval.
-- **Left:** owner answer + doc approval → D-429 → `superpowers:writing-plans` → build in `Type_0_v6_Mod_X_Roller`. Then P3/P4.
 - **Next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
@@ -32,7 +29,7 @@
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-430**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-431**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
@@ -41,7 +38,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-430 |
+| `docs/decisions.md` | Decision log D-01 … D-431 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
