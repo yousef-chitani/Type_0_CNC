@@ -32,7 +32,7 @@
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-429**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-430**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
@@ -41,7 +41,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-429 |
+| `docs/decisions.md` | Decision log D-01 … D-430 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
