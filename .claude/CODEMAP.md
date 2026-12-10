@@ -31,6 +31,7 @@ cad/  (251 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   vendor/  (59 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
 docs/  (183 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+  archive/  (10 files)
   img/  (21 files)
   sketches/  (23 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
@@ -256,7 +257,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   `feedback-discord-2026-11-2*.md`, `supplier-messages.md`, `electrical.md`, `linuxcnc.md`,
   `printed-parts.md`, `phase1-schedule.md`.
 - **V4 (frozen, D-324; RFQ on hold):** `v4-*.md`, `price-check-v4.md`, `task28-folds-and-footprint.md`.
-- **Price checks for the owner's browser:** `price-check-task*.md` (one per run), `cad-download-task.md`.
+- **Price checks for the owner's browser:** `price-check-task-11..19.md` (one per run; the first ten are in `docs/archive/price-checks/`), `cad-download-task.md`.
 - **History (fixed gantry, V3 tub, ATC wheel):** `v2-design.md`, `assembly*.md`, `layout.md`,
   `eg-*.md`, `aggregates.md`, `epoxy-options.md`, `atc-wheel.md`, `rear-atc-reach.md`,
   `machine-assessment.md`, `beam-*.md`, `steel-*.md`, `moving-gantry-sketch.md`, `task22-*.md`,

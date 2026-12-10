@@ -11,7 +11,7 @@
 
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`
-- `docs/HANDOVER.md:9-25` — 70th & 69th session summaries
+- `docs/HANDOVER.md:14-22` — 70th session summary (69th is now in `docs/handover-archive.md`)
 - `docs/bom.csv` — consolidated V6 BOM (`Phase 1 £5,041.35`, `Wave 1 £3,159.41`, `Phase 1+2 £5,802.68`)
 - `docs/phase1-schedule.md` & `docs/wave1-order-sheet.md`
 - `docs/requirements.md` — "Not settled for V6" (screw lead & carriage block choice)

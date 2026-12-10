@@ -6,6 +6,11 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 10 Dec 2026 (71st session): repo cleanup
+- **Done:** Moved the 10 old, unreferenced price-check files (`price-check-task.md`, `-2` … `-10`) to `docs/archive/price-checks/` (tasks 11–19 stay in `docs/`, still referenced). Added the owner's two reference STEP files (`PrintNC V4 Metalcutter V4.0.33 Elements to take.step`, `cad/v2/Facebutton v2 frame.step`) to `.gitignore` so they cannot be committed by mistake. Fixed stale facts: last D-number `D-373` → `D-425` and live CAD `Type_0_v5` → `Type_0_v6` (this file, sections 5 and 8); the tasks README eBay rule now matches the 69th-session policy (new items only) and its price line shows **Phase 1 £5,041.35 / Wave 1 £3,159.41**. Refreshed `.claude/CODEMAP.md` (`--check` passes). No CAD or BOM changes.
+- **Left:** Unchanged from the 70th session: owner saves `Type_0_v6`; then P2, P3, P4 in `.claude/NEXT_PROMPT.md`.
+- **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md` (still current).
+
 ## 10 Dec 2026 (70th session): `Type_0_v6` Mod Y-Roller mating, P1 CAD fixes, 2-part press-fit belt covers & 3-axis kinematics
 - **Done (Fusion, NOT saved — owner saves `Type_0_v6`):**
   - **Mod Y-Roller ballnut & mount integration:** Suppressed legacy PrintNC constraints (`Rigid 38`, `Rigid Group 198`, `Rigid Group 49`) and shifted Y1 & Y2 `SFU1610` ballnuts `+37.50 mm` in `+Y` so flanges mate flush against `Front_Plate`; hid both Y ballnut 90° oilers (`M6-1.0 90 Grease Fitting:1` & `(Mirror):1`) cleanly with zero slots on `Sideplate_Inner`; cut `Ø5.00 mm` M6 tap through-holes on `Y2_Sideplate_Outer` (`4×`: `YAxis Cable Chain Travel End Support` + `Y2Roller Sensor Mount`) and `Y1_Sideplate_Outer` (`2×`: `YRoller Sensor Mount`); corrected `0.50 mm` sensor-mount penetration so both sit flush at `X = ±405.00`; added `Y2 4x M6x12 SHCS (CableChain+Sensor->Sideplate)` inside `Mod Y-Roller Fasteners`.
@@ -16,29 +21,22 @@
 - **Left:** Owner saves `Type_0_v6`; then P2 (`V6 Mod Y-Roller` STEP exports & D-425 BOM adoption), P3 (Wave 1 pricing/quotes lock-in ahead of 4 Jan 2027), and P4 (resin/P1S print exports + EG base mould drawing pack).
 - **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md`.
 
-## 10 Dec 2026 (69th session): BOM audit/cleanup, overlaps resolved & `Type_0_v6` fasteners modelled
-- **Done (BOM cleanup & overlaps):** Audited `docs/bom.csv` (110 rows) and all 4 order waves; updated owner's eBay policy to **new items allowed, no second-hand** (`docs/HANDOVER.md`, `tools/gen_phase1_cost.py`). Resolved both BOM overlaps: dropped redundant 40 A DIN isolator (`-£4.83`) from `E17` (keeping external 63 A rotary isolator in `E34`), and deduplicated the 5/2 ATC valve (`P02` now `4×` 3/2 NC valves; sole 5/2 ATC valve in `A12`). Fixed `S04` qty/unit formatting (`1 × 5 m`), `E09`/`M06`/`M07`/`A12`/`X20` stale notes, removed deleted IDs (`F11`, `F09`, `X11`) from Wave 2, assigned all 9 previously unassigned Phase 1 lines (`E31–E34` → Wave 1; `G16`, `T18`, `X18`, `X20`, `X21` → Wave 2), synced `docs/phase1-schedule.md` + `tools/gen_wave1_sheet.py`, and regenerated all 5 BOM outputs (**Phase 1 `£5,041.35`**, **Wave 1 `£3,159.41`**, **Phase 1+2 `£5,802.68`**).
-- **Done (Fusion, NOT saved — owner saves `Type_0_v6`):** Applied standardized fastener rules (ISO 4762 SHCS, Class 12.9 structural vs A2-70 wet-zone, `≥1.0×d` steel / `≥1.5×d` Alu engagement, washers on PC/slotted steel/PETG, DIN 985 nyloc on through-bolts) and created **`V6 Fasteners (Modeled):1`** (17 sub-groups, **186 parts** = 127 screws + 34 washers + 25 nuts) via `tools/fusion/v6_fasteners.py` with **0 clashes** against belts, pulleys, ISO20 holders, and ATC way covers. Updated `X18`, `X20`, `X21` specs in `docs/bom.csv` to V6 counts (holding existing Westfield prices until re-quoted).
-- **Issues found & logged for follow-up:** (1) `Y Motor Belt Plate` standard M6 SHCS + washer clashed `1.0 mm` into `HTD 5M-300` belts — fixed in model with **DIN 7984 M6×20 low-head SHCS** (`1.0 mm` clear); (2) `ATC CY3B10` front M3 slider holes (`Y=537.5`) sit directly over `HGH15CA` carriages (`Z=164.0`) — modelled as flush **ISO 10642 M3×12 CSK** assembled before mounting rack to carriages; (3) `Y PETG Belt Covers` holes (`Z=95, Y=-12..-6`) have a `6 mm` air gap to `YFrame` (`Y=0`) and `Y1` cover is hidden; (4) 10 inherited PrintNC `+X` HM12-57/riser screws in `Fasteners:1/XGantryFasteners:1` clash with new `X HM12-60 Riser` (hide them); (5) stray floating screw `M6x12 (3)` in `2Z Fasteners/M6x12 Bottom Roller (1)` at `(440, 709, -425.3)`; (6) `YRollerFasteners` `Kit M5x20 (2)` asymmetric (hidden on Y1, visible on Y2); (7) missing mating holes in `ATC CY3B10 Stepped Mounts` (top M3 + base hold-downs) and `Steel Bottom Plate` (`YFrame` bolts); (8) shipping/VAT flags: RS Wave 1 (`£46.87`) is now under £60 free delivery after `E04` moved to StepperOnline, `E12` free metals4U delivery requires bundling with `G16`, StepperOnline DE (`M09`/`M14`/`E04`) is ex UK import VAT, and `E32`/`E33`/`E34`/`T18` (£117.99) still need live prices/links.
-- **Left:** Owner saves `Type_0_v6`; hide the 10 clashing PrintNC X-axis screws & fix stray `2Z` screw; resolve `Y PETG Belt Cover` 6 mm gap & missing `CY3B10` mount / `Steel Bottom Plate` holes; confirm live prices for `E32–E34`/`T18`, `G16`/`E33` local steel quote, and Westfield V6 fastener cart (`X18`/`X20`/`X21` + D-425 `92` SHCS if adopted).
-- **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md`.
-
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
 - **Only prices confirmed from a live page** (or given by the owner), with the date. Never estimate prices.
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-373**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-425**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
 ## 8. Key files
 | File | What |
 |---|---|
-| `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v5`** (V5, D-338 on; `docs/v5-model.md`). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
+| `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-373 |
+| `docs/decisions.md` | Decision log D-01 … D-425 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
@@ -59,7 +57,7 @@
 | `docs/review-task-eg-design.md`, `docs/review-eg-design-report.md` | EG design review: brief and report |
 
 ## 9. Working notes for the next session
-- **Fusion 360 MCP:** configured in Antigravity via plugin `fusion-mcp` (`http://127.0.0.1:27182/mcp`). `Type_0_v5` is the live V5 design (`Type_0_v4` is frozen); do not save Fusion documents unless asked by the owner.
+- **Fusion 360 MCP:** configured in Antigravity via plugin `fusion-mcp` (`http://127.0.0.1:27182/mcp`). `Type_0_v6` is the live V6 design (`Type_0_v5` and `Type_0_v4` are prior versions); do not save Fusion documents unless asked by the owner.
 - **CadQuery** isn't preinstalled in the cloud container: `pip install cadquery` (about 1 minute). `python cad/v2/assembly.py` takes about 2–3 minutes (vendor STEP import + clash check at 3 positions); `--envelopes` skips the vendor models.
 - After changing the assembly, also run `cad/v2/enclosure.py`, `cad/v2/bench.py` and `cad/v2/base_cores_sketch.py` (they read `cad/v2/out/assembly/assembly_data.json` or the assembly numbers), and regenerate `cast_in_features.md` from the `features` list in `assembly_data.json` (one table per casting; no script in the repo).
 - **Views:** `python cad/v2/render_views.py` re-renders the PNG views in `cad/v2/out/assembly/` (about 3 minutes; run it after `assembly.py`).
