@@ -6,6 +6,7 @@ Date: 10 Dec 2026 (76th session). Task 35. Status: **design, for owner approval.
 Sourcing RHS/SHS steel (K I Metals, Dyfed) is dearer and more tedious than ordering simple milled plates from JLCCNC (owner, 10 Dec 2026). The X roller's top half is PrintNC's `120 × 80 × 3` RHS `XRollers` tube plus a shim and two end plates; replace it with flat 6061-T6 plates, as D-425 did for the Y rollers.
 
 ## Goals
+- **Guiding rule (owner, 10 Dec 2026):** minimise complexity: an assembly that is simple to put together and cheap to machine. When in doubt, fewer plates, fewer holes, simpler joints.
 - The X roller top half made only of milled 6061-T6 plates from JLCCNC; no tube to source.
 - Plates face-only (no edge holes), so each fits the JLCCNC \$2–\$7 Special Deal (D-424, D-426); the owner drills and taps the edge holes through PETG jigs on a pillar drill (D-426, D-428 method).
 - Nothing around the roller moves: same envelope as the old tube, so X travel, the Z plate, the X sensor, the chain end, the Z motor and the ATC clearances are unchanged.
@@ -53,4 +54,4 @@ Fusion document **`Type_0_v6_Mod_X_Roller`** (unsaved; the owner saves it), made
 Design the plates and fasteners in `Type_0_v6_Mod_X_Roller` and run the checks below; the owner reviews the model. STEP exports, BOM edits, edge jigs and the port into `Type_0_v6` are the next steps, after that review. The JLCCNC monthly promo split (more candidates than the 10 pcs allowance) is settled in P3, not here: the design does not change for it.
 
 ## Left to the builder (decide and record)
-Plate thicknesses, which plate laps which, joint screw sizes and counts, trough size, fillet radii (no unmillable internal corners), and whether an open top is stiff enough (compare with the old 120 × 80 × 3 RHS). Then: DFM (no sharp internal corners), DFA (every screw reachable; blind taps ≥ 2.7 mm clear), clash check over the full X travel, Special Deal fit (face-only, size), BOM (`M12` loses the shim; new line for the X plates; fasteners in `X21`), and the edge jigs (one per plate type, as D-428).
+Plate thicknesses, which plate laps which, joint screw sizes and counts, trough size, fillet radii (no unmillable internal corners), and joint details. **Open top: keep 5 plates, no lid** (owner: either is fine; the guiding rule favours fewer parts). Report the box's torsional stiffness against the old 120 × 80 × 3 RHS for the record, but add a 6th plate only if the owner asks after seeing it. Then: DFM (no sharp internal corners), DFA (every screw reachable; blind taps ≥ 2.7 mm clear), clash check over the full X travel, Special Deal fit (face-only, size), BOM (`M12` loses the shim; new line for the X plates; fasteners in `X21`), and the edge jigs (one per plate type, as D-428).

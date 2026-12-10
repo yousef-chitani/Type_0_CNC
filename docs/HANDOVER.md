@@ -15,7 +15,7 @@
   - Gotcha: occurrence and body bounding boxes are not tight on rotated curved bodies (1.7 mm on a grease fitting), so the script gates on high-accuracy centre of mass + volume.
 - **Owner Q&A (same session):** X roller before P3. Why: RHS/SHS sourcing is dearer and more tedious than JLCCNC milled plates. **Keep the bent 304SS bottom** (`M12_XRoller_Bottom`) and the Z plate. Approach: **A, a 5-plate closed box** in the old tube's envelope (floor, front, back, −X end, +X nut end; face-only plates + printed edge jigs). The owner first said B (3 plates), then switched to A.
 - **Design doc:** `docs/superpowers/specs/2026-12-10-mod-x-roller-design.md` (all measured interfaces, scope), builder-checked. **Not yet approved**; no D-number yet.
-- **Open question for the owner (from the builder check):** the box is open at the top (Z 540), so it is less stiff in torsion than the old closed RHS. Target: match the RHS? If short, may a 6th top plate at Z 540 be added (more parts and edge holes)?
+- **Owner answered the stiffness question:** either is fine; the aim is minimum complexity, simple to assemble, cheap to machine. So 5 plates, open top (in the doc). Doc still needs the owner's approval.
 - **Left:** owner answer + doc approval → D-429 → `superpowers:writing-plans` → build in `Type_0_v6_Mod_X_Roller`. Then P3/P4.
 - **Next step:** `.claude/NEXT_PROMPT.md`.
 
