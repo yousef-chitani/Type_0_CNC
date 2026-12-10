@@ -1,6 +1,6 @@
 # V6 Mod X-Roller: 5-plate 6061 box top roller (design)
 
-Date: 10 Dec 2026 (76th session). Task 35. Status: **design, for owner approval.** No decision number yet (gets the next D-number, after D-428, when approved).
+Date: 10 Dec 2026 (76th session). Task 35. Status: **approved by the owner, 10 Dec 2026 (D-429).**
 
 ## Why
 Sourcing RHS/SHS steel (K I Metals, Dyfed) is dearer and more tedious than ordering simple milled plates from JLCCNC (owner, 10 Dec 2026). The X roller's top half is PrintNC's `120 × 80 × 3` RHS `XRollers` tube plus a shim and two end plates; replace it with flat 6061-T6 plates, as D-425 did for the Y rollers.
