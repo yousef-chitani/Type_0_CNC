@@ -46,6 +46,7 @@ Fusion document **`Type_0_v6_Mod_X_Roller`** (unsaved; the owner saves it), made
 - **Stray screw (D-430):** `M6x12 (2)` at X −230, Z 453 runs through solid Z plate and holds nothing: removed with the replaced parts.
 
 ## The 5 plates (proposal; sizes are the builder's to settle within the envelope)
+> **Superseded** by "Builder decisions (77th session, modelled)" at the end (6× M6 front wall per D-430, plain block holes, front wall Z 465..540 on the floor lip).
 - **Floor:** on the 2 top blocks, about 15 mm (Z 460..475). 8 counterbored M6 block holes. A filleted trough along X under the nut and screw (as the Y `Bottom_Plate` `32 × 5 R4` trough), clearing the Ø28 nut body (Z 471) and the Ø16 screw with ≥ 1 mm. Face-only.
 - **Front wall:** Y 548.5.., about 10 mm (takes the shim's place), Z 460..540. 2× M6 tapped for the Z plate screws.
 - **Back wall:** ..Y 676.5, about 10 mm, Z 460..540. 4× M6 tapped for the sensor mount and chain end.
@@ -63,6 +64,7 @@ Plate thicknesses, which plate laps which, joint screw sizes and counts, trough 
 Full table: `cad/v6/mod_x_roller.py` and the plan. In short:
 - **Floor** X −307.5..−162.5, Y 548.5..666.5, Z 460..475: front rebate (Y 548.5..558.5, Z 465..475) carries the front wall on a 5 mm lip; 8× plain Ø6.5 block holes (M6×25 from above, as D-425); trough Y 600.5..632.5, Z 470..475 from X −247.5 (R4) to the +X end.
 - **Front_Wall** Y 548.5..558.5, Z 465..540: 6× M6 (Z plate, M6×16). It bears on the floor lip and the step (1450 + 1448 mm² in the model); held to the end plates by 4× M4.
+- **Pull-off (for the owner's review):** the front wall bears on the floor downward and in +Y; in −Y (pulled away from the box) only the 4× M4 into its ends tie it to the box. The section stiffness figures do not cover that joint.
 - **Back_Wall** Y 666.5..676.5, Z 460..540: 4× M6 (sensor mount, chain end; the old M6×12 reused), 2× M4×16 CB into the floor (outside the printed parts' footprints).
 - **End plates** 10 mm: −X Ø24 bore, +X Ø29 + 6× M5 (DFU1605 flange outside); each 2× M5×18 into the floor and 4× M4×16 into the walls, counterbored on the outer face.
 - **Edge holes (owner, jigs):** floor 4× M5 + 2× M4, front wall 4× M4, back wall 4× M4 = 14. Plus the face holes JLCCNC cuts.

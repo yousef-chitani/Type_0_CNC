@@ -149,17 +149,25 @@ def run(_context):
     _add_bodies(fc, items)
     print('fasteners:', len(items), count)
 
-    shown = hidden = 0
+    # the old group occurrence is on; inside it only the kept occurrences are on
+    hidden = 0
+    for occ in root.occurrences:
+        if occ.name.startswith(OLD_GROUP):
+            occ.isLightBulbOn = True
+            for c in occ.childOccurrences:
+                keep = c.name in SHOW_OLD
+                c.isLightBulbOn = keep
+                for b in c.bRepBodies:
+                    b.isLightBulbOn = keep
     for occ in root.allOccurrences:
-        path = occ.fullPathName
-        if OLD_GROUP in path and occ.name in SHOW_OLD:
-            for b in occ.bRepBodies:
-                b.isLightBulbOn = True
-                shown += 1
         if occ.name in HIDE_CARRIED:
             occ.isLightBulbOn = False
             hidden += 1
-    print('old bodies shown again: %d; tram bar occurrences hidden: %d' % (shown, hidden))
+    vis = sum(1 for occ in root.allOccurrences if OLD_GROUP in occ.fullPathName
+              for b in occ.bRepBodies if b.isVisible)
+    print('old bodies visible: %d (want 30); tram bar occurrences hidden: %d' % (vis, hidden))
+    if vis != 30:
+        raise RuntimeError('kept old bodies visible: %d, want 30' % vis)
     bad = [des.timeline.item(i).name for i in range(des.timeline.count)
            if des.timeline.item(i).healthState != adsk.fusion.FeatureHealthStates.HealthyFeatureHealthState]
     print('timeline unhealthy:', bad)

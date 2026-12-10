@@ -87,6 +87,7 @@ def run(_context):
 
     # 2 static clash
     n_pairs = 0
+    kinds = {}
     for nn, nb in new:
         nbb = _bb(nb)
         for on, ob in new:
@@ -96,6 +97,8 @@ def run(_context):
             ok = v < TOL or into_of(nn) == on or into_of(on) == nn
             if v >= TOL:
                 n_pairs += 1
+                if ok:
+                    kinds['screw in plate'] = kinds.get('screw in plate', 0) + 1
                 if not ok:
                     fails.append('clash %s x %s %.2f mm3' % (nn, on, v))
         for path, oname, ob in others:
@@ -111,7 +114,11 @@ def run(_context):
                 (nn == 'End_Plus_X' and oname == PRE_EXISTING[0] and v <= PRE_EXISTING[1])
             if not allowed:
                 fails.append('clash %s x %s|%s %.2f mm3' % (nn, path, ob.name, v))
-    print('2 static: %d overlapping pairs checked, %d not allowed' % (n_pairs, sum('clash' in f for f in fails)))
+            else:
+                kind = 'HGW20CC' if t in INTO_EXTRA else ('reused M6x12' if oname == REUSED_OCC else 'grease nipple')
+                kinds[kind] = kinds.get(kind, 0) + 1
+    print('2 static: %d overlapping pairs checked, %d not allowed; allowed by kind %s'
+          % (n_pairs, sum('clash' in f for f in fails), kinds))
 
     # 3 bearing contact
     for label, dz, dy, want in (('lip Z465', -0.1, 0.0, 1400.0), ('step Y558.5', 0.0, 0.1, 1400.0)):
