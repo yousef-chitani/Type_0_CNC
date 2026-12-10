@@ -48,6 +48,7 @@ WHERE = [
     ("Y1 placement entry", "tools/fusion/v5_y1_place.py", r"^def run"),
     ("Task 4 check: skipped body names", "tools/fusion/v5_check_task4.py", r"^SKIP ="),
     ("Task 4 check entry", "tools/fusion/v5_check_task4.py", r"^def run"),
+    ("Mod X-Roller design: what is imported from Type_0_v6", "tools/fusion/v6_mod_x_roller_import.py", r"^SPECS ="),
     ("BOM hook: generator list", "tools/bom_hook.py", r"^GENERATORS"),
     ("V4 sizes", "tools/v4_sizes.py", r"^def sizes"),
     ("V4 frame stiffness model", "tools/v4_frame_stiffness.py", r"^class Frame"),

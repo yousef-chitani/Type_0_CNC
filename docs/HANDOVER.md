@@ -6,22 +6,22 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 10 Dec 2026 (76th session): new design `Type_0_v6_Mod_X_Roller` with the X roller's surroundings
+- **Done (Fusion, NOT saved: the owner saves it):** owner asked for a new design holding the geometry needed to design a plate-built X roller like the Mod Y-Rollers (D-425). New document **`Type_0_v6_Mod_X_Roller`**, made by `tools/fusion/v6_mod_x_roller_import.py` (run with `Type_0_v6` active; it only copies visible bodies, `Type_0_v6` stayed unmodified). World coordinates = `Type_0_v6`, units mm, 120 components / 453 bodies, timeline healthy, every copy's centre of mass within 0.003 mm of its source.
+  - `Reference (Type_0_v6)` / **Gantry & X drive (fixed)**: `XGantry` tube (Y 556.5..676.5, Z 310..430), both `X HGR20` (top Z 430..448, bottom Z 292..310), X 1610 screw, BF12 + riser, coupler, X motor + HM12-60 + riser, endcaps, trigger mount, chain support, gantry fasteners.
+  - **Travel limits (fixed)**: both Mod Y-Rollers (plates + 98 SHCS, up to Z 420 at X ±325), ATC covers (top cover Z 268 = the floor).
+  - **Carried by X roller**: 4 `X HGW20CC` (+ grease fittings), `X DFU1605 Nut`, X sensor + `XRoller Sensor Mount`, X chain travel end, the whole Z axis (`2Z 350mm ZPlate` at Y 536.5..548.5, HGR15/HGH15CA, 1204 screw, NEMA23, nut block, tram parts, spindle clamp, JGL-80 spindle), KSS coolant ring.
+  - `Old PrintNC X roller (to replace)`, **hidden**: `XRollers` tube + `XRollerShim`, `M12_XRoller_Bottom` (304SS), `X 1610 Nut/Fill Plate`, `XRoller Fasteners`, the 2Z bottom/top roller screws.
+  - Gotcha: occurrence and body bounding boxes are not tight on rotated curved bodies (1.7 mm on a grease fitting), so the script gates on high-accuracy centre of mass + volume.
+- **Left:** design the X roller plates in that document (no decision yet: needs the owner's Q&A, as D-425 did for Y), then P3/P4.
+- **Next step:** ask the owner whether to start the X roller plate design (and its requirements) or P3 first; P3 is `.claude/NEXT_PROMPT.md` step 1.
+
 ## 10 Dec 2026 (75th session): P2 step 1e done (edge drill jigs); P2 complete
 - **Done:** 3 PETG edge drill jigs (D-428), one per plate type: `cad/v6/print/ModYRoller_{Bottom,Front,Back}_EdgeJig.step` + `.stl`, made by `python cad/v6/mod_y_roller_jigs.py` (CadQuery; `--check` checks only). Each is a cap on the 64 mm edge: 10 mm guide block, printed guide holes at drill + 0.2 (`Ø4.4` / `Ø3.5`), legs 15 mm down the faces with 0.15 mm clearance a side, end wall for the plate's reference end. Bottom has a key into the plate's 10 × 10 edge slot (y 30–40, found in the STEP), so it fits one way only; Front/Back are referenced from the bore end (labels engraved).
   - **Fit check on the real plate STEPs** (`special-deal/ModYRoller_*_FaceOnly_6061.step`), both edges: 0 clash, every drill clears its guide hole and cuts only solid metal for the full depth; a reversed Bottom plate hits the key. Sizes 174 / 189 / 179 long, all fit the P1S.
   - `docs/printed-parts.md`: row set to ready to print, new section (sizes, print settings, how to drill: depth stop = depth + 10 mm). Pointer added to `cad/v6/jlc-step/README.md`. `tools/codemap.py` gained the `cad/v6` note and two where-index lines.
 - **Left:** P3 (Wave 1 pricing and order lock-in, needs owner quotes and answers), P4 (print and mould packs).
 - **Next step:** `.claude/NEXT_PROMPT.md` step 1 (P3).
-
-## 10 Dec 2026 (74th session): P2 steps 1d and 1f done
-- **Done:** the owner had saved `Type_0_v6` (checked: DFU1605 nuts, `Mod Y-Roller Fasteners (98 SHCS)` present, document unmodified at the end).
-  - **1d. 7 STEPs for 10 plates** in `cad/v6/jlc-step/special-deal/` (`ModYRoller_*.step`, table in its `README.md`): Bottom, Front and Back ×2 each (Y1 = Y2, checked by volume, area and centre of mass), **face-only** (edge holes healed with Delete Face in the export copy only: volume up by exactly the holes); 4 different sideplates ×1 (inner pair are mirrors; outer Y1 has 2, Y2 4 M6 sensor holes). One solid each, mm, min corner at origin. Script: `tools/fusion/v6_mod_y_roller_export.py` (scratch document per part, closed unsaved).
-  - **Gotcha:** Fusion writes STEP from an unsaved scratch document in **cm** whatever the units; `tools/step_to_mm.py` rewrites the files in mm and checks bbox and volume. Noted in `.claude/CODEMAP.md`.
-  - **1f. BOM:** new `M17` Mod Y-Roller plates (10 pcs, JLCCNC, **not priced**: owner quotes; in Wave 4 beside `M12`). `G16`: dropped `YRollerBrace` (−£8.34) and the `80×80×3` SHS from the spec; the SHS's share of the K I Metals £192.41 is not recorded, so it falls out at the P3 re-quote. `X21`: +98 Mod Y-Roller SHCS (not in the held £18.75: re-price in P3). `X18`: −4× M6×20 + washers (old belt covers). `M05` names DFU1605. Outputs regenerated: Phase 1 **£5,033.01** (94/95 priced), Wave 1 unchanged £3,159.41 (0 unpriced). Schedule synced.
-  - Removed `M12_YRoller_Brace` STEP (file + README rows) and the `Y_1610_Nut/Fill_Plate` Tier 2 rows (D-425); their files stay in `special-deal/not-quoted/high-priority/`.
-- **Left:** 1e (PETG edge drill/tap jig: questions below), then P3, P4. The owner's unsaved `Type_0_v6_Mod_Y_Roller` was left untouched.
-- **Owner answered the jig questions (D-428):** one jig per plate type (3), plain printed guide holes, pillar drill, drill guide only (no tap guide).
-- **Next step:** `.claude/NEXT_PROMPT.md` step 1 (model the 3 jigs from D-428). Stopped here at the context limit.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

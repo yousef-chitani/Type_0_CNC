@@ -39,8 +39,8 @@ docs/  (183 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (55 files)  # calc scripts, BOM generators, hook
-  fusion/  (21 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (56 files)  # calc scripts, BOM generators, hook
+  fusion/  (22 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -125,7 +125,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rail(length, pitch), main()
 - `tools/build_open_links.py` (23) Rebuild tools/open_links.py with the current parts list embedded. Run: python tools/build_open_links.py  
   vendor(u)
-- `tools/codemap.py` (148) Regenerate the mechanical sections of .claude/CODEMAP.md (tree, script index, where-index).  
+- `tools/codemap.py` (149) Regenerate the mechanical sections of .claude/CODEMAP.md (tree, script index, where-index).  
   files(), tree(fs), sig(fn), symbols(fs), where(), main()
 - `tools/cure_heat.py` (40) Curing heat estimate for the epoxy-granite castings with Ampreg 30 + 3X Slow (D-122).
 - `tools/fusion/v5_check_task4.py` (115) Read-only check of Type_0_v5 for V5 plan Task 4 (run through fusion_mcp_execute, readOnly). 1. timeline warnin  
@@ -153,6 +153,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v6_fasteners.py` (381) Model all missing Type_0_v6 machine fasteners into a dedicated component  
   make_low_shcs(tb, origin_mm, dir_vec, size, length_mm), pt(x, y, z), cyl(tb, p1, p2, r_mm), cone(tb, p1, r1_mm, p2, r2_mm), make_shcs(tb, origin_mm, dir_vec, size, len...
 - `tools/fusion/v6_inboard_enclosure.py` (206) Remodel V6 Enclosure as compact Datron-style 690 x 910 x 820 mm inboard wet-zone box  
+  run(_context)
+- `tools/fusion/v6_mod_x_roller_import.py` (161) Make a new design for a plate-built X roller (like the V6 Mod Y-Rollers, D-425) with the  
   run(_context)
 - `tools/fusion/v6_mod_y_roller_export.py` (146) Export the V6 Mod Y-Roller plates from Type_0_v6 as JLCCNC STEPs (P2 step 1d, D-424..D-427).  
   run(_context)
@@ -237,6 +239,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Y1 placement entry → `tools/fusion/v5_y1_place.py:45`
 - Task 4 check: skipped body names → `tools/fusion/v5_check_task4.py:7`
 - Task 4 check entry → `tools/fusion/v5_check_task4.py:25`
+- Mod X-Roller design: what is imported from Type_0_v6 → `tools/fusion/v6_mod_x_roller_import.py:32`
 - BOM hook: generator list → `tools/bom_hook.py:14`
 - V4 sizes → `tools/v4_sizes.py:66`
 - V4 frame stiffness model → `tools/v4_frame_stiffness.py:248`
