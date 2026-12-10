@@ -12,7 +12,7 @@ unpriced = [r["id"] for r in rows if not r["price_gbp"].strip()]
 total = sum(price(r) for r in rows)
 L = ["# Phase 1 cost (generated from bom.csv)", "",
      f"**Phase 1 priced total: £{total:,.2f}** (budget £4,200, D-127). "
-     + ("Every line priced." if not unpriced else f"Not priced yet: {', '.join(unpriced)}.") + " No eBay.", "",
+     + ("Every line priced." if not unpriced else f"Not priced yet: {', '.join(unpriced)}.") + " eBay allowed for new items only (no second-hand).", "",
      "Regenerate with `python tools/gen_phase1_cost.py`.", "",
      "| Subsystem | £ |", "|---|---|"]
 for s in order:

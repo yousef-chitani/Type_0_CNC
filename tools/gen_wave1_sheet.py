@@ -22,20 +22,23 @@ VENDORS = [  # (domain fragment, vendor name), in the order to place the orders
 
 # Open checks (open-questions.md "Before wave 1" and the bom.csv notes)
 CHECKS = {
+    "E04": "Confirm exact StepperOnline DE DHL shipping delta (currently £10 est.) and product URL; DE->UK ex import VAT",
     "E05": "Was pre-order: check stock",
-    "E06": "Genuine part not verified",
     "E07": "Genuine part not verified",
-    "E09": "Basket clean-up (open question 2)",
-    "E13": "Basket clean-up: check the 12 ferrule packs, the HSC8 crimper, the 20/14 AWG wire (open question 2). Terminals and end stops go on the RS order",
+    "E12": "Free metals4U delivery only if ordered with G16 (>£150 ex VAT); else +£14.40 inc VAT",
+    "E13": "DIN rail low stock (3 left); verify ferrule/crimper/wire basket quantities",
     "E14": "Chain length to fix (1 m priced)",
     "E24": "Photos must show A+/B-/GND screw terminals (open question 1)",
-    "S05": "Remove the 6 mm ID tube from the basket (open question 2). Flow switch contact rating not stated. Hose is from another shop (link in bom.csv notes)",
-    "S08": "Re-check the price (£217.39 + shipping); add to the basket (open question 2)",
-    "M09": "VAT basis unclear",
-    "M10": "Was backorder from the China warehouse; VAT basis and shipping not shown",
-    "M14": "No UK stock (DE warehouse); VAT basis unclear",
-    "M05": "Standard BK12 ends on X, Y and Z, no drawing (D-157, D-182); HGH20CA 600 price and a corrected checkout (Checkout6 still has HGH15CA 600 × 2 and D25L35 × 1); LiMo 6a answers; steel housing size; code 10OFF",
-    "M08": "Basket must have 4 (D-182)",
+    "E28": "RS Wave 1 total (£46.87) is under £60 free-delivery threshold after E04 moved to StepperOnline",
+    "E32": "Unconfirmed estimate — confirm live UK price and link",
+    "E33": "Unconfirmed estimate — include in Express Metals Swansea / local metal quote",
+    "E34": "Unconfirmed estimate — confirm live price/link (sole main isolator)",
+    "S05": "Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes)",
+    "M09": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
+    "M10": "CN warehouse low stock (2 left); ships with E05 via FedEx DDP",
+    "M14": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
+    "M05": "Re-check LiMo 4-screw V6 DDP sea shipping (currently old $129 V4 Checkout7 figure); LiMo 6a answers; steel housing size; code 10OFF",
+    "M08": "3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389)",
     "M13": "Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a)",
     "M01": "Rail accuracy class (6a)",
 }
@@ -93,9 +96,10 @@ def main():
                 "|---|---|---|---|---|---|---|---|---|"]
         for r in groups[name]:
             qty = f'{r["qty"]} {r["unit"]}'.strip()
-            out.append("| ☐ | {} | {} | {} | {} | {} | {} | [page]({}) | {} |".format(
+            link_cell = f'[page]({r["link"]})' if r["link"].strip() else "—"
+            out.append("| ☐ | {} | {} | {} | {} | {} | {} | {} | {} |".format(
                 r["id"], cell(r["item"]), qty, cell(r["price_listed"]), r["price_gbp"] or "to price",
-                r["date_checked"], r["link"], CHECKS.get(r["id"], "")))
+                r["date_checked"], link_cell, CHECKS.get(r["id"], "")))
         out.append("")
     out += [f"**Wave 1 total: £{total:,.2f}** ({len(ids)} lines, {unpriced} not priced; "
             f"phase1-schedule.md says £{sched_total:,.2f})", ""]

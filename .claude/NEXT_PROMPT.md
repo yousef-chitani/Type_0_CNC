@@ -9,6 +9,7 @@
 - [ ] **2. Sync `docs/phase1-schedule.md` & regenerate all 5 BOM outputs:** Ensure `wave1-order-sheet.md` matches `docs/phase1-schedule.md` with zero unpriced Wave 1 lines ahead of the 4 Jan 2027 order date.
 - [ ] **3. Export P1S-ready STLs/3MFs from `Type_0_v6`:** Export `3D Printed 120mm Exhaust Louvre (PETG)`, `V6 KSS 80mm Coolant Ring (D-400)`, and `Y1/Y2 PETG Belt Covers` (`F34`) into `cad/v6/print/` (or owner's preferred folder) and verify printability & fasteners.
 - [ ] **4. EG base mould drawing pack (`F10`, D-397):** Generate dimensioned 22-board table-saw cut-list + assembly diagram for the `Type_0_v6` sloped single-drain EG base mould (`19.66 L`, `Ø72 × 3` drain boss at `(0, 660)`).
+- [ ] **5. Round `709 mm` (`708.8 mm`) Y-axis frame length to clean `710 mm`:** Update `Type_0_v6` (`YFrame`, `Steel Bottom Plate 810×710×6`, `EG Base Casting`, `Y-Rail Pads`, `Y Splash Shields`) and `docs/bom.csv` (`G16`) + cut-sheet sketch from `709 mm` → `710 mm` before ordering steel.
 
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`

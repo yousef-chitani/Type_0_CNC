@@ -29,8 +29,8 @@ cad/  (210 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
   vendor/  (59 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (167 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
-  img/  (13 files)
+docs/  (178 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+  img/  (21 files)
   sketches/  (23 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (26 files)  # one file per task + README.md (task table, rules, state)
@@ -161,7 +161,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/gen_phase1_cost.py` (29) Regenerate docs/phase1-cost.md from docs/bom.csv (Phase 1 lines only).
 - `tools/gen_phase1_xlsx.py` (60) Regenerate docs/phase1-bom.xlsx from docs/bom.csv. Run from the repo root: python tools/gen_phase1_xlsx.py (th  
   label(u), put(r, c, v, bold, fmt, col)
-- `tools/gen_wave1_sheet.py` (109) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
+- `tools/gen_wave1_sheet.py` (113) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
   wave1_ids(), vendor(link), cell(s), main()
 - `tools/open_links.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
   firefox_cmd(), open_tabs(ff, urls, batch), main()
