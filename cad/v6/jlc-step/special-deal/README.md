@@ -18,8 +18,6 @@ Quota: **10 pcs / month** (shown on your account). Every file below is a verifie
 | `PrintNC_BF12_Riser_60x35.5x30_6061.step` | 3 | `60.0 × 35.5 × 30.0` | 49.0 | `100×90×55` | Y1, Y2 & X BF12 risers (replaces printed risers) |
 | `X_1610_Nut_Plate_120x80x15_6061.step` | 1 | `120.0 × 80.0 × 15.0` | 119.2 | `200×200×15` | X ballscrew thrust path — eliminates plastic compliance |
 | `X_1610_Fill_Plate_120x80x15_6061.step` | 1 | `120.0 × 80.0 × 15.0` | 122.9 | `200×200×15` | Clamps X roller against nut plate |
-| `Y_1610_Nut_Plate_80x80x15_6061.step` | 2 | `80.0 × 80.0 × 15.0` | 73.3 | `200×200×15` | Y1/Y2 ballscrew thrust path — eliminates plastic compliance |
-| `Y_1610_Fill_Plate_80x80x15_6061.step` | 2 | `80.0 × 80.0 × 15.0` | 77.1 | `200×200×15` | Clamps Y1/Y2 rollers against nut plates |
 | `2Z_ZPlate_Tram_Bar_100x25x12_6061.step` | 1 | `100.0 × 25.0 × 12.0` | 21.2 | `200×200×15` | Z-axis tramming bar |
 | `2Z_Spindle_Clamp_Tram_Block_37x12x11_6061.step` | 2 | `37.0 × 12.0 × 11.0` | 2.7 | `200×200×15` | Spindle clamp tram blocks |
 | `HM10_Toolhead_Adapter_46x14x8_6061.step` | 1 | `46.0 × 14.0 × 8.0` | 4.1 | `200×200×15` | Z-axis HM10 adapter |
@@ -27,7 +25,6 @@ Quota: **10 pcs / month** (shown on your account). Every file below is a verifie
 ## Tier 3 — Optional metal upgrades (currently steel angle in G16 or P1S-printed)
 | File | Qty | Size (mm) | Vol (cm³) | Tier | Notes |
 |---|---:|---|---:|---|---|
-| `M12_YRoller_Brace_80x50x75_6061.step` | 2 | `80.0 × 75.0 × 50.0` | 56.0 | `100×90×55` | Currently £8.34 raw 75×50×6 steel angle in G16 (requires hand cutting/drilling) |
 | `ATC_CY3B10_Front_Mount_D423_81x49x18_6061.step` | 2 | `80.9 × 49.0 × 18.0` | 48.8 | `100×90×55` | D-423 stepped ATC front hard-stop/cylinder mount (currently P1S PETG) |
 | `ATC_CY3B10_Rear_Mount_L_D423_86x65x49_6061.step` | 1 | `86.0 × 65.0 × 49.0` | 147.4 | `100×90×55` | D-423 stepped ATC rear mount Left (currently P1S PETG; check DFM for sharp internal corners) |
 | `ATC_CY3B10_Rear_Mount_R_D423_86x65x49_6061.step` | 1 | `86.0 × 65.0 × 49.0` | 147.4 | `100×90×55` | D-423 stepped ATC rear mount Right (currently P1S PETG) |

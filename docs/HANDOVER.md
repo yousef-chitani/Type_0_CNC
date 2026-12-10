@@ -6,6 +6,16 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 10 Dec 2026 (74th session): P2 steps 1d and 1f done
+- **Done:** the owner had saved `Type_0_v6` (checked: DFU1605 nuts, `Mod Y-Roller Fasteners (98 SHCS)` present, document unmodified at the end).
+  - **1d. 7 STEPs for 10 plates** in `cad/v6/jlc-step/special-deal/` (`ModYRoller_*.step`, table in its `README.md`): Bottom, Front and Back ×2 each (Y1 = Y2, checked by volume, area and centre of mass), **face-only** (edge holes healed with Delete Face in the export copy only: volume up by exactly the holes); 4 different sideplates ×1 (inner pair are mirrors; outer Y1 has 2, Y2 4 M6 sensor holes). One solid each, mm, min corner at origin. Script: `tools/fusion/v6_mod_y_roller_export.py` (scratch document per part, closed unsaved).
+  - **Gotcha:** Fusion writes STEP from an unsaved scratch document in **cm** whatever the units; `tools/step_to_mm.py` rewrites the files in mm and checks bbox and volume. Noted in `.claude/CODEMAP.md`.
+  - **1f. BOM:** new `M17` Mod Y-Roller plates (10 pcs, JLCCNC, **not priced**: owner quotes; in Wave 4 beside `M12`). `G16`: dropped `YRollerBrace` (−£8.34) and the `80×80×3` SHS from the spec; the SHS's share of the K I Metals £192.41 is not recorded, so it falls out at the P3 re-quote. `X21`: +98 Mod Y-Roller SHCS (not in the held £18.75: re-price in P3). `X18`: −4× M6×20 + washers (old belt covers). `M05` names DFU1605. Outputs regenerated: Phase 1 **£5,033.01** (94/95 priced), Wave 1 unchanged £3,159.41 (0 unpriced). Schedule synced.
+  - Removed `M12_YRoller_Brace` STEP (file + README rows) and the `Y_1610_Nut/Fill_Plate` Tier 2 rows (D-425); their files stay in `special-deal/not-quoted/high-priority/`.
+- **Left:** 1e (PETG edge drill/tap jig: questions below), then P3, P4. The owner's unsaved `Type_0_v6_Mod_Y_Roller` was left untouched.
+- **Questions for the owner (1e):** one jig per plate type (3: Bottom M5, Front M4, Back M4) or one adjustable jig; plain printed guide holes or pressed steel drill bushes; hand drill or pillar drill; a tap guide too?
+- **Next step:** owner answers the jig questions; then `.claude/NEXT_PROMPT.md` step 1e.
+
 ## 10 Dec 2026 (73rd session): P2 steps 1a–1c done
 - **Done (Fusion, NOT saved: owner saves `Type_0_v6`):**
   - **1a. All 3 ballnuts are now the real DFU1605** (`cad/vendor/dfu1605_nut.step`, D-427): `Y1 DFU1605 Nut`, `Y2 DFU1605 Nut` and `X DFU1605 Nut` are child occurrences *inside* the old `Y SFU1610 Nut`, `Y2 SFU1610 Nut` and `X SFU1610 Nut` components, so they ride the same joints and rigid groups. The SFU1610 bodies are hidden, not deleted, and the vendor 130 mm screw piece is hidden. The 40 mm flats are cut (`DFU flats 40`, as in V5). Script: `tools/fusion/v6_dfu1605_swap.py`; check: `tools/fusion/v6_dfu1605_check.py` (read-only).
@@ -15,11 +25,6 @@
   - **Gotcha found:** a Move feature built from the root context applies its matrix in **world** space, even for bodies in a nested component. Use `M_world · W⁻¹`, not the parent-frame matrix. Noted in `.claude/CODEMAP.md`.
 - **Left:** P2 1d (plate STEP exports, face-only `Bottom`/`Front`/`Back`), 1e (PETG edge jig), 1f (BOM); then P3, P4.
 - **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md` step 1d.
-
-## 10 Dec 2026 (72nd session): P2 planned
-- **Done:** Checked the saved `Type_0_v6` holds the 70th-session work (`calcYFrameLength = 710 mm`, `V6_Z_Axis_Slider`, `V6_Gantry_Attached_Parts` / `V6_XCarriage_And_ZPlate` / `V6_Spindle_KSS_Ring`, `Mod Y-Roller Fasteners (92 SHCS)` + `Y2 4x M6x12`). Found the X nut is still `SFU1610` too and Y1 has no fasteners for its 2 sensor holes. Owner answers logged as **D-427** (swap X nut too; add Y1 `2× M6×12`, 98 SHCS; export only from `Type_0_v6`; all orders from 4 Jan 2027 unless a deal is too good to miss). Wrote the step-by-step P2 plan (1a–1f) into `.claude/NEXT_PROMPT.md`. No CAD or BOM changes.
-- **Left:** P2 (all of 1a–1f), then P3, P4. JLCCNC promo split (10 Jan pcs vs 15 candidates) to ask in P3.
-- **Next step:** `.claude/NEXT_PROMPT.md` step 1a (swap the 3 ballnuts for `dfu1605_nut.step`).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

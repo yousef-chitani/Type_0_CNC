@@ -2,6 +2,11 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 10 Dec 2026 (72nd session): P2 planned
+- **Done:** Checked the saved `Type_0_v6` holds the 70th-session work (`calcYFrameLength = 710 mm`, `V6_Z_Axis_Slider`, `V6_Gantry_Attached_Parts` / `V6_XCarriage_And_ZPlate` / `V6_Spindle_KSS_Ring`, `Mod Y-Roller Fasteners (92 SHCS)` + `Y2 4x M6x12`). Found the X nut is still `SFU1610` too and Y1 has no fasteners for its 2 sensor holes. Owner answers logged as **D-427** (swap X nut too; add Y1 `2× M6×12`, 98 SHCS; export only from `Type_0_v6`; all orders from 4 Jan 2027 unless a deal is too good to miss). Wrote the step-by-step P2 plan (1a–1f) into `.claude/NEXT_PROMPT.md`. No CAD or BOM changes.
+- **Left:** P2 (all of 1a–1f), then P3, P4. JLCCNC promo split (10 Jan pcs vs 15 candidates) to ask in P3.
+- **Next step:** `.claude/NEXT_PROMPT.md` step 1a (swap the 3 ballnuts for `dfu1605_nut.step`).
+
 ## 10 Dec 2026 (71st session): repo cleanup
 - **Done:** Moved the 10 old, unreferenced price-check files (`price-check-task.md`, `-2` … `-10`) to `docs/archive/price-checks/` (tasks 11–19 stay in `docs/`, still referenced). Added the owner's two reference STEP files (`PrintNC V4 Metalcutter V4.0.33 Elements to take.step`, `cad/v2/Facebutton v2 frame.step`) to `.gitignore` so they cannot be committed by mistake. Fixed stale facts: last D-number `D-373` → `D-425` and live CAD `Type_0_v5` → `Type_0_v6` (this file, sections 5 and 8); the tasks README eBay rule now matches the 69th-session policy (new items only) and its price line shows **Phase 1 £5,041.35 / Wave 1 £3,159.41**. Refreshed `.claude/CODEMAP.md` (`--check` passes). No CAD or BOM changes. **Owner answers (same day):** X/Y lead `1605` and `HGW20CC` blocks stand (D-414; BOM `M01`/`M02`/`M04`/`M05` already match); `Mod Y-Roller` edge holes by a printed jig, plates ordered face-only (**D-426**, added to `docs/printed-parts.md`). The Y1/Y2 ballnuts in `Type_0_v6` are still `SFU1610` and must be swapped for `cad/vendor/dfu1605_nut.step` (added to P2 in `.claude/NEXT_PROMPT.md`).
 - **Left:** Unchanged from the 70th session: owner saves `Type_0_v6`; then P2, P3, P4 in `.claude/NEXT_PROMPT.md`.
