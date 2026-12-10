@@ -21,15 +21,16 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (210 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (251 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
+  v6/  (41 files)
   vendor/  (59 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (178 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (183 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   img/  (21 files)
   sketches/  (23 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
@@ -37,8 +38,8 @@ docs/  (178 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (49 files)  # calc scripts, BOM generators, hook
-  fusion/  (16 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (50 files)  # calc scripts, BOM generators, hook
+  fusion/  (17 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -142,6 +143,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_enclosure_finish.py` (126) Add final enclosure & bench finishing touches in Type_0_v6 (D-407):  
   run(_context)
+- `tools/fusion/v6_fasteners.py` (381) Model all missing Type_0_v6 machine fasteners into a dedicated component  
+  make_low_shcs(tb, origin_mm, dir_vec, size, length_mm), pt(x, y, z), cyl(tb, p1, p2, r_mm), cone(tb, p1, r1_mm, p2, r2_mm), make_shcs(tb, origin_mm, dir_vec, size, len...
 - `tools/fusion/v6_inboard_enclosure.py` (206) Remodel V6 Enclosure as compact Datron-style 690 x 910 x 820 mm inboard wet-zone box  
   run(_context)
 - `tools/fusion/v6_monitor_console.py` (177) Build V6 HMI Console (27-inch portrait monitor, 15 mm bezel + Isolator/E-Stop/VFD control panel  
