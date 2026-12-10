@@ -15,6 +15,7 @@ Every BOM line was checked (2026-11-08). Printed where the part carries little l
 | F19 | Mould helpers (sleeve/dowel locators, jig spacers, lifting-point formers, fillets, test-brick mould) | Design in task 5 (moulds) | nothing: was missing |
 | T16 | Bench fit-out (PC holder, tool rack, cable clips) | Design when those parts arrive | nothing: was missing |
 | N04 | Enclosure fit-out (door handle, LED mount, strut brackets, window clamps), Phase 2 | Later | nothing: was missing |
+| — | `V6 Mod Y-Roller` edge drill/tap jig (M5 into `Bottom_Plate`, M4 into `Front`/`Back_Plate`), PETG | Design in P2, with the plate STEPs (D-426) | JLCCNC edge holes |
 | A01 | ISO20 tool forks, Phase 2 | Already planned as printed (D-58) | |
 
 **Kept as bought:**

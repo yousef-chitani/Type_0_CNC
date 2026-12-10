@@ -7,7 +7,7 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 10 Dec 2026 (71st session): repo cleanup
-- **Done:** Moved the 10 old, unreferenced price-check files (`price-check-task.md`, `-2` … `-10`) to `docs/archive/price-checks/` (tasks 11–19 stay in `docs/`, still referenced). Added the owner's two reference STEP files (`PrintNC V4 Metalcutter V4.0.33 Elements to take.step`, `cad/v2/Facebutton v2 frame.step`) to `.gitignore` so they cannot be committed by mistake. Fixed stale facts: last D-number `D-373` → `D-425` and live CAD `Type_0_v5` → `Type_0_v6` (this file, sections 5 and 8); the tasks README eBay rule now matches the 69th-session policy (new items only) and its price line shows **Phase 1 £5,041.35 / Wave 1 £3,159.41**. Refreshed `.claude/CODEMAP.md` (`--check` passes). No CAD or BOM changes.
+- **Done:** Moved the 10 old, unreferenced price-check files (`price-check-task.md`, `-2` … `-10`) to `docs/archive/price-checks/` (tasks 11–19 stay in `docs/`, still referenced). Added the owner's two reference STEP files (`PrintNC V4 Metalcutter V4.0.33 Elements to take.step`, `cad/v2/Facebutton v2 frame.step`) to `.gitignore` so they cannot be committed by mistake. Fixed stale facts: last D-number `D-373` → `D-425` and live CAD `Type_0_v5` → `Type_0_v6` (this file, sections 5 and 8); the tasks README eBay rule now matches the 69th-session policy (new items only) and its price line shows **Phase 1 £5,041.35 / Wave 1 £3,159.41**. Refreshed `.claude/CODEMAP.md` (`--check` passes). No CAD or BOM changes. **Owner answers (same day):** X/Y lead `1605` and `HGW20CC` blocks stand (D-414; BOM `M01`/`M02`/`M04`/`M05` already match); `Mod Y-Roller` edge holes by a printed jig, plates ordered face-only (**D-426**, added to `docs/printed-parts.md`). The Y1/Y2 ballnuts in `Type_0_v6` are still `SFU1610` and must be swapped for `cad/vendor/dfu1605_nut.step` (added to P2 in `.claude/NEXT_PROMPT.md`).
 - **Left:** Unchanged from the 70th session: owner saves `Type_0_v6`; then P2, P3, P4 in `.claude/NEXT_PROMPT.md`.
 - **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md` (still current).
 
@@ -27,7 +27,7 @@
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-425**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-426**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
@@ -36,7 +36,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-425 |
+| `docs/decisions.md` | Decision log D-01 … D-426 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
