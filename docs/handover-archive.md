@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 10 Dec 2026 (75th session): P2 step 1e done (edge drill jigs); P2 complete
+- **Done:** 3 PETG edge drill jigs (D-428), one per plate type: `cad/v6/print/ModYRoller_{Bottom,Front,Back}_EdgeJig.step` + `.stl`, made by `python cad/v6/mod_y_roller_jigs.py` (CadQuery; `--check` checks only). Each is a cap on the 64 mm edge: 10 mm guide block, printed guide holes at drill + 0.2 (`Ø4.4` / `Ø3.5`), legs 15 mm down the faces with 0.15 mm clearance a side, end wall for the plate's reference end. Bottom has a key into the plate's 10 × 10 edge slot (y 30–40, found in the STEP), so it fits one way only; Front/Back are referenced from the bore end (labels engraved).
+  - **Fit check on the real plate STEPs** (`special-deal/ModYRoller_*_FaceOnly_6061.step`), both edges: 0 clash, every drill clears its guide hole and cuts only solid metal for the full depth; a reversed Bottom plate hits the key. Sizes 174 / 189 / 179 long, all fit the P1S.
+  - `docs/printed-parts.md`: row set to ready to print, new section (sizes, print settings, how to drill: depth stop = depth + 10 mm). Pointer added to `cad/v6/jlc-step/README.md`. `tools/codemap.py` gained the `cad/v6` note and two where-index lines.
+- **Left:** P3 (Wave 1 pricing and order lock-in, needs owner quotes and answers), P4 (print and mould packs).
+- **Next step:** `.claude/NEXT_PROMPT.md` step 1 (P3).
+
 ## 10 Dec 2026 (74th session): P2 steps 1d and 1f done
 - **Done:** the owner had saved `Type_0_v6` (checked: DFU1605 nuts, `Mod Y-Roller Fasteners (98 SHCS)` present, document unmodified at the end).
   - **1d. 7 STEPs for 10 plates** in `cad/v6/jlc-step/special-deal/` (`ModYRoller_*.step`, table in its `README.md`): Bottom, Front and Back ×2 each (Y1 = Y2, checked by volume, area and centre of mass), **face-only** (edge holes healed with Delete Face in the export copy only: volume up by exactly the holes); 4 different sideplates ×1 (inner pair are mirrors; outer Y1 has 2, Y2 4 M6 sensor holes). One solid each, mm, min corner at origin. Script: `tools/fusion/v6_mod_y_roller_export.py` (scratch document per part, closed unsaved).

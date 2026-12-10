@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 10 Dec 2026 (77th session): task 35 Mod X-Roller designed and modelled
+- **Done:** design doc approved (**D-429**). Owner answers (**D-430**): tram bar dropped (it sat inside the roller and clashed with the old shim and tube), stray `M6x12 (2)` removed, Z plate joint = **6× M6** (X −267/−203 × Z 477/501/525). Plan: `docs/superpowers/plans/2026-12-10-mod-x-roller.md`.
+- **Built (Fusion `Type_0_v6_Mod_X_Roller`, NOT saved: the owner saves it):** `V6 Mod X-Roller (6061-T6)` (Floor 145×118×15 with front rebate, 8× Ø6.5 block holes and 32×5 R4 nut trough; Front_Wall 145×10×75 with 6× M6; Back_Wall 145×10×80 with 4× M6 for sensor/chain + 2 CB; End_Minus_X Ø24; End_Plus_X Ø29 + 6× M5 flange) and `Mod X-Roller Fasteners` (34 SHCS: 8 M6×25, 6 M6×16, 10 M5×18, 10 M4×16; plus 4 old M6×12 reused). All data in `cad/v6/mod_x_roller.py` (`--check` passes); build `tools/fusion/v6_mod_x_roller_build.py`; checks `tools/fusion/v6_mod_x_roller_check.py` (read-only): 0 disallowed overlaps, front wall bears on the floor (1450 + 1448 mm²), inside old envelope, X travel −4.1..+459.1 mm 0 clashes. All plates face-only for JLCCNC; 14 edge holes for the owner's jigs.
+- **For the owner to review:** the model. Stiffness (section only): torsion GJ 2.3 % of the old RHS (open top), vertical bending 47 %, horizontal 103 %; a lid would close it (owner's call, D-429). Z plate screws must go in before the spindle clamp / `2Z Tram Plate` / coolant ring (as PrintNC). If `M12_2Z_Tram_Plate` in the BOM is the dropped bar, it leaves `M12` (the `2Z Tram Plate` part is a different, kept part).
+- **Left:** owner review of the model; then STEP exports (face-only), BOM (`M12` loses the shim; new line for the X plates; fasteners in `X21`), edge jigs, port into `Type_0_v6`. Then P3/P4.
+- **Next step:** `.claude/NEXT_PROMPT.md`.
+
 ## 10 Dec 2026 (76th session): new design `Type_0_v6_Mod_X_Roller` with the X roller's surroundings
 - **Done (Fusion, NOT saved: the owner saves it):** owner asked for a new design holding the geometry needed to design a plate-built X roller like the Mod Y-Rollers (D-425). New document **`Type_0_v6_Mod_X_Roller`**, made by `tools/fusion/v6_mod_x_roller_import.py` (run with `Type_0_v6` active; it only copies visible bodies, `Type_0_v6` stayed unmodified). World coordinates = `Type_0_v6`, units mm, 120 components / 453 bodies, timeline healthy, every copy's centre of mass within 0.003 mm of its source.
   - `Reference (Type_0_v6)` / **Gantry & X drive (fixed)**: `XGantry` tube (Y 556.5..676.5, Z 310..430), both `X HGR20` (top Z 430..448, bottom Z 292..310), X 1610 screw, BF12 + riser, coupler, X motor + HM12-60 + riser, endcaps, trigger mount, chain support, gantry fasteners.
@@ -18,13 +25,6 @@
 - **Owner answered the stiffness question:** either is fine; the aim is minimum complexity, simple to assemble, cheap to machine. So 5 plates, open top (in the doc). Doc still needs the owner's approval.
 - **Left:** owner answer + doc approval → D-429 → `superpowers:writing-plans` → build in `Type_0_v6_Mod_X_Roller`. Then P3/P4.
 - **Next step:** `.claude/NEXT_PROMPT.md`.
-
-## 10 Dec 2026 (75th session): P2 step 1e done (edge drill jigs); P2 complete
-- **Done:** 3 PETG edge drill jigs (D-428), one per plate type: `cad/v6/print/ModYRoller_{Bottom,Front,Back}_EdgeJig.step` + `.stl`, made by `python cad/v6/mod_y_roller_jigs.py` (CadQuery; `--check` checks only). Each is a cap on the 64 mm edge: 10 mm guide block, printed guide holes at drill + 0.2 (`Ø4.4` / `Ø3.5`), legs 15 mm down the faces with 0.15 mm clearance a side, end wall for the plate's reference end. Bottom has a key into the plate's 10 × 10 edge slot (y 30–40, found in the STEP), so it fits one way only; Front/Back are referenced from the bore end (labels engraved).
-  - **Fit check on the real plate STEPs** (`special-deal/ModYRoller_*_FaceOnly_6061.step`), both edges: 0 clash, every drill clears its guide hole and cuts only solid metal for the full depth; a reversed Bottom plate hits the key. Sizes 174 / 189 / 179 long, all fit the P1S.
-  - `docs/printed-parts.md`: row set to ready to print, new section (sizes, print settings, how to drill: depth stop = depth + 10 mm). Pointer added to `cad/v6/jlc-step/README.md`. `tools/codemap.py` gained the `cad/v6` note and two where-index lines.
-- **Left:** P3 (Wave 1 pricing and order lock-in, needs owner quotes and answers), P4 (print and mould packs).
-- **Next step:** `.claude/NEXT_PROMPT.md` step 1 (P3).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

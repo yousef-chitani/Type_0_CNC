@@ -58,3 +58,13 @@ Design the plates and fasteners in `Type_0_v6_Mod_X_Roller` and run the checks b
 
 ## Left to the builder (decide and record)
 Plate thicknesses, which plate laps which, joint screw sizes and counts, trough size, fillet radii (no unmillable internal corners), and joint details. **Open top: keep 5 plates, no lid** (owner: either is fine; the guiding rule favours fewer parts). Report the box's torsional stiffness against the old 120 × 80 × 3 RHS for the record, but add a 6th plate only if the owner asks after seeing it. Then: DFM (no sharp internal corners), DFA (every screw reachable; blind taps ≥ 2.7 mm clear), clash check over the full X travel, Special Deal fit (face-only, size), BOM (`M12` loses the shim; new line for the X plates; fasteners in `X21`), and the edge jigs (one per plate type, as D-428).
+
+## Builder decisions (77th session, modelled)
+Full table: `cad/v6/mod_x_roller.py` and the plan. In short:
+- **Floor** X −307.5..−162.5, Y 548.5..666.5, Z 460..475: front rebate (Y 548.5..558.5, Z 465..475) carries the front wall on a 5 mm lip; 8× plain Ø6.5 block holes (M6×25 from above, as D-425); trough Y 600.5..632.5, Z 470..475 from X −247.5 (R4) to the +X end.
+- **Front_Wall** Y 548.5..558.5, Z 465..540: 6× M6 (Z plate, M6×16). It bears on the floor lip and the step (1450 + 1448 mm² in the model); held to the end plates by 4× M4.
+- **Back_Wall** Y 666.5..676.5, Z 460..540: 4× M6 (sensor mount, chain end; the old M6×12 reused), 2× M4×16 CB into the floor (outside the printed parts' footprints).
+- **End plates** 10 mm: −X Ø24 bore, +X Ø29 + 6× M5 (DFU1605 flange outside); each 2× M5×18 into the floor and 4× M4×16 into the walls, counterbored on the outer face.
+- **Edge holes (owner, jigs):** floor 4× M5 + 2× M4, front wall 4× M4, back wall 4× M4 = 14. Plus the face holes JLCCNC cuts.
+- **Stiffness (section only):** torsion GJ 0.023 × old RHS, vertical bending 0.47 ×, horizontal 1.03 ×. The box is short, closed by the end plates and bolted to both blocks, so the open-section figure overstates the loss; a lid closes it (owner's call).
+- **Checks:** offline `--check` pass; Fusion: 0 disallowed overlaps (the DFU1605 grease nipple touches the +X plate 0.20 mm³, exactly as the old nut plate), inside the old envelope, X travel −4.1..+459.1 mm 0 clashes. DFA: the Z plate screws go in before the spindle clamp, `2Z Tram Plate` and coolant ring (as PrintNC).
