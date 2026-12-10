@@ -13,8 +13,8 @@
   - **1f. BOM:** new `M17` Mod Y-Roller plates (10 pcs, JLCCNC, **not priced**: owner quotes; in Wave 4 beside `M12`). `G16`: dropped `YRollerBrace` (−£8.34) and the `80×80×3` SHS from the spec; the SHS's share of the K I Metals £192.41 is not recorded, so it falls out at the P3 re-quote. `X21`: +98 Mod Y-Roller SHCS (not in the held £18.75: re-price in P3). `X18`: −4× M6×20 + washers (old belt covers). `M05` names DFU1605. Outputs regenerated: Phase 1 **£5,033.01** (94/95 priced), Wave 1 unchanged £3,159.41 (0 unpriced). Schedule synced.
   - Removed `M12_YRoller_Brace` STEP (file + README rows) and the `Y_1610_Nut/Fill_Plate` Tier 2 rows (D-425); their files stay in `special-deal/not-quoted/high-priority/`.
 - **Left:** 1e (PETG edge drill/tap jig: questions below), then P3, P4. The owner's unsaved `Type_0_v6_Mod_Y_Roller` was left untouched.
-- **Questions for the owner (1e):** one jig per plate type (3: Bottom M5, Front M4, Back M4) or one adjustable jig; plain printed guide holes or pressed steel drill bushes; hand drill or pillar drill; a tap guide too?
-- **Next step:** owner answers the jig questions; then `.claude/NEXT_PROMPT.md` step 1e.
+- **Owner answered the jig questions (D-428):** one jig per plate type (3), plain printed guide holes, pillar drill, drill guide only (no tap guide).
+- **Next step:** `.claude/NEXT_PROMPT.md` step 1 (model the 3 jigs from D-428). Stopped here at the context limit.
 
 ## 10 Dec 2026 (73rd session): P2 steps 1a–1c done
 - **Done (Fusion, NOT saved: owner saves `Type_0_v6`):**
@@ -32,7 +32,7 @@
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-427**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-428**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
@@ -41,7 +41,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-427 |
+| `docs/decisions.md` | Decision log D-01 … D-428 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
