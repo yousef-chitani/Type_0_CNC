@@ -2,6 +2,16 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 10 Dec 2026 (73rd session): P2 steps 1a–1c done
+- **Done (Fusion, NOT saved: owner saves `Type_0_v6`):**
+  - **1a. All 3 ballnuts are now the real DFU1605** (`cad/vendor/dfu1605_nut.step`, D-427): `Y1 DFU1605 Nut`, `Y2 DFU1605 Nut` and `X DFU1605 Nut` are child occurrences *inside* the old `Y SFU1610 Nut`, `Y2 SFU1610 Nut` and `X SFU1610 Nut` components, so they ride the same joints and rigid groups. The SFU1610 bodies are hidden, not deleted, and the vendor 130 mm screw piece is hidden. The 40 mm flats are cut (`DFU flats 40`, as in V5). Script: `tools/fusion/v6_dfu1605_swap.py`; check: `tools/fusion/v6_dfu1605_check.py` (read-only).
+  - **Fit, measured:** Y1/Y2 flanges sit flush on `Front_Plate` (Y 536.5..546.5); the 6 flange holes line up with the plate's `6× Ø4.2` on PCD 38 to 0.1 mm; nut Y 536.5..636.5. The flange flat seats on the `Bottom_Plate` channel at Z 235, a 0.00 mm contact, as designed. The Ø28 body is **1.00 mm** above the trough floor and 13.5 mm short of the trough end (Y 650); the `Back_Plate` is 40 mm clear. `M5×18`: the 10 mm flange is the same as SFU, and the plate holes are through, so there is no bottoming. X: flange face X -142.5 on `X 1610 Nut Plate`; the holes match its pattern; the body runs 100 mm to X -242.5 (56 mm longer than SFU). **0 clashes** for all 3 nuts at `Slider 273` = 0 / -460 and `Slider 275` = 0 / -455 (both ends), so no X travel is lost. The Y1 nut followed a -100 mm Y slide with 0 drift. No plate changes needed. Sliders are back at 0.
+  - **1b.** Added `Y1 2x M6x12 SHCS (Sensor->Sideplate)` (copied from the Y2 pair). The group is renamed `Mod Y-Roller Fasteners (98 SHCS)`. PrintNC's duplicate `M6x12 (8)` in the same holes is hidden. The only overlap is thread in the tap-drill hole (69 mm³ each, the same as Y2). Script: `tools/fusion/v6_y1_sensor_screws.py`.
+  - **1c.** Edge-hole coordinates (Y1 = Y2; each plate is symmetric across its 64 mm width) are in `cad/v6/jlc-step/README.md`, last section.
+  - **Gotcha found:** a Move feature built from the root context applies its matrix in **world** space, even for bodies in a nested component. Use `M_world · W⁻¹`, not the parent-frame matrix. Noted in `.claude/CODEMAP.md`.
+- **Left:** P2 1d (plate STEP exports, face-only `Bottom`/`Front`/`Back`), 1e (PETG edge jig), 1f (BOM); then P3, P4.
+- **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md` step 1d.
+
 ## 10 Dec 2026 (72nd session): P2 planned
 - **Done:** Checked the saved `Type_0_v6` holds the 70th-session work (`calcYFrameLength = 710 mm`, `V6_Z_Axis_Slider`, `V6_Gantry_Attached_Parts` / `V6_XCarriage_And_ZPlate` / `V6_Spindle_KSS_Ring`, `Mod Y-Roller Fasteners (92 SHCS)` + `Y2 4x M6x12`). Found the X nut is still `SFU1610` too and Y1 has no fasteners for its 2 sensor holes. Owner answers logged as **D-427** (swap X nut too; add Y1 `2× M6×12`, 98 SHCS; export only from `Type_0_v6`; all orders from 4 Jan 2027 unless a deal is too good to miss). Wrote the step-by-step P2 plan (1a–1f) into `.claude/NEXT_PROMPT.md`. No CAD or BOM changes.
 - **Left:** P2 (all of 1a–1f), then P3, P4. JLCCNC promo split (10 Jan pcs vs 15 candidates) to ask in P3.

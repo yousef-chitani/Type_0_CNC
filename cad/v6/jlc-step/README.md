@@ -33,4 +33,6 @@ Coordinates are plate-local, as exported: origin = the plate's min corner; `x` a
 | `Front_Plate` `64 × 10 × 185` | 8 (4 per edge) | M4, `Ø3.3` | 11.0 | `y = 5.0` (mid-thickness); `z = 45, 80, 130, 177` |
 | `Back_Plate` `64 × 10 × 175` | 8 (4 per edge) | M4, `Ø3.3` | 11.0 | `y = 5.0` (mid-thickness); `z = 35, 70, 120, 167` |
 
+Jigs (P2 1e, D-428): `cad/v6/print/ModYRoller_{Bottom,Front,Back}_EdgeJig` (STEP + STL), from `cad/v6/mod_y_roller_jigs.py`; use: `docs/printed-parts.md`.
+
 Per roller: `8× M5` (Sideplates → Bottom) + `16× M4` (Sideplates → Front/Back), matching `Mod Y-Roller Fasteners`. Both rollers: 16 M5 + 32 M4 edge holes.

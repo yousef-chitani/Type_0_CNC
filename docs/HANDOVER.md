@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 10 Dec 2026 (75th session): P2 step 1e done (edge drill jigs); P2 complete
+- **Done:** 3 PETG edge drill jigs (D-428), one per plate type: `cad/v6/print/ModYRoller_{Bottom,Front,Back}_EdgeJig.step` + `.stl`, made by `python cad/v6/mod_y_roller_jigs.py` (CadQuery; `--check` checks only). Each is a cap on the 64 mm edge: 10 mm guide block, printed guide holes at drill + 0.2 (`Ø4.4` / `Ø3.5`), legs 15 mm down the faces with 0.15 mm clearance a side, end wall for the plate's reference end. Bottom has a key into the plate's 10 × 10 edge slot (y 30–40, found in the STEP), so it fits one way only; Front/Back are referenced from the bore end (labels engraved).
+  - **Fit check on the real plate STEPs** (`special-deal/ModYRoller_*_FaceOnly_6061.step`), both edges: 0 clash, every drill clears its guide hole and cuts only solid metal for the full depth; a reversed Bottom plate hits the key. Sizes 174 / 189 / 179 long, all fit the P1S.
+  - `docs/printed-parts.md`: row set to ready to print, new section (sizes, print settings, how to drill: depth stop = depth + 10 mm). Pointer added to `cad/v6/jlc-step/README.md`. `tools/codemap.py` gained the `cad/v6` note and two where-index lines.
+- **Left:** P3 (Wave 1 pricing and order lock-in, needs owner quotes and answers), P4 (print and mould packs).
+- **Next step:** `.claude/NEXT_PROMPT.md` step 1 (P3).
+
 ## 10 Dec 2026 (74th session): P2 steps 1d and 1f done
 - **Done:** the owner had saved `Type_0_v6` (checked: DFU1605 nuts, `Mod Y-Roller Fasteners (98 SHCS)` present, document unmodified at the end).
   - **1d. 7 STEPs for 10 plates** in `cad/v6/jlc-step/special-deal/` (`ModYRoller_*.step`, table in its `README.md`): Bottom, Front and Back ×2 each (Y1 = Y2, checked by volume, area and centre of mass), **face-only** (edge holes healed with Delete Face in the export copy only: volume up by exactly the holes); 4 different sideplates ×1 (inner pair are mirrors; outer Y1 has 2, Y2 4 M6 sensor holes). One solid each, mm, min corner at origin. Script: `tools/fusion/v6_mod_y_roller_export.py` (scratch document per part, closed unsaved).
@@ -15,16 +22,6 @@
 - **Left:** 1e (PETG edge drill/tap jig: questions below), then P3, P4. The owner's unsaved `Type_0_v6_Mod_Y_Roller` was left untouched.
 - **Owner answered the jig questions (D-428):** one jig per plate type (3), plain printed guide holes, pillar drill, drill guide only (no tap guide).
 - **Next step:** `.claude/NEXT_PROMPT.md` step 1 (model the 3 jigs from D-428). Stopped here at the context limit.
-
-## 10 Dec 2026 (73rd session): P2 steps 1a–1c done
-- **Done (Fusion, NOT saved: owner saves `Type_0_v6`):**
-  - **1a. All 3 ballnuts are now the real DFU1605** (`cad/vendor/dfu1605_nut.step`, D-427): `Y1 DFU1605 Nut`, `Y2 DFU1605 Nut` and `X DFU1605 Nut` are child occurrences *inside* the old `Y SFU1610 Nut`, `Y2 SFU1610 Nut` and `X SFU1610 Nut` components, so they ride the same joints and rigid groups. The SFU1610 bodies are hidden, not deleted, and the vendor 130 mm screw piece is hidden. The 40 mm flats are cut (`DFU flats 40`, as in V5). Script: `tools/fusion/v6_dfu1605_swap.py`; check: `tools/fusion/v6_dfu1605_check.py` (read-only).
-  - **Fit, measured:** Y1/Y2 flanges sit flush on `Front_Plate` (Y 536.5..546.5); the 6 flange holes line up with the plate's `6× Ø4.2` on PCD 38 to 0.1 mm; nut Y 536.5..636.5. The flange flat seats on the `Bottom_Plate` channel at Z 235, a 0.00 mm contact, as designed. The Ø28 body is **1.00 mm** above the trough floor and 13.5 mm short of the trough end (Y 650); the `Back_Plate` is 40 mm clear. `M5×18`: the 10 mm flange is the same as SFU, and the plate holes are through, so there is no bottoming. X: flange face X -142.5 on `X 1610 Nut Plate`; the holes match its pattern; the body runs 100 mm to X -242.5 (56 mm longer than SFU). **0 clashes** for all 3 nuts at `Slider 273` = 0 / -460 and `Slider 275` = 0 / -455 (both ends), so no X travel is lost. The Y1 nut followed a -100 mm Y slide with 0 drift. No plate changes needed. Sliders are back at 0.
-  - **1b.** Added `Y1 2x M6x12 SHCS (Sensor->Sideplate)` (copied from the Y2 pair). The group is renamed `Mod Y-Roller Fasteners (98 SHCS)`. PrintNC's duplicate `M6x12 (8)` in the same holes is hidden. The only overlap is thread in the tap-drill hole (69 mm³ each, the same as Y2). Script: `tools/fusion/v6_y1_sensor_screws.py`.
-  - **1c.** Edge-hole coordinates (Y1 = Y2; each plate is symmetric across its 64 mm width) are in `cad/v6/jlc-step/README.md`, last section.
-  - **Gotcha found:** a Move feature built from the root context applies its matrix in **world** space, even for bodies in a nested component. Use `M_world · W⁻¹`, not the parent-frame matrix. Noted in `.claude/CODEMAP.md`.
-- **Left:** P2 1d (plate STEP exports, face-only `Bottom`/`Front`/`Back`), 1e (PETG edge jig), 1f (BOM); then P3, P4.
-- **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md` step 1d.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

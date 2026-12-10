@@ -15,7 +15,7 @@ Every BOM line was checked (2026-11-08). Printed where the part carries little l
 | F19 | Mould helpers (sleeve/dowel locators, jig spacers, lifting-point formers, fillets, test-brick mould) | Design in task 5 (moulds) | nothing: was missing |
 | T16 | Bench fit-out (PC holder, tool rack, cable clips) | Design when those parts arrive | nothing: was missing |
 | N04 | Enclosure fit-out (door handle, LED mount, strut brackets, window clamps), Phase 2 | Later | nothing: was missing |
-| — | `V6 Mod Y-Roller` edge drill/tap jig (M5 into `Bottom_Plate`, M4 into `Front`/`Back_Plate`), PETG | Design in P2, with the plate STEPs (D-426) | JLCCNC edge holes |
+| — | `V6 Mod Y-Roller` edge drill jigs × 3 (M5 into `Bottom_Plate`, M4 into `Front`/`Back_Plate`), PETG | **Ready to print** (P2 1e, D-428; section below) | JLCCNC edge holes |
 | A01 | ISO20 tool forks, Phase 2 | Already planned as printed (D-58) | |
 
 **Kept as bought:**
@@ -80,6 +80,29 @@ The PrintNC red parts are printed PETG to get the mill running; its first job is
 - Tapped holes: 6 walls of 0.4 mm give about 2.4 mm of solid plastic round each hole, so the tap cuts walls, not infill. Tap by hand, slowly, and do not over-tighten (no torque figure for PETG threads).
 - Lay each part so the bolt loads press layers together rather than pull them apart, where the shape allows.
 - These parts are not checked for stiffness (D-272). Replace them with aluminium as soon as the mill can cut it.
+
+## V6 Mod Y-Roller edge drill jigs (D-426, D-428)
+
+Three PETG jigs, one per plate type, for the 48 edge holes the JLCCNC plates come without (face-only, `cad/v6/jlc-step/special-deal/`). Files: `cad/v6/print/ModYRoller_{Bottom,Front,Back}_EdgeJig.step` + `.stl`, made and fit-checked by `python cad/v6/mod_y_roller_jigs.py` (`--check` checks only). Hole positions: `cad/v6/jlc-step/README.md`, last section.
+
+Each jig is a cap that sits on the plate's 64 mm edge: a 10 mm guide block with plain printed guide holes (drill + 0.2 mm, 0.5 mm lead-in), two 4 mm legs that reach 15 mm down the plate faces (0.15 mm clearance a side), and an end wall the plate's reference end butts against. Labels are engraved on the legs.
+
+| Jig | Size (mm) | Guide holes | Drill, depth into the plate | Reference end |
+|---|---|---|---|---|
+| `ModYRoller_Bottom_EdgeJig` | 174 × 23.3 × 25 | 4 × Ø4.4 at 66.75, 86.75, 117.5, 154.75 | Ø4.2 × 12.5 (M5) | Key drops into the plate's 10 × 10 edge slot (y 30–40): fits one way only |
+| `ModYRoller_Front_EdgeJig` | 189 × 18.3 × 25 | 4 × Ø3.5 at 45, 80, 130, 177 | Ø3.3 × 11 (M4) | Ø29 nut-bore end against the end wall |
+| `ModYRoller_Back_EdgeJig` | 179 × 18.3 × 25 | 4 × Ø3.5 at 35, 70, 120, 167 | Ø3.3 × 11 (M4) | Ø24 screw-bore end against the end wall |
+
+Fit checked against the real plate STEPs, both edges: no clash, every drill passes the guide without touching the jig and cuts only solid metal; a Bottom plate put in the wrong way round hits the key.
+
+**Print:** PETG, guide block flat on the bed (pocket up), no supports; 0.2 mm layers, 5 walls (solid plastic round the guide holes), 40% infill. Check that a Ø4.2 / Ø3.3 drill passes each guide hole freely; open it with the drill by hand if it is tight.
+
+**Use (pillar drill):**
+1. Stand the plate on edge in the drill vice, the edge to drill on top; keep the vice jaws below the jig legs, or let them grip the legs as well.
+2. Put the jig on the edge and push it until the plate's reference end touches the end wall (Bottom: the key sits in the slot).
+3. Set the depth stop from the top of the jig: drill depth + 10 mm (Bottom 22.5, Front/Back 21). A jobber drill is long enough.
+4. Line the drill up in each guide hole and drill the 4 holes. Lift the jig off and tap by hand (M5 / M4).
+5. Other edge: roll the plate over about its long axis, so the same end stays at the end wall (Bottom: the key only lets it fit that way; Front/Back: the bore end stays at the end wall). The holes on both edges and on Y1/Y2 are the same.
 
 ## Re-generating
 ```
