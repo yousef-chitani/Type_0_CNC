@@ -30,11 +30,11 @@ cad/  (264 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (54 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs), mod_y_roller_jigs.py
   vendor/  (59 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (183 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (184 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (21 files)
   sketches/  (23 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (11 files)  # specs/ and plans/ (design docs and step plans, dated)
+  superpowers/  (12 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (26 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU

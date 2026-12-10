@@ -13,8 +13,11 @@
   - **Carried by X roller**: 4 `X HGW20CC` (+ grease fittings), `X DFU1605 Nut`, X sensor + `XRoller Sensor Mount`, X chain travel end, the whole Z axis (`2Z 350mm ZPlate` at Y 536.5..548.5, HGR15/HGH15CA, 1204 screw, NEMA23, nut block, tram parts, spindle clamp, JGL-80 spindle), KSS coolant ring.
   - `Old PrintNC X roller (to replace)`, **hidden**: `XRollers` tube + `XRollerShim`, `M12_XRoller_Bottom` (304SS), `X 1610 Nut/Fill Plate`, `XRoller Fasteners`, the 2Z bottom/top roller screws.
   - Gotcha: occurrence and body bounding boxes are not tight on rotated curved bodies (1.7 mm on a grease fitting), so the script gates on high-accuracy centre of mass + volume.
-- **Left:** design the X roller plates in that document (no decision yet: needs the owner's Q&A, as D-425 did for Y), then P3/P4.
-- **Next step:** ask the owner whether to start the X roller plate design (and its requirements) or P3 first; P3 is `.claude/NEXT_PROMPT.md` step 1.
+- **Owner Q&A (same session):** X roller before P3. Why: RHS/SHS sourcing is dearer and more tedious than JLCCNC milled plates. **Keep the bent 304SS bottom** (`M12_XRoller_Bottom`) and the Z plate. Approach: **A, a 5-plate closed box** in the old tube's envelope (floor, front, back, −X end, +X nut end; face-only plates + printed edge jigs). The owner first said B (3 plates), then switched to A.
+- **Design doc:** `docs/superpowers/specs/2026-12-10-mod-x-roller-design.md` (all measured interfaces, scope), builder-checked. **Not yet approved**; no D-number yet.
+- **Open question for the owner (from the builder check):** the box is open at the top (Z 540), so it is less stiff in torsion than the old closed RHS. Target: match the RHS? If short, may a 6th top plate at Z 540 be added (more parts and edge holes)?
+- **Left:** owner answer + doc approval → D-429 → `superpowers:writing-plans` → build in `Type_0_v6_Mod_X_Roller`. Then P3/P4.
+- **Next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 10 Dec 2026 (75th session): P2 step 1e done (edge drill jigs); P2 complete
 - **Done:** 3 PETG edge drill jigs (D-428), one per plate type: `cad/v6/print/ModYRoller_{Bottom,Front,Back}_EdgeJig.step` + `.stl`, made by `python cad/v6/mod_y_roller_jigs.py` (CadQuery; `--check` checks only). Each is a cap on the 64 mm edge: 10 mm guide block, printed guide holes at drill + 0.2 (`Ø4.4` / `Ø3.5`), legs 15 mm down the faces with 0.15 mm clearance a side, end wall for the plate's reference end. Bottom has a key into the plate's 10 × 10 edge slot (y 30–40, found in the STEP), so it fits one way only; Front/Back are referenced from the bore end (labels engraved).
