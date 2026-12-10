@@ -39,8 +39,8 @@ docs/  (185 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (56 files)  # calc scripts, BOM generators, hook
-  fusion/  (22 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (58 files)  # calc scripts, BOM generators, hook
+  fusion/  (24 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -155,6 +155,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v6_fasteners.py` (381) Model all missing Type_0_v6 machine fasteners into a dedicated component  
   make_low_shcs(tb, origin_mm, dir_vec, size, length_mm), pt(x, y, z), cyl(tb, p1, p2, r_mm), cone(tb, p1, r1_mm, p2, r2_mm), make_shcs(tb, origin_mm, dir_vec, size, len...
 - `tools/fusion/v6_inboard_enclosure.py` (206) Remodel V6 Enclosure as compact Datron-style 690 x 910 x 820 mm inboard wet-zone box  
+  run(_context)
+- `tools/fusion/v6_mod_x_roller_build.py` (165) Build the V6 Mod X-Roller plates and fasteners in Type_0_v6_Mod_X_Roller (task 35; D-429, D-430).  
+  build_plate(tb, data, name), build_screw(tb, data, f), run(_context)
+- `tools/fusion/v6_mod_x_roller_check.py` (195) Read-only checks of the V6 Mod X-Roller in Type_0_v6_Mod_X_Roller (task 35, plan Task 3).  
   run(_context)
 - `tools/fusion/v6_mod_x_roller_import.py` (161) Make a new design for a plate-built X roller (like the V6 Mod Y-Rollers, D-425) with the  
   run(_context)
