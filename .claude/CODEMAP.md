@@ -39,8 +39,8 @@ docs/  (183 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (50 files)  # calc scripts, BOM generators, hook
-  fusion/  (17 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+tools/  (53 files)  # calc scripts, BOM generators, hook
+  fusion/  (20 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -140,6 +140,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
+- `tools/fusion/v6_dfu1605_check.py` (48) Read-only clash check of the 3 DFU1605 nuts in Type_0_v6 (P2 step 1a). Run through  
+  near(a, b, tol), run(_context)
+- `tools/fusion/v6_dfu1605_swap.py` (116) Swap the 3 SFU1610 ballnuts in Type_0_v6 for the real DFU1605 (D-414, D-426, D-427, P2 step 1a).  
+  v(t), world(xa, ya, za, o_mm), run(_context), world_of(p), add_nut(app, c, child)
 - `tools/fusion/v6_enclosure_bench.py` (341) Type_0_v6 enclosure (2020 extrusion + clear PC, French doors) & 1220x1220 bench + pull-out sump.  
   run(_context)
 - `tools/fusion/v6_enclosure_finish.py` (126) Add final enclosure & bench finishing touches in Type_0_v6 (D-407):  
@@ -160,6 +164,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
+- `tools/fusion/v6_y1_sensor_screws.py` (51) Add `Y1 2x M6x12 SHCS (Sensor->Sideplate)` to `Mod Y-Roller Fasteners` in Type_0_v6 (D-427,  
+  run(_context)
 - `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
 - `tools/gen_phase1_cost.py` (29) Regenerate docs/phase1-cost.md from docs/bom.csv (Phase 1 lines only).
@@ -274,6 +280,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Fusion: occurrence transforms on some imports do not hold (DFU1605): a Move feature places it.
   Hide replaced PrintNC parts, do not delete them. Re-running `v5_y1_place.py` resets transforms and rebuilds the parts built at the axis height when `SEAT` changes.
 - `SEAT = 3` in `v5_y1_place.py` must match user parameter `YRailSeat` (joints Rigid 2/202 lift PrintNC's rails). A new occurrence's `transform2` set in its creating call does not hold: pass the matrix at creation. DFU1605 occurrence transforms never hold (Move feature on Y1, copied bodies on Y2).
+- Fusion: a Move feature made from the root applies its matrix in WORLD space, even on a nested
+  component's bodies: use `M_world * W^-1` (see `tools/fusion/v6_dfu1605_swap.py`).
 - Windows: set `PYTHONUTF8=1` (bash) or `$env:PYTHONUTF8=1` (PowerShell); use `encoding="utf-8"` in new scripts.
 - The two untracked `*.step` files in the root and `cad/v2/` are the owner's: do not commit them.
 - Do not merge branch `claude/awesome-ramanujan-by9kds` (old design).

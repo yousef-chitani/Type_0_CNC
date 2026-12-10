@@ -21,3 +21,17 @@ Exported 4 Dec 2026 from live `Type_0_v6` (one solid per file, units mm, min cor
 | [ATC_Rear_Mount_ParkStop_Left_60x69x63.step](3d-print/ATC_Rear_Mount_ParkStop_Left_60x69x63.step) | 1 | `60 × 65 × 60.6` | 68.4 | PETG / ABS / Nylon-CF (3D print) | Left monolithic rear `CY3B10-200` mount + parked hard stop: low-profile rail bridge (`2 ×` open M6 bolt ears), outboard wall, compact `13 mm` nose saddle with open rear nut/air-fitting access |
 | [ATC_Rear_Mount_ParkStop_Right_60x69x63.step](3d-print/ATC_Rear_Mount_ParkStop_Right_60x69x63.step) | 1 | `60 × 65 × 60.6` | 68.4 | PETG / ABS / Nylon-CF (3D print) | Right mirrored rear `CY3B10-200` mount + parked hard stop |
 
+
+## `V6 Mod Y-Roller` edge holes (drilled and tapped by the owner through a printed jig, D-426)
+
+Read from live `Type_0_v6` on 10 Dec 2026 (P2 step 1c). The JLCCNC plates are ordered **face-only**: these holes are not in their STEPs. **Y1 and Y2 are the same**, and each plate's holes are mirror-symmetric across its 64 mm width, so one jig per plate type serves both edges and both rollers.
+
+Coordinates are plate-local, as exported: origin = the plate's min corner; `x` across the 64 width (holes go in from the `x = 0` and `x = 64` edge faces, along x); `y` / `z` as in the model (`y` = machine Y, `z` = up). Hole size is the tap drill; depth is the drilled depth from the edge face.
+
+| Plate (per roller) | Holes | Tap / drill | Depth from each edge | Positions on each 64-wide edge face |
+|---|---:|---|---:|---|
+| `Bottom_Plate` `64 × 170 × 15` | 8 (4 per edge) | M5, `Ø4.2` | 12.5 | `z = 7.5` (mid-thickness); `y = 66.75, 86.75, 117.50, 154.75` |
+| `Front_Plate` `64 × 10 × 185` | 8 (4 per edge) | M4, `Ø3.3` | 11.0 | `y = 5.0` (mid-thickness); `z = 45, 80, 130, 177` |
+| `Back_Plate` `64 × 10 × 175` | 8 (4 per edge) | M4, `Ø3.3` | 11.0 | `y = 5.0` (mid-thickness); `z = 35, 70, 120, 167` |
+
+Per roller: `8× M5` (Sideplates → Bottom) + `16× M4` (Sideplates → Front/Back), matching `Mod Y-Roller Fasteners`. Both rollers: 16 M5 + 32 M4 edge holes.
