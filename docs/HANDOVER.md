@@ -6,20 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 10 Dec 2026 (72nd session): P2 planned
+- **Done:** Checked the saved `Type_0_v6` holds the 70th-session work (`calcYFrameLength = 710 mm`, `V6_Z_Axis_Slider`, `V6_Gantry_Attached_Parts` / `V6_XCarriage_And_ZPlate` / `V6_Spindle_KSS_Ring`, `Mod Y-Roller Fasteners (92 SHCS)` + `Y2 4x M6x12`). Found the X nut is still `SFU1610` too and Y1 has no fasteners for its 2 sensor holes. Owner answers logged as **D-427** (swap X nut too; add Y1 `2× M6×12`, 98 SHCS; export only from `Type_0_v6`; all orders from 4 Jan 2027 unless a deal is too good to miss). Wrote the step-by-step P2 plan (1a–1f) into `.claude/NEXT_PROMPT.md`. No CAD or BOM changes.
+- **Left:** P2 (all of 1a–1f), then P3, P4. JLCCNC promo split (10 Jan pcs vs 15 candidates) to ask in P3.
+- **Next step:** `.claude/NEXT_PROMPT.md` step 1a (swap the 3 ballnuts for `dfu1605_nut.step`).
+
 ## 10 Dec 2026 (71st session): repo cleanup
 - **Done:** Moved the 10 old, unreferenced price-check files (`price-check-task.md`, `-2` … `-10`) to `docs/archive/price-checks/` (tasks 11–19 stay in `docs/`, still referenced). Added the owner's two reference STEP files (`PrintNC V4 Metalcutter V4.0.33 Elements to take.step`, `cad/v2/Facebutton v2 frame.step`) to `.gitignore` so they cannot be committed by mistake. Fixed stale facts: last D-number `D-373` → `D-425` and live CAD `Type_0_v5` → `Type_0_v6` (this file, sections 5 and 8); the tasks README eBay rule now matches the 69th-session policy (new items only) and its price line shows **Phase 1 £5,041.35 / Wave 1 £3,159.41**. Refreshed `.claude/CODEMAP.md` (`--check` passes). No CAD or BOM changes. **Owner answers (same day):** X/Y lead `1605` and `HGW20CC` blocks stand (D-414; BOM `M01`/`M02`/`M04`/`M05` already match); `Mod Y-Roller` edge holes by a printed jig, plates ordered face-only (**D-426**, added to `docs/printed-parts.md`). The Y1/Y2 ballnuts in `Type_0_v6` are still `SFU1610` and must be swapped for `cad/vendor/dfu1605_nut.step` (added to P2 in `.claude/NEXT_PROMPT.md`).
 - **Left:** Unchanged from the 70th session: owner saves `Type_0_v6`; then P2, P3, P4 in `.claude/NEXT_PROMPT.md`.
 - **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md` (still current).
-
-## 10 Dec 2026 (70th session): `Type_0_v6` Mod Y-Roller mating, P1 CAD fixes, 2-part press-fit belt covers & 3-axis kinematics
-- **Done (Fusion, NOT saved — owner saves `Type_0_v6`):**
-  - **Mod Y-Roller ballnut & mount integration:** Suppressed legacy PrintNC constraints (`Rigid 38`, `Rigid Group 198`, `Rigid Group 49`) and shifted Y1 & Y2 `SFU1610` ballnuts `+37.50 mm` in `+Y` so flanges mate flush against `Front_Plate`; hid both Y ballnut 90° oilers (`M6-1.0 90 Grease Fitting:1` & `(Mirror):1`) cleanly with zero slots on `Sideplate_Inner`; cut `Ø5.00 mm` M6 tap through-holes on `Y2_Sideplate_Outer` (`4×`: `YAxis Cable Chain Travel End Support` + `Y2Roller Sensor Mount`) and `Y1_Sideplate_Outer` (`2×`: `YRoller Sensor Mount`); corrected `0.50 mm` sensor-mount penetration so both sit flush at `X = ±405.00`; added `Y2 4x M6x12 SHCS (CableChain+Sensor->Sideplate)` inside `Mod Y-Roller Fasteners`.
-  - **P1 CAD cleanup (`0` new clashes, `0` new timeline warnings):** Hid `12` clashing inherited PrintNC `+X` `XGantryFasteners` screws; hid stray floating `M6x12 (3)` in `2Z Fasteners/M6x12 Bottom Roller (1)`; hid asymmetric `Kit M5x20 (2)(Mirror)`; cut `8× Ø2.50 mm` top M3 tap holes + `8× Ø5.50 mm` M5 base hold-down holes in `ATC CY3B10 Stepped Mounts`; rounded `calcYFrameLength` from `708.75 mm` → **`710.00 mm`** (`calcYRailLength + 85 mm`), extended `Steel Bottom Plate (810×710×6)`, `EG Base Casting`, and `Y Splash Shields` (all 4 bodies preserved) to exact `Y = 710.00 mm`, and cut `20× Ø6.60 mm` `YFrame` bolt holes in `Steel Bottom Plate` (`Y = 19, 60, 101, 609, 650, 691`).
-  - **2-part press-fit Y belt covers & Y motor cable cleanup:** Replaced the old belt covers (and eliminated the `4× M6×20` `YFrame` cover bolts) with simple, support-free 2-part press-fit PETG covers (`Y1/Y2 Belt Cover Base`: `74 × 160 × 10 mm`, `2.0 mm` flat backplate mounting on existing `4× M5` motor bolts + `2× DIN 7984 M6×20` low-head BK12 riser bolts; `Y1/Y2 Belt Cover Lid`: `80.4 × 166.4 × 34 mm`, `0.20 mm`/side press-fit, `0` clashes). Split & hid the non-linear curved cables + GX16/DB9 connectors on `Y1`/`Y2` `24HS40` motors under `Y1-Y2 NEMA24 Motors (Cables Hidden)` (`Z = 113.38 mm`, `Y = 62.45 mm` — matching X motor `Body35` to `0.00 mm`).
-  - **Full 3-axis alignment, attachments & live slide verification:** Shifted unattached V6 gantry/Z components (`V6 Mod Y-Rollers`, sensor mounts, `V6 X Motor & HM12-60` + 3 X-axis fastener groups, `2Z HGR15`, `2Z HGH15CA` + spindle, `V6 KSS 80mm Coolant Ring` + clamp) flush to the `710.00 mm` gantry/Z-plate; created healthy `V6_Gantry_Attached_Parts`, `V6_XCarriage_And_ZPlate`, `V6_Spindle_KSS_Ring`, and `V6_Z_Axis_Slider` (`-220..0 mm`, replacing suppressed broken `Slider 2`), grounded fixed V6 base assemblies + `13` fixed fastener sub-groups, and verified live `-100.00 mm` slides on **Y (`Slider 273`)**, **X (`Slider 275`)**, and **Z (`V6_Z_Axis_Slider`)** with `0.00 mm` drift and `0` clashes.
-  - **Owner note:** `V6 KSS 80mm Coolant Ring (D-400)` will be **resin printed**.
-- **Left:** Owner saves `Type_0_v6`; then P2 (`V6 Mod Y-Roller` STEP exports & D-425 BOM adoption), P3 (Wave 1 pricing/quotes lock-in ahead of 4 Jan 2027), and P4 (resin/P1S print exports + EG base mould drawing pack).
-- **Next step:** Owner saves `Type_0_v6`; then `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
@@ -27,7 +22,7 @@
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-426**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-427**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
@@ -36,7 +31,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-426 |
+| `docs/decisions.md` | Decision log D-01 … D-427 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
