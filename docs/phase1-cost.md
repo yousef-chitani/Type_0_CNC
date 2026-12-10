@@ -1,19 +1,19 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,033.01** (budget £4,200, D-127). Not priced yet: M17. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,011.89** (budget £4,200, D-127). Not priced yet: M17, M18. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
 | Subsystem | £ |
 |---|---|
-| Frame | £808.81 |
-| Motion | £1,412.96 |
+| Frame | £800.12 |
+| Motion | £1,400.53 |
 | Spindle | £1,520.64 |
 | Electronics | £749.64 |
 | Stand | £307.83 |
 | Metrology | £147.17 |
 | Fixings | £85.96 |
-| **Total** | **£5,033.01** |
+| **Total** | **£5,011.89** |
 
 ## Frame
 
@@ -35,7 +35,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | F23 | Tent heater: owner domestic electric heater (controlled by F24 INKBIRD) | 1 pcs | £0.00 |
 | F24 | Thermostat controller with remote probe | 1 pcs | £28.89 |
 | F34 | Y1/Y2 PETG belt covers (2x, Type_0_v6) | 2 pcs | £0.00 |
-| G16 | Type_0_v6 frame hollow sections, 6 mm base plate & flat bars (K I Metals + metals4U online ceiling; awaiting Express Metals Swansea quote) | 1 lot | £436.55 |
+| G16 | Type_0_v6 frame hollow sections, 6 mm base plate & flat bars (K I Metals + metals4U online ceiling; awaiting Express Metals Swansea quote) | 1 lot | £427.86 |
 
 ## Motion
 
@@ -55,8 +55,9 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | M15 | HTD-5M timing pulleys 20T, 15 mm belt, 10 mm bore (Type_0_v6 Y1/Y2 belt drives) | 4 pcs | £17.16 |
 | M16 | HTD 300-5M-15 timing belts, 15 mm wide, 60T (Type_0_v6 Y1/Y2 belt drives) | 2 pcs | £11.13 |
 | M11 | Table fixture plate 6082 450 × 280 × 25 (Type_0_v6) | 1 pcs | £183.71 |
-| M12 | Type_0_v6 JLCCNC CNC & sheet-metal pack (2× Y_Drive_BK12_Riser, 2× Y_Motor_Belt_Plate 304SS, ZPlate, Tram Plate, XRoller Shim, XRoller Bottom 3mm 304SS) | 1 lot | £241.74 |
+| M12 | Type_0_v6 JLCCNC CNC & sheet-metal pack (2× Y_Drive_BK12_Riser, 2× Y_Motor_Belt_Plate 304SS, ZPlate, Tram Plate, XRoller Bottom 3mm 304SS) | 1 lot | £229.31 |
 | M17 | V6 Mod Y-Roller plates, 6061-T6 (Y1 & Y2: 2× Bottom, 2× Front, 2× Back face-only, 4 sideplates; 10 pcs) | 10 pcs | to price |
+| M18 | V6 Mod X-Roller plates, 6061-T6 (Floor, Front_Wall, Back_Wall face-only, End_Minus_X, End_Plus_X; 5 pcs) | 5 pcs | to price |
 | M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | £26.06 |
 
 ## Spindle
@@ -143,4 +144,4 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X03 | Socket cap screws (M5/M6/M8/M10/M12) | 1 lot | £31.33 |
 | X18 | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring; re-price from V4) | 1 lot | £30.82 |
 | X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 pcs, Type_0_v6) | 44 pcs | £5.06 |
-| X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers; re-price from V4) | 1 lot | £18.75 |
+| X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller; re-price from V4) | 1 lot | £18.75 |

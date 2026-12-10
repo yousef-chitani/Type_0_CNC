@@ -104,6 +104,23 @@ Fit checked against the real plate STEPs, both edges: no clash, every drill pass
 4. Line the drill up in each guide hole and drill the 4 holes. Lift the jig off and tap by hand (M5 / M4).
 5. Other edge: roll the plate over about its long axis, so the same end stays at the end wall (Bottom: the key only lets it fit that way; Front/Back: the bore end stays at the end wall). The holes on both edges and on Y1/Y2 are the same.
 
+## V6 Mod X-Roller edge drill jigs and lid (task 35, D-428 method, D-431)
+
+Four PETG jigs for the 14 edge holes the JLCCNC X-roller plates come without (face-only, `cad/v6/jlc-step/special-deal/ModXRoller_*`). Files: `cad/v6/print/ModXRoller_{Floor_End,Floor_Back,Front_Wall,Back_Wall}_EdgeJig.step` + `.stl`, made and fit-checked by `python cad/v6/mod_x_roller_jigs.py` (`--check` checks only; hole data from `cad/v6/mod_x_roller.py`). Same build as the Y-roller jigs above. The Floor has holes on two faces, so it has two jigs. All edge holes are at mid-thickness, so either plate face may go to either leg.
+
+| Jig | Size (mm) | Guide holes (from the reference) | Drill, depth | Reference |
+|---|---|---|---|---|
+| `ModXRoller_Floor_End_EdgeJig` | 122 × 23.3 × 25 | 2 × Ø4.4 at 6.5, 96.5 | Ø4.2 × 16.5 (M5) | Back face (145 × 15) against the end wall. A key sits in the front rebate: fits one way only. Both end faces |
+| `ModXRoller_Floor_Back_EdgeJig` | 149 × 23.3 × 25 | 2 × Ø3.5 at 47.5, 87.5 | Ø3.3 × 13.5 (M4) | **−X end (the end WITHOUT the open trough) against the end wall.** No key is possible: check the end before drilling |
+| `ModXRoller_Front_Wall_EdgeJig` | 79 × 18.3 × 56 | 2 × Ø3.5 at 25, 60 | Ø3.3 × 13.5 (M4) | Bottom edge against the end wall. Both end faces |
+| `ModXRoller_Back_Wall_EdgeJig` | 84 × 18.3 × 56 | 2 × Ø3.5 at 30, 65 | Ø3.3 × 13.5 (M4) | Bottom edge (the one by the 2 counterbores) against the end wall. Both end faces |
+
+The wall jigs have 46 mm legs with a Ø5.3 check hole over one of the plate's own Ø5.0 holes (Front: Z plate hole; Back: sensor hole). After seating the jig, push a 5 mm drill shank through it: if it does not go into the plate, the wall is upside down. Fit checked against the real face-only STEPs, both ends: no clash, every drill passes its guide without touching the jig and cuts only solid metal; a reversed Floor hits the key; an upside-down wall blocks the check rod.
+
+**Print and use:** as the Y-roller jigs above. Depth stop from the top of the jig: drill depth + 10 mm (Floor_End 26.5, the others 23.5). Tap M5 / M4 by hand.
+
+**Lid** (`cad/v6/print/ModXRoller_Lid.step` + `.stl`, from `python cad/v6/mod_x_roller_lid.py`, D-431): 165 × 127.5 × 8, 2 mm skin on the wall tops and a 6 mm hollow plug into the 145 × 108 opening, 6 crush ribs (0.25 mm interference). Print skin-down, no supports, PETG, 0.2 mm layers. If it is too tight, sand the ribs; if loose, add a strip of tape on one rib. It is a chip and coolant cover, not a structural part.
+
 ## Re-generating
 ```
 python cad/v2/printed_parts.py

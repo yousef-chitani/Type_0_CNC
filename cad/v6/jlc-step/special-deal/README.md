@@ -10,7 +10,7 @@ Quota: **10 pcs / month** (shown on your account). Every file below is a verifie
 | `Y_Drive_BK12_Riser_60x41.5x30_6061.step` | 2 | `60.0 × 41.5 × 30.0` | 60.3 | £4.98 ea | Y1/Y2 drive risers (was £40.27 for ×2) |
 | `X_HM12_Riser_99x60x30_6061.step` | 1 | `99.0 × 60.0 × 30.0` | 167.2 | £6.77 | Replaces D-420 3D-print + self-mill |
 | `M12_2Z_Tram_Plate_145x125x12_6061.step` | 1 | `145.0 × 125.0 × 12.0` | 175.1 | £7.46 | Was £30.88; check Simulation Result for back 3 mm pocket |
-| `M12_XRoller_Shim_125x80x8_6061.step` | 1 | `125.0 × 80.0 × 8.0` | 78.9 | £1.80 | Was £12.43 |
+| `M12_XRoller_Shim_125x80x8_6061.step` | 1 | `125.0 × 80.0 × 8.0` | 78.9 | £1.80 | Was £12.43. **Dropped (D-431):** the Mod X-Roller replaces the XRollers tube + shim; do not order |
 
 ## Tier 2 — High-value structural & motion upgrades (try these next!)
 | File | Qty | Size (mm) | Vol (cm³) | Tier | Why mill it |
@@ -47,3 +47,18 @@ Exported 10 Dec 2026 from saved `Type_0_v6` (74th session) by `tools/fusion/v6_m
 All 4 sideplates: `8× Ø4.5 / Ø7.5` cbore (M4×12 to Front/Back edges), `4× Ø5.5 / Ø9` cbore (M5×14 low-head to Bottom edges), `3× Ø8` through. Checked: Y1 and Y2 `Bottom`/`Front`/`Back` match in volume, area and centre of mass; face-only volumes rose by exactly the healed holes (`+1.385`, `+0.753`, `+0.753 cm³`).
 
 **Promo quota:** these 10 pieces plus the 5 `M12` candidates (D-424) are 15 against the 10-piece January allowance: the owner decides the split (P3).
+
+## V6 Mod X-Roller plates (5 pcs, 5 files; task 35, D-429..D-431)
+Exported 10 Dec 2026 from the unsaved `Type_0_v6_Mod_X_Roller` (78th session) by `tools/fusion/v6_mod_x_roller_export.py`, then rewritten in mm by `tools/step_to_mm.py`. One solid per file, mm, min corner at origin, axes as in the model (world X, Y, Z: `x` along the beam, `y` = machine Y, `z` up). Data: `cad/v6/mod_x_roller.py`. **No prices yet: the owner quotes these on JLCCNC.**
+
+**Face-only:** `Floor`, `Front_Wall` and `Back_Wall` have their edge tap holes removed in these files only. The owner drills and taps them through the printed jigs (`cad/v6/mod_x_roller_jigs.py`). Threads are not modelled: tap-drill holes are plain.
+
+| File | Qty | Size (mm) | Vol (cm³) | Holes the owner taps (face) | Notes |
+|---|---:|---|---:|---|---|
+| `ModXRoller_Floor_145x118x15_FaceOnly_6061.step` | 1 | `145 × 118 × 15` | 224.6 | none | `8× Ø6.5` through (M6×25 to `HGW20CC`), front rebate 10 × 10, nut trough 32 wide × 5 deep R4. Edge (jig): `4× Ø4.2 × 16.5` M5 (end faces), `2× Ø3.3 × 13.5` M4 (back face) |
+| `ModXRoller_Front_Wall_145x10x75_FaceOnly_6061.step` | 1 | `145 × 10 × 75` | 107.6 | `6× Ø5.0` → M6 through (Z plate) | Edge (jig): `4× Ø3.3 × 13.5` M4 (end faces) |
+| `ModXRoller_Back_Wall_145x10x80_FaceOnly_6061.step` | 1 | `145 × 10 × 80` | 114.6 | `4× Ø5.0` → M6 through (sensor/chain) | `2× Ø4.5 / Ø8` cbore (M4 to Floor). Edge (jig): `4× Ø3.3 × 13.5` M4 (end faces) |
+| `ModXRoller_End_Minus_X_10x128x80_6061.step` | 1 | `10 × 128 × 80` | 95.6 | none | `Ø24` screw bore, `2× Ø5.5 / Ø9.5` cbore (M5 to Floor), `4× Ø4.5 / Ø8` cbore (M4 to walls) |
+| `ModXRoller_End_Plus_X_10x128x80_6061.step` | 1 | `10 × 128 × 80` | 92.7 | `6× Ø4.2` → M5 through (DFU1605 flange, PCD 38) | `Ø29` nut bore, same cbores as `End_Minus_X` |
+
+Checked: face-only volumes rose by exactly the healed holes (`+1.145`, `+0.462`, `+0.462 cm³`). The top is closed by a printed PETG press-fit lid (`../../print/ModXRoller_Lid.stl`, D-431), not by JLCCNC.

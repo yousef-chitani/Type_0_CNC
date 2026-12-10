@@ -286,7 +286,7 @@ def stiffness_report():
     L.append('  bending EIz  (horizontal Y loads)    %.3g | %.3g | ratio %.2f' % (Es * Iz_r, Ea * Iz_c, Ea * Iz_c / (Es * Iz_r)))
     L.append('  Note: the box is only 165 long, closed at both ends by 10 mm end plates and bolted to the')
     L.append('  2 blocks over its whole floor, so open-section torsion overstates the loss; a 6th plate')
-    L.append('  (lid) would make it a closed cell again (owner\'s call, D-429).')
+    L.append('  (lid) would close it; D-431 chose a printed PETG press-fit lid: a cover, not structural.')
     return '\n'.join(L)
 
 
