@@ -7,3 +7,6 @@ linuxcnc/type0/position*.txt
 # Owner reference STEP files (never commit)
 /PrintNC V4 Metalcutter V4.0.33 Elements to take.step
 /cad/v2/Facebutton v2 frame.step
+
+# Task 36: Blender render working files (large, local only)
+cad/v6/render/
