@@ -11,6 +11,7 @@
 - **Renders (1920 × 1080, 256 spp, ~6 s each):** `docs/img/renders/v6_hero_open.png`, `v6_hero_closed.png`, `v6_rear.png`, `v6_machine.png` (enclosure hidden), `v6_closeup.png` (spindle + ATC). Plan views changed: the ATC rack is behind the opaque rear ACP and the roof is opaque, so the plan's "rear shows ATC" and "top" views were replaced by `machine` and `closeup`.
 - **Local only (gitignored `cad/v6/render/`):** STEP 117 MB, glb 116 MB, `Type_0_v6_render.blend`, drafts. Re-run: `exec(open(r"D:/Repos/Type_0_CNC/tools/blender/render_setup.py").read()); result = run()` via the MCP (imports the glb if the scene is empty).
 - **Found:** Blender crashed once (my bug: changing visibility while iterating `all_objects`; fixed). The MCP add-on and Online access were lost with the crash until the owner re-enabled them and saved preferences. Bench in the model is 1220 × 1000 (D-408), not the plan's 1220 × 1220.
+- **Motion render:** `docs/img/renders/v6_machine_moving.mp4` (7.5 s, 180 frames, 1920 × 1080, 24 fps): rapid, plunge, rectangular pass over the fixture plate, retract, home. `tools/blender/animate.py` sorts 131 parts into X/Y/Z axes by name (Z rides on X, X on Y), travel inside the modelled rails. It is an illustrative air move, not a real toolpath; ballscrews and spindle do not turn; cable chains are not modelled.
 - **Left:** owner looks at the renders; possible tweaks (frame paint reads mid-grey under the bright studio light; sump boxes are blue from the vendor models).
 - **Exact next step:** `.claude/NEXT_PROMPT.md` (P3/P4 bundle, unchanged).
 
