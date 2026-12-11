@@ -6,6 +6,12 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 11 Dec 2026 (80th session): task 36 plan, Blender 5.3 renders via the Blender MCP
+- **Done:** plan `docs/superpowers/plans/2026-12-11-blender-renders.md` (4 tasks: probe Blender, export `Type_0_v6` STEP → glTF with names, scene + DLSS rendered-viewport denoiser picked from the 5.3 enum, deferred F12 renders). Task file `docs/tasks/36-blender-renders.md`, row 36.
+- **Found:** Blender Lab MCP add-on 1.0.3 is installed in Blender 5.3 (socket bridge, port 9876, needs *Online access*), but no Claude-side MCP client is configured and nothing listened on 9876. The Fusion MCP did not start. blender.org/lab/mcp-server gives 403 to curl.
+- **Left:** owner connects the Blender MCP (and Fusion MCP), answers the 6 plan questions (views, resolution, enclosure, bench, where outputs go, which image is the deliverable).
+- **Exact next step:** new session, check the Blender MCP tools are listed, then plan Task 1. The P3/P4 bundle in `.claude/NEXT_PROMPT.md` is unchanged and still next for orders.
+
 ## 11 Dec 2026 (79th session): Express Metals quote checked, stock metal sourcing breakdown
 - **Express Metals quote 0000748600** (11 Dec, valid 24 h, collect only, no home delivery): £1,070.96 inc. Tubes and flat bar only as full bars (120×120×8 SHS £607.20 for 12 m), so K I Metals stays for them; the **6 mm plate is £115.20 vs metals4U £235.45**. The quote also held the dropped 80×80×3 SHS (D-425) and the old 80×8 cast-base pads: not to buy.
 - **New `docs/stock-metal-sourcing.md`:** every stock-metal line (G16, E12, E33, M11) by supplier. Split plan (K I Metals tubes/flat £147.93 live + Express plate) = £548.04 vs £698.37 in the BOM today (~£150 less). Live K I Metals is £44 under the £192.41 held in `G16`.
@@ -17,16 +23,6 @@
 - **Open: E12 EMC divider 150 × 302.** 302 has no source in the repo (only `bom.csv`); the backplate 820 × 330 is D-413. Owner asked if it can be 300: check in Fusion `Type_0_v6` what the divider touches at each end of its 302 side. The Fusion MCP did not start this session (not in the session's server list; owner restarts it).
 - **Left:** (1) Fusion: measure the divider, then set 300 or keep 302 in the draft and `E12`; (2) owner sends the draft to Phil; (3) on reply, update G16 (plate at 710) / E12 / E33 / M11 in `bom.csv` and regenerate the outputs; (4) rest of P3 + P4.
 - **Next step:** `.claude/NEXT_PROMPT.md`.
-- **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
-
-## 10 Dec 2026 (78th session): task 35 Mod X-Roller approved, exported, priced lines, jigs, ported
-- **Owner:** approved the model as built; the open top gets a **printed PETG press-fit lid** (**D-431**; a chip/coolant cover, not structural: torsion stays as D-429 says).
-- **Lid:** `cad/v6/mod_x_roller_lid.py` → `cad/v6/print/ModXRoller_Lid.step/.stl` (165 × 127.5 × 8; 2 mm skin on the wall tops Z 540..542, 6 mm hollow plug, 6 crush ribs 0.25 mm). Fusion: nothing else in X −322..+307, Y 548..677, Z 540..560, so it is clear over all X travel.
-- **STEPs:** `tools/fusion/v6_mod_x_roller_export.py` → 5 files `cad/v6/jlc-step/special-deal/ModXRoller_*.step` (mm via `tools/step_to_mm.py`; Floor/Front_Wall/Back_Wall face-only, volumes up by exactly the healed holes). README section added; `M12_XRoller_Shim` row marked dropped.
-- **BOM:** `M12` −shim (£241.74 → £229.31; shipping held at the quoted £108.10); `M12_2Z_Tram_Plate` stays (it is the kept 145 × 125 `2Z Tram Plate`, not the dropped bar). `G16` −XRollers 160 mm on the YFrame bar (£436.55 → £427.86). New **`M18`** (5 X plates, not priced: owner quotes on JLCCNC). `X21` +34 SHCS (not in the held £18.75). Phase 1 **£5,011.89** (M17, M18 unpriced); Wave 1 unchanged £3,159.41.
-- **Edge jigs:** `cad/v6/mod_x_roller_jigs.py` → `cad/v6/print/ModXRoller_{Floor_End,Floor_Back,Front_Wall,Back_Wall}_EdgeJig` (4 jigs: the Floor has holes on 2 faces). Fit-checked on the real STEPs, both ends; Floor_End has a key in the rebate; wall jigs have a Ø5.3 check hole (drill shank into the plate's own hole = right way up); Floor_Back is label-only (−X end = no trough). Use: `docs/printed-parts.md`.
-- **Port (Fusion `Type_0_v6`, modified, NOT saved: the owner saves it):** `tools/fusion/v6_mod_x_roller_port.py` (run with `Type_0_v6_Mod_X_Roller` active; `run('')` = dry run) added `V6 Mod X-Roller (6061-T6)`, `Mod X-Roller Fasteners`, `Mod X-Roller Lid (PETG, D-431)` (copies match to 0.00000 mm COM) and hid 10 occurrences (XRollers + shim, nut/fill plates + M5 tie rods, `M6x12 (1):2` top-block screws, `M6x12 (2)`, `M6x20 Top Roller`, tram bar + 2 screws). Clash check on the whole `Type_0_v6`: only the expected overlaps (8 M6×25 in block threads, 4 reused M6×12 in back-wall taps, grease nipple 0.196 mm³). Timeline: 0 errors (49 warnings were already there).
-- **Left:** owner saves `Type_0_v6` (and `Type_0_v6_Mod_X_Roller` if wanted), quotes `M18` with `M17` on JLCCNC, prints 4 jigs + lid. Then P3/P4.
 - **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
 
 ## 5. Owner's rules
