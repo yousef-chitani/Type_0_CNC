@@ -1,31 +1,30 @@
 # Next session
 
 ## Context (≤5 lines)
-**78th session (10 Dec 2026) finished task 35, the V6 Mod X-Roller (D-429..D-431).** The owner approved the model and chose a printed press-fit lid (D-431). Done: 5 face-only STEPs (`cad/v6/jlc-step/special-deal/ModXRoller_*`), BOM `M18` (to quote) / `M12` −shim / `G16` −XRollers / `X21` +34 SHCS, 4 edge jigs + lid (`cad/v6/print/`). The roller is ported into Fusion `Type_0_v6` (modified, **not saved**: the owner saves). Phase 1 £5,011.89 (`M17`, `M18` unpriced), Wave 1 £3,159.41 (0 unpriced). Details: `docs/HANDOVER.md` 78th entry.
+**79th session (11 Dec 2026):** Express Metals quote 0000748600 checked; steel split applied (`G16` £263.13 = K I Metals tubes/flat £147.93 live + Express 6 mm plate £115.20; `E12` £83.20); `F01` +1 × 1.26 kg Ampreg (7.18 kg, covers blend P1 up to 13 %). Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced). New `docs/stock-metal-sourcing.md`. A Gmail draft to Phil (Express) is **not sent**: re-quote plate 810×710, E12 galv 820×330 + 150×302, E33 alu 820×170×3, M11 6082 450×280×25. Details: `docs/HANDOVER.md` 79th entry.
 
-## Do this bundle: P3 (Wave 1 order lock-in) + P4 (print & mould packs)
-- [ ] **1. P3: Wave 1 (4 Jan 2027) pricing & order lock-in.** Confirm live prices/links for `E32`, `E33`, `E34`, `T18` (curl, never the browser). Apply the owner's quotes: Dyfed Steels / Express Metals Swansea `G16` + `E12` (the `G16` re-quote must leave out the `80×80×3` SHS, the brace and the 150 mm XRollers cut), Westfield V6 fastener cart `X18`/`X20`/`X21` (`X21` now includes the 98 Mod Y-Roller and 34 Mod X-Roller SHCS), refreshed LiMo & StepperOnline baskets, and the owner's JLCCNC quote for `M17` + `M18`. Resolve the RS £46.87 free-delivery / `E12` bundling / StepperOnline DE VAT flags. **Ask the owner** how to split the January JLCCNC promo (10 pcs) between the candidates (`M12` parts without the dropped shim, 10 `M17` plates, 5 `M18` plates), and whether `M11`/`M12`/`M17`/`M18` move from Wave 4 to 4 Jan (D-427: all orders from 4 Jan unless a deal is too good to miss). Sync `docs/phase1-schedule.md` and regenerate the 5 BOM outputs. If the owner's quotes are not in yet, ask for them first.
-- [ ] **2. P4: Print & mould packs** (if time): STL/3MF from `Type_0_v6` (`3D Printed 120mm Exhaust Louvre (PETG)`, `Y1/Y2 Belt Cover Base & Lid (PETG)` for P1S, `V6 KSS 80mm Coolant Ring (D-400)` for **resin**); EG base mould drawing pack (`F10`, D-397). Put P1S files beside the jigs in `cad/v6/print/` and list them in `docs/printed-parts.md`.
+## Do this bundle: E12 divider check, then P3 (Wave 1 order lock-in) + P4
+- [ ] **0. Fusion first (needs the Fusion MCP up; it failed to start on 11 Dec).** In `Type_0_v6`, measure the 2 mm PE EMC divider on the open backplate (BOM says 150 × 302) and what it touches at each end of the 302 side. If nothing needs 302, the owner wants **300**: change `E12` in `bom.csv`, `docs/stock-metal-sourcing.md` and the Gmail draft to Phil (thread "Cut-to-length mild steel box section, flat bar & 6 mm plate quote", account chitani.yousef). Ask the owner before sending the draft.
+- [ ] **1. P3: Wave 1 (4 Jan 2027) pricing & order lock-in.** When Phil replies: update `G16` (plate at 710), `E12`, `E33`, `M11`. Confirm live prices/links for `E32`, `E34`, `T18` (curl, never the browser). Apply the owner's Westfield V6 fastener cart `X18`/`X20`/`X21`, refreshed LiMo & StepperOnline baskets, and the JLCCNC quote for `M17` + `M18`. Resolve the RS £46.87 free-delivery / StepperOnline DE VAT flags. **Ask the owner** how to split the January JLCCNC promo (10 pcs) between `M12`, `M17`, `M18`, and whether `M11`/`M12`/`M17`/`M18` move to 4 Jan (D-427). Sync `docs/phase1-schedule.md`; regenerate the 5 BOM outputs.
+- [ ] **2. P4: Print & mould packs** (if time): STL/3MF from `Type_0_v6` (exhaust louvre, Y1/Y2 belt covers for P1S, KSS coolant ring for resin); EG base mould drawing pack (`F10`, D-397). P1S files in `cad/v6/print/`, listed in `docs/printed-parts.md`.
 
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`
-- `docs/HANDOVER.md:9-20` (78th and 77th sessions)
-- `docs/bom.csv` rows `E12`, `E32`–`E34`, `T18`, `G16`, `X18`, `X20`, `X21`, `M11`, `M12`, `M17`, `M18` (P3)
+- `docs/HANDOVER.md:9-22` (79th entry)
+- `docs/stock-metal-sourcing.md` (whole, short)
+- `docs/bom.csv` rows `E12`, `E32`–`E34`, `T18`, `G16`, `X18`, `X20`, `X21`, `M11`, `M12`, `M17`, `M18`
 - `docs/phase1-schedule.md:30-37` (wave rows)
-- `docs/owner-todo.txt` (what the owner was asked for; 10 Dec block at the top)
 
 ## Already known (don't re-investigate)
-- `M12` price £229.31 = the owner's £241.74 cart less the £12.43 shim; the DHL shipping (£108.10) was not re-quoted. `M12_2Z_Tram_Plate` (145 × 125) is the kept `2Z Tram Plate`, not the dropped tram bar.
-- `G16` £427.86 = £436.55 less the £8.69 XRollers add-on; the dropped `80×80×3` SHS still has no line price (K I Metals is not fetchable by curl).
-- Mod X-Roller jigs/lid are checked; re-run `python cad/v6/mod_x_roller_jigs.py --check` / `mod_x_roller_lid.py --check` only if a plate changes. If `Type_0_v6` was not saved before a Fusion restart, re-run `tools/fusion/v6_mod_x_roller_port.py` (needs `Type_0_v6_Mod_X_Roller` open and active; if that is gone too, rebuild it with the import + build scripts first). Its KEEP list matches full occurrence names (`M6x12 (1):1` kept, `M6x12 (1):2` hidden).
-- `Type_0_v6` timeline has 49 pre-existing warnings and groups read "unknown": gate on errors only.
-- Export: Fusion writes STEP from an unsaved scratch document in **cm**; run `python tools/step_to_mm.py <files>`. Never touch `Type_0_v6_Mod_Y_Roller`.
-- `tools/codemap.py` reads `git ls-files`: `git add` new files before running it. Folder notes and where-index lines live in `tools/codemap.py`.
-- `docs/bom.csv`: edit only the changed rows (rewriting the whole file with `csv.writer` changes quoting on other rows); keep CRLF.
-- Fusion: never save documents. No stand-ins for real parts. `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the 2 untracked owner `*.step` files.
+- Express Metals: collect only (no home delivery), quotes valid 24 h, hollow sections and flat bar only as full bars (7.5/12/6 m). Website: galv and alu sheet stocked to 3 mm (2500 × 1250), alu plate "supplied" cut to size incl. 6082. The 80×80×3 SHS (D-425) and 80×8 flat (old cast-base pads, D-393) are not needed.
+- K I Metals: Store API works by curl (`/wp-json/wc/store/products?search=<SKU>`): per metre ex VAT, 2 cuts free then £1. RHS 120×80×6 £45.28, SHS 120×120×8 £67.05, flat 20×6 £2.31 (11 Dec).
+- EG blend P1 (`docs/eg-mix-test-plan.md`): 50 % quartz / 40 % sand / 10 % whiting; resin 10–13 % from the bricks. Aggregate bag counts in F03/F04/F06 are right.
+- Bead-blast saving in `v6-cost-savings-2026-12-08.md` is not evidenced: don't use it.
+- Run BOM generators with `PYTHONUTF8=1` (`gen_bom_md.py` crashes on cp1252 and truncates `bom.md` otherwise). `docs/bom.csv`: CRLF; edit only the changed rows.
+- Fusion: never save documents. No stand-ins for real parts. `git commit` needs `-c user.name=... -c user.email=...` (no git identity on this PC). Never commit the 2 untracked owner `*.step` files.
 
 ## Done when
-- Wave 1 has 0 unpriced lines with the owner's quotes applied; schedule synced; 5 BOM outputs regenerated; `python tools/codemap.py --check` passes.
+- Divider size settled; Wave 1 has 0 unpriced lines with the owner's quotes applied; schedule synced; 5 BOM outputs regenerated; `python tools/codemap.py --check` passes.
 
 ## Then
-Hand over (`CLAUDE.md`), commit and push, and write the next `.claude/NEXT_PROMPT.md`.
+Hand over (CLAUDE.md), tick TASKS.md, write the next NEXT_PROMPT.md with this template.
