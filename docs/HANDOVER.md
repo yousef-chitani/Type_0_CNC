@@ -6,24 +6,19 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 11 Dec 2026 (81st session): task 36 done, 5 Blender 5.3 renders of `Type_0_v6`
+- **Done:** `Type_0_v6` (saved, mm) exported to STEP via the Fusion MCP → `tools/step_to_gltf.py` (OCP XDE → glb, names and colours kept, 370 meshes, bbox 1250 × 1000 × 1609 mm) → imported into Blender 5.3.1 via the Blender MCP. `tools/blender/render_setup.py`: Cycles on OptiX (RTX 3080; device pref switched from CUDA), **DLSS as the rendered-viewport denoiser** (picked from the enum `AUTO/OPTIX/OPENIMAGEDENOISE/DLSS`), OptiX denoiser for finals, AgX, materials by part name per D-397/D-404/D-407, studio lights, 5 cameras. `tools/blender/render_views.py`: deferred F12 renders.
+- **Renders (1920 × 1080, 256 spp, ~6 s each):** `docs/img/renders/v6_hero_open.png`, `v6_hero_closed.png`, `v6_rear.png`, `v6_machine.png` (enclosure hidden), `v6_closeup.png` (spindle + ATC). Plan views changed: the ATC rack is behind the opaque rear ACP and the roof is opaque, so the plan's "rear shows ATC" and "top" views were replaced by `machine` and `closeup`.
+- **Local only (gitignored `cad/v6/render/`):** STEP 117 MB, glb 116 MB, `Type_0_v6_render.blend`, drafts. Re-run: `exec(open(r"D:/Repos/Type_0_CNC/tools/blender/render_setup.py").read()); result = run()` via the MCP (imports the glb if the scene is empty).
+- **Found:** Blender crashed once (my bug: changing visibility while iterating `all_objects`; fixed). The MCP add-on and Online access were lost with the crash until the owner re-enabled them and saved preferences. Bench in the model is 1220 × 1000 (D-408), not the plan's 1220 × 1220.
+- **Left:** owner looks at the renders; possible tweaks (frame paint reads mid-grey under the bright studio light; sump boxes are blue from the vendor models).
+- **Exact next step:** `.claude/NEXT_PROMPT.md` (P3/P4 bundle, unchanged).
+
 ## 11 Dec 2026 (80th session): task 36 plan, Blender 5.3 renders via the Blender MCP
 - **Done:** plan `docs/superpowers/plans/2026-12-11-blender-renders.md` (4 tasks: probe Blender, export `Type_0_v6` STEP → glTF with names, scene + DLSS rendered-viewport denoiser picked from the 5.3 enum, deferred F12 renders). Task file `docs/tasks/36-blender-renders.md`, row 36.
 - **Found:** Blender Lab MCP add-on 1.0.3 is installed in Blender 5.3 (socket bridge, port 9876, needs *Online access*), but no Claude-side MCP client is configured and nothing listened on 9876. The Fusion MCP did not start. blender.org/lab/mcp-server gives 403 to curl.
 - **Left:** owner connects the Blender MCP (and Fusion MCP), answers the 6 plan questions (views, resolution, enclosure, bench, where outputs go, which image is the deliverable).
 - **Exact next step:** new session, check the Blender MCP tools are listed, then plan Task 1. The P3/P4 bundle in `.claude/NEXT_PROMPT.md` is unchanged and still next for orders.
-
-## 11 Dec 2026 (79th session): Express Metals quote checked, stock metal sourcing breakdown
-- **Express Metals quote 0000748600** (11 Dec, valid 24 h, collect only, no home delivery): £1,070.96 inc. Tubes and flat bar only as full bars (120×120×8 SHS £607.20 for 12 m), so K I Metals stays for them; the **6 mm plate is £115.20 vs metals4U £235.45**. The quote also held the dropped 80×80×3 SHS (D-425) and the old 80×8 cast-base pads: not to buy.
-- **New `docs/stock-metal-sourcing.md`:** every stock-metal line (G16, E12, E33, M11) by supplier. Split plan (K I Metals tubes/flat £147.93 live + Express plate) = £548.04 vs £698.37 in the BOM today (~£150 less). Live K I Metals is £44 under the £192.41 held in `G16`.
-- **Gmail draft (not sent)** to Phil at Express in the quote thread: re-quote plate 810×710, E12 galv pieces, E33 3 mm alu 820×170, M11 25 mm 6082 450×280.
-- **Steel split applied (owner):** `G16` £427.86 → £263.13 (K I Metals live £147.93 + Express plate £115.20), `E12` £68.80 → £83.20 (+£14.40 metals4U delivery). Outputs regenerated (run generators with `PYTHONUTF8=1`: `gen_bom_md.py` crashes on cp1252 otherwise). Schedule synced: waves £3,173.81 / £740.27 / £436.08 / £511.40; **Phase 1 £4,861.56, Phase 1+2 £5,622.89 (£122.89 over the £5,500 target, before M17/M18)**.
-- **Resin and aggregate check (blend P1, `eg-mix-test-plan.md`):** base 19.66 L + 4 test bricks (9.2 kg EG). Resin need: 10 % 5.62 kg, 11 % 6.01, 12 % 6.41, 13 % 6.78 kg vs `F01` 5.92 kg, so **F01 covers only the 10 % mix** (the BOM's 4.42 kg used 2.25 kg/L, not the plan's 2.29–2.32). **Added (owner): F01 now 1 × 4.66 + 2 × 1.26 kg = 7.18 kg, £177.02 (+£31.04); Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over target).** Aggregate at 10 % (worst case) ≈ 49 kg, +10 % waste 54 kg: quartz 27 kg (2 × 25), sand 21.6 kg (2 × 20), whiting 5.4 kg (1 × 25): bag counts are right, not over-bought.
-- **Bead-blast lever** in `v6-cost-savings-2026-12-08.md` marked not evidenced (owner).
-- **Express stock (website, curl 11 Dec):** galv sheet 0.6–3 mm and alu sheet 0.9–3 mm in stock (2500 × 1250 sheets, cut to size); alu plate "supplied" cut to size incl. 6082 (may be bought in). Draft now also asks whether sheets are charged as cut pieces or full sheets.
-- **Open: E12 EMC divider 150 × 302.** 302 has no source in the repo (only `bom.csv`); the backplate 820 × 330 is D-413. Owner asked if it can be 300: check in Fusion `Type_0_v6` what the divider touches at each end of its 302 side. The Fusion MCP did not start this session (not in the session's server list; owner restarts it).
-- **Left:** (1) Fusion: measure the divider, then set 300 or keep 302 in the draft and `E12`; (2) owner sends the draft to Phil; (3) on reply, update G16 (plate at 710) / E12 / E33 / M11 in `bom.csv` and regenerate the outputs; (4) rest of P3 + P4.
-- **Next step:** `.claude/NEXT_PROMPT.md`.
-- **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

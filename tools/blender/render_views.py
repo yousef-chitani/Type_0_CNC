@@ -1,0 +1,58 @@
+"""F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).
+
+After tools/blender/render_setup.py has run in the same Blender session:
+
+    exec(open(r"D:/Repos/Type_0_CNC/tools/blender/render_views.py").read())
+    render("hero_open", r"D:/Repos/Type_0_CNC/docs/img/renders/v6_hero_open.png", samples=256)
+    # the MCP then polls check_is_finished() -> {"file", "seconds"} (None while busy)
+
+Uses bpy.ops.render.render('INVOKE_DEFAULT') so Blender's UI stays responsive; never a
+blocking EXEC_DEFAULT render over the MCP.
+"""
+import os
+import time
+
+import bpy
+
+_STATE = {"done": False, "cancelled": False, "t0": 0.0, "file": ""}
+
+
+def _on_complete(_scene, _depsgraph=None):
+    _STATE["done"] = True
+
+
+def _on_cancel(_scene, _depsgraph=None):
+    _STATE["cancelled"] = True
+
+
+def _clear_handlers():
+    for lst in (bpy.app.handlers.render_complete, bpy.app.handlers.render_cancel):
+        for h in list(lst):
+            if getattr(h, "__name__", "") in ("_on_complete", "_on_cancel"):
+                lst.remove(h)
+
+
+def render(view: str, out: str, samples: int = 256, percent: int = 100) -> None:
+    set_view(view)  # from render_setup.py
+    sc = bpy.context.scene
+    sc.cycles.samples = samples
+    sc.render.resolution_percentage = percent
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if os.path.exists(out):
+        os.remove(out)
+    sc.render.filepath = out
+    _clear_handlers()
+    bpy.app.handlers.render_complete.append(_on_complete)
+    bpy.app.handlers.render_cancel.append(_on_cancel)
+    _STATE.update(done=False, cancelled=False, t0=time.time(), file=out)
+    bpy.ops.render.render("INVOKE_DEFAULT", write_still=True)
+
+
+def check_is_finished():
+    if _STATE["cancelled"]:
+        _clear_handlers()
+        return {"file": None, "cancelled": True, "seconds": round(time.time() - _STATE["t0"], 1)}
+    if _STATE["done"] and os.path.exists(_STATE["file"]):
+        _clear_handlers()
+        return {"file": _STATE["file"], "seconds": round(time.time() - _STATE["t0"], 1)}
+    return None

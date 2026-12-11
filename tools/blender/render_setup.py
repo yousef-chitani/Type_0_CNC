@@ -22,8 +22,8 @@ VIEWS = {
     "hero_open":   ((-0.85, -1.25, 0.62), None, "all", 1.06, 50),
     "hero_closed": ((-0.85, -1.25, 0.62), None, "all", 1.06, 50),
     "rear":        ((1.0, 1.25, 0.55), None, "all", 1.06, 50),
-    "machine":     ((-0.9, -1.2, 0.9), None, "machine", 1.08, 50),
-    "closeup":     ((-0.35, -1.0, 0.35), None, "closeup", 1.10, 50),
+    "machine":     ((-0.9, -1.2, 0.9), None, "machine", 1.35, 50),
+    "closeup":     ((0.55, -1.0, 0.6), None, "closeup", 1.12, 50),
 }
 DOORS = {  # name: (hinge X m, hinge Y m, opening angle deg about +Z)
     "Door - Front Left (French PC)": (-0.325, -0.128, -105.0),
@@ -73,6 +73,7 @@ def setup_cycles(samples: int = 256) -> dict:
     sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = "PNG"
     sc.view_settings.view_transform = "AgX"
+    sc.view_settings.exposure = -0.4
     try:
         sc.view_settings.look = "AgX - Medium High Contrast"
     except TypeError:
@@ -88,7 +89,7 @@ def setup_cycles(samples: int = 256) -> dict:
 
 
 # ---------- materials ----------
-def _mat(name, color, metallic=0.0, rough=0.5, transmission=0.0, ior=1.45, aniso=0.0):
+def _mat(name, color, metallic=0.0, rough=0.5, transmission=0.0, ior=1.45, aniso=0.0, spec=0.5):
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes.get("Principled BSDF")
@@ -98,6 +99,7 @@ def _mat(name, color, metallic=0.0, rough=0.5, transmission=0.0, ior=1.45, aniso
     b.inputs["Transmission Weight"].default_value = transmission
     b.inputs["IOR"].default_value = ior
     b.inputs["Anisotropic"].default_value = aniso
+    b.inputs["Specular IOR Level"].default_value = spec
     return m
 
 
@@ -113,7 +115,7 @@ def _granite():
         ramp.color_ramp.elements[0].position = 0.55
         ramp.color_ramp.elements[0].color = (0.02, 0.02, 0.022, 1)
         ramp.color_ramp.elements[1].position = 0.62
-        ramp.color_ramp.elements[1].color = (0.25, 0.25, 0.25, 1)
+        ramp.color_ramp.elements[1].color = (0.12, 0.12, 0.12, 1)
         nt.links.new(n.outputs["Fac"], ramp.inputs["Fac"])
         nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
     return m
@@ -128,7 +130,8 @@ def materials() -> dict:
         "black_oxide": _mat("R_black_oxide", (0.03, 0.03, 0.03), metallic=0.9, rough=0.35),
         "stainless": _mat("R_stainless", (0.6, 0.6, 0.6), metallic=1.0, rough=0.28, aniso=0.5),
         "alu": _mat("R_alu_machined", (0.8, 0.81, 0.82), metallic=1.0, rough=0.25, aniso=0.3),
-        "paint_7016": _mat("R_paint_RAL7016", (0.04, 0.048, 0.054), rough=0.35),
+        "paint_7016": _mat("R_paint_RAL7016", (0.039, 0.048, 0.054), rough=0.55, spec=0.3),
+        "screen": _mat("R_screen", (0.005, 0.006, 0.008), rough=0.08),
         "plywood": _mat("R_plywood", (0.55, 0.38, 0.22), rough=0.6),
         "steel": _mat("R_steel", (0.55, 0.55, 0.56), metallic=1.0, rough=0.3),
         "steel_bright": _mat("R_steel_bright", (0.85, 0.85, 0.86), metallic=1.0, rough=0.15),
@@ -140,6 +143,7 @@ FASTENER = re.compile(r"\bM\d+x\d+|SHCS|Fasteners|Washer|Grub Screw", re.I)
 # (test on object name + parent names, only these source materials or None = all, target key)
 RULES = [
     (lambda n: "French PC" in n, {"mat_16"}, "pc_clear"),
+    (lambda n: "HMI Console" in n, {"mat_13"}, "screen"),
     (lambda n: "EG Base" in n, None, "granite"),
     (lambda n: "PETG" in n, None, "petg_black"),
     (lambda n: "Curtain" in n, None, "rubber"),
@@ -187,7 +191,7 @@ def assign_materials() -> dict:
             if slot.link != "OBJECT":
                 slot.link = "OBJECT"
             slot.material = m
-                    counts[tgt] = counts.get(tgt, 0) + 1
+            counts[tgt] = counts.get(tgt, 0) + 1
     return {"assigned": counts, "kept_source_colour": unmatched}
 
 
@@ -282,12 +286,10 @@ def set_doors(open_: bool) -> None:
 def set_view(view: str) -> None:
     """Doors and visibility for one view; also makes its camera active."""
     set_doors(view in ("hero_open", "machine", "closeup"))
-    hide_enc = view == "machine"
+    hide_enc = view in ("machine", "closeup")
     for o in list(bpy.data.collections[COLL].all_objects):
         ch = _chain(o)
         hide = hide_enc and any(k in ch for k in ("V6 Enclosure & HMI", "Pneumatic Panel", "Backplate", "Bulkhead"))
-        if view == "closeup" and ("V6 Enclosure Panels" in ch or "Finish Panels" in ch):
-            hide = False
         o.hide_render = hide
         o.hide_viewport = hide
     bpy.context.view_layer.update()

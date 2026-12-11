@@ -35,6 +35,7 @@ NOTES = {
     "linuxcnc/type0/sim": "simulator ini builder + checks",
     "tools": "calc scripts, BOM generators, hook",
     "tools/fusion": "scripts run inside Fusion via fusion_mcp_execute (not python)",
+    "tools/blender": "scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))",
 }
 
 # Concept -> (file, regex). The script resolves the line number.

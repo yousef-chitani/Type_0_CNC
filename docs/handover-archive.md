@@ -2,6 +2,19 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 11 Dec 2026 (79th session): Express Metals quote checked, stock metal sourcing breakdown
+- **Express Metals quote 0000748600** (11 Dec, valid 24 h, collect only, no home delivery): £1,070.96 inc. Tubes and flat bar only as full bars (120×120×8 SHS £607.20 for 12 m), so K I Metals stays for them; the **6 mm plate is £115.20 vs metals4U £235.45**. The quote also held the dropped 80×80×3 SHS (D-425) and the old 80×8 cast-base pads: not to buy.
+- **New `docs/stock-metal-sourcing.md`:** every stock-metal line (G16, E12, E33, M11) by supplier. Split plan (K I Metals tubes/flat £147.93 live + Express plate) = £548.04 vs £698.37 in the BOM today (~£150 less). Live K I Metals is £44 under the £192.41 held in `G16`.
+- **Gmail draft (not sent)** to Phil at Express in the quote thread: re-quote plate 810×710, E12 galv pieces, E33 3 mm alu 820×170, M11 25 mm 6082 450×280.
+- **Steel split applied (owner):** `G16` £427.86 → £263.13 (K I Metals live £147.93 + Express plate £115.20), `E12` £68.80 → £83.20 (+£14.40 metals4U delivery). Outputs regenerated (run generators with `PYTHONUTF8=1`: `gen_bom_md.py` crashes on cp1252 otherwise). Schedule synced: waves £3,173.81 / £740.27 / £436.08 / £511.40; **Phase 1 £4,861.56, Phase 1+2 £5,622.89 (£122.89 over the £5,500 target, before M17/M18)**.
+- **Resin and aggregate check (blend P1, `eg-mix-test-plan.md`):** base 19.66 L + 4 test bricks (9.2 kg EG). Resin need: 10 % 5.62 kg, 11 % 6.01, 12 % 6.41, 13 % 6.78 kg vs `F01` 5.92 kg, so **F01 covers only the 10 % mix** (the BOM's 4.42 kg used 2.25 kg/L, not the plan's 2.29–2.32). **Added (owner): F01 now 1 × 4.66 + 2 × 1.26 kg = 7.18 kg, £177.02 (+£31.04); Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over target).** Aggregate at 10 % (worst case) ≈ 49 kg, +10 % waste 54 kg: quartz 27 kg (2 × 25), sand 21.6 kg (2 × 20), whiting 5.4 kg (1 × 25): bag counts are right, not over-bought.
+- **Bead-blast lever** in `v6-cost-savings-2026-12-08.md` marked not evidenced (owner).
+- **Express stock (website, curl 11 Dec):** galv sheet 0.6–3 mm and alu sheet 0.9–3 mm in stock (2500 × 1250 sheets, cut to size); alu plate "supplied" cut to size incl. 6082 (may be bought in). Draft now also asks whether sheets are charged as cut pieces or full sheets.
+- **Open: E12 EMC divider 150 × 302.** 302 has no source in the repo (only `bom.csv`); the backplate 820 × 330 is D-413. Owner asked if it can be 300: check in Fusion `Type_0_v6` what the divider touches at each end of its 302 side. The Fusion MCP did not start this session (not in the session's server list; owner restarts it).
+- **Left:** (1) Fusion: measure the divider, then set 300 or keep 302 in the draft and `E12`; (2) owner sends the draft to Phil; (3) on reply, update G16 (plate at 710) / E12 / E33 / M11 in `bom.csv` and regenerate the outputs; (4) rest of P3 + P4.
+- **Next step:** `.claude/NEXT_PROMPT.md`.
+- **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
+
 ## 10 Dec 2026 (78th session): task 35 Mod X-Roller approved, exported, priced lines, jigs, ported
 - **Owner:** approved the model as built; the open top gets a **printed PETG press-fit lid** (**D-431**; a chip/coolant cover, not structural: torsion stays as D-429 says).
 - **Lid:** `cad/v6/mod_x_roller_lid.py` → `cad/v6/print/ModXRoller_Lid.step/.stl` (165 × 127.5 × 8; 2 mm skin on the wall tops Z 540..542, 6 mm hollow plug, 6 crush ribs 0.25 mm). Fusion: nothing else in X −322..+307, Y 548..677, Z 540..560, so it is clear over all X travel.

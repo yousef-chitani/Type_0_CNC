@@ -39,7 +39,8 @@ docs/  (188 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (60 files)  # calc scripts, BOM generators, hook
+tools/  (62 files)  # calc scripts, BOM generators, hook
+  blender/  (1 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (26 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
@@ -125,13 +126,15 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
+- `tools/blender/render_setup.py` (366) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
+  pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), set_view(view), add_cameras(views), import_model(), run()
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  
   rail(length, pitch), main()
 - `tools/build_open_links.py` (23) Rebuild tools/open_links.py with the current parts list embedded. Run: python tools/build_open_links.py  
   vendor(u)
-- `tools/codemap.py` (152) Regenerate the mechanical sections of .claude/CODEMAP.md (tree, script index, where-index).  
+- `tools/codemap.py` (153) Regenerate the mechanical sections of .claude/CODEMAP.md (tree, script index, where-index).  
   files(), tree(fs), sig(fn), symbols(fs), where(), main()
 - `tools/cure_heat.py` (40) Curing heat estimate for the epoxy-granite castings with Ampreg 30 + 3X Slow (D-122).
 - `tools/fusion/v5_check_task4.py` (115) Read-only check of Type_0_v5 for V5 plan Task 4 (run through fusion_mcp_execute, readOnly). 1. timeline warnin  
@@ -198,6 +201,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/open_links_template.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
   firefox_cmd(), open_tabs(ff, urls, batch), main()
 - `tools/portal_overhang.py` (48) Portal beam overhang check (open question 11). Hand calculation, no FEA.
+- `tools/step_to_gltf.py` (152) STEP assembly -> binary glTF (.glb) for Blender, keeping part names and colours (task 36).  
+  convert(step, out, tol_mm, ang_tol), check(glb)
 - `tools/step_to_mm.py` (40) Rewrite STEP files in millimetres (in place) and check them, for JLCCNC uploads.  
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
