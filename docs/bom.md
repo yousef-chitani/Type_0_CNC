@@ -6,7 +6,7 @@ Full list: [bom.csv](bom.csv). **112 line items, 110 priced.** Prices were read 
 
 | Subsystem | Line items | Priced | GBP total |
 |---|---|---|---|
-| Frame | 17 | 17 | £635.39 |
+| Frame | 17 | 17 | £666.43 |
 | Motion | 18 | 16 | £1,400.53 |
 | Spindle | 9 | 9 | £1,632.04 |
 | Tool changer | 3 | 3 | £192.54 |
@@ -16,14 +16,14 @@ Full list: [bom.csv](bom.csv). **112 line items, 110 priced.** Prices were read 
 | Stand | 16 | 16 | £307.83 |
 | Metrology | 6 | 6 | £147.17 |
 | Fixings | 4 | 4 | £85.96 |
-| **All** | **112** | **110** | **£5,622.89** |
+| **All** | **112** | **110** | **£5,653.93** |
 
-**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£5,622.89**. Not priced yet: M17, M18.
+**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£5,653.93**. Not priced yet: M17, M18.
 
 ## Phase totals (D-66, D-86)
 | Phase | What | GBP priced |
 |---|---|---|
-| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £4,861.56 |
+| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £4,892.60 |
 | 2 | ATC spindle + holders, air, mist, enclosure, tool wheel (D-86) | £761.33 |
 
 Lines still TO PRICE: see the list above.
@@ -39,8 +39,8 @@ Lines still TO PRICE: see the list above.
 | M09 | NEMA 24 closed-loop stepper + driver about 4 Nm (X, Y1, Y2 — Type_0_v6) | 212.68 |
 | N01 | Enclosure frame & bellows: 2020 extrusion + 4× accordion bellows + hardware (Type_0_v6) | 210.51 |
 | M11 | Table fixture plate 6082 450 × 280 × 25 (Type_0_v6) | 183.71 |
+| F01 | Main EG epoxy: Ampreg 30 + slow hardener, 1 × 4.66 kg + 2 × 1.26 kg packs (7.18 kg) | 177.02 |
 | A12 | Type_0_v6 14-tool sliding ATC kit: 2× CY3B10-200 cylinders (£82.38) + JLCCNC 4-piece ATC rack & covers (£44.29) + reed switches, throttles, 5/2 valve, 2× 350 mm HGR15 | 176.05 |
-| S02 | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 171.29 |
 
 ## Warnings
 - **Not in the total yet:** spindle import VAT (if not collected at checkout), GCL pallet delivery, vibration table top sheet.
@@ -55,8 +55,8 @@ Lines still TO PRICE: see the list above.
 
 | ID | Stage | Item | Qty | Spec | Link | Listed price | Line £ | Notes |
 |---|---|---|---|---|---|---|---|---|
-| F01 | 1 | Main EG epoxy: Ampreg 30 + slow hardener, 1 × 4.66 kg + 1 × 1.26 kg packs (5.92 kg) | 1 lot (5.92 kg) | 1 × 4.66 kg (100153-13796) + 1 × 1.26 kg (100153-13795) Gurit Ampreg 30 resin + Slow hardener = 5.92 kg binder total (covers Type_0_v6 19.66 L EG base ~4.4 kg at 10% + ~1.0 kg test bricks + ~0.52 kg spare, D-397) | [product](https://www.ecfibreglasssupplies.co.uk/ampreg-30-low-viscosity-epoxy-resin-slow) | 4.66 kg (£86.83 ex) + 1.26 kg (£25.87 ex) = £112.70 ex + £8.95 ex 2-3 day courier to SA2 + £24.33 VAT = £145.98 inc VAT (EC Fibreglass live basket, 8 Dec 2026) | 145.98 | 8 Dec 2026 (live EC Fibreglass basket, SA2 0AA, right-sized from 2×4.66 kg): 1 × 4.66 kg (100153-13796, £86.83 ex, in stock) + 1 × 1.26 kg (100153-13795, £25.87 ex, in stock) = £112.70 ex + £8.95 ex 2-3 day courier + £24.33 VAT = £145.98 inc VAT (saves £73.15 vs 2×4.66 kg £219.13). 5.92 kg covers 4.4 kg base + 1.0 kg test bricks + 0.52 kg spare. |
-| F02 | 1 | Epoxy for the Type_0_v6 monolithic EG base and test bricks (in F01) | 5.4 kg | From the 5.92 kg F01 Ampreg 30 packs (1×4.66 kg + 1×1.26 kg): ~4.4 kg for Type_0_v6 sloped EG base (19.66 L at 10% binder, D-397) + ~1.0 kg test bricks | [product]() | Included in F01 | 0.00 | D-397 (28 Nov 2026): updated from 32.81 L (7.4 kg) to sloped single-drain EG base (19.66 L, ~4.4 kg + ~1.0 kg test bricks). Covered by F01. |
+| F01 | 1 | Main EG epoxy: Ampreg 30 + slow hardener, 1 × 4.66 kg + 2 × 1.26 kg packs (7.18 kg) | 1 lot (7.18 kg) | 1 × 4.66 kg (100153-13796) + 2 × 1.26 kg (100153-13795) Gurit Ampreg 30 resin + Slow hardener = 7.18 kg binder total. Covers blend P1 at up to 13 % (eg-mix-test-plan.md): Type_0_v6 19.66 L EG base + 4 test bricks need 5.62 kg at 10 %, 6.01 at 11 %, 6.41 at 12 %, 6.78 kg at 13 % | [product](https://www.ecfibreglasssupplies.co.uk/ampreg-30-low-viscosity-epoxy-resin-slow) | 4.66 kg (£86.83 ex) + 2 × 1.26 kg (2 × £25.87 ex) = £138.57 ex + £8.95 ex 2-3 day courier + £29.50 VAT = £177.02 inc VAT (EC Fibreglass live basket pack prices, 8 Dec 2026) | 177.02 | 8 Dec 2026 (live EC Fibreglass basket, SA2 0AA, right-sized from 2×4.66 kg): 1 × 4.66 kg (100153-13796, £86.83 ex, in stock) + 1 × 1.26 kg (100153-13795, £25.87 ex, in stock) = £112.70 ex + £8.95 ex 2-3 day courier + £24.33 VAT = £145.98 inc VAT (saves £73.15 vs 2×4.66 kg £219.13). 5.92 kg covers 4.4 kg base + 1.0 kg test bricks + 0.52 kg spare. 11 Dec 2026 (79th session, owner): +1 × 1.26 kg pack (+£31.04). 5.92 kg covered only the 10 % mix: the old 4.42 kg base figure used 2.25 kg/L, the test plan gives 2.29-2.32 kg/L. Pack prices from the 8 Dec basket; re-check the basket before ordering. |
+| F02 | 1 | Epoxy for the Type_0_v6 monolithic EG base and test bricks (in F01) | 6.8 kg | From the 7.18 kg F01 Ampreg 30 packs (1×4.66 kg + 2×1.26 kg): Type_0_v6 19.66 L EG base + 4 test bricks (9.2 kg EG), blend P1 at 10-13 % binder = 5.62-6.78 kg | [product]() | Included in F01 | 0.00 | D-397 (28 Nov 2026): updated from 32.81 L (7.4 kg) to sloped single-drain EG base (19.66 L, ~4.4 kg + ~1.0 kg test bricks). Covered by F01. 11 Dec 2026: re-sized to blend P1 at up to 13 % (6.78 kg); F01 now 7.18 kg. |
 | F03 | 1 | Coarse aggregate: quartz 2-5 mm | 2 25 kg bags | Washed, kiln-dried quartz/filter gravel 1-3 mm (IWE 2 × 25 kg) | [product](https://www.amazon.co.uk/dp/B0B7B9V8XB) | 2 × 25 kg IWE 1–3 mm Filter Gravel = £50.00 inc VAT, free UK delivery (Amazon UK, 8 Dec 2026) | 50.00 | 8 Dec 2026 (live Amazon UK, cost-reduction swap): 2 × 25 kg IWE 1–3 mm Filter Gravel (B0B7B9V8XB) £50.00 inc VAT, free UK delivery (saves £4.98 vs Aquacadabra £54.98 and £53.44 vs GCL £103.44). |
 | F04 | 1 | Medium + fine: kiln-dried sand 0-1 mm | 2 20 kg bags | Kiln Dried KDIS Pavior Sand 0-1 mm | [product](https://hancockandbrown.com/kiln-dried-block-paving-sand-20kg-bag) | £6.38 inc VAT per 20 kg (Hancock & Brown, Swansea) | 12.76 | D-308, D-310 (24 Nov 2026): 3 bags to 2. P1 blend 40 % sand = 22.5 kg, +10 % waste = 25 kg: 2 bags (40 kg). £6.38 x 2. The beam is poured through ports: a finer or more flowable mix may be wanted (the test bricks decide). Old: D-79 resize: about 43 kg medium + fine. Hancock & Brown £6.38 each |
 | F06 | 1 | Filler: whiting (calcium carbonate powder) | 1 25 kg bag | Pottery-grade whiting, dry powder (< 0.1 mm) | [product](https://www.amazon.co.uk/dp/B00CBUCQB8) | £32.75 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, Elixir Gardens 25 kg Calcium Carbonate, 8 Dec 2026) | 32.75 | 8 Dec 2026 (live Amazon UK Swansea SA2): Elixir Gardens 25 kg Calcium Carbonate Limestone Powder (B00CBUCQB8) £32.75 inc VAT, free UK delivery (£35+ / Prime). Replaces Valentine Clays (£20.42 + £15.60 delivery = £36.02, saves £3.27). Keep bag sealed and dry. |

@@ -1,26 +1,26 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,861.56** (budget £4,200, D-127). Not priced yet: M17, M18. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,892.60** (budget £4,200, D-127). Not priced yet: M17, M18. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
 | Subsystem | £ |
 |---|---|
-| Frame | £635.39 |
+| Frame | £666.43 |
 | Motion | £1,400.53 |
 | Spindle | £1,520.64 |
 | Electronics | £764.04 |
 | Stand | £307.83 |
 | Metrology | £147.17 |
 | Fixings | £85.96 |
-| **Total** | **£4,861.56** |
+| **Total** | **£4,892.60** |
 
 ## Frame
 
 | ID | Item | Qty | £ |
 |---|---|---|---|
-| F01 | Main EG epoxy: Ampreg 30 + slow hardener, 1 × 4.66 kg + 1 × 1.26 kg packs (5.92 kg) | 1 lot (5.92 kg) | £145.98 |
-| F02 | Epoxy for the Type_0_v6 monolithic EG base and test bricks (in F01) | 5.4 kg | £0.00 |
+| F01 | Main EG epoxy: Ampreg 30 + slow hardener, 1 × 4.66 kg + 2 × 1.26 kg packs (7.18 kg) | 1 lot (7.18 kg) | £177.02 |
+| F02 | Epoxy for the Type_0_v6 monolithic EG base and test bricks (in F01) | 6.8 kg | £0.00 |
 | F03 | Coarse aggregate: quartz 2-5 mm | 2 25 kg bags | £50.00 |
 | F04 | Medium + fine: kiln-dried sand 0-1 mm | 2 20 kg bags | £12.76 |
 | F06 | Filler: whiting (calcium carbonate powder) | 1 25 kg bag | £32.75 |
