@@ -28,7 +28,7 @@ All prices below were verified live on **8 Dec 2026** (inc VAT, delivered or col
 |---|---|---|---:|---|
 | **`G16` + `E12`** | £534.59 | **Express Metals Swansea** (`sales@expressmetals.co.uk`, `01792 797930`, Winch Wen `SA1 7ER`) local collection quote for `6 mm` base plate, flat bars, `2 mm` backplate (and tubes if cheaper than K I Metals £189.64 w/ `1×500 mm` trick) | **~£150–£220** | Online ceiling currently carries £304 at metals4U for two full `1000×1000` sheets. |
 | **`F01`** | £219.13 | Drop Ampreg 30 from `2 × 4.66 kg` (9.32 kg, ~3.9 kg spare) to `1 × 4.66 kg` (tight for 18.6–19.66 L V6 base + small test bricks) or `1 × 4.66 + 1 × 1.17 kg` | **£70–£104** | Check final EG pour volume & test-brick plan before cutting. |
-| **`M12`** | £205.64 | Remove JLCCNC bead blasting (as-machined 6061-T6) + self-mill `XRoller_Shim` (£12.43) | **~£25–£40** | Optional; as-machined is also flatter on mating surfaces. |
+| **`M12`** | £205.64 | Remove JLCCNC bead blasting (as-machined 6061-T6) + self-mill `XRoller_Shim` (£12.43) | **~£25–£40** | **Not evidenced (owner, 11 Dec 2026):** the saving is not taken from a JLCCNC quote and the flatness claim has no source. Do not use without a JLCCNC quote with and without bead blasting. |
 
 ---
 

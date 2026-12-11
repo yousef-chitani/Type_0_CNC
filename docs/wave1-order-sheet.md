@@ -54,12 +54,12 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M08 | Flexible coupling D25L35, 10 mm to 10 mm (X, Z, Y) | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
 | ☐ | M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | 2 x $19.14 less 10 % (LiMo HM12-60 C7, owner basket 17 Nov 2026) | 26.06 | 2026-11-17 | [page](https://limobearing.com/) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
 
-## Other: £1,574.38
+## Other: £1,588.78
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E06 | E-stop latching circuit (hardwired on E07 contactor NO/NC aux; no separate safety relay) | 1 pcs | £0.00 (uses existing E07 LC1D09BDC NO/NC auxiliary contacts + E08 + E21; 8 Dec 2026) | 0.00 | 2026-12-08 | — |  |
-| ☐ | E12 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | metals4U 2 mm galv steel sheet 1000×1000 mm (free custom cutting): £57.33 ex VAT / £68.80 inc VAT (live curl 8 Dec 2026; £0 delivery if ordered with G16 6 mm plate >£150 ex VAT, else +£12 ex / £14.40 inc = £83.20) | 68.80 | 2026-12-08 | [page](https://www.metals4u.co.uk/materials/mild-steel/mild-steel-sheet/sheet-galvanised/2942-p) | Free metals4U delivery only if ordered with G16 (>£150 ex VAT); else +£14.40 inc VAT |
+| ☐ | E12 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | metals4U 2 mm galv steel sheet 1000×1000 mm (free custom cutting): £57.33 ex VAT / £68.80 inc VAT (live curl 8 Dec 2026) + £12.00 ex / £14.40 inc delivery (the G16 plate moved to Express Metals, so no free delivery) = £83.20 inc VAT | 83.20 | 2026-12-11 | [page](https://www.metals4u.co.uk/materials/mild-steel/mild-steel-sheet/sheet-galvanised/2942-p) | Free metals4U delivery only if ordered with G16 (>£150 ex VAT); else +£14.40 inc VAT |
 | ☐ | E23 | Coolant pump relay (DIN interface relay, 24 V DC coil) | 1 pcs | £11.12 inc VAT, free delivery (£35+) (Amazon UK, genuine Phoenix Contact 2966171 PLC-RSC-24DC/21 relay + DIN base, 2 Dec 2026) | 11.12 | 2026-12-02 | [page](https://www.amazon.co.uk/dp/B0180W5GRG) |  |
 | ☐ | E24 | USB-RS485 adapter for the VFD link | 1 pcs | £16.31 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, Waveshare Industrial USB to RS485 FT232RL, 8 Dec 2026) | 16.31 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B082D5PXJ4) | Photos must show A+/B-/GND screw terminals (open question 1) |
 | ☐ | E30 | D-413 bulkhead D-type HDMI panel-mount coupler (2-pack, replaces RS NAHDMI-W) | 1 pack (2 pcs) | £12.99 inc VAT for 2-pack, free UK delivery (£35+ / Prime) (Amazon UK, 2 Dec 2026) | 12.99 | 2026-12-02 | [page](https://www.amazon.co.uk/dp/B0F53YCMNM) |  |
@@ -72,4 +72,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
 
-**Wave 1 total: £3,159.41** (40 lines, 0 not priced; phase1-schedule.md says £3,159.41)
+**Wave 1 total: £3,173.81** (40 lines, 0 not priced; phase1-schedule.md says £3,173.81)

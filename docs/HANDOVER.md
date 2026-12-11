@@ -10,7 +10,9 @@
 - **Express Metals quote 0000748600** (11 Dec, valid 24 h, collect only, no home delivery): £1,070.96 inc. Tubes and flat bar only as full bars (120×120×8 SHS £607.20 for 12 m), so K I Metals stays for them; the **6 mm plate is £115.20 vs metals4U £235.45**. The quote also held the dropped 80×80×3 SHS (D-425) and the old 80×8 cast-base pads: not to buy.
 - **New `docs/stock-metal-sourcing.md`:** every stock-metal line (G16, E12, E33, M11) by supplier. Split plan (K I Metals tubes/flat £147.93 live + Express plate) = £548.04 vs £698.37 in the BOM today (~£150 less). Live K I Metals is £44 under the £192.41 held in `G16`.
 - **Gmail draft (not sent)** to Phil at Express in the quote thread: re-quote plate 810×710, E12 galv pieces, E33 3 mm alu 820×170, M11 25 mm 6082 450×280.
-- **BOM not changed** (waiting for Express prices).
+- **Steel split applied (owner):** `G16` £427.86 → £263.13 (K I Metals live £147.93 + Express plate £115.20), `E12` £68.80 → £83.20 (+£14.40 metals4U delivery). Outputs regenerated (run generators with `PYTHONUTF8=1`: `gen_bom_md.py` crashes on cp1252 otherwise). Schedule synced: waves £3,173.81 / £740.27 / £436.08 / £511.40; **Phase 1 £4,861.56, Phase 1+2 £5,622.89 (£122.89 over the £5,500 target, before M17/M18)**.
+- **Resin check:** `F01` is already 1 × 4.66 + 1 × 1.26 kg = 5.92 kg (right-sized 8 Dec). Need: 19.66 L base ≈ 44.2 kg EG × 10 % = 4.42 kg + ~1.0 kg test bricks = 5.42 kg, 0.50 kg spare. No further cut. Aggregate looks over-bought (F03 50 kg + F04 40 kg + F06 25 kg = 115 kg for ~49 kg filler): needs the V6 blend ratios before changing.
+- **Bead-blast lever** in `v6-cost-savings-2026-12-08.md` marked not evidenced (owner).
 - **Left:** owner sends the draft; on reply, update G16/E12/E33/M11 in `bom.csv` and regenerate the outputs (part of P3).
 - **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
 

@@ -1,19 +1,19 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,011.89** (budget £4,200, D-127). Not priced yet: M17, M18. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,861.56** (budget £4,200, D-127). Not priced yet: M17, M18. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
 | Subsystem | £ |
 |---|---|
-| Frame | £800.12 |
+| Frame | £635.39 |
 | Motion | £1,400.53 |
 | Spindle | £1,520.64 |
-| Electronics | £749.64 |
+| Electronics | £764.04 |
 | Stand | £307.83 |
 | Metrology | £147.17 |
 | Fixings | £85.96 |
-| **Total** | **£5,011.89** |
+| **Total** | **£4,861.56** |
 
 ## Frame
 
@@ -35,7 +35,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | F23 | Tent heater: owner domestic electric heater (controlled by F24 INKBIRD) | 1 pcs | £0.00 |
 | F24 | Thermostat controller with remote probe | 1 pcs | £28.89 |
 | F34 | Y1/Y2 PETG belt covers (2x, Type_0_v6) | 2 pcs | £0.00 |
-| G16 | Type_0_v6 frame hollow sections, 6 mm base plate & flat bars (K I Metals + metals4U online ceiling; awaiting Express Metals Swansea quote) | 1 lot | £427.86 |
+| G16 | Type_0_v6 frame hollow sections & 20×6 flat bar (K I Metals) + 6 mm base plate (Express Metals Swansea) | 1 lot | £263.13 |
 
 ## Motion
 
@@ -94,7 +94,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E08 | E-stop buttons 2 NC (×5) | 1 set | £11.80 |
 | E09 | EMC filter for VFD (CW4L2-20A-S) | 1 pcs | £10.19 |
 | E10 | Inductive proximity switches 24 V | 6 pcs | £13.86 |
-| E12 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | £68.80 |
+| E12 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | £83.20 |
 | E13 | DIN rail, terminals, end stops, ferrules + crimper, wire | 1 lot | £47.86 |
 | E14 | Cable chain and shielded motor cables | 1 lot | £16.09 |
 | E17 | MCBs (C16 + 2× C6; main rotary isolator in E34) | 1 set | £12.17 |

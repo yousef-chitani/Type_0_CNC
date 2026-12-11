@@ -30,7 +30,7 @@ Not needed (in Express quote 0000748600 only): SHS 80×80×3 2 × 150 (dropped, 
 | BOM today (K I Metals £192.41 + metals4U plate) | £427.86 | £68.80 | £18.00 est | £183.71 | **£698.37** |
 | Split: K I Metals tubes/flat + Express plate | £263.13 | £83.20 | £18.00 est | £183.71 | **£548.04** |
 
-Saving about **£150**, before any Express prices for E12 / E33 / M11.
+Saving about **£150**, before any Express prices for E12 / E33 / M11. **Applied to `bom.csv` on 11 Dec 2026** (G16 £263.13, E12 £83.20): Phase 1 £5,011.89 → £4,861.56; Phase 1+2 £5,622.89.
 
 The live K I Metals price (£147.93) is about £44 under the £192.41 held in `G16`. That figure still contained the dropped 80×80×3 SHS and earlier extra cuts; re-check it on the K I Metals cart before ordering.
 
@@ -38,4 +38,4 @@ The live K I Metals price (£147.93) is about £44 under the £192.41 held in `G
 
 1. Send the draft to Phil (Express) asking for the plate at 810 × 710, the E12 galv pieces, the E33 alu sheet and the M11 6082 plate.
 2. K I Metals: confirm the cut charge and collection at SA2 on the cart.
-3. When both are in: update `G16`, `E12`, `E33`, `M11` in `bom.csv` and regenerate the BOM outputs.
+3. When Express replies: update `G16` (plate at 710), `E12`, `E33`, `M11` in `bom.csv` and regenerate the BOM outputs.
