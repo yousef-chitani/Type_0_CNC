@@ -6,6 +6,14 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 11 Dec 2026 (79th session): Express Metals quote checked, stock metal sourcing breakdown
+- **Express Metals quote 0000748600** (11 Dec, valid 24 h, collect only, no home delivery): £1,070.96 inc. Tubes and flat bar only as full bars (120×120×8 SHS £607.20 for 12 m), so K I Metals stays for them; the **6 mm plate is £115.20 vs metals4U £235.45**. The quote also held the dropped 80×80×3 SHS (D-425) and the old 80×8 cast-base pads: not to buy.
+- **New `docs/stock-metal-sourcing.md`:** every stock-metal line (G16, E12, E33, M11) by supplier. Split plan (K I Metals tubes/flat £147.93 live + Express plate) = £548.04 vs £698.37 in the BOM today (~£150 less). Live K I Metals is £44 under the £192.41 held in `G16`.
+- **Gmail draft (not sent)** to Phil at Express in the quote thread: re-quote plate 810×710, E12 galv pieces, E33 3 mm alu 820×170, M11 25 mm 6082 450×280.
+- **BOM not changed** (waiting for Express prices).
+- **Left:** owner sends the draft; on reply, update G16/E12/E33/M11 in `bom.csv` and regenerate the outputs (part of P3).
+- **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
+
 ## 10 Dec 2026 (78th session): task 35 Mod X-Roller approved, exported, priced lines, jigs, ported
 - **Owner:** approved the model as built; the open top gets a **printed PETG press-fit lid** (**D-431**; a chip/coolant cover, not structural: torsion stays as D-429 says).
 - **Lid:** `cad/v6/mod_x_roller_lid.py` → `cad/v6/print/ModXRoller_Lid.step/.stl` (165 × 127.5 × 8; 2 mm skin on the wall tops Z 540..542, 6 mm hollow plug, 6 crush ribs 0.25 mm). Fusion: nothing else in X −322..+307, Y 548..677, Z 540..560, so it is clear over all X travel.
@@ -15,13 +23,6 @@
 - **Port (Fusion `Type_0_v6`, modified, NOT saved: the owner saves it):** `tools/fusion/v6_mod_x_roller_port.py` (run with `Type_0_v6_Mod_X_Roller` active; `run('')` = dry run) added `V6 Mod X-Roller (6061-T6)`, `Mod X-Roller Fasteners`, `Mod X-Roller Lid (PETG, D-431)` (copies match to 0.00000 mm COM) and hid 10 occurrences (XRollers + shim, nut/fill plates + M5 tie rods, `M6x12 (1):2` top-block screws, `M6x12 (2)`, `M6x20 Top Roller`, tram bar + 2 screws). Clash check on the whole `Type_0_v6`: only the expected overlaps (8 M6×25 in block threads, 4 reused M6×12 in back-wall taps, grease nipple 0.196 mm³). Timeline: 0 errors (49 warnings were already there).
 - **Left:** owner saves `Type_0_v6` (and `Type_0_v6_Mod_X_Roller` if wanted), quotes `M18` with `M17` on JLCCNC, prints 4 jigs + lid. Then P3/P4.
 - **Next step:** `.claude/NEXT_PROMPT.md` (P3 + P4).
-
-## 10 Dec 2026 (77th session): task 35 Mod X-Roller designed and modelled
-- **Done:** design doc approved (**D-429**). Owner answers (**D-430**): tram bar dropped (it sat inside the roller and clashed with the old shim and tube), stray `M6x12 (2)` removed, Z plate joint = **6× M6** (X −267/−203 × Z 477/501/525). Plan: `docs/superpowers/plans/2026-12-10-mod-x-roller.md`.
-- **Built (Fusion `Type_0_v6_Mod_X_Roller`, NOT saved: the owner saves it):** `V6 Mod X-Roller (6061-T6)` (Floor 145×118×15 with front rebate, 8× Ø6.5 block holes and 32×5 R4 nut trough; Front_Wall 145×10×75 with 6× M6; Back_Wall 145×10×80 with 4× M6 for sensor/chain + 2 CB; End_Minus_X Ø24; End_Plus_X Ø29 + 6× M5 flange) and `Mod X-Roller Fasteners` (34 SHCS: 8 M6×25, 6 M6×16, 10 M5×18, 10 M4×16; plus 4 old M6×12 reused). All data in `cad/v6/mod_x_roller.py` (`--check` passes); build `tools/fusion/v6_mod_x_roller_build.py`; checks `tools/fusion/v6_mod_x_roller_check.py` (read-only): 0 disallowed overlaps, front wall bears on the floor (1450 + 1448 mm²), inside old envelope, X travel −4.1..+459.1 mm 0 clashes. All plates face-only for JLCCNC; 14 edge holes for the owner's jigs.
-- **For the owner to review:** the model. Stiffness (section only): torsion GJ 2.3 % of the old RHS (open top), vertical bending 47 %, horizontal 103 %; a lid would close it (owner's call, D-429). Front wall pull-off (−Y) is held only by the 4× M4 into its ends. Z plate screws must go in before the spindle clamp / `2Z Tram Plate` / coolant ring (as PrintNC). If `M12_2Z_Tram_Plate` in the BOM is the dropped bar, it leaves `M12` (the `2Z Tram Plate` part is a different, kept part).
-- **Left:** owner review of the model; then STEP exports (face-only), BOM (`M12` loses the shim; new line for the X plates; fasteners in `X21`), edge jigs, port into `Type_0_v6`. Then P3/P4.
-- **Next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
