@@ -315,7 +315,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 ## Docs map (`docs/`; read only what a task names)
 - **Live:** `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
   `requirements.md`, `owner-todo.txt`, `open-questions.md`, `design-issues.md`, `spec-gaps.md`,
-  `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`,
+  `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`,
   `feedback-discord-2026-11-2*.md`, `supplier-messages.md`, `electrical.md`, `linuxcnc.md`,
   `printed-parts.md`, `phase1-schedule.md`.
 - **V4 (frozen, D-324; RFQ on hold):** `v4-*.md`, `price-check-v4.md`, `task28-folds-and-footprint.md`.

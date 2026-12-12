@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 12 Dec 2026 (92nd session): CNC course checked against the design
+- **Done:** read the parts of the Hendrixx Design CNC course that touch the Type 0: `docs/cnc-course-review.md`, 9 findings with sources. The course is a good topic list, but some of its formulas are wrong: do not take numbers from it.
+- **Changes item 0b:** the 25 x 77 chain only fits hoses of 13 outside or less (igus asks 15 to 20 % spare on water hoses, we had used 10), and the sizes of the small cables are unknown. Choose the hose before the chain.
+- **For the owner to approve:** spindle cable screen connected at both ends (the VFD's own manual); antifreeze with inhibitor in the spindle water. **To look up:** which RCD protects the shed socket.
+- **Nothing decided or changed** in the BOM, decisions or Fusion. Not checked: `E09` leakage, `E04` switch-on current, LiMo's greasing advice.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0, with the hose size first.
+
 ## 12 Dec 2026 (91st session): fluid runs planned first, colours and X limit decided
 - **Owner's answers (voice):** colours approved (D-449); X soft limit -225 (D-450, checked: the work area, rack and fixture plate stay whole); coolant and air runs before the electrical ones (D-451).
 - **Fusion:** nothing to save. The 265 bellows are in version 65 (12 Dec, 07:55), read back with no unsaved changes. No model change this session.
@@ -18,16 +25,6 @@
 - **Prices, 2 m with end brackets:** igus 2400.07.075.0 £179.30 (recommended: 93 wide, free STEP), Amazon generic £114.08 (outside size not stated). `E14` (£16.09) not changed.
 - **All Antigravity answers are in, none outstanding.** Not read yet: relay, plugs, M8 sensors (`20261212075025-8c7d64.json`), and spindle air ports and wall seals (`20261212083604-5b8fd3.json`).
 - **Stopped exactly here, waiting for the owner:** (1) which chain, and the OK to download igus's STEP; (2) the bench hole at (545, 690); (3) the shop air spot on the right side. Then the wall seal and the relay, once those answers are checked. The fluid sketch still shows the old shop air entry.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`.
-
-## 12 Dec 2026 (90th session): bellows fit checked, cable schedule drafted
-- **Bellows, done:** `tools/fusion/v6_bellows_check.py` (read-only) and the results table in `docs/price-check-task-20.md`. 15 deep folds fit if they grow inwards (X 325 to 310); 245 and 265 clash with the same things. 265 stands at Z 270 to 535 and laps the top rail by 15; 245 leaves 5 to 10 open. Sketch: `docs/sketches/v6-bellows-245-vs-265.png`. `N01` now says 1500 long.
-- **Found:** (1) at spindle X -235 the clamp is 1.0 from 15 deep folds and nothing stops it there: proposed soft limit X -225 (not decided); (2) the X chain's fixed-end support and zip-tie plate go through the right rear bellows (already with 12 deep): move it at least 15 inwards; (3) one 1500 bellows may make a front and a rear, so 2 pieces might do instead of 4, if it can be cut and squashes enough.
-- **Cables, done:** `docs/v6-cable-schedule.md`, a draft of plan Task 5 step 1, checked for pins, chain length and spindle cable length. `S04` 5 m is enough (about 3.6). **Too short or missing:** `E14` buys 1 m of chain, about 1.45 needed; `S05` 5 m of hose for two water runs; HMI plug 2 pins short, spare plug 1 short, no plug for the LED bar.
-- **Found, safety:** the BOM dropped the safety relay (`E06`, 8 Dec) but D-35 and D-93 still need it: the Z brake has no hardwired release on an e-stop.
-- **Owner answered by voice (D-446):** cheap relay or second contactor, bigger plugs, water pump on the machine's mains, probably M8 sensors (must be PNP, normally closed, for the Mesa). Prices asked of Antigravity.
-- **Stopped exactly here:** Task 5 step 2: the owner's OK on the colours (`docs/sketches/v6-cable-colours.png`), and the relay part. Decided since: M8 PNP-NC sensors (D-448), bellows 265 (D-447; `N01` £0.84 dearer, Phase 1+2 £5,689.52). Nothing routed in Fusion. Routing also needs a STEP of the cable chain (none in the repo) and real outside diameters (asked of Antigravity; answers go in the schedule).
-- **Fusion:** saved as version 64 (owner's OK, 12 Dec): coolant ring black, plus whatever was already unsaved. **After that, not saved:** bellows 265 tall, 15 deep (D-447, `tools/fusion/v6_bellows_265.py`, run once). Both left ones and the right front are clear except the known 0.2 touch of the belt cover lids (1 mm³); the right rear still meets the X chain support and zip-tie plate (1,051 and 771 mm³), to be moved with the cables. Timeline 2313, 99 not healthy, as before.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
