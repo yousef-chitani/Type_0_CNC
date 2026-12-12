@@ -77,3 +77,8 @@ Lighting and framing are **approved**. Clips: hide the curtain, front-row change
 - **Front 7 pockets: clear.** **Rear 7: second clash.** With the spindle down on a rear tool the coolant ring (bottom Z 262.4, reaching Y 489) is 5.6 mm below the top of the fixed ATC top cover (Z 268, front edge Y 485): about 4 mm into it when seated, about 18 mm after backing out of the fork. Front stops 5 mm shorter do not cure this.
 - **Top-cover side bolts hit the gantry:** the M5x16 bolts end at X +-332, the Y roller inner sideplates start at X +-325: 7 mm overlap at Z 246 to 256, also at home. The sideplates also touch the splash shield's outer face (X +-325.0, no gap).
 - Render time: path tracing is 90 % of a frame. Clips now use 48 samples, threshold 0.02, 6 bounces: 9.2 to about 4 s a frame (tool), 4.5 to 2.7 s (motion). Flicker between seeds 1.50 against 1.23 (of 255). Persistent data, PNG compression, tiling, bevel samples and two parallel renders gave little or nothing. Stills unchanged (256 samples).
+
+### One-shot film (12 Dec 2026, 83rd session)
+- Owner's storyboard: hero closed, doors open on the way to hero open, front open, tool change, out to hero closed. `film_clip()`: 30 s, 720 frames, one 75 mm lens, no cuts. Camera stops are the `clip_film` and `film_*` views, joined as arcs round the machine.
+- The tool camera looks straight in: the one of `clip_tool` would be blocked by the door frame. Exposure rises 0.8 EV inside, where the enclosure shades the rack.
+- Not real: curtain hidden all the way; the bellows are one rigid part, so the gantry ends pass through them.

@@ -55,6 +55,15 @@ EXTRA_VIEWS = {  # cameras that are not among the 10 final stills
     "clip_tool":   dict(dir=(0.45, -1.0, 0.50), fit=(-0.27, 0.22, 0.14, 0.27, 0.50, 0.42), margin=1.0, lens=85, res=WIDE,
                         frame=1, fstop=8.0, focus=(0.0, 0.36, 0.23), bare=True, blur=True, no_curtain=True,
                         no_own_tool=True),
+    # one-shot film (animate.py film_clip()): clip_film moves through its own framing and the three film_* ones
+    "clip_film":   dict(dir=(0.95, -1.25, 0.22), fit="all", margin=1.04, lens=75, res=WIDE, frame=1, fstop=2.8,
+                        focus=(0.5, -0.1, 0.4), blur=True, no_curtain=True, no_own_tool=True),
+    "film_open":   dict(dir=(-0.36, -1.25, 0.12), fit="all", margin=1.04, lens=75, res=WIDE, frame=1, fstop=2.8,
+                        focus=(-0.2, -0.1, 0.4), doors=True),
+    "film_front":  dict(dir=(0.0, -1.0, 0.07), fit=(-0.43, -0.13, 0.0, 0.80, -0.10, 0.90), margin=1.03, lens=75, res=WIDE,
+                        frame=1, fstop=2.8, focus=(0.0, 0.15, 0.3), doors=True),
+    "film_tool":   dict(dir=(0.06, -1.0, 0.46), fit=(-0.25, 0.22, 0.14, 0.25, 0.50, 0.42), margin=1.0, lens=75, res=WIDE,
+                        frame=1, fstop=8.0, focus=(0.0, 0.36, 0.23), doors=True),
 }
 # ATC rack travel: 150.3 mm to the front stops, measured (task 36 log, 11 Dec 2026).
 RACK_FASTENERS = ("ATC HGH15CA Carriages (16x", "ATC CY3B10 Sliders (8x", "ATC Fork Pairs (14x")

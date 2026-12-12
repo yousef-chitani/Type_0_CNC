@@ -2,7 +2,7 @@
 
     "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup \
         cad/v6/render/Type_0_v6_render.blend --python-exit-code 1 --python tools/blender/render_clip.py -- \
-        motion|tool OUT_DIR SAMPLES PERCENT [FRAME ...]
+        motion|tool|film OUT_DIR SAMPLES PERCENT [FRAME ...]
 
 The .blend is only read, never saved. Frames already in OUT_DIR are kept, so a stopped run can go on
 (empty the folder after a change). Final quality: SAMPLES 48, PERCENT 100, about 3 to 4 s a frame. Two runs at
@@ -30,7 +30,7 @@ reset_pose()
 bpy.context.view_layer.update()
 res = run()
 print("CLIP checks", res["check"])
-info = {"motion": motion_clip, "tool": tool_change_clip}[clip]()
+info = {"motion": motion_clip, "tool": tool_change_clip, "film": film_clip}[clip]()
 print("CLIP", clip, info)
 set_view("clip_" + clip)
 sc.cycles.samples = int(samples)

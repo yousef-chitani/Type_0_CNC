@@ -331,17 +331,18 @@ def motion_clip(rapid=190.0, plunge=50.0, feed=80.0) -> dict:
     return {"frames": len(pos), "cut": [len(pos) - len(cut), len(cut)]}
 
 
-def tool_change_clip(drop=2, take=6) -> dict:
-    """One front-row change: the tool of pocket `drop` (0..6 from -X) starts in the spindle and goes back,
-    pocket `take` is picked. Order and offsets: docs/tasks/36-blender-renders.md, Round 2 finish, step 5."""
-    e = _rig()
+def _tool_change(e, drop, take, n, start, t0=0.0, before=(), after=()) -> tuple:
+    """Key one front-row change over n frames: the tool of pocket `drop` (0..6 from -X) starts in the spindle and
+    goes back, pocket `take` is picked. Order and offsets: docs/tasks/36-blender-renders.md, Round 2 finish,
+    step 5. start: function(seat 1) -> spindle offset; t0: s added to the change; before, after: more moves
+    (absolute s). Returns both seats."""
     h1, h2 = e["holders"][drop], e["holders"][take]
     s1, s2 = _seat(e, h1), _seat(e, h2)
     for name, objs in (("rack", [o for o in rack_parts() if o not in (h1, h2)]), ("tool1", [h1]), ("tool2", [h2])):
         e[name] = _empty(name)
         for o in objs:
             _ride(o, e[name])
-    start = (s1.x + 60, s1.y - 170, -70.0)
+    start = start(s1)
     moves = [  # (from s, to s, axis, target mm); X, Y, Z are the spindle, R the rack
         (0.4, 2.0, "R", RACK_OUT),
         (1.2, 2.7, "X", s1.x), (1.2, 2.7, "Y", s1.y - 50),
@@ -354,7 +355,8 @@ def tool_change_clip(drop=2, take=6) -> dict:
         (10.9, 12.1, "Z", 0.0),
         (12.1, 13.6, "R", 0.0),
     ]
-    released, gripped, n = 5.4, 9.4, round(14.0 * FPS)
+    moves = list(before(s1) if before else ()) + [(a + t0, b + t0, *m) for a, b, *m in moves] + list(after)
+    released, gripped = 5.4 + t0, 9.4 + t0
     pos, rack = [], []
     for f in range(n):
         t, v = f / FPS, {"X": start[0], "Y": start[1], "Z": start[2], "R": 0.0}
@@ -367,5 +369,81 @@ def tool_change_clip(drop=2, take=6) -> dict:
     _key_offsets(e["rack"], rack)
     _key_offsets(e["tool1"], [rack[f] if f / FPS > released else tuple(out + mathutils.Vector(pos[f]) - s1) for f in range(n)])
     _key_offsets(e["tool2"], [rack[f] if f / FPS < gripped else tuple(out + mathutils.Vector(pos[f]) - s2) for f in range(n)])
+    return s1, s2
+
+
+def _ready(s1):
+    """Spindle offset in front of the rack, tool up."""
+    return (s1.x + 60, s1.y - 170, -70.0)
+
+
+def tool_change_clip(drop=2, take=6) -> dict:
+    """One front-row change with a slow orbit, enclosure and curtain hidden."""
+    n = round(14.0 * FPS)
+    s1, s2 = _tool_change(_rig(), drop, take, n, _ready)
     _orbit("clip_tool", n, -5.0, 5.0, [mathutils.Vector(EXTRA_VIEWS["clip_tool"]["focus"])] * n)
     return {"frames": n, "seat1": list(s1), "seat2": list(s2)}
+
+
+def _smooth_track(keys, n, window=0.9):
+    """One value per frame through (s, value) keys: eased between keys, then averaged over `window` s."""
+    raw = []
+    for f in range(n):
+        t, v = f / FPS, keys[0][1]
+        for (ta, a), (tb, b) in zip(keys, keys[1:]):
+            if t >= ta:
+                u = min((t - ta) / (tb - ta), 1.0)
+                v = a + (b - a) * u * u * (3 - 2 * u)
+        raw.append(v)
+    h = round(window * FPS / 2)
+    w = [1 + math.cos(math.pi * i / (h + 1)) for i in range(-h, h + 1)]
+    return [sum(k * raw[min(max(f + i, 0), n - 1)] for i, k in zip(range(-h, h + 1), w)) / sum(w) for f in range(n)]
+
+
+def film_clip(drop=2, take=6) -> dict:
+    """One continuous shot (owner's storyboard, 12 Dec 2026): hero closed, doors open on the way to hero open, front
+    open, in to a tool change, back out to hero closed while the doors shut. Curtain hidden all the way."""
+    e, n = _rig(), round(30.0 * FPS)
+    t0 = 9.4
+    _tool_change(e, drop, take, n, lambda s1: (0.0, 0.0, 0.0), t0,
+                 lambda s1: [(1.8, 5.0, a, v) for a, v in zip("XYZ", _ready(s1))],
+                 [(t0 + 13.3, t0 + 16.0, "X", 0.0), (t0 + 13.3, t0 + 16.0, "Y", 0.0)])
+    set_doors(False)
+    for i, (name, (hx, hy, ang)) in enumerate(DOORS.items()):
+        h = _empty("door%d" % i, (hx, hy, 0.0))
+        _ride(bpy.data.objects[name], h)
+        a = [(0.0, 0.0), (1.2, 0.0), (4.6, math.radians(ang)), (t0 + 15.0, math.radians(ang)), (t0 + 18.2, 0.0)]
+        _bake(h, "rotation_euler", 2, _smooth_track(a, n, 0.3))
+    # camera stops: (s, view); polar round the machine so the moves between them are arcs
+    stops = [(0.0, "clip_film"), (0.6, "clip_film"), (5.0, "film_open"), (5.6, "film_open"), (8.6, "film_front"),
+             (9.0, "film_front"), (12.2, "film_tool"), (t0 + 12.2, "film_tool"), (t0 + 18.6, "clip_film"), (30.0, "clip_film")]
+    px, py = 0.1, 0.1
+    tracks = {k: [] for k in ("az", "log_r", "z", "ax", "ay", "az_aim", "stop")}
+    for t, view in stops:
+        cam, v = bpy.data.objects["CAM_" + view], EXTRA_VIEWS[view]
+        look = cam.matrix_world.to_quaternion() @ mathutils.Vector((0, 0, -1))
+        at = cam.location + look * (mathutils.Vector(v["focus"]) - cam.location).dot(look)
+        dx, dy = cam.location.x - px, cam.location.y - py
+        for k, val in zip(tracks, (math.atan2(dx, -dy), math.log(math.hypot(dx, dy)), cam.location.z, *at, v["fstop"])):
+            tracks[k].append((t, val))
+    i0 = [t for t, _v in stops].index(12.2)
+    tracks["az"][i0] = (12.2, tracks["az"][i0][1] - 0.05)  # slow drift while the tool is changed
+    tracks["az"][i0 + 1] = (t0 + 12.2, tracks["az"][i0 + 1][1] + 0.05)
+    tr = {k: _smooth_track(v, n) for k, v in tracks.items()}
+    cam = bpy.data.objects["CAM_clip_film"]
+    loc, eul, foc = [], [], []
+    for f in range(n):
+        r = math.exp(tr["log_r"][f])
+        loc.append(mathutils.Vector((px + r * math.sin(tr["az"][f]), py - r * math.cos(tr["az"][f]), tr["z"][f])))
+        d = mathutils.Vector((tr["ax"][f], tr["ay"][f], tr["az_aim"][f])) - loc[-1]
+        eul.append(d.to_track_quat("-Z", "Y").to_euler("XYZ", eul[-1] if eul else cam.rotation_euler))
+        foc.append(d.length)
+    for i in range(3):
+        _bake(cam, "location", i, [v[i] for v in loc])
+        _bake(cam, "rotation_euler", i, [v[i] for v in eul])
+    _bake(cam.data, "dof.focus_distance", 0, foc)
+    _bake(cam.data, "dof.aperture_fstop", 0, tr["stop"])
+    # the enclosure shades the rack: open up 0.8 EV while the camera is in there
+    _bake(bpy.context.scene, "view_settings.exposure", 0, _smooth_track(
+        [(0.0, 0.0), (9.0, 0.0), (12.2, 0.8), (t0 + 12.2, 0.8), (t0 + 16.0, 0.0)], n))
+    return {"frames": n}
