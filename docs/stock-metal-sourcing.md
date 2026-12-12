@@ -15,7 +15,7 @@ All prices inc VAT. Sources:
 | G16 | SHS 120×120×8 (XGantry) | 1 × 810 | 0.81 m × £67.05 = **£65.17** | £607.20 (full 12 m bar) | — | **K I Metals** |
 | G16 | Flat 20×6 (ATC strips) | 2 × 360 | 0.72 m × £2.31 = **£2.00** | £17.76 (full 6 m bar) | — | **K I Metals** |
 | G16 | Plate 6 mm (base bottom) | 1 × 810 × 710 | not listed | **£115.20** (at 810 × 709; re-quote at 710 asked) | metals4U £235.45 | **Express Metals** |
-| E12 | Galv sheet 2 mm (backplate + EMC divider) | 820 × 330 + 150 × 302 | not listed | asked (draft to Phil) | metals4U £68.80 (+£14.40 delivery once the plate leaves metals4U = £83.20) | metals4U until Express replies |
+| E12 | Galv sheet 2 mm (backplate + EMC divider) | 820 × 330 + 150 × 300 | not listed | asked (draft to Phil) | metals4U £68.80 (+£14.40 delivery once the plate leaves metals4U = £83.20) | metals4U until Express replies |
 | E33 | Alu sheet 3 mm (bulkhead sub-plate) | 820 × 170 | not listed | asked (draft to Phil) | none: £18.00 estimate only | **unpriced** |
 | M11 | Alu plate 6082-T6 25 mm (fixture plate) | 450 × 280 | not listed | asked (draft to Phil) | Aluminium Warehouse £183.71 | Aluminium Warehouse until Express replies |
 

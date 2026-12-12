@@ -2,6 +2,11 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 12 Dec 2026 (84th session): LinkedIn post from the renders
+- **Done:** draft post in `docs/linkedin-post-2026-12-12-renders.md`: a showcase of the machine with the film; stills listed as an alternative. The owner wants the rear-row tool-change problem kept out of it, for a post of its own once solved. No design change, no new D-number.
+- **Left:** owner edits and posts it.
+- **Exact next step:** unchanged, the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md`.
+
 ## 12 Dec 2026 (83rd session): task 36 done, final stills and both clips
 - **Done:** 10 final stills (`docs/img/renders/v6_*.png`, 256 samples), motion clip `v6_machine_moving.mp4` (15.2 s: turning screws, constant feed, motion blur, slow orbit) and front-row tool change `v6_tool_change.mp4` (14 s, curtain hidden). Round 1 files `v6_hero_open.png` and `v6_closeup.png` removed.
 - **Plywood:** rotary-cut faces, plies only on cut edges (7 per 18 mm sheet, 5 per 12 mm), gloss varnish. **Colour and ply count are a guess:** B&Q still answers curl with 503 (5 tries). A bench still was sent to the owner. Also fixed: the drain pipe and the keyboard-tray slides were drawn as plywood.

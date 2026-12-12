@@ -7,6 +7,9 @@ them in. Everything mentioned is in the docs folder of the repo.
 === HIGH PRIORITY, 12 DEC: GANTRY, TOOL CHANGER, WAVE 1 ===
 Plan: docs/superpowers/plans/2026-12-12-high-priority-fixes.md
 Decisions recorded (D-433 to D-438). Your part:
+0. DECIDE (found 12 Dec): the two splash extension strips (Z 270 to 305) hit
+   the X rail end. Proposal: drop them and start the bellows at Z 270 (250
+   tall, was 215). Also: OK to send the Gmail draft to Phil?
 1. Quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
    pieces split. Best not to ORDER custom parts before the Fusion rehearsal.
 2. S06 is ISO20-ER16-35MS with the 22 mm mini nut:
@@ -40,7 +43,7 @@ forks, until the plan's checks pass. No SLA ring before a PETG flow test.
    raised `120mm` rear exhaust fan + Ø116 cutout + P1S-printable PETG louvre).
 2. Phone **Dyfed Steels** (01554 772 255, `docs/supplier-messages.md` §8) for the
    `Type_0_v6` steel pack (`G16`), and add `820 x 310 x 2 mm` galv/mild steel
-   sheet + `150 x 302 x 2 mm` EMC divider (`E12`, replaces £109.04 RS PRO box).
+   sheet + `150 x 300 x 2 mm` EMC divider (`E12`, replaces £109.04 RS PRO box).
 3. Refresh **Wave 1 LiMo & StepperOnline baskets** (`docs/wave1-order-sheet.md`,
    order 4 Jan 2027, currently £1,887.61 confirmed):
    - LiMo rails (`M01`–`M03`): Y `2 × 625 mm` (`650 mm` std) HGR20, X `2 × 625 mm`

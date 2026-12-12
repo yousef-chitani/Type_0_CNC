@@ -25,6 +25,7 @@ Axes are the model's, in mm. The spindle axis is at Y 441.47 in the modelled (re
 | 7 | The ring already overlaps the Z tram plate by 0.5 in height (Z 487.8 against 487.3) | 117 mm³ overlap | Printed ring |
 | 8 | **Wave 1 is not ready to order (4 Jan, 23 days away).** `M17` and `M18` have no price. `E32`, `E33`, `E34` (£49.99) and Wave 2's `T18` (£68.00) carry **estimates**, which the price rule forbids; the BOM counts them as priced. The LiMo $129 sea shipping has not been re-checked | `docs/bom.csv`; Phase 1 £4,892.60, Phase 1+2 £5,653.93, already £153.93 over the £5,500 target. The only mail from Phil (Express) is the first quote: the re-quote request is still an unsent draft | Orders |
 | 9 | EMC divider (`E12`): nothing touches either end. It runs Z 546 to 848 on a plate running 542 to 872, so **300 instead of 302 is fine** | Body search around the divider: only the backplate touches it | `E12`, draft to Phil |
+| 10 | **The splash extensions are in the X axis's way** (found 12 Dec, 86th session). Left extension X -325 to -319, Z 270 to 305; X rail end at X -320 (Z 292), grease fitting at -319.7 (Z 281), X block at -316.9 | Overlap 206 mm³ rail and 21 mm³ fitting as modelled; 660, 173 and 1 (block) with D-433's 3.2 move | Phase 2: extensions, bellows (`N01`). **Blocks Task 1 step 3: owner to decide** (proposal: drop the extensions, bellows from Z 270) |
 
 Also found: the BOM buys the tub as **5 mm foam PVC** (`N02`), the model draws it 6 mm. The outer face is bolted flush to the frame either way, so the 0.0 gap stays.
 
@@ -87,9 +88,9 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 
 **Produces:** `check_gantry()` and `check_tool_change()`, each printing one `PASS`/`FAIL` line per test; `run(_context)` calls both.
 
-- [ ] **Step 1: Write `check_gantry()`.** On transient copies, move the gantry group by Y 0, -50 … -400. Assert: minimum distance from each `Sideplate_Inner` to the tub and splash extensions ≥ 1.5; overlap with every top-cover bolt, nut and washer = 0.
-- [ ] **Step 2: Run it with `readOnly: true`.** Expected now: FAIL (gap 0.0; 6 bolts and 6 nuts hit over the sweep). If it passes, the check is wrong.
-- [ ] **Step 3: Tub.** Draw the panels 5 thick, as bought (`N02`). Put the outer face of each side panel and its extension at X ±321.8 (inner face ±316.8); front wall, rear panel and top cover to suit (cover 633.6 wide, was 638). Two M6 washers (3.2) behind the panel on each of the 8 M6x20 screws: 9.8 is taken by panel and washers, leaving 10.2 for the 6 mm frame wall. The curtain (X ±314) still fits.
+- [x] **Step 1: Write `check_gantry()`.** On transient copies, move the gantry group by Y 0, -50 … -400. Assert: minimum distance from each `Sideplate_Inner` to the tub and splash extensions ≥ 1.5; overlap with every top-cover bolt, nut and washer = 0.
+- [x] **Step 2: Run it with `readOnly: true`.** (Done 12 Dec: FAIL as expected.) Expected now: FAIL (gap 0.0; 6 bolts and 6 nuts hit over the sweep). If it passes, the check is wrong.
+- [ ] **Step 3: Tub. (Blocked by problem 10 until the owner decides; panel bottoms follow the sloped floor; add the X rail, X block and fitting to `check_gantry()`.)** Draw the panels 5 thick, as bought (`N02`). Put the outer face of each side panel and its extension at X ±321.8 (inner face ±316.8); front wall, rear panel and top cover to suit (cover 633.6 wide, was 638). Two M6 washers (3.2) behind the panel on each of the 8 M6x20 screws: 9.8 is taken by panel and washers, leaving 10.2 for the 6 mm frame wall. The curtain (X ±314) still fits.
 - [ ] **Step 4: Cover bolts.** Lengthen the cover's two side flanges downwards from Z 243 and put the 6 side bolts at Z 215, below the sideplates (Z 230).
 - [ ] **Step 5: Run `check_gantry()`.** Expected: all PASS. Check the Fusion timeline has no new errors.
 - [ ] **Step 6: Record** the D-number, new panel sizes in `N02`, spacers in `X18`; ask the owner to save; commit.
@@ -120,7 +121,7 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 
 **Files:** `docs/bom.csv`, `docs/stock-metal-sourcing.md`, `docs/phase1-schedule.md`, 5 generated outputs.
 
-- [ ] **Step 1: Divider.** Change `E12` and `docs/stock-metal-sourcing.md` from 150 × 302 to 150 × 300, and the Gmail draft to Phil. Show the owner the draft; send only on their yes.
+- [ ] **Step 1: Divider. (Edits done 12 Dec; draft updated, not sent.)** Change `E12` and `docs/stock-metal-sourcing.md` from 150 × 302 to 150 × 300, and the Gmail draft to Phil. Show the owner the draft; send only on their yes.
 - [ ] **Step 2: Owner quotes `M17` and `M18`** on JLCCNC (after decision 1), and says how the 10 promo pieces split. There are 19 candidates: `M17` 10, `M18` 5, `M12` 4 (2 BK12 risers, HM12 riser, tram plate).
 - [ ] **Step 3: Owner refreshes the LiMo and StepperOnline baskets:** LiMo DDP sea shipping, HM12-60 hole spacing (49.5 or 50), StepperOnline German VAT and shipping.
 - [ ] **Step 4: Replace the 4 estimates** (`E32`, `E34`, `T18` by curl; `E33` from Phil) with live prices, links and dates. Where curl fails, blank the price so it shows as unpriced.

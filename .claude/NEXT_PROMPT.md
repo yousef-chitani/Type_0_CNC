@@ -1,12 +1,13 @@
 # Next session
 
 ## Context (≤5 lines)
-**85th session (12 Dec 2026):** high-priority issues measured in Fusion (read-only) and planned in `docs/superpowers/plans/2026-12-12-high-priority-fixes.md`. The owner's answers are D-433 to D-439. Nothing changed yet in the model or the BOM.
-**79th session (11 Dec 2026):** steel split applied (`G16` £263.13, `E12` £83.20). Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced). A Gmail draft to Phil (Express) is **not sent**: plate 810×710, E12 galv 820×330 + 150×302, E33 alu 820×170×3, M11 6082 450×280×25.
+**86th session (12 Dec 2026):** divider `E12` now 150 × 300 (BOM, docs, Gmail draft to Phil, **not sent**). `tools/fusion/v6_atc_change_check.py` has `check_gantry()` (fails as it should). Model not changed.
+**Blocked:** plan Task 1 step 3. The splash extensions (Z 270 to 305) cut the X rail end, and D-433's move makes it worse (plan problem 10). Ask the owner first: drop them and start the bellows at Z 270? Record as D-440.
+Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
-- [ ] **1. Plan Task 4 steps 1 to 3** (quotes first: they have lead time). Ask before sending the draft to Phil.
-- [ ] **2. Plan Task 1** (gantry against tub and cover bolts), then the rest of Task 4.
+- [ ] **1. Plan Task 4 steps 1 to 3:** owner's yes to send the draft to Phil; owner quotes `M17`/`M18`; owner refreshes the LiMo and StepperOnline baskets.
+- [ ] **2. Plan Task 1 steps 3 to 6** (after the owner's answer), then Task 4 steps 4 to 8.
 - [ ] **3. Plan Task 2** (all 14 tools). Task 3 waits for the real spindle.
 - [ ] **4. Plan Task 5** (cable schedule, then all runs in Fusion, colour-coded), then **Task 6** (assembly rehearsal). Each is its own session or more.
 - [ ] **5. P4 print and mould packs** (if time): STL/3MF from `Type_0_v6` (exhaust louvre, Y1/Y2 belt covers); EG base mould drawing pack (`F10`, D-397). Files in `cad/v6/print/`, listed in `docs/printed-parts.md`. The coolant ring and ATC mounts only after Task 2.
@@ -17,6 +18,10 @@
 - For Task 4: `docs/stock-metal-sourcing.md`; `docs/bom.csv` rows `E12`, `E32`–`E34`, `T18`, `G16`, `X18`, `X20`, `X21`, `M11`, `M12`, `M17`, `M18`; `docs/phase1-schedule.md:30-37`
 
 ## Already known (don't re-investigate)
+- Run the check: `exec` the repo file inside `fusion_mcp_execute` (readOnly) and call `run(None)`. Takes well under a minute. Keep printed output short: the full body list is long.
+- Model: `Y Splash Shields` is made of 6 extrudes, a move and an extend (sketch-driven); top cover, its bolts and the M6 tub bolts are Base Features. The timeline has 99 items not healthy **before** any change: compare against 99.
+- Top cover now: flanges X ±319 outside, Z 243 to 268, holes Ø5.5 at Y 510/590/670, Z 251. Tub sides and extensions X ±319..325; the left one hits the rail.
+- The Ø22 nut STEP is in `cad/vendor/er16m_nut_22.step` (owner's, untracked: do not commit, not measured yet).
 - The plan's measurements. Straight jets from the ring's present height cannot reach the tool; use the close collar (radius ≤ 43). The Jianken drawing does not give the nose-to-flange gap.
 - Express Metals: collect only, quotes valid 24 h, hollow sections and flat bar only as full bars. The 80×80×3 SHS and 80×8 flat are not needed.
 - K I Metals: Store API works by curl (`/wp-json/wc/store/products?search=<SKU>`): per metre ex VAT, 2 cuts free then £1. RHS 120×80×6 £45.28, SHS 120×120×8 £67.05, flat 20×6 £2.31 (11 Dec).
