@@ -2,8 +2,8 @@
 
 ## Context (≤5 lines)
 **88th session (12 Dec 2026):** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
-**Not saved in Fusion** unless the owner has done it: version 62 holds only the front stops. Read `activeDocument.isModified` and the version first; never close or reload the document.
-Waiting for the owner: save, OK on the collar (`docs/sketches/v6-coolant-collar-*.png`), fitting STEP, hose diameter and bend radius.
+Saved in Fusion as version 63 (owner, 12 Dec). Never close or reload the document.
+Waiting for the owner: OK on the collar (`docs/sketches/v6-coolant-collar-*.png`), fitting STEP, hose diameter and bend radius.
 Phase 1 £4,927.35, Phase 1+2 £5,688.68, £188.68 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)

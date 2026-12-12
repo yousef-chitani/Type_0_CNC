@@ -8,11 +8,8 @@ them in. Everything mentioned is in the docs folder of the repo.
 Plan: docs/superpowers/plans/2026-12-12-high-priority-fixes.md
 Decisions recorded (D-433 to D-438). Your part:
 0. Splash extension strips: DECIDED 12 Dec, dropped; bellows start at Z 270
-   (D-441). Both are now in the model. SAVE Type_0_v6 again (version 62 has
-   the front stops only). Version note to paste:
-     D-434 coolant collar, D-433 tub 3.2 off the frame and cover bolts at
-     Z 215, D-441 splash extensions out, bellows from Z 270. Checks pass:
-     14 of 14 tools (no inlet fitting or hose yet), tub gap 3.2 mm.
+   (D-441). Both are now in the model.
+   Saved as version 63 (12 Dec).
 0a. LOOK AT the coolant collar: docs/sketches/v6-coolant-collar-below.png and
    -section.png. OK to go on to the print file? Please note:
    - four pipes and two bosses stand out to radius 51 (D-434 said 43): the
