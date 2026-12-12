@@ -29,7 +29,7 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | C05 | C6 | contactor pole 3, 48 V PSU `E04` | - | 1.5 mm² | A | brown | `E13` |
 | C06 | C6 | 24 V PSU `E05`; exhaust fan `E18` | - | 1.5 mm² | A | brown | `E13` |
 | C07 | pump relay `E23` | coolant pump `S10` | PowerCON OUT | 3-core flex | A, B | brown | plug `E28`; pump's own lead |
-| C08 | (open, question 3) | spindle cooling pump `S05` | none free | pump's own lead | B | brown | `S05` |
+| C08 | third breaker | spindle cooling pump `S05` | third PowerCON OUT, to add | pump's own lead | B | brown | `S05` |
 | C09 | own plug | PC and monitor | - | their own leads | A, B | brown | `E02`, `E03` |
 | **Spindle** | | | | | | | |
 | C10 | VFD U, V, W, PE | spindle plug | M20 EMC gland | 4 x 1.5 screened (4) | XY | red | `S04` |
@@ -103,12 +103,12 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 
 **The X chain's fixed end passes through the right rear bellows** (its support by 2, its zip-tie plate fully; 5 with 15 deep folds). Everything for X, Z and the spindle crosses the bellows there.
 
-## Owner to decide
-1. **Z brake on an e-stop.** The BOM dropped the safety relay on 8 Dec (`E06`: the circuit now latches on the contactor's own spare contact). D-93 ran the Z brake through that relay, and D-35 asks for a safety relay; neither was changed, and no contact is left for the brake. Options: put the XPSAC5121 back, or add a second relay driven with the contactor. Until then an e-stop drops the brake only if the PC does it.
-2. **Console and spare plugs are short of pins** (3 pins and the LED bar). Simplest: HMI plug GX16-6 to GX16-8 and spare GX16-6 to GX20-12, both holes in a plate not yet made.
-3. **Spindle water pump.** Two 230 V pumps, one switched outlet. Own wall plug (runs whenever the machine is on), or a third PowerCON?
-4. **Home sensors.** The model shows M8 NPN-NC (PrintNC's); the BOM buys LJ12A3, M12 PNP-NO. The mounts need the M12 size.
-5. **Colours** below.
+## Owner's answers (D-446, 12 Dec 2026) and what is left
+1. **Z brake on an e-stop:** a cheap relay or second contactor is fine. Candidates being priced (Antigravity, 12 Dec): a Schneider LADN auxiliary contact block clipped on `E07`, a second 24 V contactor, a cheap dual-channel safety relay. The block gives the brake its hardwired contact, but a single contactor that welds shut still leaves the drives live; a second contactor or a safety relay covers that. **Open: the part.**
+2. **Plugs:** may grow if the price hardly changes. HMI GX16-6 to at least 8 pins; spare GX16-6 to at least 9, so it can also take the LED bar. Being priced.
+3. **Spindle water pump `S05`:** from the machine's mains: a third PowerCON outlet, fed after the isolator through the third breaker, so it runs whenever the machine is on (C08).
+4. **Home sensors:** probably PrintNC's M8. PrintNC's wiki says the type must match the board; its members say the 7I76E needs PNP (or pull-up resistors), and our 7I76EU inputs need a positive signal (`docs/electrical.md`, section 4). **So: M8, PNP, normally closed.** Same M8 body, so the model's mounts stay. `E10` (M12 PNP-NO) changes once the owner confirms and a price is in. The home inputs in `linuxcnc/type0` then need inverting.
+5. **Colours:** shown to the owner in `docs/sketches/v6-cable-colours.png`. **Open.**
 
 | Colour | Runs |
 |---|---|

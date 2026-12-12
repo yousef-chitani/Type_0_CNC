@@ -11,8 +11,9 @@
 - **Found:** (1) at spindle X -235 the clamp is 1.0 from 15 deep folds and nothing stops it there: proposed soft limit X -225 (not decided); (2) the X chain's fixed-end support and zip-tie plate go through the right rear bellows (already with 12 deep): move it at least 15 inwards; (3) one 1500 bellows may make a front and a rear, so 2 pieces might do instead of 4, if it can be cut and squashes enough.
 - **Cables, done:** `docs/v6-cable-schedule.md`, a draft of plan Task 5 step 1, checked for pins, chain length and spindle cable length. `S04` 5 m is enough (about 3.6). **Too short or missing:** `E14` buys 1 m of chain, about 1.45 needed; `S05` 5 m of hose for two water runs; HMI plug 2 pins short, spare plug 1 short, no plug for the LED bar.
 - **Found, safety:** the BOM dropped the safety relay (`E06`, 8 Dec) but D-35 and D-93 still need it: the Z brake has no hardwired release on an e-stop.
-- **Stopped exactly here:** Task 5 step 2, the owner's approval of the schedule, its 5 questions and the colours. Nothing routed in Fusion. Routing also needs a STEP of the cable chain (none in the repo) and real outside diameters (asked of Antigravity; answers go in the schedule).
-- **Fusion:** version 63 shows as modified; this session only read it (timeline 2308, 99 not healthy, as before). Not saved, not closed.
+- **Owner answered by voice (D-446):** cheap relay or second contactor, bigger plugs, water pump on the machine's mains, probably M8 sensors (must be PNP, normally closed, for the Mesa). Prices asked of Antigravity.
+- **Stopped exactly here:** Task 5 step 2: the owner's OK on the colours (`docs/sketches/v6-cable-colours.png`), the relay part and the M8 sensors; also the bellows height. Nothing routed in Fusion. Routing also needs a STEP of the cable chain (none in the repo) and real outside diameters (asked of Antigravity; answers go in the schedule).
+- **Fusion:** version 63 shows as modified; it already did before this session. One change made: the coolant ring is black (owner asked). **Not saved:** needs the owner's OK. Timeline 2308, 99 not healthy, as before.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 12 Dec 2026 (89th session): Claude can now prompt Antigravity; bellows prices in

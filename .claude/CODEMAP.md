@@ -30,16 +30,16 @@ cad/  (285 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (72 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (62 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (210 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (211 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
-  sketches/  (28 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (29 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (70 files)  # calc scripts, BOM generators, hook
+tools/  (71 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (30 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
@@ -141,6 +141,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rail(length, pitch), main()
 - `tools/build_open_links.py` (23) Rebuild tools/open_links.py with the current parts list embedded. Run: python tools/build_open_links.py  
   vendor(u)
+- `tools/cable_colours_sketch.py` (52) Cable colours for the owner's approval, on a plan view of Type_0_v6 (route points from docs/v6-cable-schedule.  
+  run(col, *pts)
 - `tools/codemap.py` (153) Regenerate the mechanical sections of .claude/CODEMAP.md (tree, script index, where-index).  
   files(), tree(fs), sig(fn), symbols(fs), where(), main()
 - `tools/cure_heat.py` (40) Curing heat estimate for the epoxy-granite castings with Ampreg 30 + 3X Slow (D-122).
