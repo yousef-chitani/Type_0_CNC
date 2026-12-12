@@ -6,22 +6,17 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 12 Dec 2026 (85th session): high-priority issues measured, plan written
+- **Done:** plan `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (9 problems with evidence, 4 owner decisions, 4 tasks). Fusion read-only; no model, BOM or order change, no new D-number.
+- **New findings:** the gantry sideplates rub the splash tub (0.0 gap, both sides); only the coolant ring's single rear boss hits the ATC cover; the Loc-Line nozzles were never modelled and would hit the forks, so "the front 7 work" holds only without nozzles; the tub is 6 mm in the model but 5 mm in `N02`; 4 Wave 1 lines hold estimates (£117.99).
+- **Confirmed:** rear 7 tools need Y 442.2, home is 441.47; forks 1.0 above the flange; cover bolts hit the sideplates. The `E12` divider can be 300 instead of 302.
+- **Left:** everything in the plan. The fix poses were tested on the bare ring only (no nozzles, hose or clamp screw).
+- **Exact next step:** the owner answers the 4 decisions; then `.claude/NEXT_PROMPT.md`.
+
 ## 12 Dec 2026 (84th session): LinkedIn post from the renders
 - **Done:** draft post in `docs/linkedin-post-2026-12-12-renders.md`: a showcase of the machine with the film; stills listed as an alternative. The owner wants the rear-row tool-change problem kept out of it, for a post of its own once solved. No design change, no new D-number.
 - **Left:** owner edits and posts it.
 - **Exact next step:** unchanged, the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md`.
-
-## 12 Dec 2026 (83rd session): task 36 done, final stills and both clips
-- **Done:** 10 final stills (`docs/img/renders/v6_*.png`, 256 samples), motion clip `v6_machine_moving.mp4` (15.2 s: turning screws, constant feed, motion blur, slow orbit) and front-row tool change `v6_tool_change.mp4` (14 s, curtain hidden). Round 1 files `v6_hero_open.png` and `v6_closeup.png` removed.
-- **Plywood:** rotary-cut faces, plies only on cut edges (7 per 18 mm sheet, 5 per 12 mm), gloss varnish. **Colour and ply count are a guess:** B&Q still answers curl with 503 (5 tries). A bench still was sent to the owner. Also fixed: the drain pipe and the keyboard-tray slides were drawn as plywood.
-- **Not real in the clips:** the spindle blur is not the real speed; motors and belt pulleys do not turn; no cutters are modelled; the motion clip borrows one rack holder for the spindle.
-- **Scripts:** `animate.py` has `motion_clip()` and `tool_change_clip()`; new `tools/blender/render_clip.py` renders them in a headless Blender (about 3 to 4 s a frame at 1080p, 48 samples, was 9 s; a stopped run resumes).
-- **Blender on the owner's PC hung** (deadlock, 0 % CPU) while the clip rig was built under the live Cycles viewport. It was left open: close it without saving, the scripts rebuild everything from the saved `.blend`.
-- **Clips redone after the owner's review:** the spindle STEP carries its own ISO20 holder, which I had taken for the nose. Hidden in the clips; rack tools now seat on the real nose (Z -200.4, was -168.6).
-- **One-shot film** (owner's storyboard): `docs/img/renders/v6_film.mp4`, 30 s: hero closed, doors open, hero open, front open, tool change, back to hero closed. `film_clip()` in `animate.py`, rendered with `render_clip.py -- film`. Curtain hidden throughout; the side bellows are one rigid CAD part, so the gantry ends pass through them instead of folding them.
-- **New design problems from the corrected seat (not changed in Fusion):** rear 7 tools: the coolant ring also hits the ATC top cover, so shorter front stops alone do not fix them; fork tops are 0.95 mm above the holder flange face; top-cover side bolts run 7 mm into the Y roller sideplates. Details: "Seat height corrected" in the task file, and `.claude/TASKS.md`.
-- **Left (later):** cloth simulation of the curtain (owner would like it). The ATC rear-row fix stays HIGH PRIORITY in `.claude/TASKS.md`.
-- **Exact next step:** the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md` (unchanged).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
