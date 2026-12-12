@@ -120,7 +120,9 @@ def rack_stroke(root):
     return min(out)
 
 
-def check_tool_change(root):
+def check_tool_change(root, trial_ring=None, nut=None):
+    """trial_ring: transient body tested in place of the modelled ring. nut: collet nut as it sits under the
+    spindle in the modelled pose (v6_coolant_collar.py), fitted to all 14 holders."""
     stroke = rack_stroke(root)
     print('rack stroke %.1f mm' % stroke)
     ok = True
@@ -132,6 +134,7 @@ def check_tool_change(root):
             q = b.boundingBox
             holders[(round((q.minPoint.x + q.maxPoint.x) * 5), round((q.minPoint.y + q.maxPoint.y) * 5))] = b
     assert len(holders) == 14, sorted(holders)
+    nuts = {k: moved(nut, k[0] - AXIS[0], k[1] - AXIS[1], SEAT_DZ) for k in holders} if nut else {}
     fixed = bodies(root, lambda p, n: 'ATC Covers' in p and
                    not ('Curtain Door' in p and n in ('Body1', 'Body2')))          # Body1/2: the soft curtain
     fixed += bodies(root, lambda p, n: 'CY3B10 Stepped Mounts' in p or 'Fixture Plate (' in p or
@@ -139,6 +142,8 @@ def check_tool_change(root):
     cylinders = bodies(root, lambda p, n: 'ATC Dual CY3B10' in p)
     cover = [b for p, b in fixed if 'ATC Fixed Top Cover' in p]
     ring = bodies(root, lambda p, n: 'Coolant Ring' in p)                      # ring, its screw, nut, fittings
+    if trial_ring:
+        ring = [(p, trial_ring if b.name == 'KSS 80mm Coolant Ring' else b) for p, b in ring]
     spindle = bodies(root, lambda p, n: 'jianken_jgl80' in p and 'iso  10' not in p)
     clamp = bodies(root, lambda p, n: 'Spindle Clamp' in p or '2Z Tram Plate' in p)
     assert cover and ring and spindle and clamp and len(fixed) > 10, (len(cover), len(ring), len(spindle), len(clamp))
@@ -146,7 +151,7 @@ def check_tool_change(root):
     # the rack itself, parked to fully out, against what stays still
     out = [(p, b, moved(b, dy=-stroke)) for p, b in rack]
     hits = {}
-    for p, _, c in out:
+    for p, c in [(p, c) for p, _, c in out] + [('collet nut', moved(n, dy=-stroke)) for n in nuts.values()]:
         for q, f in fixed + cylinders:
             if 'Coupling Shims' in p and 'CY3B10-200' in q:
                 continue
@@ -162,6 +167,7 @@ def check_tool_change(root):
     for (px, py), held in sorted(holders.items(), key=lambda k: (k[0][1], k[0][0])):
         front = py < 540
         still = fixed + [(p, c) for p, b, c in out if b != held and b.entityToken != held.entityToken]
+        still += [('collet nut', moved(n, dy=-stroke)) for k, n in nuts.items() if k != (px, py)]
         hits = {}
         poses = [(e, 0) for e in EXITS] + [(EXITS[-1], RAISE)]
         for e, up in poses:
@@ -169,6 +175,8 @@ def check_tool_change(root):
             dx, dy, dz = px - AXIS[0], py - stroke + back - AXIS[1], SEAT_DZ + up
             parts = [(p, moved(b, dx, dy, dz)) for p, b in moving]
             parts.append(('held tool', moved(held, dy=back - stroke, dz=up)))
+            if nuts:
+                parts.append(('held nut', moved(nuts[(px, py)], dy=back - stroke, dz=up)))
             for p, c in parts:
                 for q, f in still:
                     v = overlap(c, f)
