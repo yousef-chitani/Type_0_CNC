@@ -249,8 +249,9 @@ def _key_machine(e, pos, turns):
     sc.render.motion_blur_shutter = 0.5
 
 
-def _orbit(view, n, degrees, focus):
-    """Turn the camera of a view slowly round the point it was fitted on; focus: one point (m) per frame."""
+def _orbit(view, n, start, end, focus):
+    """Turn the camera of a view slowly from start to end degrees round the point it was
+    fitted on; focus: one point (m) per frame."""
     cam, v = bpy.data.objects["CAM_" + view], EXTRA_VIEWS[view]
     cam.animation_data_clear()
     look = cam.matrix_world.to_quaternion() @ mathutils.Vector((0, 0, -1))
@@ -259,7 +260,7 @@ def _orbit(view, n, degrees, focus):
     rel, rot = cam.location - pivot, cam.matrix_world.to_quaternion()
     loc, eul, foc = [], [], []
     for f in range(1, n + 1):
-        q = mathutils.Quaternion((0, 0, 1), math.radians(degrees * ((f - 1) / (n - 1) - 0.5)))
+        q = mathutils.Quaternion((0, 0, 1), math.radians(start + (end - start) * (f - 1) / (n - 1)))
         loc.append(pivot + q @ rel)
         eul.append((q @ rot).to_euler("XYZ", eul[-1] if eul else cam.rotation_euler))
         foc.append((focus[f - 1] - loc[-1]).dot(q @ look))
@@ -321,7 +322,7 @@ def motion_clip(rapid=190.0, plunge=50.0, feed=80.0) -> dict:
     pos += _move(top, (0.0, 0.0, 0.0), rapid, True)
     pos += [(0.0, 0.0, 0.0)] * 8
     _key_machine(e, pos, [i * SPIN_PER_FRAME for i in range(len(pos))])
-    _orbit("clip_motion", len(pos), 24.0, [e["shaft_at"] + mathutils.Vector(p) * 0.001 for p in pos])
+    _orbit("clip_motion", len(pos), -25.0, -9.0, [e["shaft_at"] + mathutils.Vector(p) * 0.001 for p in pos])
     return {"frames": len(pos), "cut": [len(pos) - len(cut), len(cut)]}
 
 
@@ -361,5 +362,5 @@ def tool_change_clip(drop=2, take=6) -> dict:
     _key_offsets(e["rack"], rack)
     _key_offsets(e["tool1"], [rack[f] if f / FPS > released else tuple(out + mathutils.Vector(pos[f]) - s1) for f in range(n)])
     _key_offsets(e["tool2"], [rack[f] if f / FPS < gripped else tuple(out + mathutils.Vector(pos[f]) - s2) for f in range(n)])
-    _orbit("clip_tool", n, 10.0, [mathutils.Vector(EXTRA_VIEWS["clip_tool"]["focus"])] * n)
+    _orbit("clip_tool", n, -5.0, 5.0, [mathutils.Vector(EXTRA_VIEWS["clip_tool"]["focus"])] * n)
     return {"frames": n, "seat1": list(s1), "seat2": list(s2)}

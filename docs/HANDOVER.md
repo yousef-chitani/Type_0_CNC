@@ -6,21 +6,21 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 12 Dec 2026 (83rd session): task 36 done, final stills and both clips
+- **Done:** 10 final stills (`docs/img/renders/v6_*.png`, 256 samples), motion clip `v6_machine_moving.mp4` (14.8 s: turning screws, constant feed, motion blur, slow orbit) and front-row tool change `v6_tool_change.mp4` (14 s, curtain hidden). Round 1 files `v6_hero_open.png` and `v6_closeup.png` removed.
+- **Plywood:** rotary-cut faces, plies only on cut edges (7 per 18 mm sheet, 5 per 12 mm), gloss varnish. **Colour and ply count are a guess:** B&Q still answers curl with 503 (5 tries). A bench still was sent to the owner. Also fixed: the drain pipe and the keyboard-tray slides were drawn as plywood.
+- **Not real in the clips:** the spindle blur is not the real speed; motors and belt pulleys do not turn; no cutters are modelled; the holder was not seated exactly (Z -168.6); the motion clip borrows one rack holder for the spindle.
+- **Scripts:** `animate.py` has `motion_clip()` and `tool_change_clip()`; new `tools/blender/render_clip.py` renders them in a headless Blender (about 4 to 10 s a frame at 1080p, 128 samples; a stopped run resumes).
+- **Blender on the owner's PC hung** (deadlock, 0 % CPU) while the clip rig was built under the live Cycles viewport. It was left open: close it without saving, the scripts rebuild everything from the saved `.blend`.
+- **Left (later):** cloth simulation of the curtain (owner would like it). The ATC rear-row fix stays HIGH PRIORITY in `.claude/TASKS.md`.
+- **Exact next step:** the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md` (unchanged).
+
 ## 12 Dec 2026 (82nd session): task 36 round 2, check stills sent, tool change studied
 - **Done:** `tools/blender/render_setup.py` reworked: dark set, soft side light, bundled HDRI, edge bevels, wood grain, brushed/milled metal, 10 cameras at 75 to 85 mm with depth of field. 10 check stills in `cad/v6/render/r2_check/` (local). `render_stills()` added; `animate.py` no longer moves the fixed Y chain screws.
 - **Found (tool change, modelled `Type_0_v6`):** front 7 pockets work. Rear 7 do not: the rack stroke is 150.3 mm (D-392 said 168), so a tool can only back out 13.8 mm before the Y limit, and the fork needs 14.5 mm. Likely fix: printed front stops 5 mm shorter. Table in `docs/tasks/36-blender-renders.md`. Not decided, nothing changed in Fusion.
 - **Owner's answers:** lighting and framing approved; the wood must match the real B&Q plywood; hide the curtain in the first clip (cloth simulation later); front-row tool change only. Drawer fronts stay black: painted (D-432), paint not in the BOM, on the owner's list. Rear-row problem logged as HIGH PRIORITY in `.claude/TASKS.md`, `docs/tasks/README.md`, `docs/owner-todo.txt`.
 - **Left:** plywood, bench still, final stills, motion clip, tool-change clip. Stopped here: the session was at 242k tokens, past the 130k limit. B&Q gives curl 503.
 - **Exact next step:** "Round 2 finish" at the end of `docs/tasks/36-blender-renders.md`, item 1. The P3/P4 order bundle in `.claude/NEXT_PROMPT.md` is unchanged.
-
-## 11 Dec 2026 (81st session): task 36 done, 5 Blender 5.3 renders of `Type_0_v6`
-- **Done:** `Type_0_v6` (saved, mm) exported to STEP via the Fusion MCP → `tools/step_to_gltf.py` (OCP XDE → glb, names and colours kept, 370 meshes, bbox 1250 × 1000 × 1609 mm) → imported into Blender 5.3.1 via the Blender MCP. `tools/blender/render_setup.py`: Cycles on OptiX (RTX 3080; device pref switched from CUDA), **DLSS as the rendered-viewport denoiser** (picked from the enum `AUTO/OPTIX/OPENIMAGEDENOISE/DLSS`), OptiX denoiser for finals, AgX, materials by part name per D-397/D-404/D-407, studio lights, 5 cameras. `tools/blender/render_views.py`: deferred F12 renders.
-- **Renders (1920 × 1080, 256 spp, ~6 s each):** `docs/img/renders/v6_hero_open.png`, `v6_hero_closed.png`, `v6_rear.png`, `v6_machine.png` (enclosure hidden), `v6_closeup.png` (spindle + ATC). Plan views changed: the ATC rack is behind the opaque rear ACP and the roof is opaque, so the plan's "rear shows ATC" and "top" views were replaced by `machine` and `closeup`.
-- **Local only (gitignored `cad/v6/render/`):** STEP 117 MB, glb 116 MB, `Type_0_v6_render.blend`, drafts. Re-run: `exec(open(r"D:/Repos/Type_0_CNC/tools/blender/render_setup.py").read()); result = run()` via the MCP (imports the glb if the scene is empty).
-- **Found:** Blender crashed once (my bug: changing visibility while iterating `all_objects`; fixed). The MCP add-on and Online access were lost with the crash until the owner re-enabled them and saved preferences. Bench in the model is 1220 × 1000 (D-408), not the plan's 1220 × 1220.
-- **Motion render:** `docs/img/renders/v6_machine_moving.mp4` (7.5 s, 180 frames, 1920 × 1080, 24 fps): rapid, plunge, rectangular pass over the fixture plate, retract, home. `tools/blender/animate.py` sorts 131 parts into X/Y/Z axes by name (Z rides on X, X on Y), travel inside the modelled rails. It is an illustrative air move, not a real toolpath; ballscrews and spindle do not turn; cable chains are not modelled.
-- **Owner feedback:** scene far too bright; wants darker light, better surfaces, more camera angles, check stills first, better motion, and a tool-change study. Not started: the session was past the 130k limit.
-- **Exact next step:** "Round 2 brief" in `docs/tasks/36-blender-renders.md`, starting with lighting and check stills. The P3/P4 order bundle in `.claude/NEXT_PROMPT.md` is unchanged and comes after, or in its own session.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

@@ -51,7 +51,7 @@ The owner saw round 1 and said: "the scene is very very bright", do improvements
 - MCP: every call that renders loses its reply (5 min timeout) even when queued on a timer, but the renders finish: count the PNGs from the shell. `animate()` must have run before `run()` (working views use frame 62).
 - **Left:** owner's OK on the stills, then finals (256 spp, 100 %) to `docs/img/renders/`, the motion clip (step 5) and a front-row tool-change clip. Round 1 images still in `docs/img/renders/`.
 
-## Round 2 finish (owner's answers, 12 Dec 2026): do this next
+## Round 2 finish (owner's answers, 12 Dec 2026): DONE 12 Dec 2026, 83rd session
 Lighting and framing are **approved**. Clips: hide the curtain, front-row change only, no front-stop change in Fusion.
 1. **Plywood** (`_plywood()` in `tools/blender/render_setup.py`): now straight, high-contrast stripes, reads as solid oak. The real stock is B&Q hardwood plywood BB/CC: T05 18 mm (bench top 2 layers = 36 mm, shelf) and T06 12 mm (side and back panels). Make the faces rotary-cut veneer: broad, irregular, low contrast. Plies only on cut edges, and today they show on every Y-facing face: check they suit 2 x 18 mm and 12 mm. B&Q answers curl with **503** (2 tries, 12 Dec): retry slowly, never the browser; if still blocked, tell the owner the colour is a guess.
 2. Send the owner **one new still of the bench** for the wood. No new OK needed for light or framing.
@@ -62,3 +62,10 @@ Lighting and framing are **approved**. Clips: hide the curtain, front-row change
 
 **Later improvement (owner would like it):** cloth simulation of the soft ATC curtain in the tool-change clip.
 **Drawer fronts stay black** in the renders: the owner will paint the 12 mm ply black (D-432). The other bench ply gets clear gloss yacht varnish (BOM T13): use that sheen for the plywood.
+
+### Round 2 finish, log (12 Dec 2026, 83rd session)
+- Plywood: `_ply_attributes()` sorts coplanar patches: exactly 12, 18 or 36 mm thick along an axis = cut edge, the rest veneer. Plies follow 3.2 mm cores (B&Q states that for another 18 mm hardwood ply, not for T05/T06) with a seam at 18 mm in the 36 mm top. Grain on the top runs along Y: the 1220 side comes across the 2440 sheet.
+- B&Q and its trade site: curl 503 each time (12 Dec). Colour and ply count are a guess until someone looks at the real sheet.
+- Clips: `animate.py` rig of empties with Child Of constraints (`clear_clip()` removes it); screws turn by travel / lead (5, 5, 4 mm). Tool change: pocket 3 from the left returned, pocket 7 taken, order as in item 5. Checked on frames of every step.
+- **Render clips with `tools/blender/render_clip.py` (headless), not over the MCP.** Rebuilding the scene under a live Cycles viewport hung Blender. Cycles "persistent data" left parts unlit on some frames: keep it off.
+- To redo a still: `animate(); run(); render_stills(...)`.

@@ -52,7 +52,7 @@ EXTRA_VIEWS = {  # cameras that are not among the 10 final stills
     # clips: animate.py's motion_clip() and tool_change_clip() move these cameras
     "clip_motion": dict(dir=(-0.85, -1.2, 0.42), fit="machine", margin=1.10, lens=75, res=WIDE, frame=1,
                         fstop=5.6, focus=(-0.1, 0.15, 0.35), bare=True, blur=True),
-    "clip_tool":   dict(dir=(-0.55, -1.0, 0.50), fit=(-0.27, 0.22, 0.14, 0.27, 0.50, 0.42), margin=1.0, lens=85, res=WIDE,
+    "clip_tool":   dict(dir=(0.45, -1.0, 0.50), fit=(-0.27, 0.22, 0.14, 0.27, 0.50, 0.42), margin=1.0, lens=85, res=WIDE,
                         frame=1, fstop=8.0, focus=(0.0, 0.36, 0.23), bare=True, blur=True, no_curtain=True),
 }
 # ATC rack travel: 150.3 mm to the front stops, measured (task 36 log, 11 Dec 2026).
