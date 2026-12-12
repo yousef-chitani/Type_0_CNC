@@ -12,7 +12,8 @@
 - **Fluid runs, done:** end points of H01 to H03 and A01 to A07 measured, with three proposals, in `docs/v6-cable-schedule.md` ("Fluid runs first") and `docs/sketches/v6-fluid-runs.png`. **Not approved yet, nothing routed.**
 - **Found:** about 11 m of 8 mm hose needed, BOM has 5 (`S05`; `S10` lists none); all 4 spindle air fittings take 6 mm tube; nobody has written down what each of the 4 does (ask Jianken); BOM prices cheap air parts where the model shows SMC.
 - **Antigravity bridge is healthy.** The log's EPERM lines are caught and retried 2 s later: no restart needed. Bellows so far: listing, manual (read by Claude) and 35 reviews give no squashed length and nothing on cutting; ends are resin plates. **So keep 4 bellows.** Cable/chain sizes and relay/plug/sensor prices still to come, in `C:/Users/FQN/claude-antigravity/outbox/` (`20261212074404-301bcd.json`, `20261212075025-8c7d64.json`). Do not send them again.
-- **Stopped exactly here:** waiting for the owner's OK on the three proposals, the two Antigravity answers, and a STEP of the cable chain.
+- **Later the same session:** D-452 (air entries). Hose, tube and cable sizes are in; **the 25 x 38 cable chain is too small** for three 13 to 14 mm hoses, even without cables.
+- **Stopped exactly here:** owner to confirm the bench hole, the shop air spot, the wall seal and a bigger chain or separate hose path; two Antigravity answers (relay and plugs; spindle ports and seals) still to read. The sketch still shows the old shop air entry.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 12 Dec 2026 (90th session): bellows fit checked, cable schedule drafted

@@ -102,6 +102,22 @@ Nothing here is routed yet. Positions are X, Y, Z in mm, gantry and spindle as m
 - **What each of the 4 air fittings does is not written anywhere in the repo.** The schedule has bearing seal, drawbar, cone clean and mist. If the drawbar cylinder is air both ways, one more run and a different valve are needed. Ask Jianken.
 - `P01` to `P03` in the BOM price cheap substitutes, while the model shows the SMC parts. The port positions change if the cheap ones are bought.
 
+**Sizes (Antigravity, 12 Dec 2026, from makers' sheets; not yet opened by Claude)**
+
+| Item | Outside | Minimum bend radius | Source |
+|---|---|---|---|
+| Braided PVC hose, 8 bore | 13 (Tricoflex TCF) or 14 (Parker Legris 1025V) | 65 or 16 | makers' PDFs; the `S05` hose itself is not checked |
+| PU tube 6 x 4 / 8 x 5 | 6 / 8 | 15 / 20 | SMC TU0604, TU0805 |
+| Spindle cable RVVP 4 x 1.5 | 10.8 (Huatong) or 11.0 (Power-Cabling) | 6 x diameter = 65; one maker says **not for drag chains** (use RVVSP) | makers' PDFs |
+| H07V-K 1.5 / H05VV-F 3G1.5 | 2.9 / 8.0 | 4 x diameter | Prysmian |
+| Motor and encoder extension cables | not stated (4 x 0.5, 6 x 0.2 screened) | not stated | StepperOnline |
+
+**The 25 x 38 chain is too small, by arithmetic.** Three hoses side by side are 39 to 42 wide against 38 inside, and two layers are 26 to 28 against 25 high, before the spindle cable and the 10 other runs. The spindle cable's 65 bend radius is also more than the chain's 55. `E14` needs a bigger chain, or the hoses need another path. The AliExpress page was blocked, so that chain's own sizes are unknown; igus 2400.03.055.0 (25 x 38, R55) has a free STEP, but do not fetch it until the size is settled.
+
+**Owner, 12 Dec (D-452):** proposal 3 approved, seal open. Proposal 2 changes to the right side seen from the front: version 65 has no fixed panel there, only the two doors (lower door Y 296 to 808 as modelled open, Z 96 to 518), their 2020 frame and the hinges at Y 771 to 809. So an entry needs a fixed strip beside the door, or the right-hand end of the rear panel. Proposal 1, the bench hole: not confirmed.
+
+**Asked of Antigravity 12 Dec:** what the 4 spindle air fittings do, and real parts for the wall seals ("Spindle air ports and wall seals").
+
 **Needed before routing:** the hose's real outside diameter and bend radius, the chain STEP (both asked of Antigravity, 12 Dec), STEPs of the tube fittings on the panel, and Jianken's answer on the ports.
 
 ## Checks done on paper

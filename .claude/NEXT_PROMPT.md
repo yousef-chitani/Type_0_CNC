@@ -8,9 +8,9 @@ Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
 - [ ] **0. Fluid runs, first (D-451).** Read "Fluid runs first" in `docs/v6-cable-schedule.md` and show `docs/sketches/v6-fluid-runs.png`. In this order:
-  - a. Read the two Antigravity answers in `C:/Users/FQN/claude-antigravity/outbox/`: `20261212074404-301bcd.json` (hose, tube and chain sizes, chain STEP), `20261212075025-8c7d64.json` (relay, plugs, M8 sensors), and the last bellows one, `20261212073838-ec8639.json`. Check them, fill the schedule. Do not send them again.
-  - b. Owner's OK on the 3 proposals: bench hole (545, 690), shop air inlet by the shutoff valve, rack cylinder air through the rear cheek. Ask whether to ask Jianken what the 4 air fittings do.
-  - c. Work out the chain fill with real diameters **before** routing: 14 runs in 25 x 38, three of them hoses.
+  - a. Antigravity, in `C:/Users/FQN/claude-antigravity/outbox/`: cable and chain sizes are in the schedule (open the makers' PDFs to check them). Still to read: `20261212075025-8c7d64.json` (relay, plugs, M8 sensors) and the newest file (spindle air ports, wall seals). Do not send them again.
+  - b. **The 25 x 38 chain is too small:** give the owner a bigger chain or a separate path for the hoses, with prices, then get that chain's STEP.
+  - c. Owner: confirm the bench hole (545, 690); pick the shop air spot on the right side (D-452; only doors there now); pick the wall seal from 2 or 3 real parts. Never email Jianken about the ports.
   - d. When the chain STEP is in `cad/vendor/`: move the X chain's fixed-end support at least 15 inwards, out of the right rear bellows; then route A02 to A05 and H01 to H03, then A01, A06, A07. Check moving runs at both ends of travel (X -225 to 225).
   - e. Correct `S05`, `S10` (about 11 m of 8 mm hose, not 5) and `P05` with live prices.
 - Bellows: done (D-447, version 65). Keep 4 pieces: no seller states the squashed length or that they can be cut.
