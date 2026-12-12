@@ -2,6 +2,17 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 12 Dec 2026 (86th session): divider 300, gantry check script, splash extension clash found
+- **Done:** `E12` divider 150 × 302 -> 150 × 300 in the BOM, the sourcing doc and the email to Phil (Express), **sent 12 Dec 2026 with the owner's OK**, no attachments; waiting for his reply. New read-only `tools/fusion/v6_atc_change_check.py` with `check_gantry()`; run on the model it FAILS as expected (gap 0.00 both sides; 6 bolts and 6 nuts hit). Plan Task 4 step 1 edits and Task 1 steps 1 and 2 done. In Fusion only the 9 grease fittings were hidden (**D-440**, owner; **model not saved**).
+- **New finding (plan problem 10):** the left splash extension (X -325..-319, Z 270..305) already cuts the X rail end (X -320, Z 292; 206 mm³) and the X block's grease fitting (X -319.7, Z 281; 21 mm³). Moving it in by the D-433 washers makes it 660 and 173 mm³, and the HGW20CC (X -316.9) then touches. So **Task 1 step 3 cannot be done as written**. Lowest gantry part in that zone: M6 heads Z 270 (inboard, X -302.5); beyond |X| 303 the lowest is Z 277. The tub sides themselves (Z 110..270) clear everything; their bottoms must follow the sloped floor (Z 122 -> 110). The lower rear cheeks (X ±319..325, from Y 708.8) already overlap the tub's last 1.2 mm in Y and must be suited too.
+- **Sketch:** `docs/sketches/v6-splash-strip-clash.png`. The grease fitting clash no longer counts (D-440); the rail and block remain.
+- **Proposed, needs the owner:** drop both splash extensions and start the bellows at Z 270 instead of 305 (250 tall, `N01` says 215). Not modelled or priced.
+- **X-roller lid:** engraved text removed (owner) in `cad/v6/mod_x_roller_lid.py`, the STEP/STL and `Type_0_v6` (not saved). Fit check all OK; size unchanged. The lid body was already hidden in the model and stays hidden.
+- **`S06` settled (owner):** the BOM listing already offers the 35MS with the mini nut; no re-price. The pull stud match to the Jianken drawbar is still open: not in Jianken's emails or online; email to Wafer sent 12 Dec, reply awaited (`docs/supplier-messages.md` §7, also asks the nose-to-flange gap).
+- **Price check for Antigravity (high priority, owner):** `docs/price-check-task-20.md`, bellows 250 tall. New: the front pair must stretch to 627, `N01` says about 550.
+- **Left:** all other steps of the plan. `M17`, `M18` still unpriced; 4 estimates still in the BOM.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: get the owner's answer on the extensions, then Task 1 steps 3 to 6.
+
 ## 12 Dec 2026 (85th session): high-priority issues measured, plan written
 - **Done:** plan `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (9 problems with evidence, 6 tasks). Owner's answers recorded as **D-433 to D-439** (D-439: holders stay ER16): washers behind the tub, printed jets, stops 5 shorter, front slot dropped, then all cable runs modelled and colour-coded, then a dress rehearsal of the assembly. Fusion read-only; no model, BOM or order change.
 - **New findings:** the gantry sideplates rub the splash tub (0.0 gap, both sides); only the coolant ring's single rear boss hits the ATC cover; the Loc-Line nozzles were never modelled and would hit the forks, so "the front 7 work" holds only without nozzles; the tub is 6 mm in the model but 5 mm in `N02`; 4 BOM lines hold estimates (£117.99: `E32`–`E34` in Wave 1, `T18` in Wave 2).

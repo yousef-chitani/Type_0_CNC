@@ -8,8 +8,18 @@ them in. Everything mentioned is in the docs folder of the repo.
 Plan: docs/superpowers/plans/2026-12-12-high-priority-fixes.md
 Decisions recorded (D-433 to D-438). Your part:
 0. Splash extension strips: DECIDED 12 Dec, dropped; bellows start at Z 270
-   (D-441). SAVE Type_0_v6 again
-   (87th session: ATC front stops cut to Y 339, D-435). X-roller lid: the
+   (D-441). Both are now in the model. SAVE Type_0_v6 again (version 62 has
+   the front stops only). Version note to paste:
+     D-434 coolant collar, D-433 tub 3.2 off the frame and cover bolts at
+     Z 215, D-441 splash extensions out, bellows from Z 270. Checks pass:
+     14 of 14 tools (no inlet fitting or hose yet), tub gap 3.2 mm.
+0a. LOOK AT the coolant collar: docs/sketches/v6-coolant-collar-below.png and
+   -section.png. OK to go on to the print file?
+0b. FETCH a STEP or drawing of the coolant inlet fitting you will buy (G1/8
+   male to 8 mm hose barb, S10), and tell me the hose's outside diameter and
+   smallest bend radius. The fitting must be 15 mm or less across its corners
+   (13 mm hex), as the spindle clamp is 7.5 mm above its centre line.
+   X-roller lid: the
    STL is re-exported without text, use the new file.
    Antigravity is running docs/price-check-task-20.md (bellows 250 tall).
 1. MONDAY 14 DEC 2026: quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo

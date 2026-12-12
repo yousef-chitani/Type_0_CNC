@@ -56,25 +56,28 @@ def check_gantry(root):
     mm = adsk.core.Application.get().measureManager
     plates = bodies(root, lambda p, n: 'Sideplate_Inner' in p)
     rollers = bodies(root, lambda p, n: p.startswith('V6 Mod Y-Rollers'))
-    tub = bodies(root, lambda p, n: 'Splash Shields (4-sided' in p or n.startswith('Splash Extension'))
+    xaxis = bodies(root, lambda p, n: 'X HGR20 Rail' in n or 'X HGW20CC:' in p)
+    tub = bodies(root, lambda p, n: 'Splash Shields (4-sided' in p or n.startswith('Splash Extension'))  # none: D-441
     bolts = bodies(root, lambda p, n: 'ATC Top Cover (10x' in p or 'Y Splash Shields (8x' in p)
     cover = bodies(root, lambda p, n: 'ATC Fixed Top Cover' in p)
-    assert len(plates) == 2 and len(tub) == 5 and len(bolts) >= 46 and cover, \
-        (len(plates), len(tub), len(bolts), len(cover))
+    assert len(plates) == 2 and len(tub) == 3 and len(xaxis) >= 2 and len(bolts) >= 46 and cover, \
+        (len(plates), len(tub), len(xaxis), len(bolts), len(cover))
     ok = True
     for path, p in plates:
         gap = min(mm.measureMinimumDistance(moved(p, dy=dy), t).value * 10
                   for dy in SWEEP for _, t in tub)
         ok &= report(gap >= MIN_GAP - 1e-6, '%s to tub: least gap %.2f mm' % (path.split('+')[-1], gap))
+    gap = min(mm.measureMinimumDistance(moved(b, dy=dy), t).value * 10 for _, b in xaxis for dy in SWEEP for _, t in tub)
+    ok &= report(gap >= MIN_GAP - 1e-6, 'X rail and block (%d bodies) to tub: least gap %.2f mm' % (len(xaxis), gap))
     hits = {}
     for dy in SWEEP:
-        for _, r in rollers:
+        for _, r in rollers + xaxis:
             c = moved(r, dy=dy)
             for _, b in bolts + cover:
                 v = overlap(c, b)
                 if v > 0.01:
                     hits[b.name] = max(hits.get(b.name, 0), v)
-    ok &= report(not hits, 'rollers against cover, bolts, nuts, washers: %d hit %s' % (
+    ok &= report(not hits, 'rollers, X rail and block against cover, bolts, nuts, washers: %d hit %s' % (
         len(hits), ', '.join('%s %.0f' % h for h in sorted(hits.items()))))
     return ok
 
