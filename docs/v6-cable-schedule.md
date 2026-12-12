@@ -114,6 +114,13 @@ Nothing here is routed yet. Positions are X, Y, Z in mm, gantry and spindle as m
 
 **The 25 x 38 chain is too small, by arithmetic.** Three hoses side by side are 39 to 42 wide against 38 inside, and two layers are 26 to 28 against 25 high, before the spindle cable and the 10 other runs. The spindle cable's 65 bend radius is also more than the chain's 55. `E14` needs a bigger chain, or the hoses need another path. The AliExpress page was blocked, so that chain's own sizes are unknown; igus 2400.03.055.0 (25 x 38, R55) has a free STEP, but do not fetch it until the size is settled.
 
+**Does a bigger chain fit? (Claude, 12 Dec, version 65, read-only; by arithmetic, no chain modelled)**
+- **Y chain: yes, easily.** It can grow outwards from X 405 into the empty bay.
+- **X chain: yes, but about 94 wide at most outside** (Y 694, behind the home sensor mount, to about Y 788, in front of the rear rail at Y 790). igus series 2400 (25 high inside, 35 outside) is 16 wider outside than inside: 25/41 and 38/54 from igus and its RS data sheet, 73 outside listed by RS. So at most 78 inside.
+- **Inside width needed:** three 14 hoses and the 11 spindle cable in one row, with 10 % spare, are 58, plus a compartment of about 19 for the 10 small runs: **about 77**. Outside about 93: it only just fits. Check the next stock width and its price.
+- **Bend radius:** 55 makes 145 high overall, 2 more than the 143 between the mounting plates. 75 makes 185; nothing stands above the moving end up to Z 600, so it can rise 42. 75 suits the spindle cable (65) and the stiffer hose (65); 55 does not.
+- **Found, with any chain size: the X chain's loop runs into the left rear bellows.** The chain lies to the left of its fixed end, so with the spindle at X -235 the loop reaches a radius plus half the chain's height beyond the moving end at X -300: to about -372 with radius 55, while the bellows start at -310. Move the moving end's bracket about 75 to the right (radius 55) or 90 (radius 75). The fixed end moves 15 inwards anyway. Prove both in the model with the real chain.
+
 **Owner, 12 Dec (D-452):** proposal 3 approved, seal open. Proposal 2 changes to the right side seen from the front: version 65 has no fixed panel there, only the two doors (lower door Y 296 to 808 as modelled open, Z 96 to 518), their 2020 frame and the hinges at Y 771 to 809. So an entry needs a fixed strip beside the door, or the right-hand end of the rear panel. Proposal 1, the bench hole: not confirmed.
 
 **Asked of Antigravity 12 Dec:** what the 4 spindle air fittings do, and real parts for the wall seals ("Spindle air ports and wall seals").
