@@ -476,5 +476,5 @@ Decisions for Type 0 CNC: the **Current `Type_0_v6` Summary** below gives the li
 | D-435 | **ATC front stops 5 mm shorter (Y 344 to 339; amends D-422, D-423):** rack stroke 155.3. Tools hanging more than 48 mm below the nose are limited to Ø36 in the front row. | The rear 7 tools need 14.5 mm to leave their forks; the gantry had 13.8. | Owner, 12 Dec 2026 |
 | D-436 | **Front slot for vertical workholding dropped (closes D-230, D-273).** | Hard to implement in this machine. | Owner, 12 Dec 2026 |
 | D-437 | **All cable runs are modelled and colour-coded in `Type_0_v6`,** after the D-433 to D-435 fixes. | Proves routes, bends and lengths before building. | Owner, 12 Dec 2026 |
-| D-439 | **Tool holders and collets stay ER16 (confirms D-40, D-414):** `S06` ISO20-ER16, `S07` ER16 1–10 mm. | Shanks up to 10 mm are enough; the smaller nut leaves room for the coolant jets (D-434). | Owner, 12 Dec 2026 |
+| D-439 | **Tool holders and collets stay ER16 (confirms D-40, D-414):** `S06` ISO20-ER16-35MS with the Ø22 mini nut, `S07` ER16 1–10 mm. | Shanks up to 10 mm are enough; the smaller nut leaves room for the coolant jets (D-434). | Owner, 12 Dec 2026 |
 | D-438 | **Dress rehearsal of the assembly in Fusion,** after the cable runs, to verify the machine can be built. | Finds access and order problems before parts are made. | Owner, 12 Dec 2026 |

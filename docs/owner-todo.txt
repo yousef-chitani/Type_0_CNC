@@ -9,9 +9,11 @@ Plan: docs/superpowers/plans/2026-12-12-high-priority-fixes.md
 Decisions recorded (D-433 to D-438). Your part:
 1. Quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
    pieces split. Best not to ORDER custom parts before the Fusion rehearsal.
-2. Before buying S06 (ISO20-ER16-35L), read on the listing: nut size (28 mm
-   with M22 thread, or the 22 mm mini type with M19) and the pull stud, which
-   must match the Jianken drawbar. Your nut STEP is the 28 mm one.
+2. S06 is ISO20-ER16-35MS with the 22 mm mini nut:
+   - put a STEP of the 22 mm nut (M19 thread) in cad/vendor/. The two files
+     sent so far measure 28 mm and 32 mm.
+   - the BOM price (10.29 each) was seen for 35L: check the 35MS price.
+   - the pull stud must match the Jianken drawbar.
 3. Refresh the LiMo and StepperOnline baskets before 4 Jan.
 DO NOT PRINT the coolant ring or the ATC cylinder mounts, or make the tool
 forks, until the plan's checks pass. No SLA ring before a PETG flow test.
