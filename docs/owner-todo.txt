@@ -21,7 +21,9 @@ Decisions recorded (D-433 to D-438). Your part:
    - nut STEP received (12 Dec). When a holder arrives, measure from the
      flange to the nut face: the coolant jets assume 35 mm.
    - price settled (owner, 12 Dec): the listing already offers the 35MS.
-   - the pull stud must match the Jianken drawbar.
+   - the pull stud must match the Jianken drawbar: send the Gmail draft to
+     Wafer (12 Dec). Or measure the stud on the holder that comes with the
+     spindle before ordering the 8 (29 Mar).
 3. Refresh the LiMo and StepperOnline baskets before 4 Jan.
 DO NOT PRINT the coolant ring or the ATC cylinder mounts, or make the tool
 forks, until the plan's checks pass. No SLA ring before a PETG flow test.

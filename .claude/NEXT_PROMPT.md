@@ -13,6 +13,8 @@ Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17
 - [ ] **4. Plan Task 5** (cable schedule, then all runs in Fusion, colour-coded), then **Task 6** (assembly rehearsal). Each is its own session or more.
 - [ ] **5. P4 print and mould packs** (if time): STL/3MF from `Type_0_v6` (exhaust louvre, Y1/Y2 belt covers); EG base mould drawing pack (`F10`, D-397). Files in `cad/v6/print/`, listed in `docs/printed-parts.md`. The coolant ring and ATC mounts only after Task 2.
 
+- Waiting on the owner: Gmail draft to Wafer (Jianken), pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).
+
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`
 - `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (whole)
