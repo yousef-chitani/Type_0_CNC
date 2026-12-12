@@ -3,15 +3,15 @@
 ## Context (≤5 lines)
 **88th session (12 Dec 2026):** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
 Saved in Fusion as version 63 (owner, 12 Dec). Never close or reload the document.
-Waiting for the owner: OK on the collar (`docs/sketches/v6-coolant-collar-*.png`), fitting STEP, hose diameter and bend radius.
+Waiting for the owner: curtain 627 wide instead of 628, fitting STEP (January, D-443), hose diameter and bend radius.
 Phase 1 £4,927.35, Phase 1+2 £5,688.68, £188.68 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
 - [ ] **0. HIGH PRIORITY: bellows price check, 250 tall** (`docs/price-check-task-20.md`). **Antigravity is running it (12 Dec): do not overwrite or commit that file half-finished;** Claude only reads the results table. `N01` holds 245 mm bellows said to stretch about 550; the front pair needs 627.
 - [ ] **1. Plan Task 4 steps 1 to 3:** email to Phil is sent: put his prices in `G16`, `E12`, `E33`, `M11` when he replies (valid 24 h); owner quotes `M17`/`M18` on **Monday 14 Dec 2026** (leave unpriced, do not ask again); owner refreshes the LiMo and StepperOnline baskets.
 - [ ] **2. Plan Task 4 steps 6 to 8.** Owner: RS basket price for `E32`. (Plan Task 1 is done except the owner's save.)
-- [ ] **3. START HERE: plan Task 2, when the owner has answered.** Model the fitting and hose (real parts only) with the words `Coolant Ring` in the component name, then run `run()` of `tools/fusion/v6_coolant_collar.py` (expect 14 of 14). After the owner's OK on the collar: step 4b (PETG print file for the flow test), then step 6 exports, including the curtain DXFs (628 to 627 wide) and `S10`, `S11`. Task 3 waits for the real spindle. **If the owner has not answered, go to 4.**
-- [ ] **4. Plan Task 5** (cable schedule, then all runs in Fusion, colour-coded), then **Task 6** (assembly rehearsal). Each is its own session or more.
+- [ ] **3. Plan Task 2, rest.** Collar accepted (D-443). Can be done now: step 6 exports (collar for PETG, mounts, top cover; curtain DXFs after the owner's OK on 627), `docs/printed-parts.md`, `S10`, `S11`. **In January, with the real fittings:** model fitting and hose (words `Coolant Ring` in the component name), run `run()` of `tools/fusion/v6_coolant_collar.py` (expect 14 of 14), then step 4b, the PETG flow test, and tune. Task 3 waits for the real spindle.
+- [ ] **4. START HERE: plan Task 5** (cable schedule, then all runs in Fusion, colour-coded), then **Task 6** (assembly rehearsal). Each is its own session or more.
 - [ ] **5. P4 print and mould packs** (if time): STL/3MF from `Type_0_v6` (exhaust louvre, Y1/Y2 belt covers); EG base mould drawing pack (`F10`, D-397). Files in `cad/v6/print/`, listed in `docs/printed-parts.md`. The coolant ring and ATC mounts only after Task 2.
 
 - Waiting on Wafer (Jianken): email sent 12 Dec, reply awaited, thread "Quote: JGL-80/2.2R24-20 spindle, DDP UK": pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).
