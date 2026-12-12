@@ -10,9 +10,9 @@ Decisions recorded (D-433 to D-438). Your part:
 0. DECIDE (found 12 Dec): the two splash extension strips (Z 270 to 305) hit
    the X rail end. Proposal: drop them and start the bellows at Z 270 (250
    tall, was 215). (Email to Phil sent 12 Dec.)
-   Sketch: docs/sketches/v6-splash-strip-clash.png. SAVE Type_0_v6 (grease
-   fittings hidden, D-440; text gone from the X-roller lid, whose STL is
-   re-exported: use the new file).
+   Sketch: docs/sketches/v6-splash-strip-clash.png. SAVE Type_0_v6 again
+   (87th session: ATC front stops cut to Y 339, D-435). X-roller lid: the
+   STL is re-exported without text, use the new file.
    BEFORE THAT, HIGH PRIORITY: give Antigravity docs/price-check-task-20.md
    (bellows 250 tall, 4 pieces).
 1. Quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
@@ -25,6 +25,13 @@ Decisions recorded (D-433 to D-438). Your part:
      Wafer (12 Dec). Or measure the stud on the holder that comes with the
      spindle before ordering the 8 (29 Mar).
 3. Refresh the LiMo and StepperOnline baskets before 4 Jan.
+4. Read these RS prices in your basket (RS blocks Claude): 25 x 25 slotted
+   trunking with lid, 301-1924 or 136-9146 (E32), and the 63 A panel isolator
+   466-138 (E34). Amazon has an unbranded isolator for 14.99 (B0HPPMHKGQ):
+   decide if that is acceptable, it is the only main isolator.
+5. X21 screws: three types are not sold in 12.9 zinc at Westfield. Priced
+   instead: M5x14 low-head in A2 stainless, M5x18 in black 12.9, M6x20
+   low-head in black 10.9. OK?
 DO NOT PRINT the coolant ring or the ATC cylinder mounts, or make the tool
 forks, until the plan's checks pass. No SLA ring before a PETG flow test.
 

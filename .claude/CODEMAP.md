@@ -154,8 +154,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(dx_mm), turn_about_y(x_mm, z_mm), placed(t1, extra), run(_context)
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
-- `tools/fusion/v6_atc_change_check.py` (83) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
-  bodies(root, match), moved(body, dx, dy, dz), boxes_touch(a, b), overlap(a, b), report(ok, text), check_gantry(root), run(_context)
+- `tools/fusion/v6_atc_change_check.py` (200) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
+  bodies(root, match), moved(body, dx, dy, dz), boxes_touch(a, b), overlap(a, b), report(ok, text), check_gantry(root), box(x0, x1, y0, y1, z0, z1), common(a, b), rack_s...
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_dfu1605_check.py` (48) Read-only clash check of the 3 DFU1605 nuts in Type_0_v6 (P2 step 1a). Run through  

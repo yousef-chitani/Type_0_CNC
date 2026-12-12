@@ -6,6 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 12 Dec 2026 (87th session): live fastener prices, front stops shortened, tool-change check
+- **Done, BOM (plan Task 4 steps 4 and 5):** `X20` is **M5 x 20** (model: 44 screws, 10.5 mm below the rail base, through the whole 6 and 8 mm walls). Westfield by curl: `X18` £27.81 (with the 16 tub washers of D-433), `X20` £5.68, `X21` **£50.32** (was £18.75: the old price left out the 132 roller screws). `T18` £75.86 (B&Q + Amazon by curl; was an estimate of £68.00). `E32`, `E34` blanked: the exact parts are at RS, which blocks curl. `E33` keeps its estimate until Phil (Express) replies; no reply on 12 Dec. Phase 1 **£4,897.65**, Phase 1+2 **£5,658.98** (£158.98 over £5,500), with `M17`, `M18`, `E32`, `E34` unpriced.
+- **Done, model (plan Task 2 steps 1 to 3):** `check_tool_change()` in `tools/fusion/v6_atc_change_check.py`, seen failing (rear exit Y 442.2). Then the front stops were cut from Y 344 to 339 (D-435; feature "D-435 front stop recess"). Now: stroke 155.3, **front 7 pass**, rear exit Y 437.2, cylinder slider 19.7 short of its nut. **Rear 7 still fail, only on the coolant ring.**
+- **New finding:** the plan's recess (Z 140 to 164, X 193 to 227) was too small: the rack sheet's bottom flange (Z 164 to 167, X to 229) would hit the mounts by 2.3 mm. Cut X 191 to 231, Z 140 to 168 instead; the cylinder nut seat is untouched.
+- **Fusion:** the owner saved version 61 (fittings hidden, lid text removed). **The front stop recess is NOT saved.** Timeline 2235 items, still 99 not healthy.
+- **Owner to decide:** (1) splash extensions, as before; (2) unbranded 63 A isolator (£14.99, Amazon) or the RS one, as it is the only main isolator; (3) three `X21` screws not sold in 12.9 zinc at Westfield (see its note).
+- **Left:** collar (Task 2 steps 4 to 6), Task 1 steps 3 to 6, Task 4 steps 2, 3, 6 to 8.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: model the coolant collar, run the check, show the owner before any export.
+
 ## 12 Dec 2026 (86th session): divider 300, gantry check script, splash extension clash found
 - **Done:** `E12` divider 150 × 302 -> 150 × 300 in the BOM, the sourcing doc and the email to Phil (Express), **sent 12 Dec 2026 with the owner's OK**, no attachments; waiting for his reply. New read-only `tools/fusion/v6_atc_change_check.py` with `check_gantry()`; run on the model it FAILS as expected (gap 0.00 both sides; 6 bolts and 6 nuts hit). Plan Task 4 step 1 edits and Task 1 steps 1 and 2 done. In Fusion only the 9 grease fittings were hidden (**D-440**, owner; **model not saved**).
 - **New finding (plan problem 10):** the left splash extension (X -325..-319, Z 270..305) already cuts the X rail end (X -320, Z 292; 206 mm³) and the X block's grease fitting (X -319.7, Z 281; 21 mm³). Moving it in by the D-433 washers makes it 660 and 173 mm³, and the HGW20CC (X -316.9) then touches. So **Task 1 step 3 cannot be done as written**. Lowest gantry part in that zone: M6 heads Z 270 (inboard, X -302.5); beyond |X| 303 the lowest is Z 277. The tub sides themselves (Z 110..270) clear everything; their bottoms must follow the sloped floor (Z 122 -> 110). The lower rear cheeks (X ±319..325, from Y 708.8) already overlap the tub's last 1.2 mm in Y and must be suited too.
@@ -16,14 +25,6 @@
 - **Price check for Antigravity (high priority, owner):** `docs/price-check-task-20.md`, bellows 250 tall. New: the front pair must stretch to 627, `N01` says about 550.
 - **Left:** all other steps of the plan. `M17`, `M18` still unpriced; 4 estimates still in the BOM.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: get the owner's answer on the extensions, then Task 1 steps 3 to 6.
-
-## 12 Dec 2026 (85th session): high-priority issues measured, plan written
-- **Done:** plan `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (9 problems with evidence, 6 tasks). Owner's answers recorded as **D-433 to D-439** (D-439: holders stay ER16): washers behind the tub, printed jets, stops 5 shorter, front slot dropped, then all cable runs modelled and colour-coded, then a dress rehearsal of the assembly. Fusion read-only; no model, BOM or order change.
-- **New findings:** the gantry sideplates rub the splash tub (0.0 gap, both sides); only the coolant ring's single rear boss hits the ATC cover; the Loc-Line nozzles were never modelled and would hit the forks, so "the front 7 work" holds only without nozzles; the tub is 6 mm in the model but 5 mm in `N02`; 4 BOM lines hold estimates (£117.99: `E32`–`E34` in Wave 1, `T18` in Wave 2).
-- **Coolant jets:** straight jets from the present ring height are blocked by the spindle nose. A collar of radius 43 down to nose level is clear in every tool-change pose tested; jets from there clear the Ø22 mini nut of `S06` (35MS) and land near the tip by geometry. Nut STEP: `cad/vendor/er16m_nut_22.step`; the jets clear it by 2.0 with its face 35 below the nose. Shape not modelled, flow not tested.
-- **Confirmed:** rear 7 tools need Y 442.2, home is 441.47; forks 1.0 above the flange; cover bolts hit the sideplates. The `E12` divider can be 300 instead of 302.
-- **Left:** everything in the plan. The fix poses were tested on the bare ring only (no nozzles, hose or clamp screw).
-- **Exact next step:** `.claude/NEXT_PROMPT.md`: plan Task 4 steps 1 to 3, then Task 1.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
