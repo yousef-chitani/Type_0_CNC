@@ -1,26 +1,19 @@
 # LinkedIn post: renders and film (draft, 12 Dec 2026)
 
-Draft for the owner to edit and post. Facts from `docs/tasks/36-blender-renders.md` (tool change
-study and "Seat height corrected"). Nothing is built yet, and the fix is not decided.
+Draft for the owner to edit and post. A showcase of the machine: no design problems in it (owner,
+12 Dec 2026). The rear-row tool change gets its own post once it is solved.
 
 ## Post
 
-Type 0 update: the renders found a problem the CAD didn't show me.
+This is Type 0, the CNC mill I'm going to build in my shed.
 
-I wanted a short film of the mill: doors open, a tool change, doors close. To animate the tool change, every move had to be worked out from the real travels in the model.
+Until now I've only shared CAD screenshots, so I put the whole model into Blender to see what it will look like finished.
 
-The front 7 tools work. The rear 7 don't:
+It's a steel moving-gantry mill on a cast epoxy-granite base, made for small, precise parts in aluminium, brass and steel. The 2.2 kW spindle changes its own tools from a 14-tool rack that slides out from behind the fixture plate. It's fully enclosed for flood coolant, and it all sits on a plywood bench with the coolant tank underneath and drawers for everything else.
 
-- A tool has to slide 14.5 mm to clear its fork. At the rear row, the gantry has 13.8 mm of travel left.
-- The coolant ring under the spindle also hits the tool changer's top cover.
+I start ordering parts in January. I can't wait to see the real one next to this.
 
-You can't see either one in a parked model. They only show up when the machine moves.
-
-So the film only shows the front row, and the rear row still needs a fix. Better to find it now than after the parts are printed and cut.
-
-Modelled in Fusion 360, rendered in Blender. Nothing is built yet: parts get ordered in January.
-
-#CNC #MechanicalEngineering #PrintNC #Fusion360 #Blender #DesignForManufacture
+#CNC #Machining #MechanicalEngineering #PrintNC #Fusion360 #Blender
 
 ## First comment
 
@@ -36,8 +29,7 @@ puts one tool back in the rack and picks up another, then the doors close.
 
 ## Media: stills (instead of the film, or for a later post)
 
-In this order, all in `docs/img/renders/`. If you use these, change "So the film only shows the
-front row, and the rear row" to "The rear row", and "I wanted" to "I've been making".
+In this order, all in `docs/img/renders/`. The post text works unchanged.
 
 | File | Alt text |
 |---|---|

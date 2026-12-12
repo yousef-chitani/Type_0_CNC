@@ -7,7 +7,7 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 12 Dec 2026 (84th session): LinkedIn post from the renders
-- **Done:** draft post in `docs/linkedin-post-2026-12-12-renders.md`: the film, and the rear-row tool-change problem that animating it exposed. Stills listed as an alternative. No design change, no new D-number.
+- **Done:** draft post in `docs/linkedin-post-2026-12-12-renders.md`: a showcase of the machine with the film; stills listed as an alternative. The owner wants the rear-row tool-change problem kept out of it, for a post of its own once solved. No design change, no new D-number.
 - **Left:** owner edits and posts it.
 - **Exact next step:** unchanged, the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md`.
 
