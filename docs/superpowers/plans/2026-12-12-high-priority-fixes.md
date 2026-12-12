@@ -43,10 +43,11 @@ Checked and fine: Z 200 to 230 between the tub and the sideplate plane is empty 
 Straight jets from the ring's present underside (59 above the nose) **cannot hit the tool**: the Ø80 body and Ø72 nose block them. Even from the ring's outer edge they first meet 135 below the nose; tool tips are at most about 78 below. The jets must start beside the nose.
 
 - **Room:** a collar around the spindle down to nose level was tested as a plain keep-out cylinder, seated and at 7, 14.5 and 16.5 out, in 4 columns of both rows, with stops at 339. Radius **43: clear everywhere**. 45: touches only the curtain strip at 16.5 out. 47 and up: hits the neighbouring holders.
-- **Jets:** 6 holes, 2.5 bore, at radius 41 and 2 above the nose, in opposed pairs aimed at 45, 55 and 65 below the nose. By geometry at least one pair passes within 5 of the tool tip for tips 40 to 70 below the nose, and within 8 at 78.
-- **Correction (same day): the 45 aim does not clear the collet nut.** The holders in `S06` are 35L: if 35 is flange to nut face, a jet aimed at 45 is at radius 8.7 there, inside any nut. The aims and tolerances here and in Steps 4 to 4b must be reset from the real holder and nut. With nut Ø28/32/35 the shallowest clear aim is about 60/65/70 below the nose.
-- **Open, owner: ER16 or ER20?** The owner said ER20 on 12 Dec; `S06`, `S07`, D-414 and the holder model are ER16. The answer sets the nut, jets, forks check and collets. Do not buy `S06`/`S07` or draw the collar before it is settled.
-- **Not proven:** real spray shape, pump pressure, and clearance to the ER16 nut (not modelled). Task 2 covers these.
+- **Nut (measured, `cad/vendor/er16_nut_a.step`, from the owner):** Ø28 × 20.2. Taken with its face 35 below the nose (`S06` is a 35L holder; check on the real one).
+- **Jets:** 6 holes, 2.5 bore, at radius 41 and 2 above the nose, every 60°, alternately aimed at **61 and 72 below the nose** (3 each). At the nut face the 61 jets are at radius 16.9: 1.6 clear of the nut after half the jet width. Shallower aims hit the nut.
+- **Where they land, by geometry:** distance from the tool axis at tip depth is 7.2 at 50, 3.9 at 55, at most 3.4 from 60 to 78. At 45 (about 10 of tool showing) it is 10.4: flood around the tool, not on the tip. A 1° print error moves a jet about 1.3.
+- **Nut and holder do not match:** the nut bore is Ø20.5 (fits an M22 × 1.5 holder), the modelled holder nose is Ø19.06 (looks like M19, the mini ER16M type with a smaller nut). Check which one `S06` is, and replace the wrong model.
+- **Not proven:** real spray shape, pump pressure and the nut's real height on the holder. Task 2 covers these.
 
 ## Which parts each fix touches
 
@@ -63,7 +64,7 @@ Straight jets from the ring's present underside (59 above the nose) **cannot hit
 - Never save Fusion documents: the owner saves. Never `exec` Fusion scripts with `python`.
 - No stand-ins for real parts: if a bought nozzle is kept, stop and ask the owner for its STEP or drawing.
 - Prices only from a live page (curl, never the browser) or from the owner, with the date. Never estimate.
-- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-439).
+- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-440).
 - `docs/bom.csv`: CRLF; edit only the changed rows; run generators with `PYTHONUTF8=1`.
 - Ask the owner before sending any message. Orders are placed by the owner, from 4 Jan 2027.
 
@@ -104,8 +105,8 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 - [ ] **Step 2: Run it.** Expected now: the rear 7 FAIL on exit Y (442.2) and on ring against cover.
 - [ ] **Step 3: Stops.** Recess the front mounts' stop face from Y 344 to 339 over the carriage only (X ±193 to ±227, Z 140 to 164). The cylinder nut face stays at Y 344, leaving 13 of the 18 thickness.
 - [ ] **Step 4: Collar.** Replace the three bosses with a close collar, outside radius at most 43 below Z 472.8, ending 2 above the nose, with the 6 jets above. Use the 7 mm between the Ø72 nose step and radius 43 for the gallery. Feed it from the existing inlet. Take 1.0 off the ring's top face where it meets the tram plate (problem 7). **Show the owner before exporting:** D-400 ruled out a lower spindle skirt because of chips; this is a close collar, not a dust boot, but they should see it.
-- [ ] **Step 4a: Jet check in Fusion.** Extend each jet axis as a 5 mm cylinder to 80 below the nose. Assert: no contact with the spindle, the holder or the real ER16 nut (ask the owner for its STEP); distance from the nearest pair to the tool axis at most 5 for tips 40 to 70, at most 8 at 78.
-- [ ] **Step 4b: PETG flow test before any SLA order.** Print the collar on the P1S, fit it to the spindle or an Ø80/Ø72 printed dummy, run it from the `S10` pump, and mark where the jets land on a rod at 40, 55, 70 and 78 below the nose. Pass: at least one pair wets the rod at every mark. Correct the angles and reprint until it passes. Order SLA from that exact file, and only if PETG is not good enough to keep.
+- [ ] **Step 4a: Jet check in Fusion.** Extend each jet axis as a 5 mm cylinder to 80 below the nose. Assert: no contact with the spindle, the holder or `cad/vendor/er16_nut_a.step` with its face 35 below the nose; distance from the tool axis at most 8 at 50 below the nose, at most 4 from 55 to 78. Also fit the nut to all 14 rack holders and re-run Step 1's check.
+- [ ] **Step 4b: PETG flow test before any SLA order.** Print the collar on the P1S, fit it to the spindle or an Ø80/Ø72 printed dummy, run it from the `S10` pump, and mark where the jets land on a plate at 50, 60, 70 and 78 below the nose. Pass: the jets land within 8 of the axis at 50 and within 5 at the other depths, and none touches the nut. Correct the angles and reprint until it passes. Order SLA from that exact file, and only if PETG is not good enough to keep.
 - [ ] **Step 5: Run the script.** Expected: 14 of 14 PASS, rear exit Y 437.2, cylinder slider about 19.7 short of its front nut.
 - [ ] **Step 6: Export** the mounts and ring to `cad/v6/print/`, add them to `docs/printed-parts.md`, replace the 6061 front-mount STEP, re-export the top cover. Ask the owner to re-quote the `A12` sheet-metal pack and update `S10`. Remove the "do not print" warning from `docs/owner-todo.txt`. Commit.
 
