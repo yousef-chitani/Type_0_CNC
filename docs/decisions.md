@@ -477,5 +477,6 @@ Decisions for Type 0 CNC: the **Current `Type_0_v6` Summary** below gives the li
 | D-436 | **Front slot for vertical workholding dropped (closes D-230, D-273).** | Hard to implement in this machine. | Owner, 12 Dec 2026 |
 | D-437 | **All cable runs are modelled and colour-coded in `Type_0_v6`,** after the D-433 to D-435 fixes. | Proves routes, bends and lengths before building. | Owner, 12 Dec 2026 |
 | D-440 | **No grease fittings on the linear blocks:** all 9 are hidden in `Type_0_v6` (not deleted). None was in the BOM. | The owner will not use them. | Owner, 12 Dec 2026 |
+| D-441 | **Both splash extension strips dropped (amends D-398); the bellows start at Z 270** instead of 305, so 250 tall instead of 215 (`N01`, price pending: `docs/price-check-task-20.md`). | The strips (Z 270 to 305) are in the way of the X rail end and X block (plan problem 10). | Owner, 12 Dec 2026 (by voice) |
 | D-439 | **Tool holders and collets stay ER16 (confirms D-40, D-414):** `S06` ISO20-ER16-35MS with the Ø22 mini nut, `S07` ER16 1–10 mm. | Shanks up to 10 mm are enough; the smaller nut leaves room for the coolant jets (D-434). | Owner, 12 Dec 2026 |
 | D-438 | **Dress rehearsal of the assembly in Fusion,** after the cable runs, to verify the machine can be built. | Finds access and order problems before parts are made. | Owner, 12 Dec 2026 |

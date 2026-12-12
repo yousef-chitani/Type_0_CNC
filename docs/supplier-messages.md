@@ -141,7 +141,7 @@ Quote received: JGL-80/2.2R24 $1,200 with one ISO20 holder and one ER16 collet, 
 > Thank you,
 > Yousef
 
-**12 Dec 2026, Gmail draft in the same thread (owner sends or approves; not sent):** which pull stud the spindle needs (drawing, or head and neck diameter, length, head angle, thread), and the gap between nose face and holder flange with a holder clamped (plan Task 3 step 1).
+**12 Dec 2026, sent in the same thread with the owner's approval, reply awaited:** which pull stud the spindle needs (drawing, or head and neck diameter, length, head angle, thread), and the gap between nose face and holder flange with a holder clamped (plan Task 3 step 1).
 
 Why: the pull stud was asked for on 18 Nov and never sent (Wafer's 19 Nov reply holds only the data sheet PDF, the spindle STEP and a picture). Not found online: Jianken's 2019 manual (forum.linuxcnc.org attachment 27367) gives no stud size. ISO20 studs are sold with 15° and 45° heads (syic.com: 15° is head 9, neck 6, 26 long, M8). `iso20_er16_holder.step` has head Ø9, neck Ø6 and an underside that looks 45°. ricocnc.com sells ISO20-ER20MS-35 (ER16MS-35 optional) with pull studs as "suit for Jianken JGL-80", a seller's claim without dimensions. The spindle comes with one ISO20 holder: its stud can be measured before the 8 holders (`S06`) are ordered.
 

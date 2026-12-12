@@ -2,18 +2,18 @@
 
 ## Context (≤5 lines)
 **87th session (12 Dec 2026):** `X18`, `X20` (M5x20), `X21`, `T18` priced live; `E32`, `E34` blanked (RS blocks curl). `check_tool_change()` written; front stops cut to Y 339 (D-435): front 7 tools pass, rear 7 fail **only on the coolant ring**. The cut is **not saved** in Fusion (owner saves; never close or reload the document).
-**Blocked:** plan Task 1 step 3, the splash extensions (plan problem 10). Ask the owner: drop them and start the bellows at Z 270? Record as D-441. Sketch: `docs/sketches/v6-splash-strip-clash.png`.
+**D-441 (owner, 12 Dec):** both splash extensions dropped, bellows start at Z 270 (250 tall). Task 1 step 3 is free; not modelled yet. Before asking the owner to save, read `activeDocument.isModified`.
 Phase 1 £4,904.37, Phase 1+2 £5,665.70 (£165.70 over the £5,500 target; `M17`, `M18`, `E32`, `E34` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
-- [ ] **0. HIGH PRIORITY: bellows price check, 250 tall** (`docs/price-check-task-20.md`). **The owner gives this to Antigravity; Claude does not run it,** only reads the results table. `N01` holds 245 mm bellows said to stretch about 550; the front pair needs 627.
-- [ ] **1. Plan Task 4 steps 1 to 3:** email to Phil is sent: put his prices in `G16`, `E12`, `E33`, `M11` when he replies (valid 24 h); owner quotes `M17`/`M18`; owner refreshes the LiMo and StepperOnline baskets.
-- [ ] **2. Plan Task 1 steps 3 to 6** (after the owner's answer), then Task 4 steps 6 to 8. Owner: RS basket prices for `E32`, `E34`.
+- [ ] **0. HIGH PRIORITY: bellows price check, 250 tall** (`docs/price-check-task-20.md`). **Antigravity is running it (12 Dec): do not overwrite or commit that file half-finished;** Claude only reads the results table. `N01` holds 245 mm bellows said to stretch about 550; the front pair needs 627.
+- [ ] **1. Plan Task 4 steps 1 to 3:** email to Phil is sent: put his prices in `G16`, `E12`, `E33`, `M11` when he replies (valid 24 h); owner quotes `M17`/`M18` on **Monday 14 Dec 2026** (leave unpriced, do not ask again); owner refreshes the LiMo and StepperOnline baskets.
+- [ ] **2. Plan Task 1 steps 3 to 6** (D-441: delete both extensions, bellows from Z 270; add the X rail and X block to `check_gantry()`, whose assert of 5 tub bodies becomes 3), then Task 4 steps 6 to 8. Owner: RS basket prices for `E32`, `E34`.
 - [ ] **3. START HERE, not blocked: plan Task 2 steps 4 and 4a** (coolant collar, jet check), then step 5 (expect 14 of 14). **Show the owner before exporting anything.** Task 3 waits for the real spindle.
 - [ ] **4. Plan Task 5** (cable schedule, then all runs in Fusion, colour-coded), then **Task 6** (assembly rehearsal). Each is its own session or more.
 - [ ] **5. P4 print and mould packs** (if time): STL/3MF from `Type_0_v6` (exhaust louvre, Y1/Y2 belt covers); EG base mould drawing pack (`F10`, D-397). Files in `cad/v6/print/`, listed in `docs/printed-parts.md`. The coolant ring and ATC mounts only after Task 2.
 
-- Waiting on the owner: Gmail draft to Wafer (Jianken), pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).
+- Waiting on Wafer (Jianken): email sent 12 Dec, reply awaited, thread "Quote: JGL-80/2.2R24-20 spindle, DDP UK": pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).
 
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`

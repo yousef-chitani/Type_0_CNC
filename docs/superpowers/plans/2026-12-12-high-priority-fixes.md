@@ -25,7 +25,7 @@ Axes are the model's, in mm. The spindle axis is at Y 441.47 in the modelled (re
 | 7 | The ring already overlaps the Z tram plate by 0.5 in height (Z 487.8 against 487.3) | 117 mm³ overlap | Printed ring |
 | 8 | **Wave 1 is not ready to order (4 Jan, 23 days away).** `M17` and `M18` have no price. `E32`, `E33`, `E34` (£49.99) and Wave 2's `T18` (£68.00) carry **estimates**, which the price rule forbids; the BOM counts them as priced. The LiMo $129 sea shipping has not been re-checked | `docs/bom.csv`; Phase 1 £4,892.60, Phase 1+2 £5,653.93, already £153.93 over the £5,500 target. The only mail from Phil (Express) is the first quote: the re-quote request is still an unsent draft | Orders |
 | 9 | EMC divider (`E12`): nothing touches either end. It runs Z 546 to 848 on a plate running 542 to 872, so **300 instead of 302 is fine** | Body search around the divider: only the backplate touches it | `E12`, draft to Phil |
-| 10 | **The splash extensions are in the X axis's way** (found 12 Dec, 86th session). Left extension X -325 to -319, Z 270 to 305; X rail end at X -320 (Z 292), grease fitting at -319.7 (Z 281), X block at -316.9 | Sketch: `docs/sketches/v6-splash-strip-clash.png`. Fittings since hidden (D-440). Overlap 206 mm³ rail and 21 mm³ fitting as modelled; 660, 173 and 1 (block) with D-433's 3.2 move | Phase 2: extensions, bellows (`N01`). **Blocks Task 1 step 3: owner to decide** (proposal: drop the extensions, bellows from Z 270; price check `docs/price-check-task-20.md`) |
+| 10 | **The splash extensions are in the X axis's way** (found 12 Dec, 86th session). Left extension X -325 to -319, Z 270 to 305; X rail end at X -320 (Z 292), grease fitting at -319.7 (Z 281), X block at -316.9 | Sketch: `docs/sketches/v6-splash-strip-clash.png`. Fittings since hidden (D-440). Overlap 206 mm³ rail and 21 mm³ fitting as modelled; 660, 173 and 1 (block) with D-433's 3.2 move | Phase 2: extensions, bellows (`N01`). **Decided (D-441): drop both extensions, bellows from Z 270** ( price check `docs/price-check-task-20.md`) |
 
 Also found: the BOM buys the tub as **5 mm foam PVC** (`N02`), the model draws it 6 mm. The outer face is bolted flush to the frame either way, so the 0.0 gap stays.
 
@@ -64,7 +64,7 @@ Straight jets from the ring's present underside (59 above the nose) **cannot hit
 - Never save Fusion documents: the owner saves. Never `exec` Fusion scripts with `python`.
 - No stand-ins for real parts: if a bought nozzle is kept, stop and ask the owner for its STEP or drawing.
 - Prices only from a live page (curl, never the browser) or from the owner, with the date. Never estimate.
-- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-441).
+- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-442).
 - `docs/bom.csv`: CRLF; edit only the changed rows; run generators with `PYTHONUTF8=1`.
 - Ask the owner before sending any message. Orders are placed by the owner, from 4 Jan 2027.
 
@@ -90,7 +90,7 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 
 - [x] **Step 1: Write `check_gantry()`.** On transient copies, move the gantry group by Y 0, -50 … -400. Assert: minimum distance from each `Sideplate_Inner` to the tub and splash extensions ≥ 1.5; overlap with every top-cover bolt, nut and washer = 0.
 - [x] **Step 2: Run it with `readOnly: true`.** (Done 12 Dec: FAIL as expected.) Expected now: FAIL (gap 0.0; 6 bolts and 6 nuts hit over the sweep). If it passes, the check is wrong.
-- [ ] **Step 3: Tub. (Blocked by problem 10 until the owner decides; panel bottoms follow the sloped floor; add the X rail and X block to `check_gantry()`.)** Draw the panels 5 thick, as bought (`N02`). Put the outer face of each side panel and its extension at X ±321.8 (inner face ±316.8); front wall, rear panel and top cover to suit (cover 633.6 wide, was 638). Two M6 washers (3.2) behind the panel on each of the 8 M6x20 screws: 9.8 is taken by panel and washers, leaving 10.2 for the 6 mm frame wall. The curtain (X ±314) still fits.
+- [ ] **Step 3: Tub. (Not blocked since D-441: delete `Splash Extension Left` and `Right`, start the bellows at Z 270, 250 tall. `check_gantry()` asserts 5 tub bodies: change to 3. Panel bottoms follow the sloped floor; add the X rail and X block to `check_gantry()`.)** Draw the panels 5 thick, as bought (`N02`). Put the outer face of each side panel and its extension at X ±321.8 (inner face ±316.8); front wall, rear panel and top cover to suit (cover 633.6 wide, was 638). Two M6 washers (3.2) behind the panel on each of the 8 M6x20 screws: 9.8 is taken by panel and washers, leaving 10.2 for the 6 mm frame wall. The curtain (X ±314) still fits.
 - [ ] **Step 4: Cover bolts.** Lengthen the cover's two side flanges downwards from Z 243 and put the 6 side bolts at Z 215, below the sideplates (Z 230).
 - [ ] **Step 5: Run `check_gantry()`.** Expected: all PASS. Check the Fusion timeline has no new errors.
 - [ ] **Step 6: Record** the D-number, new panel sizes in `N02`, spacers in `X18`; ask the owner to save; commit.
@@ -112,7 +112,7 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 
 ### Task 3: Fork height (waits for the real spindle)
 
-- [ ] **Step 1: Ask Jianken** (draft in `docs/supplier-messages.md`; the owner sends): "With an ISO20 holder clamped, what is the gap between the spindle nose face and the holder flange?"
+- [x] **Step 1: Ask Jianken** (sent 12 Dec, reply awaited; text in `docs/supplier-messages.md` §7): "With an ISO20 holder clamped, what is the gap between the spindle nose face and the holder flange?"
 - [ ] **Step 2: When the spindle and one holder arrive,** measure that gap with feeler gauges. Record it.
 - [ ] **Step 3: Lower the fork tops** to at least 1.0 below the nose at pickup. If the flange sits flush, that is Z 211.15, 2 lower. The M5 screw heads (seat Z 207.65) must also stay below the new top: use low-head DIN 7984 screws (3.5 head) or a deeper seat.
 - [ ] **Step 4: Print one fork pair** and try it by hand with the real holder and spindle before making the other six. Until then, no forks are made.

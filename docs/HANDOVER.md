@@ -11,7 +11,8 @@
 - **Done, model (plan Task 2 steps 1 to 3):** `check_tool_change()` in `tools/fusion/v6_atc_change_check.py`, seen failing (rear exit Y 442.2). Then the front stops were cut from Y 344 to 339 (D-435; feature "D-435 front stop recess"). Now: stroke 155.3, **front 7 pass**, rear exit Y 437.2, cylinder slider 19.7 short of its nut. **Rear 7 still fail, only on the coolant ring.**
 - **New finding:** the plan's recess (Z 140 to 164, X 193 to 227) was too small: the rack sheet's bottom flange (Z 164 to 167, X to 229) would hit the mounts by 2.3 mm. Cut X 191 to 231, Z 140 to 168 instead; the cylinder nut seat is untouched.
 - **Fusion:** the owner saved version 61 (fittings hidden, lid text removed). **The front stop recess is NOT saved.** Timeline 2235 items, still 99 not healthy.
-- **Owner to decide:** (1) splash extensions, as before; (2) unbranded 63 A isolator (£14.99, Amazon) or the RS one, as it is the only main isolator; (3) three `X21` screws not sold in 12.9 zinc at Westfield (see its note).
+- **Owner to decide:** (1) unbranded 63 A isolator (£14.99, Amazon) or the RS one, as it is the only main isolator; (2) three `X21` screws not sold in 12.9 zinc at Westfield (see its note).
+- **After the session:** **D-441**: both splash extensions dropped, bellows from Z 270 (not modelled yet). Email to Wafer (pull stud, nose-to-flange gap) **sent 12 Dec, reply awaited**. Owner quotes `M17`/`M18` on Monday 14 Dec 2026.
 - **Left:** collar (Task 2 steps 4 to 6), Task 1 steps 3 to 6, Task 4 steps 2, 3, 6 to 8.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: model the coolant collar, run the check, show the owner before any export.
 
@@ -21,7 +22,7 @@
 - **Sketch:** `docs/sketches/v6-splash-strip-clash.png`. The grease fitting clash no longer counts (D-440); the rail and block remain.
 - **Proposed, needs the owner:** drop both splash extensions and start the bellows at Z 270 instead of 305 (250 tall, `N01` says 215). Not modelled or priced.
 - **X-roller lid:** engraved text removed (owner) in `cad/v6/mod_x_roller_lid.py`, the STEP/STL and `Type_0_v6` (not saved). Fit check all OK; size unchanged. The lid body was already hidden in the model and stays hidden.
-- **`S06` settled (owner):** the BOM listing already offers the 35MS with the mini nut; no re-price. The pull stud match to the Jianken drawbar is still open: not in Jianken's emails or online; Gmail draft to Wafer ready, **not sent** (`docs/supplier-messages.md` §7, also asks the nose-to-flange gap).
+- **`S06` settled (owner):** the BOM listing already offers the 35MS with the mini nut; no re-price. The pull stud match to the Jianken drawbar is still open: not in Jianken's emails or online; email to Wafer sent 12 Dec, reply awaited (`docs/supplier-messages.md` §7, also asks the nose-to-flange gap).
 - **Price check for Antigravity (high priority, owner):** `docs/price-check-task-20.md`, bellows 250 tall. New: the front pair must stretch to 627, `N01` says about 550.
 - **Left:** all other steps of the plan. `M17`, `M18` still unpriced; 4 estimates still in the BOM.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: get the owner's answer on the extensions, then Task 1 steps 3 to 6.

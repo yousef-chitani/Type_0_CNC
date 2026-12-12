@@ -7,22 +7,19 @@ them in. Everything mentioned is in the docs folder of the repo.
 === HIGH PRIORITY, 12 DEC: GANTRY, TOOL CHANGER, WAVE 1 ===
 Plan: docs/superpowers/plans/2026-12-12-high-priority-fixes.md
 Decisions recorded (D-433 to D-438). Your part:
-0. DECIDE (found 12 Dec): the two splash extension strips (Z 270 to 305) hit
-   the X rail end. Proposal: drop them and start the bellows at Z 270 (250
-   tall, was 215). (Email to Phil sent 12 Dec.)
-   Sketch: docs/sketches/v6-splash-strip-clash.png. SAVE Type_0_v6 again
+0. Splash extension strips: DECIDED 12 Dec, dropped; bellows start at Z 270
+   (D-441). SAVE Type_0_v6 again
    (87th session: ATC front stops cut to Y 339, D-435). X-roller lid: the
    STL is re-exported without text, use the new file.
-   BEFORE THAT, HIGH PRIORITY: give Antigravity docs/price-check-task-20.md
-   (bellows 250 tall, 4 pieces).
-1. Quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
+   Antigravity is running docs/price-check-task-20.md (bellows 250 tall).
+1. MONDAY 14 DEC 2026: quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
    pieces split. Best not to ORDER custom parts before the Fusion rehearsal.
 2. S06 is ISO20-ER16-35MS with the 22 mm mini nut:
    - nut STEP received (12 Dec). When a holder arrives, measure from the
      flange to the nut face: the coolant jets assume 35 mm.
    - price settled (owner, 12 Dec): the listing already offers the 35MS.
-   - the pull stud must match the Jianken drawbar: send the Gmail draft to
-     Wafer (12 Dec). Or measure the stud on the holder that comes with the
+   - the pull stud must match the Jianken drawbar: asked Wafer (sent
+     12 Dec, reply awaited). Or measure the stud on the holder that comes with the
      spindle before ordering the 8 (29 Mar).
 3. Refresh the LiMo and StepperOnline baskets before 4 Jan.
 4. Read these RS prices in your basket (RS blocks Claude): 25 x 25 slotted
