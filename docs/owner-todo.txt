@@ -10,6 +10,11 @@ them in. Everything mentioned is in the docs folder of the repo.
    Likely fix: make the 2 printed front stops 5 mm shorter (not modelled or
    checked yet). DO NOT PRINT the ATC cylinder mounts until this is settled.
 
+=== NEW 12 DEC: BLACK PAINT FOR THE DRAWER FRONTS (D-432) ===
+1. The 12 mm plywood drawer fronts (T18) will be painted black. No paint is in
+   the BOM (only T13, clear yacht varnish). Choose a black paint for wood, and
+   a primer if it needs one; then it gets a live price and a BOM line.
+
 === NEW 10 DEC: MOD X-ROLLER (TASK 35, D-429..D-431) ===
 1. SAVE `Type_0_v6` in Fusion 360: the Mod X-Roller is ported in (5 plates,
    34 SHCS, printed lid; old XRollers tube/shim/nut plates/tram bar HIDDEN,

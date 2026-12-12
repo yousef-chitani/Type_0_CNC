@@ -61,4 +61,4 @@ Lighting and framing are **approved**. Clips: hide the curtain, front-row change
 6. Handover, commit (`-c user.name=Claude -c user.email=noreply@anthropic.com`), push.
 
 **Later improvement (owner would like it):** cloth simulation of the soft ATC curtain in the tool-change clip.
-**Tell the owner, do not change:** BOM T18 plans the drawer fronts in 12 mm ply, the model and renders show them black.
+**Drawer fronts stay black** in the renders: the owner will paint the 12 mm ply black (D-432). The other bench ply gets clear gloss yacht varnish (BOM T13): use that sheen for the plywood.
