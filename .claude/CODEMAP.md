@@ -39,9 +39,9 @@ docs/  (211 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (71 files)  # calc scripts, BOM generators, hook
+tools/  (72 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (30 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (31 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -160,6 +160,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_atc_change_check.py` (213) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
   bodies(root, match), moved(body, dx, dy, dz), boxes_touch(a, b), overlap(a, b), report(ok, text), check_gantry(root), box(x0, x1, y0, y1, z0, z1), common(a, b), rack_s...
+- `tools/fusion/v6_bellows_265.py` (71) Side bellows 265 tall, folds 15 deep inwards (D-447, 12 Dec 2026). Run inside Fusion AFTER exec of  
+  enclosure(root), pleats(s, y0, y1, n), check(root), run(_context)
 - `tools/fusion/v6_bellows_check.py` (66) Read-only: do the enclosure's side bellows fit at a given height and fold depth? Type_0_v6, 12 Dec 2026.  
   near(root), check_bellows(root), x_reach(root), run(_context)
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  

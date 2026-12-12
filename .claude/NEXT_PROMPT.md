@@ -2,16 +2,16 @@
 
 ## Context (≤5 lines)
 **90th session (12 Dec 2026):** bellows checked, cable schedule drafted, both waiting for the owner. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
-Saved in Fusion as version 63 (owner, 12 Dec). Never close or reload the document.
+Saved in Fusion as version 64 (owner, 12 Dec); the 265 bellows came after it. Never close or reload the document.
 Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend radius.
-Phase 1 £4,927.35, Phase 1+2 £5,688.68, £188.68 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
+Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
-- [ ] **0. Bellows: owner picks 245 or 265 tall** (265 recommended, sketch `docs/sketches/v6-bellows-245-vs-265.png`) and the X soft limit at -225. Then: model the choice (15 deep, inwards, X 325 to 310; 265 at Z 270 to 535), set `N01`, record the next D-number (D-447). Findings: `docs/price-check-task-20.md`.
+- [ ] **0. Bellows: modelled 265 tall (D-447), not saved: needs the owner's OK to save.** Left: X soft limit at -225 (proposed), and whether 2 pieces do instead of 4 (Antigravity asked). Findings: `docs/price-check-task-20.md`.
 - [ ] **1. Plan Task 4 steps 1 to 3:** email to Phil is sent: put his prices in `G16`, `E12`, `E33`, `M11` when he replies (valid 24 h); owner quotes `M17`/`M18` on **Monday 14 Dec 2026** (leave unpriced, do not ask again); owner refreshes the LiMo and StepperOnline baskets.
 - [ ] **2. Plan Task 4 steps 6 to 8.** Owner: RS basket price for `E32`. (Plan Task 1 is done except the owner's save.)
 - [ ] **3. Plan Task 2, rest.** Collar accepted (D-443). Can be done now: step 6 exports (collar for PETG, mounts, top cover; the curtain files are done, D-444), `docs/printed-parts.md`, `S10`, `S11`. **In January, with the real fittings:** model fitting and hose (words `Coolant Ring` in the component name), run `run()` of `tools/fusion/v6_coolant_collar.py` (expect 14 of 14), then step 4b, the PETG flow test, and tune. Task 3 waits for the real spindle.
-- [ ] **4. Plan Task 5, cables: stopped at step 2.** Answers are in D-446. Left for the owner: colours (`docs/sketches/v6-cable-colours.png`), which relay, M8 PNP-NC sensors, and the Fusion save (coolant ring now black). Needed before routing: a STEP of the cable chain (25 x 38 inside, R55) and real outside diameters. Then step 3: route in Fusion (`tools/fusion/v6_cables.py`), moving the X chain's fixed-end support at least 15 inwards, out of the right rear bellows. Then **Task 6** (assembly rehearsal), its own session.
+- [ ] **4. Plan Task 5, cables: stopped at step 2.** Answers are in D-446. Left for the owner: colours (`docs/sketches/v6-cable-colours.png`), which relay. `E10` to M8 PNP-NC (D-448) when priced. Needed before routing: a STEP of the cable chain (25 x 38 inside, R55) and real outside diameters. Then step 3: route in Fusion (`tools/fusion/v6_cables.py`), moving the X chain's fixed-end support at least 15 inwards, out of the right rear bellows. Then **Task 6** (assembly rehearsal), its own session.
 - [ ] **5. P4 print and mould packs** (if time): STL/3MF from `Type_0_v6` (exhaust louvre, Y1/Y2 belt covers); EG base mould drawing pack (`F10`, D-397). Files in `cad/v6/print/`, listed in `docs/printed-parts.md`. The coolant ring and ATC mounts only after Task 2.
 
 - Waiting on Wafer (Jianken): email sent 12 Dec, reply awaited, thread "Quote: JGL-80/2.2R24-20 spindle, DDP UK": pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).
@@ -31,7 +31,7 @@ Phase 1 £4,927.35, Phase 1+2 £5,688.68, £188.68 over £5,500 (`M17`, `M18`, `
 - Found, not fixed: see "Found, not fixed" in the 88th handover entry (belt cover lids 0.2 into the bellows, cheek step 3.2, X chain support cuts the right rear bellows, pump flow).
 - `git commit` here needs `-c user.name=Claude -c user.email=noreply@anthropic.com`.
 - Run the check: `exec` the repo file inside `fusion_mcp_execute` (readOnly) and call `run(None)`. Takes well under a minute. Keep printed output short: the full body list is long.
-- The timeline has 2308 items, 99 not healthy: compare against 99.
+- The timeline has 2313 items, 99 not healthy: compare against 99.
 - Tub and cover now: panels X ±316.8 to ±321.8, cover 633.6 wide, flanges Z 207 to 268, side bolts Y 510/590/670 at Z 215; rear bolts X ±85/±250 at Z 251.
 - The Ø22 nut STEP is in `cad/vendor/er16m_nut_22.step` (committed 67d4dab; measured, the jets clear it by 2.0 mm, see the plan).
 - The plan's measurements. Straight jets from the ring's present height cannot reach the tool; use the close collar (radius ≤ 43). The Jianken drawing does not give the nose-to-flange gap.
