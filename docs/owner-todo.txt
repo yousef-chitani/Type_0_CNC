@@ -12,8 +12,6 @@ Decisions recorded (D-433 to D-438). Your part:
    Saved as version 63 (12 Dec).
 0a. Coolant collar: ACCEPTED 12 Dec (D-443). You tune it with PETG prints from
    January, once you have the fittings.
-   Still to answer, is this OK: curtain sheet and strips 627 wide, not 628? They touch the
-   narrower cover's bends by 0.2 mm otherwise.
 0b. JANUARY, with the coolant fittings: fetch a STEP or drawing of the coolant inlet fitting you will buy (G1/8
    male to 8 mm hose barb, S10), and tell me the hose's outside diameter and
    smallest bend radius. The fitting must be 15 mm or less across its corners
