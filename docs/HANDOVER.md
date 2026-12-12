@@ -6,6 +6,11 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 12 Dec 2026 (84th session): LinkedIn post from the renders
+- **Done:** draft post in `docs/linkedin-post-2026-12-12-renders.md`: the film, and the rear-row tool-change problem that animating it exposed. Stills listed as an alternative. No design change, no new D-number.
+- **Left:** owner edits and posts it.
+- **Exact next step:** unchanged, the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md`.
+
 ## 12 Dec 2026 (83rd session): task 36 done, final stills and both clips
 - **Done:** 10 final stills (`docs/img/renders/v6_*.png`, 256 samples), motion clip `v6_machine_moving.mp4` (15.2 s: turning screws, constant feed, motion blur, slow orbit) and front-row tool change `v6_tool_change.mp4` (14 s, curtain hidden). Round 1 files `v6_hero_open.png` and `v6_closeup.png` removed.
 - **Plywood:** rotary-cut faces, plies only on cut edges (7 per 18 mm sheet, 5 per 12 mm), gloss varnish. **Colour and ply count are a guess:** B&Q still answers curl with 503 (5 tries). A bench still was sent to the owner. Also fixed: the drain pipe and the keyboard-tray slides were drawn as plywood.
@@ -17,13 +22,6 @@
 - **New design problems from the corrected seat (not changed in Fusion):** rear 7 tools: the coolant ring also hits the ATC top cover, so shorter front stops alone do not fix them; fork tops are 0.95 mm above the holder flange face; top-cover side bolts run 7 mm into the Y roller sideplates. Details: "Seat height corrected" in the task file, and `.claude/TASKS.md`.
 - **Left (later):** cloth simulation of the curtain (owner would like it). The ATC rear-row fix stays HIGH PRIORITY in `.claude/TASKS.md`.
 - **Exact next step:** the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md` (unchanged).
-
-## 12 Dec 2026 (82nd session): task 36 round 2, check stills sent, tool change studied
-- **Done:** `tools/blender/render_setup.py` reworked: dark set, soft side light, bundled HDRI, edge bevels, wood grain, brushed/milled metal, 10 cameras at 75 to 85 mm with depth of field. 10 check stills in `cad/v6/render/r2_check/` (local). `render_stills()` added; `animate.py` no longer moves the fixed Y chain screws.
-- **Found (tool change, modelled `Type_0_v6`):** front 7 pockets work. Rear 7 do not: the rack stroke is 150.3 mm (D-392 said 168), so a tool can only back out 13.8 mm before the Y limit, and the fork needs 14.5 mm. Likely fix: printed front stops 5 mm shorter. Table in `docs/tasks/36-blender-renders.md`. Not decided, nothing changed in Fusion.
-- **Owner's answers:** lighting and framing approved; the wood must match the real B&Q plywood; hide the curtain in the first clip (cloth simulation later); front-row tool change only. Drawer fronts stay black: painted (D-432), paint not in the BOM, on the owner's list. Rear-row problem logged as HIGH PRIORITY in `.claude/TASKS.md`, `docs/tasks/README.md`, `docs/owner-todo.txt`.
-- **Left:** plywood, bench still, final stills, motion clip, tool-change clip. Stopped here: the session was at 242k tokens, past the 130k limit. B&Q gives curl 503.
-- **Exact next step:** "Round 2 finish" at the end of `docs/tasks/36-blender-renders.md`, item 1. The P3/P4 order bundle in `.claude/NEXT_PROMPT.md` is unchanged.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

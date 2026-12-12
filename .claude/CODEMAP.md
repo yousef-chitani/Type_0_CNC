@@ -30,7 +30,7 @@ cad/  (282 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (72 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (59 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (201 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (202 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   sketches/  (23 files)  # SVG sketches from tools/task28_sketches.py
@@ -290,7 +290,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
-- LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/img/linkedin/`
+- LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`
 - Printed parts and settings → `docs/printed-parts.md`
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 
