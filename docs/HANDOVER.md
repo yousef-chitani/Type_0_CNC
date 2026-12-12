@@ -6,6 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 12 Dec 2026 (91st session): fluid runs planned first, colours and X limit decided
+- **Owner's answers (voice):** colours approved (D-449); X soft limit -225 (D-450, checked: the work area, rack and fixture plate stay whole); coolant and air runs before the electrical ones (D-451).
+- **Fusion:** nothing to save. The 265 bellows are in version 65 (12 Dec, 07:55), read back with no unsaved changes. No model change this session.
+- **Fluid runs, done:** end points of H01 to H03 and A01 to A07 measured, with three proposals, in `docs/v6-cable-schedule.md` ("Fluid runs first") and `docs/sketches/v6-fluid-runs.png`. **Not approved yet, nothing routed.**
+- **Found:** about 11 m of 8 mm hose needed, BOM has 5 (`S05`; `S10` lists none); all 4 spindle air fittings take 6 mm tube; nobody has written down what each of the 4 does (ask Jianken); BOM prices cheap air parts where the model shows SMC.
+- **Antigravity bridge is healthy.** The log's EPERM lines are caught and retried 2 s later: no restart needed. Bellows so far: listing, manual (read by Claude) and 35 reviews give no squashed length and nothing on cutting; ends are resin plates. **So keep 4 bellows.** Cable/chain sizes and relay/plug/sensor prices still to come, in `C:/Users/FQN/claude-antigravity/outbox/` (`20261212074404-301bcd.json`, `20261212075025-8c7d64.json`). Do not send them again.
+- **Stopped exactly here:** waiting for the owner's OK on the three proposals, the two Antigravity answers, and a STEP of the cable chain.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`.
+
 ## 12 Dec 2026 (90th session): bellows fit checked, cable schedule drafted
 - **Bellows, done:** `tools/fusion/v6_bellows_check.py` (read-only) and the results table in `docs/price-check-task-20.md`. 15 deep folds fit if they grow inwards (X 325 to 310); 245 and 265 clash with the same things. 265 stands at Z 270 to 535 and laps the top rail by 15; 245 leaves 5 to 10 open. Sketch: `docs/sketches/v6-bellows-245-vs-265.png`. `N01` now says 1500 long.
 - **Found:** (1) at spindle X -235 the clamp is 1.0 from 15 deep folds and nothing stops it there: proposed soft limit X -225 (not decided); (2) the X chain's fixed-end support and zip-tie plate go through the right rear bellows (already with 12 deep): move it at least 15 inwards; (3) one 1500 bellows may make a front and a rear, so 2 pieces might do instead of 4, if it can be cut and squashes enough.
@@ -14,13 +23,6 @@
 - **Owner answered by voice (D-446):** cheap relay or second contactor, bigger plugs, water pump on the machine's mains, probably M8 sensors (must be PNP, normally closed, for the Mesa). Prices asked of Antigravity.
 - **Stopped exactly here:** Task 5 step 2: the owner's OK on the colours (`docs/sketches/v6-cable-colours.png`), and the relay part. Decided since: M8 PNP-NC sensors (D-448), bellows 265 (D-447; `N01` £0.84 dearer, Phase 1+2 £5,689.52). Nothing routed in Fusion. Routing also needs a STEP of the cable chain (none in the repo) and real outside diameters (asked of Antigravity; answers go in the schedule).
 - **Fusion:** saved as version 64 (owner's OK, 12 Dec): coolant ring black, plus whatever was already unsaved. **After that, not saved:** bellows 265 tall, 15 deep (D-447, `tools/fusion/v6_bellows_265.py`, run once). Both left ones and the right front are clear except the known 0.2 touch of the belt cover lids (1 mm³); the right rear still meets the X chain support and zip-tie plate (1,051 and 771 mm³), to be moved with the cables. Timeline 2313, 99 not healthy, as before.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`.
-
-## 12 Dec 2026 (89th session): Claude can now prompt Antigravity; bellows prices in
-- **Done, bridge (D-445):** Claude sends a prompt to the Antigravity desktop app and is woken by its answer; follow-ups stay in the same chat. How to: `C:/Users/FQN/claude-antigravity/README.md` (also in CLAUDE.md). Both tested live on 12 Dec. Nothing of it is in this repo.
-- **Bellows, AliExpress 1005004387045582 (the `N01` item), read by Antigravity on the live page 12 Dec, not checked by Claude:** all sizes are **1500 long**, so the "about 550" is wrong and the front pair's 627 is covered. Folds 15 deep (model: 12). Squashed length not stated; the rear pair needs 114 or less, so it may need trimming.
-- **No 250 tall.** Each, inc VAT, free UK delivery: 245 £8.62 (5 left; its photo says 240), 265 £8.90 (3 left), 300 £10.39. Other sellers, 4 x 245 delivered: Amazon B0HN4G2QHG £39.40, eBay 366677041043 (Gloucester, 3 days) £46.00.
-- **Left:** owner picks the height; 15 mm folds into the model; `N01` wording; task 20 table.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules

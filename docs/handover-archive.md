@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 12 Dec 2026 (89th session): Claude can now prompt Antigravity; bellows prices in
+- **Done, bridge (D-445):** Claude sends a prompt to the Antigravity desktop app and is woken by its answer; follow-ups stay in the same chat. How to: `C:/Users/FQN/claude-antigravity/README.md` (also in CLAUDE.md). Both tested live on 12 Dec. Nothing of it is in this repo.
+- **Bellows, AliExpress 1005004387045582 (the `N01` item), read by Antigravity on the live page 12 Dec, not checked by Claude:** all sizes are **1500 long**, so the "about 550" is wrong and the front pair's 627 is covered. Folds 15 deep (model: 12). Squashed length not stated; the rear pair needs 114 or less, so it may need trimming.
+- **No 250 tall.** Each, inc VAT, free UK delivery: 245 £8.62 (5 left; its photo says 240), 265 £8.90 (3 left), 300 £10.39. Other sellers, 4 x 245 delivered: Amazon B0HN4G2QHG £39.40, eBay 366677041043 (Gloucester, 3 days) £46.00.
+- **Left:** owner picks the height; 15 mm folds into the model; `N01` wording; task 20 table.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`.
+
 ## 12 Dec 2026 (88th session): coolant collar modelled, tub spaced off the frame, extensions out
 - **Done, collar (D-434; plan Task 2 steps 4 and 4a):** in `Type_0_v6`, component `V6 KSS 80mm Coolant Ring (D-400)`, made by `tools/fusion/v6_coolant_collar.py` (its `run()` is the read-only check). Three old bosses off; collar to 2 above the nose; 6 straight 2.5 jets at 50°, 130°, 215°, 250°, 290°, 325° (0° = +X, 90° = rear), aimed 54 and 68 below the nose in turn; 1.0 off the top under the tram plate. Pictures: `docs/sketches/v6-coolant-collar-below.png`, `-section.png` (cut through the 50° jet), `-under.png`. Owner asked if the jets cross the spindle: re-measured, 0 overlap, they start at radius 41 and pass the nose by 1.6 to 2.05; the first section picture was misleading. **Accepted by the owner (D-443): tuned in PETG from January, when the fittings are bought. Nothing exported yet.**
 - **Differs from D-434's "radius ≤ 43":** beside the Ø80 body that leaves a 2.75 wall, too thin for a channel. So 4 down pipes (Ø6 bore) and 2 jet bosses stand out to radius 51, where the rack is free (nothing past 43 towards the rear). Nearest neighbouring holder 2.22; curtain strip 2.6 when a rear tool is out (0.6 at 2 mm over-travel).

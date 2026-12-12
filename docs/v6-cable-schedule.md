@@ -1,6 +1,6 @@
 # V6 cable and hose schedule (Task 5, D-437): DRAFT for the owner, 12 Dec 2026
 
-**State: step 1 of plan Task 5 drafted. Not approved, nothing routed in Fusion.** Sources, newest first: `docs/bom.csv` (8 to 12 Dec), the live `Type_0_v6` (version 63), D-409 to D-417, `docs/electrical.md`. Where they disagree the newest is used and the point is listed under "Owner to decide".
+**State: step 1 of plan Task 5 drafted, colours approved (D-449), nothing routed in Fusion. Fluid runs go first (D-451).** Sources, newest first: `docs/bom.csv` (8 to 12 Dec), the live `Type_0_v6` (version 63), D-409 to D-417, `docs/electrical.md`. Where they disagree the newest is used and the point is listed under "Owner to decide".
 
 **Missing before routing:** outside diameters and bend radii (asked of Antigravity 12 Dec) and a STEP of the cable chain (none in `cad/vendor/`). No stand-ins.
 
@@ -75,10 +75,34 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | **Air** | | | | | | | |
 | A01 | rear bulkhead plate | air panel | - | 8 x 5 | B | white | `P05` |
 | A02 | air-seal regulator, 1.0 bar | spindle bearing seal | - | 6 x 4 | XY | white | `P05` |
-| A03 | drawbar valve | spindle drawbar cylinder | - | 8 x 5 | XY | white | `P05` |
+| A03 | drawbar valve | spindle drawbar cylinder | - | **6 x 4** (was 8 x 5: the spindle's own fitting is bored 6.5) | XY | white | `P05` |
 | A04 | cone-clean valve | spindle | - | 6 x 4 | XY | white | `P05` |
 | A05 | mist or air blast valve | spindle | - | 6 x 4 | XY | white | `P05` |
 | A06, A07 | 5/2 valve | 2 rack cylinders, both ends | - | 6 x 4 | B, C | white | `A12`, `P05` |
+
+## Fluid runs first (D-451): end points measured in version 65
+Nothing here is routed yet. Positions are X, Y, Z in mm, gantry and spindle as modelled (gantry home, spindle X -235).
+
+| Run | From | To | How |
+|---|---|---|---|
+| H01, H02 | bucket `S05`: X 365 to 675, Y 405 to 715, Z -591 to -221 | the spindle's 2 water barbs, 9.0 across: (-214, 470, 747) and (-214, 413, 747) | up through a new hole in the bench top, Y chain, X chain |
+| H03 | coolant pump in the sump: X 40 to 170, Y 200 to 320, top Z -461 | collar inlet (Y 492, Z 480, from X -175), fitting still to come (D-443) | under the bench top, then the same hole and chains |
+| A01 | shop air | shutoff valve: X 450 to 494, Y 741 to 787, Z 423 to 489 | see proposal 2 |
+| A02 to A05 | air panel: seal regulator X 468 to 508, Z 278 to 322; four 3/2 valves X 576 to 675, Z 277 to 307 | the spindle's 4 air fittings: (-235, 441.5), (-270, 441.5), (-246.7, 474.5), (-200, 441.5), tops Z 748 | down to the Y chain's fixed end, Y chain, X chain |
+| A06, A07 | 5/2 valve: X 696 to 708, Z 267 to 349 | rack cylinders X -210 and 210, Z 183; ends at Y 350 and 602 | fixed; see proposal 3 |
+
+**Proposals, to show the owner before modelling**
+1. **Bench hole for the three hoses at about (545, 690).** It is over the bucket and beside the Y chain's fixed end. The space X 510 to 580, Y 675 to 740, from the bench top to Z 228 is empty; the joist ends at X 403 and the rear apron starts at Y 782. Size it when the hose diameter is known.
+2. **Bring shop air in through the right bay's own rear panel, at about (390, 800, 455),** next to the shutoff valve. The modelled rear bulkhead plate (X 120 to 300) opens into the wet side, so the pipe would have to come back through the rear cheek.
+3. **Rack cylinder air: through the right rear cheek at about (322, 750, 180)** behind the Y frame tube, then through the tub's rear wall under the tool cover. Two sealed glands.
+
+**Found**
+- **Hose: about 11 m of 8 mm bore is needed, the BOM has 5 m.** H01 and H02 about 3.5 m each (0.9 from the bucket to the Y chain, 2.6 from there on, as the spindle cable). H03 about 4.2 m (1.6 to the Y chain). Measured square, to be confirmed by the routing. `S10` lists no hose at all.
+- **The spindle's 4 air fittings are all bored 6.5,** so they take 6 mm tube. `P05`'s 8 x 5 is then only for the shop air.
+- **What each of the 4 air fittings does is not written anywhere in the repo.** The schedule has bearing seal, drawbar, cone clean and mist. If the drawbar cylinder is air both ways, one more run and a different valve are needed. Ask Jianken.
+- `P01` to `P03` in the BOM price cheap substitutes, while the model shows the SMC parts. The port positions change if the cheap ones are bought.
+
+**Needed before routing:** the hose's real outside diameter and bend radius, the chain STEP (both asked of Antigravity, 12 Dec), STEPs of the tube fittings on the panel, and Jianken's answer on the ports.
 
 ## Checks done on paper
 **Pins at the bulkhead**
@@ -108,7 +132,7 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 2. **Plugs:** may grow if the price hardly changes. HMI GX16-6 to at least 8 pins; spare GX16-6 to at least 9, so it can also take the LED bar. Being priced.
 3. **Spindle water pump `S05`:** from the machine's mains: a third PowerCON outlet, fed after the isolator through the third breaker, so it runs whenever the machine is on (C08).
 4. **Home sensors: decided, M8 PNP normally closed (D-448).** PrintNC's wiki says the type must match the board; its members say the 7I76E needs PNP (or pull-up resistors), and our 7I76EU inputs need a positive signal (`docs/electrical.md`, section 4). **So: M8, PNP, normally closed.** Same M8 body, so the model's mounts stay. `E10` (still M12 PNP-NO) changes when the price is in. The home inputs in `linuxcnc/type0` then need inverting.
-5. **Colours:** shown to the owner in `docs/sketches/v6-cable-colours.png`. **Open.**
+5. **Colours:** shown to the owner in `docs/sketches/v6-cable-colours.png`. **Approved (D-449).**
 
 | Colour | Runs |
 |---|---|

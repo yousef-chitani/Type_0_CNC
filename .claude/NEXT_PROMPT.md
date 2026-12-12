@@ -1,17 +1,23 @@
 # Next session
 
 ## Context (≤5 lines)
-**90th session (12 Dec 2026):** bellows checked, cable schedule drafted, both waiting for the owner. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
-Saved in Fusion as version 64 (owner, 12 Dec); the 265 bellows came after it. Never close or reload the document.
+**91st session (12 Dec 2026):** colours approved (D-449), X limit -225 (D-450), fluid runs go first (D-451) and are planned, not routed. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
+Saved in Fusion as version 65 with the 265 bellows (read back 12 Dec, no unsaved changes). Never close or reload the document.
 Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend radius.
 Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
-- [ ] **0. Bellows: modelled 265 tall (D-447), not saved: needs the owner's OK to save.** Left: X soft limit at -225 (proposed), and whether 2 pieces do instead of 4 (Antigravity asked). Findings: `docs/price-check-task-20.md`.
+- [ ] **0. Fluid runs, first (D-451).** Read "Fluid runs first" in `docs/v6-cable-schedule.md` and show `docs/sketches/v6-fluid-runs.png`. In this order:
+  - a. Read the two Antigravity answers in `C:/Users/FQN/claude-antigravity/outbox/`: `20261212074404-301bcd.json` (hose, tube and chain sizes, chain STEP), `20261212075025-8c7d64.json` (relay, plugs, M8 sensors), and the last bellows one, `20261212073838-ec8639.json`. Check them, fill the schedule. Do not send them again.
+  - b. Owner's OK on the 3 proposals: bench hole (545, 690), shop air inlet by the shutoff valve, rack cylinder air through the rear cheek. Ask whether to ask Jianken what the 4 air fittings do.
+  - c. Work out the chain fill with real diameters **before** routing: 14 runs in 25 x 38, three of them hoses.
+  - d. When the chain STEP is in `cad/vendor/`: move the X chain's fixed-end support at least 15 inwards, out of the right rear bellows; then route A02 to A05 and H01 to H03, then A01, A06, A07. Check moving runs at both ends of travel (X -225 to 225).
+  - e. Correct `S05`, `S10` (about 11 m of 8 mm hose, not 5) and `P05` with live prices.
+- Bellows: done (D-447, version 65). Keep 4 pieces: no seller states the squashed length or that they can be cut.
 - [ ] **1. Plan Task 4 steps 1 to 3:** email to Phil is sent: put his prices in `G16`, `E12`, `E33`, `M11` when he replies (valid 24 h); owner quotes `M17`/`M18` on **Monday 14 Dec 2026** (leave unpriced, do not ask again); owner refreshes the LiMo and StepperOnline baskets.
 - [ ] **2. Plan Task 4 steps 6 to 8.** Owner: RS basket price for `E32`. (Plan Task 1 is done except the owner's save.)
 - [ ] **3. Plan Task 2, rest.** Collar accepted (D-443). Can be done now: step 6 exports (collar for PETG, mounts, top cover; the curtain files are done, D-444), `docs/printed-parts.md`, `S10`, `S11`. **In January, with the real fittings:** model fitting and hose (words `Coolant Ring` in the component name), run `run()` of `tools/fusion/v6_coolant_collar.py` (expect 14 of 14), then step 4b, the PETG flow test, and tune. Task 3 waits for the real spindle.
-- [ ] **4. Plan Task 5, cables: stopped at step 2.** Answers are in D-446. Left for the owner: colours (`docs/sketches/v6-cable-colours.png`), which relay. `E10` to M8 PNP-NC (D-448) when priced. Needed before routing: a STEP of the cable chain (25 x 38 inside, R55) and real outside diameters. Then step 3: route in Fusion (`tools/fusion/v6_cables.py`), moving the X chain's fixed-end support at least 15 inwards, out of the right rear bellows. Then **Task 6** (assembly rehearsal), its own session.
+- [ ] **4. Plan Task 5, electrical cables, after item 0.** Colours approved. Put the relay or second contactor and the plug prices to the owner; `E10` to M8 PNP-NC (D-448) when priced. Then route in Fusion (`tools/fusion/v6_cables.py`). Then **Task 6** (assembly rehearsal), its own session.
 - [ ] **5. P4 print and mould packs** (if time): STL/3MF from `Type_0_v6` (exhaust louvre, Y1/Y2 belt covers); EG base mould drawing pack (`F10`, D-397). Files in `cad/v6/print/`, listed in `docs/printed-parts.md`. The coolant ring and ATC mounts only after Task 2.
 
 - Waiting on Wafer (Jianken): email sent 12 Dec, reply awaited, thread "Quote: JGL-80/2.2R24-20 spindle, DDP UK": pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).

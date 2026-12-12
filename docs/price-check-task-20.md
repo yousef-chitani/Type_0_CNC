@@ -42,4 +42,6 @@ Read by Antigravity on the live pages on 12 Dec 2026, not checked by Claude. No 
 - Belt cover lids: 0.2 in X, as before, no worse.
 - **One 1500 piece may make a front and a rear:** 627 + 514 = 1141 stretched, so 2 pieces might do instead of 4. This needs two facts nobody states: that it may be cut, and the squashed length (the cut pieces must squash to 227 and 113.5).
 
+- **Answer, 12 Dec 2026: keep 4 pieces.** The listing, its manual (read by Claude), all 35 reviews and the questions give no squashed length, no number of folds and nothing on cutting. The ends are resin plates, so a cut end would have none. Only the seller could settle it; nothing is assumed.
+
 Don't change `docs/bom.csv`: the next session does that once the owner has decided. Commit only this file.
