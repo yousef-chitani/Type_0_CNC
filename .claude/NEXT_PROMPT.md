@@ -3,7 +3,7 @@
 ## Context (≤5 lines)
 **87th session (12 Dec 2026):** `X18`, `X20` (M5x20), `X21`, `T18` priced live; `E32`, `E34` blanked (RS blocks curl). `check_tool_change()` written; front stops cut to Y 339 (D-435): front 7 tools pass, rear 7 fail **only on the coolant ring**. The cut is **not saved** in Fusion (owner saves; never close or reload the document).
 **Blocked:** plan Task 1 step 3, the splash extensions (plan problem 10). Ask the owner: drop them and start the bellows at Z 270? Record as D-441. Sketch: `docs/sketches/v6-splash-strip-clash.png`.
-Phase 1 £4,897.65, Phase 1+2 £5,658.98 (£158.98 over the £5,500 target; `M17`, `M18`, `E32`, `E34` unpriced, `E33` still an estimate until Phil replies).
+Phase 1 £4,904.37, Phase 1+2 £5,665.70 (£165.70 over the £5,500 target; `M17`, `M18`, `E32`, `E34` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
 - [ ] **0. HIGH PRIORITY: bellows price check, 250 tall** (`docs/price-check-task-20.md`). **The owner gives this to Antigravity; Claude does not run it,** only reads the results table. `N01` holds 245 mm bellows said to stretch about 550; the front pair needs 627.
@@ -21,6 +21,7 @@ Phase 1 £4,897.65, Phase 1+2 £5,658.98 (£158.98 over the £5,500 target; `M17
 - For Task 4: `docs/stock-metal-sourcing.md`; `docs/bom.csv` rows `E12`, `E32`–`E34`, `T18`, `G16`, `X18`, `X20`, `X21`, `M11`, `M12`, `M17`, `M18`; `docs/phase1-schedule.md:30-37`
 
 ## Already known (don't re-investigate)
+- The check does not cover the inlet fitting and hose (not modelled): model them with the collar (plan Review Focus 2). "Rack out" is tested at full stroke only, not swept.
 - `check_tool_change()` takes 33 s, `check_gantry()` under a minute: run them in separate calls (5 min limit). It finds the ring by `Coolant Ring` in the component path: keep those words in the collar's name. The ring-to-cover gap of 4 is vertical; at 16.5 out a radius-43 collar is only about 0.6 in front of the curtain strip (Y 482.8).
 - Ring now: component `V6 KSS 80mm Coolant Ring (D-400):1`, one body, X -296..-174, Y 374..502.5, Z 462.8..487.8; spindle axis X -235, Y 441.47; nose face Z 413.8; clamp underside Z 487.8; tram plate underside Z 487.3. Its M5x25 clamp screw and nut: `V6 Fasteners (Modeled)` > `KSS Coolant Ring Clamp`.
 - `git commit` here needs `-c user.name=Claude -c user.email=noreply@anthropic.com`.

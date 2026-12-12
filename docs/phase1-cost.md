@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,897.65** (budget £4,200, D-127). Not priced yet: M17, M18, E32, E34. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,904.37** (budget £4,200, D-127). Not priced yet: M17, M18, E32, E34. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -10,10 +10,10 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Motion | £1,400.53 |
 | Spindle | £1,520.64 |
 | Electronics | £732.05 |
-| Stand | £315.69 |
+| Stand | £322.41 |
 | Metrology | £147.17 |
 | Fixings | £115.14 |
-| **Total** | **£4,897.65** |
+| **Total** | **£4,904.37** |
 
 ## Frame
 
@@ -124,7 +124,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | T15 | Cable grommet for the bench top (3D printed) | 1 pcs | £0.00 |
 | T16 | Bench fit-out parts (3D printed, design pending) | 1 set | £0.00 |
 | T17 | Base support pads (3-point) | 3 pcs | £0.00 |
-| T18 | Bench drawers, pull-out keyboard tray & wet-bay door hardware (V6 Bench D-408) | 1 lot | £75.86 |
+| T18 | Bench drawers, pull-out keyboard tray & wet-bay door hardware (V6 Bench D-408) | 1 lot | £82.58 |
 
 ## Metrology
 
