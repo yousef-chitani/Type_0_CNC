@@ -14,6 +14,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E25 | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.14 ex / £2.57 inc VAT per pack of 10 (RS 486-4656, ST P6KE33CA) | 2.57 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/tvs-diodes/4864656) |  |
 | ☐ | E28 | D-413 bulkhead power & EMC gland (Neutrik PowerCON True1 + Lapp M20 EMC gland) | 1 lot | RS UK inc VAT (note: RS Wave 1 total £46.87 is under £60 free-delivery threshold after E04 moved to StepperOnline): PowerCON True1 £32.89 + Lapp M20 EMC gland/locknut £11.41 = £44.30 (2 Dec 2026) | 44.30 | 2026-12-02 | [page](https://uk.rs-online.com/web/p/industrial-power-connectors/2843430) | RS Wave 1 total (£46.87) is under £60 free-delivery threshold after E04 moved to StepperOnline |
+| ☐ | E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m |  | to price | 2026-12-12 | [page](https://uk.rs-online.com/web/p/cable-trunking/3011924) | Unconfirmed estimate — confirm live UK price and link |
 
 ## StepperOnline: £456.47
 
@@ -54,7 +55,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M08 | Flexible coupling D25L35, 10 mm to 10 mm (X, Z, Y) | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
 | ☐ | M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | 2 x $19.14 less 10 % (LiMo HM12-60 C7, owner basket 17 Nov 2026) | 26.06 | 2026-11-17 | [page](https://limobearing.com/) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
 
-## Other: £1,588.78
+## Other: £1,556.79
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -64,12 +65,11 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | E24 | USB-RS485 adapter for the VFD link | 1 pcs | £16.31 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, Waveshare Industrial USB to RS485 FT232RL, 8 Dec 2026) | 16.31 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B082D5PXJ4) | Photos must show A+/B-/GND screw terminals (open question 1) |
 | ☐ | E30 | D-413 bulkhead D-type HDMI panel-mount coupler (2-pack, replaces RS NAHDMI-W) | 1 pack (2 pcs) | £12.99 inc VAT for 2-pack, free UK delivery (£35+ / Prime) (Amazon UK, 2 Dec 2026) | 12.99 | 2026-12-02 | [page](https://www.amazon.co.uk/dp/B0F53YCMNM) |  |
 | ☐ | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 inc VAT (£12.00 ex VAT, TLC-Direct WA 415C, 25-pack genuine Wago 221-415; 4× DIN holders 3D-printed on P1S; 9 Dec 2026) | 14.40 | 2026-12-09 | [page](https://www.tlc-direct.co.uk/Products/WA415C.html) |  |
-| ☐ | E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | Est. £9.99 inc VAT (1 m 25×25 mm slotted PVC cable duct; live price to confirm) | 9.99 | 2026-12-08 | — | Unconfirmed estimate — confirm live UK price and link |
 | ☐ | E33 | Removable 3 mm aluminium hybrid bulkhead sub-plate (820 × 170 × 3 mm, V6 Sealed Upper Bulkhead) | 1 pcs | Est. £18.00 inc VAT (3 mm alu sheet 820×170 mm; add to Express Metals Swansea quote) | 18.00 | 2026-12-08 | — | Unconfirmed estimate — include in Express Metals Swansea / local metal quote |
-| ☐ | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | Est. £22.00 inc VAT (63 A rotary isolator ~£16.50 + 22 mm Red Stop switch ~£5.50; live price to confirm) | 22.00 | 2026-12-08 | — | Unconfirmed estimate — confirm live price/link (sole main isolator) |
+| ☐ | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set |  | to price | 2026-12-12 | [page](https://www.amazon.co.uk/dp/B0GXCQQM32) | Unconfirmed estimate — confirm live price/link (sole main isolator) |
 | ☐ | S01 | Jianken JGL-80/2.2R24-20 ATC spindle (Phase 1 from start, D-414) | 1 pcs | $1,500 USD DDP UK = £1,154.36 (owner-confirmed 8 Dec 2026; FX 0.76957 GBP/USD, VAT & duty included) | 1154.36 | 2026-12-08 | [page](https://www.alibaba.com/product-detail/Jianken-JGL-80-2-2KW-24000RPM_1601249825246.html) |  |
 | ☐ | S02 | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 inc VAT, free UK delivery (Amazon UK, Huanyang GT-2R2G-2, live curl 8 Dec 2026; was £171.91) | 171.29 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B077KS9LRY) |  |
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
 
-**Wave 1 total: £3,173.81** (40 lines, 0 not priced; phase1-schedule.md says £3,173.81)
+**Wave 1 total: £3,141.82** (40 lines, 2 not priced; phase1-schedule.md says £3,141.82)

@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,892.60** (budget £4,200, D-127). Not priced yet: M17, M18. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,897.65** (budget £4,200, D-127). Not priced yet: M17, M18, E32, E34. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,400.53 |
 | Spindle | £1,520.64 |
-| Electronics | £764.04 |
-| Stand | £307.83 |
+| Electronics | £732.05 |
+| Stand | £315.69 |
 | Metrology | £147.17 |
-| Fixings | £85.96 |
-| **Total** | **£4,892.60** |
+| Fixings | £115.14 |
+| **Total** | **£4,897.65** |
 
 ## Frame
 
@@ -101,9 +101,9 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E18 | Cabinet filter fan 120 mm (9803 series; exhaust grille dropped D-412/D-416) | 1 set | £17.97 |
 | E21 | Reset button 22 mm green (in your basket) | 1 pcs | £4.51 |
 | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 |
-| E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | £9.99 |
+| E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | to price |
 | E33 | Removable 3 mm aluminium hybrid bulkhead sub-plate (820 × 170 × 3 mm, V6 Sealed Upper Bulkhead) | 1 pcs | £18.00 |
-| E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.00 |
+| E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | to price |
 
 ## Stand
 
@@ -124,7 +124,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | T15 | Cable grommet for the bench top (3D printed) | 1 pcs | £0.00 |
 | T16 | Bench fit-out parts (3D printed, design pending) | 1 set | £0.00 |
 | T17 | Base support pads (3-point) | 3 pcs | £0.00 |
-| T18 | Bench drawers, pull-out keyboard tray & wet-bay door hardware (V6 Bench D-408) | 1 lot | £68.00 |
+| T18 | Bench drawers, pull-out keyboard tray & wet-bay door hardware (V6 Bench D-408) | 1 lot | £75.86 |
 
 ## Metrology
 
@@ -142,6 +142,6 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | ID | Item | Qty | £ |
 |---|---|---|---|
 | X03 | Socket cap screws (M5/M6/M8/M10/M12) | 1 lot | £31.33 |
-| X18 | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring; re-price from V4) | 1 lot | £30.82 |
-| X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 pcs, Type_0_v6) | 44 pcs | £5.06 |
-| X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller; re-price from V4) | 1 lot | £18.75 |
+| X18 | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring) | 1 lot | £27.81 |
+| X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 pcs, Type_0_v6) | 44 pcs | £5.68 |
+| X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £50.32 |
