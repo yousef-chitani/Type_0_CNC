@@ -1,8 +1,8 @@
 # Next session
 
 ## Context (≤5 lines)
-**86th session (12 Dec 2026):** divider `E12` now 150 × 300 (BOM, docs, Gmail draft to Phil, **not sent**). `tools/fusion/v6_atc_change_check.py` has `check_gantry()` (fails as it should). Model not changed.
-**Blocked:** plan Task 1 step 3. The splash extensions (Z 270 to 305) cut the X rail end, and D-433's move makes it worse (plan problem 10). Ask the owner first: drop them and start the bellows at Z 270? Record as D-440.
+**86th session (12 Dec 2026):** divider `E12` now 150 × 300 (BOM, docs, Gmail draft to Phil, **not sent**). `tools/fusion/v6_atc_change_check.py` has `check_gantry()` (fails as it should). Model: only the 9 grease fittings hidden (D-440), **not saved**.
+**Blocked:** plan Task 1 step 3. The splash extensions (Z 270 to 305) cut the X rail end, and D-433's move makes it worse (plan problem 10). Ask the owner first: drop them and start the bellows at Z 270? Record as D-441. Sketch: `docs/sketches/v6-splash-strip-clash.png`.
 Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)

@@ -10,6 +10,8 @@ Decisions recorded (D-433 to D-438). Your part:
 0. DECIDE (found 12 Dec): the two splash extension strips (Z 270 to 305) hit
    the X rail end. Proposal: drop them and start the bellows at Z 270 (250
    tall, was 215). Also: OK to send the Gmail draft to Phil?
+   Sketch: docs/sketches/v6-splash-strip-clash.png. SAVE Type_0_v6 (grease
+   fittings hidden, D-440).
 1. Quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
    pieces split. Best not to ORDER custom parts before the Fusion rehearsal.
 2. S06 is ISO20-ER16-35MS with the 22 mm mini nut:

@@ -7,8 +7,9 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 12 Dec 2026 (86th session): divider 300, gantry check script, splash extension clash found
-- **Done:** `E12` divider 150 × 302 -> 150 × 300 in the BOM, the sourcing doc and the Gmail draft to Phil (**not sent**; the quoted history below the message was dropped). New read-only `tools/fusion/v6_atc_change_check.py` with `check_gantry()`; run on the model it FAILS as expected (gap 0.00 both sides; 6 bolts and 6 nuts hit). Plan Task 4 step 1 edits and Task 1 steps 1 and 2 done. Fusion not changed; no new D-number.
+- **Done:** `E12` divider 150 × 302 -> 150 × 300 in the BOM, the sourcing doc and the Gmail draft to Phil (**not sent**; the quoted history below the message was dropped). New read-only `tools/fusion/v6_atc_change_check.py` with `check_gantry()`; run on the model it FAILS as expected (gap 0.00 both sides; 6 bolts and 6 nuts hit). Plan Task 4 step 1 edits and Task 1 steps 1 and 2 done. In Fusion only the 9 grease fittings were hidden (**D-440**, owner; **model not saved**).
 - **New finding (plan problem 10):** the left splash extension (X -325..-319, Z 270..305) already cuts the X rail end (X -320, Z 292; 206 mm³) and the X block's grease fitting (X -319.7, Z 281; 21 mm³). Moving it in by the D-433 washers makes it 660 and 173 mm³, and the HGW20CC (X -316.9) then touches. So **Task 1 step 3 cannot be done as written**. Lowest gantry part in that zone: M6 heads Z 270 (inboard, X -302.5); beyond |X| 303 the lowest is Z 277. The tub sides themselves (Z 110..270) clear everything; their bottoms must follow the sloped floor (Z 122 -> 110). The lower rear cheeks (X ±319..325, from Y 708.8) already overlap the tub's last 1.2 mm in Y and must be suited too.
+- **Sketch:** `docs/sketches/v6-splash-strip-clash.png`. The grease fitting clash no longer counts (D-440); the rail and block remain.
 - **Proposed, needs the owner:** drop both splash extensions and start the bellows at Z 270 instead of 305 (250 tall, `N01` says 215). Not modelled or priced.
 - **Left:** all other steps of the plan. `M17`, `M18` still unpriced; 4 estimates still in the BOM.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: get the owner's answer on the extensions, then Task 1 steps 3 to 6.
@@ -27,7 +28,7 @@
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-439**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-440**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
@@ -36,7 +37,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-439 |
+| `docs/decisions.md` | Decision log D-01 … D-440 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
