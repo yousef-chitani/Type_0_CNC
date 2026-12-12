@@ -12,6 +12,7 @@
 - **Sketch:** `docs/sketches/v6-splash-strip-clash.png`. The grease fitting clash no longer counts (D-440); the rail and block remain.
 - **Proposed, needs the owner:** drop both splash extensions and start the bellows at Z 270 instead of 305 (250 tall, `N01` says 215). Not modelled or priced.
 - **X-roller lid:** engraved text removed (owner) in `cad/v6/mod_x_roller_lid.py`, the STEP/STL and `Type_0_v6` (not saved). Fit check all OK; size unchanged. The lid body was already hidden in the model and stays hidden.
+- **`S06` settled (owner):** the BOM listing already offers the 35MS with the mini nut; no re-price. The pull stud match to the Jianken drawbar is still open.
 - **Price check for Antigravity (high priority, owner):** `docs/price-check-task-20.md`, bellows 250 tall. New: the front pair must stretch to 627, `N01` says about 550.
 - **Left:** all other steps of the plan. `M17`, `M18` still unpriced; 4 estimates still in the BOM.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: get the owner's answer on the extensions, then Task 1 steps 3 to 6.

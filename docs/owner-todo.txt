@@ -20,7 +20,7 @@ Decisions recorded (D-433 to D-438). Your part:
 2. S06 is ISO20-ER16-35MS with the 22 mm mini nut:
    - nut STEP received (12 Dec). When a holder arrives, measure from the
      flange to the nut face: the coolant jets assume 35 mm.
-   - the BOM price (10.29 each) was seen for 35L: check the 35MS price.
+   - price settled (owner, 12 Dec): the listing already offers the 35MS.
    - the pull stud must match the Jianken drawbar.
 3. Refresh the LiMo and StepperOnline baskets before 4 Jan.
 DO NOT PRINT the coolant ring or the ATC cylinder mounts, or make the tool
