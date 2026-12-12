@@ -121,6 +121,16 @@ Nothing here is routed yet. Positions are X, Y, Z in mm, gantry and spindle as m
 - **Bend radius:** 55 makes 145 high overall, 2 more than the 143 between the mounting plates. 75 makes 185; nothing stands above the moving end up to Z 600, so it can rise 42. 75 suits the spindle cable (65) and the stiffer hose (65); 55 does not.
 - **Found, with any chain size: the X chain's loop runs into the left rear bellows.** The chain lies to the left of its fixed end, so with the spindle at X -235 the loop reaches a radius plus half the chain's height beyond the moving end at X -300: to about -372 with radius 55, while the bellows start at -310. Move the moving end's bracket about 75 to the right (radius 55) or 90 (radius 75). The fixed end moves 15 inwards anyway. Prove both in the model with the real chain.
 
+**Chain prices, 25 x 77 inside, 12 Dec 2026 (inc VAT, 2 x 1 m, both chains). Owner to choose; `E14` not changed.**
+
+| Chain | Bend | Outside (H x W) | 2 m | End brackets | STEP | Checked by |
+|---|---|---|---|---|---|---|
+| AliExpress 1005007914644235 | 55 | not seen | £32.58 | included, says the title | none seen | Antigravity, search page only |
+| Amazon B0HF3GH8RK | 75 | not stated | £114.08 (2 x £57.04), delivery free | included | none | Claude (curl) |
+| igus 2400.07.075.0 | 75 | 35 x 93 | £179.30, delivery free | 2 sets 2070.34PZ, £15.50 of it | free, no login (igus-cad.com) | chain price Claude; width, brackets, delivery Antigravity |
+
+Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 outside: no clearance on the X axis, and 4 taller than igus. AliExpress 1005011994630695 is said to offer radius 75; its price could not be opened. Only igus gives real sizes and a STEP, so only igus can be proved in the model before buying.
+
 **Owner, 12 Dec (D-452):** proposal 3 approved, seal open. Proposal 2 changes to the right side seen from the front: version 65 has no fixed panel there, only the two doors (lower door Y 296 to 808 as modelled open, Z 96 to 518), their 2020 frame and the hinges at Y 771 to 809. So an entry needs a fixed strip beside the door, or the right-hand end of the rear panel. Proposal 1, the bench hole: not confirmed.
 
 **Asked of Antigravity 12 Dec:** what the 4 spindle air fittings do, and real parts for the wall seals ("Spindle air ports and wall seals").
