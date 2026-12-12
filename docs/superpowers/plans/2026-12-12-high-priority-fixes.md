@@ -44,6 +44,8 @@ Straight jets from the ring's present underside (59 above the nose) **cannot hit
 
 - **Room:** a collar around the spindle down to nose level was tested as a plain keep-out cylinder, seated and at 7, 14.5 and 16.5 out, in 4 columns of both rows, with stops at 339. Radius **43: clear everywhere**. 45: touches only the curtain strip at 16.5 out. 47 and up: hits the neighbouring holders.
 - **Jets:** 6 holes, 2.5 bore, at radius 41 and 2 above the nose, in opposed pairs aimed at 45, 55 and 65 below the nose. By geometry at least one pair passes within 5 of the tool tip for tips 40 to 70 below the nose, and within 8 at 78.
+- **Correction (same day): the 45 aim does not clear the collet nut.** The holders in `S06` are 35L: if 35 is flange to nut face, a jet aimed at 45 is at radius 8.7 there, inside any nut. The aims and tolerances here and in Steps 4 to 4b must be reset from the real holder and nut. With nut Ø28/32/35 the shallowest clear aim is about 60/65/70 below the nose.
+- **Open, owner: ER16 or ER20?** The owner said ER20 on 12 Dec; `S06`, `S07`, D-414 and the holder model are ER16. The answer sets the nut, jets, forks check and collets. Do not buy `S06`/`S07` or draw the collar before it is settled.
 - **Not proven:** real spray shape, pump pressure, and clearance to the ER16 nut (not modelled). Task 2 covers these.
 
 ## Which parts each fix touches

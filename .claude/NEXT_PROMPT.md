@@ -5,6 +5,7 @@
 **79th session (11 Dec 2026):** steel split applied (`G16` £263.13, `E12` £83.20). Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced). A Gmail draft to Phil (Express) is **not sent**: plate 810×710, E12 galv 820×330 + 150×302, E33 alu 820×170×3, M11 6082 450×280×25.
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
+- [ ] **0. Settle ER16 or ER20** (owner said ER20 on 12 Dec; `S06`/`S07`/D-414 say ER16). See "Open, owner" in the plan.
 - [ ] **1. Plan Task 4 steps 1 to 3** (quotes first: they have lead time). Ask before sending the draft to Phil.
 - [ ] **2. Plan Task 1** (gantry against tub and cover bolts), then the rest of Task 4.
 - [ ] **3. Plan Task 2** (all 14 tools). Task 3 waits for the real spindle.
