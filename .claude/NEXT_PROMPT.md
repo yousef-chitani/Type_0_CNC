@@ -4,7 +4,7 @@
 **88th session (12 Dec 2026):** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
 **Not saved in Fusion** unless the owner has done it: version 62 holds only the front stops. Read `activeDocument.isModified` and the version first; never close or reload the document.
 Waiting for the owner: save, OK on the collar (`docs/sketches/v6-coolant-collar-*.png`), fitting STEP, hose diameter and bend radius.
-Phase 1 £4,927.35 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
+Phase 1 £4,927.35, Phase 1+2 £5,688.68, £188.68 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
 - [ ] **0. HIGH PRIORITY: bellows price check, 250 tall** (`docs/price-check-task-20.md`). **Antigravity is running it (12 Dec): do not overwrite or commit that file half-finished;** Claude only reads the results table. `N01` holds 245 mm bellows said to stretch about 550; the front pair needs 627.
@@ -19,7 +19,7 @@ Phase 1 £4,927.35 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until 
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md`
 - `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (whole)
-- For Task 4: `docs/stock-metal-sourcing.md`; `docs/bom.csv` rows `E12`, `E32`–`E34`, `T18`, `G16`, `X18`, `X20`, `X21`, `M11`, `M12`, `M17`, `M18`; `docs/phase1-schedule.md:30-37`
+- For Task 4: `docs/stock-metal-sourcing.md`; `docs/bom.csv` rows `E12`, `E32`, `E33` (`E34` is decided, D-442), `T18`, `G16`, `X18`, `X20`, `X21`, `M11`, `M12`, `M17`, `M18`; `docs/phase1-schedule.md:30-37`
 
 ## Already known (don't re-investigate)
 - Fitting: the inlet axis is +X at Y 491.97, Z 480.3, ending at X -175. The fitting must be 15.0 or less across the corners while under the spindle clamp (underside Z 487.8, to X -161), and fitting and hose 15.8 or less to stay 4 above the top cover. If the real one is bigger, move the inlet in `build()`. "Rack out" is tested at full stroke only, not swept.
