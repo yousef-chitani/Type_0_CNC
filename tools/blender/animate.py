@@ -133,9 +133,14 @@ SPINS = {
     "Y 1610 Ballscrew": ("Y1_screw", "", "Y"), "Y2 1610 Ballscrew": ("Y2_screw", "", "Y"),
     "Z 1204 Ballscrew": ("Z_screw", "X", "Z"), "Z D25L30 8-8mm Coupler": ("Z_screw", "X", "Z"),
 }
-SHAFT = " iso  10"  # end of the name of the spindle shaft (the rest is garbled Chinese in the STEP)
+# The spindle STEP comes with its own ISO20 holder and nut (Z 381.8..413.8; the name is garbled Chinese ending in
+# this). It is a tool, not the shaft: the bare nose is the housing face, NOSE_Z. The clips hide it (no_own_tool).
+OWN_TOOL = " iso  10"
+NOSE_Z, FORK_Z = 413.8, 213.15  # mm, modelled pose: spindle nose face; top of the rack forks
 RACK_OUT = -150.0  # mm in Y; the stops are at 150.3
-Z_ENGAGED = -168.6  # mm, spindle on a racked holder (task 36 study; exact seat not measured)
+# mm, spindle on a racked holder: the nose 0.25 clear of the forks, so 1.2 above the flange face (Z 212.2). Flange on
+# the nose, as in the spindle STEP, would put the nose 0.95 into the forks.
+Z_ENGAGED = FORK_Z + 0.25 - NOSE_Z
 SPIN_PER_FRAME = 2.1  # spindle turns per frame in the clip: enough for a full blur, not the real speed
 
 
@@ -179,7 +184,7 @@ def _ride(o, empty, shift=(0, 0, 0)):
 
 
 def _rig() -> dict:
-    """Empties: Y, X (on Y), Z (on X) and one per screw, plus the spindle shaft."""
+    """Empties: Y, X (on Y), Z (on X) and one per screw, plus the spindle axis (the STEP's own holder marks it)."""
     clear_clip()
     reset_pose()
     set_rack(0.0)  # from render_setup.py
@@ -187,8 +192,8 @@ def _rig() -> dict:
     e = {a: _empty(a) for a in "YXZ"}
     every = {o.name: o for o in list(bpy.data.collections["Type_0_v6"].all_objects) if o.type == "MESH"}
     spin = {every[n]: v for n, v in SPINS.items()}
-    shaft = next(o for n, o in every.items() if n.endswith(SHAFT))
-    spin[shaft] = ("spindle", "Z", None)
+    own = next(o for n, o in every.items() if n.endswith(OWN_TOOL))
+    spin[own] = ("spindle", "Z", None)
     for o, (name, _on, _axis) in spin.items():
         if name not in e:
             e[name] = _empty(name, _centre(o))
@@ -204,7 +209,7 @@ def _rig() -> dict:
                 _ride(o, e[a])
     e["holders"] = sorted((o for n, o in every.items() if n.startswith("ISO20-ER16 Holder")),
                           key=lambda o: (round(_centre(o).y, 3), _centre(o).x))  # 0..6 = front row, -X first
-    e["shaft_at"] = _centre(shaft)
+    e["axis_at"] = _centre(own)
     e["spin"] = {name: (on, axis) for name, on, axis in spin.values()}
     return e
 
@@ -284,7 +289,7 @@ def _move(a, b, speed, eased):
 
 def _seat(e, holder):
     """Spindle offset (mm) at which it sits on this holder with the rack out."""
-    c, s = _centre(holder), e["shaft_at"]
+    c, s = _centre(holder), e["axis_at"]
     return mathutils.Vector(((c.x - s.x) * 1000, (c.y - s.y) * 1000 + RACK_OUT, Z_ENGAGED))
 
 
@@ -295,7 +300,7 @@ def motion_clip(rapid=190.0, plunge=50.0, feed=80.0) -> dict:
     h = e["holders"][2]
     _ride(h, e["spindle"], (mathutils.Vector((0, RACK_OUT, 0)) - _seat(e, h)) * 0.001)
     h.cycles.motion_steps = 3
-    x0, x1, y0, y1, r, z = 150.0, 320.0, -370.0, -220.0, 25.0, -165.0
+    x0, x1, y0, y1, r, z = 150.0, 320.0, -370.0, -220.0, 25.0, -198.0
     loop = [(x1, (y0 + y1) / 2)]
     for cx, cy, a0 in ((x1 - r, y0 + r, 0), (x0 + r, y0 + r, -90), (x0 + r, y1 - r, -180), (x1 - r, y1 - r, -270)):
         loop += [(cx + r * math.cos(math.radians(a0 - i * 3)), cy + r * math.sin(math.radians(a0 - i * 3)))
@@ -322,7 +327,7 @@ def motion_clip(rapid=190.0, plunge=50.0, feed=80.0) -> dict:
     pos += _move(top, (0.0, 0.0, 0.0), rapid, True)
     pos += [(0.0, 0.0, 0.0)] * 8
     _key_machine(e, pos, [i * SPIN_PER_FRAME for i in range(len(pos))])
-    _orbit("clip_motion", len(pos), -25.0, -9.0, [e["shaft_at"] + mathutils.Vector(p) * 0.001 for p in pos])
+    _orbit("clip_motion", len(pos), -25.0, -9.0, [e["axis_at"] + mathutils.Vector(p) * 0.001 for p in pos])
     return {"frames": len(pos), "cut": [len(pos) - len(cut), len(cut)]}
 
 

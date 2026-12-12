@@ -33,10 +33,10 @@ The owner saw round 1 and said: "the scene is very very bright", do improvements
 |---|---|
 | Rack stroke | **150.3 mm**: the front HGH15CA seals meet the printed front stops (Y 344). D-392 said 168, D-422/D-423 text says 150 to 168. |
 | Pockets, rack out | front row Y 362.7, rear row Y 427.7; X -168 to +168 |
-| Spindle reach | X -235 to about +223, Y up to 441.5 (rearmost; Y blocks hit the BF12 risers within 1.5 mm more), Z needs 169 of 220 |
+| Spindle reach | X -235 to about +223, Y up to 441.5 (rearmost; Y blocks hit the BF12 risers within 1.5 mm more), Z needs 200.4 of 220 (corrected 12 Dec; was 169, measured to the wrong nose) |
 | Leaving the fork sideways | the holder must move **14.5 mm** out before it can be lifted |
 | **Front row (7 tools)** | opens to the front (-Y): **works**, no clash with gantry, covers or rack at X -168, -56, 0, 168 |
-| **Rear row (7 tools)** | opens to the rear (+Y): only **13.8 mm** to the Y limit, 0.7 short and **no margin**: does not work as modelled |
+| **Rear row (7 tools)** | opens to the rear (+Y): only **13.8 mm** to the Y limit, 0.7 short and **no margin**: does not work as modelled. **Also (corrected 12 Dec):** the coolant ring hits the ATC top cover, see "Seat height corrected" |
 | Rack sliding out | no clash except the curtain (soft, meant to be pushed); holder tops Z 258, 1 mm under the curtain strip (Z 259) |
 | Bent rack sheet | holders, and tools up to Ø38, leave it clear |
 - Likely fix (owner's call, not modelled): front stop pads 5 mm shorter (Y 344 to 339, printed part) gives about 155 stroke and 18.8 mm for the rear row; the CY3B10 slider still has 20 mm spare to the front nut.
@@ -57,7 +57,7 @@ Lighting and framing are **approved**. Clips: hide the curtain, front-row change
 2. Send the owner **one new still of the bench** for the wood. No new OK needed for light or framing.
 3. **Final stills:** `render_stills(r"D:/Repos/Type_0_CNC/docs/img/renders", samples=256, percent=100, prefix="v6_")` (10 views). Round 1 files with other names (`v6_hero_open.png`, `v6_closeup.png`) are then out of date.
 4. **Motion clip** (step 5 of the brief): turning screws and spindle, motion blur, slow orbit, constant feed with fast rapids. View `machine`; 24 fps.
-5. **Front-row tool-change clip.** Animated rack needed (`set_rack` is a static pose; carriage chain plus `RACK_FASTENERS`, 0 to -150 mm in Y). Curtain hidden. Offsets from the modelled pose (mm): pocket X = px + 235 with px in -168..168 step 56; pocket Y = -78.5; fork exit = 15 more towards -Y; Z engaged about -168.6 (nose Z 213.2 against the flange top at 212.2; the exact seat was not measured). Order: rack out; spindle with tool down in front of an empty pocket; +Y 15 into the fork; Z up at least 60; X to the next pocket; Z down on the taper; -Y 15 out; Z to the top; rack in. The carried holders must follow the spindle, then the rack. No cutters are modelled.
+5. **Front-row tool-change clip.** Animated rack needed (`set_rack` is a static pose; carriage chain plus `RACK_FASTENERS`, 0 to -150 mm in Y). Curtain hidden. Offsets from the modelled pose (mm): pocket X = px + 235 with px in -168..168 step 56; pocket Y = -78.5; fork exit = 15 more towards -Y; Z engaged -200.4 (the -168.6 first written here was wrong, see "Seat height corrected"). Order: rack out; spindle with tool down in front of an empty pocket; +Y 15 into the fork; Z up at least 60; X to the next pocket; Z down on the taper; -Y 15 out; Z to the top; rack in. The carried holders must follow the spindle, then the rack. No cutters are modelled.
 6. Handover, commit (`-c user.name=Claude -c user.email=noreply@anthropic.com`), push.
 
 **Later improvement (owner would like it):** cloth simulation of the soft ATC curtain in the tool-change clip.
@@ -69,3 +69,11 @@ Lighting and framing are **approved**. Clips: hide the curtain, front-row change
 - Clips: `animate.py` rig of empties with Child Of constraints (`clear_clip()` removes it); screws turn by travel / lead (5, 5, 4 mm). Tool change: pocket 3 from the left returned, pocket 7 taken, order as in item 5. Checked on frames of every step.
 - **Render clips with `tools/blender/render_clip.py` (headless), not over the MCP.** Rebuilding the scene under a live Cycles viewport hung Blender. Cycles "persistent data" left parts unlit on some frames: keep it off.
 - To redo a still: `animate(); run(); render_stills(...)`.
+
+### Seat height corrected (12 Dec 2026, 83rd session, after the owner's review)
+- The spindle STEP comes with **its own ISO20 holder and nut** (part `... iso  10`, Z 381.8 to 413.8). It had been taken for the spindle nose, so the clips showed a tool in an "empty" spindle and rack tools stuck under it. The bare nose is the housing face, **Z 413.8**. Both clips now hide that holder (`no_own_tool`) and seat a rack holder in its place; the stills keep it, as the fitted tool.
+- Seat: Z **-200.4** (nose 0.25 above the forks, 1.2 above the holder's flange face). Checked by mesh overlap on 30 frames of the clip and at all 14 pockets, rack out, curtain left out.
+- **Forks are 0.95 mm higher than the flange face** (fork top Z 213.15, flange face 212.2). In the spindle STEP the flange sits flush on the 72 mm wide nose; if the real one does too, the nose lands on the forks first. Check against the real spindle and holder before the forks are made.
+- **Front 7 pockets: clear.** **Rear 7: second clash.** With the spindle down on a rear tool the coolant ring (bottom Z 262.4, reaching Y 489) is 5.6 mm below the top of the fixed ATC top cover (Z 268, front edge Y 485): about 4 mm into it when seated, about 18 mm after backing out of the fork. Front stops 5 mm shorter do not cure this.
+- **Top-cover side bolts hit the gantry:** the M5x16 bolts end at X +-332, the Y roller inner sideplates start at X +-325: 7 mm overlap at Z 246 to 256, also at home. The sideplates also touch the splash shield's outer face (X +-325.0, no gap).
+- Render time: path tracing is 90 % of a frame. Clips now use 48 samples, threshold 0.02, 6 bounces: 9.2 to about 4 s a frame (tool), 4.5 to 2.7 s (motion). Flicker between seeds 1.50 against 1.23 (of 255). Persistent data, PNG compression, tiling, bevel samples and two parallel renders gave little or nothing. Stills unchanged (256 samples).

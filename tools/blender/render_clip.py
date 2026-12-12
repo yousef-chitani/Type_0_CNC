@@ -5,8 +5,9 @@
         motion|tool OUT_DIR SAMPLES PERCENT [FRAME ...]
 
 The .blend is only read, never saved. Frames already in OUT_DIR are kept, so a stopped run can go on
-(empty the folder after a change). Safer than the MCP: rebuilding the scene under a live Cycles viewport
-hung Blender on 12 Dec 2026. PNGs: f####.png, then
+(empty the folder after a change). Final quality: SAMPLES 48, PERCENT 100, about 3 to 4 s a frame. Two runs at
+once are no faster (tried). Safer than the MCP: rebuilding the scene under a live Cycles viewport hung Blender
+on 12 Dec 2026. PNGs: f####.png, then
 ffmpeg -framerate 24 -i f%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p out.mp4
 """
 import os
@@ -33,6 +34,10 @@ info = {"motion": motion_clip, "tool": tool_change_clip}[clip]()
 print("CLIP", clip, info)
 set_view("clip_" + clip)
 sc.cycles.samples = int(samples)
+# Clips only, the stills keep run()'s settings. Path tracing is 90 % of a frame: 48 samples with these limits take
+# 4 s instead of 9 s (128 samples), with nearly the same flicker between frames (measured, RTX 3080, 1080p).
+sc.cycles.adaptive_threshold = 0.02
+sc.cycles.max_bounces, sc.cycles.transmission_bounces, sc.cycles.glossy_bounces = 6, 6, 4
 sc.render.resolution_percentage = int(percent)
 sc.render.use_persistent_data = False  # True left parts unlit on some frames (5.3.1, with motion blur)
 for f in [int(x) for x in frames] or range(sc.frame_start, sc.frame_end + 1):
@@ -43,6 +48,6 @@ for f in [int(x) for x in frames] or range(sc.frame_start, sc.frame_end + 1):
     sc.render.filepath = path
     t0 = time.time()
     bpy.ops.render.render(write_still=True)
-    if f % 20 == 1 or frames:
+    if f % 20 == 1 or 0 < len(frames) <= 20:
         print("CLIP frame", f, round(time.time() - t0, 1), "s", flush=True)
 print("CLIP done", flush=True)

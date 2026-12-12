@@ -51,9 +51,10 @@ EXTRA_VIEWS = {  # cameras that are not among the 10 final stills
                   frame=WORK, fstop=8.0, focus=(-0.42, -0.17, 0.05), bare=True),
     # clips: animate.py's motion_clip() and tool_change_clip() move these cameras
     "clip_motion": dict(dir=(-0.85, -1.2, 0.42), fit="machine", margin=1.10, lens=75, res=WIDE, frame=1,
-                        fstop=5.6, focus=(-0.1, 0.15, 0.35), bare=True, blur=True),
+                        fstop=5.6, focus=(-0.1, 0.15, 0.35), bare=True, blur=True, no_own_tool=True),
     "clip_tool":   dict(dir=(0.45, -1.0, 0.50), fit=(-0.27, 0.22, 0.14, 0.27, 0.50, 0.42), margin=1.0, lens=85, res=WIDE,
-                        frame=1, fstop=8.0, focus=(0.0, 0.36, 0.23), bare=True, blur=True, no_curtain=True),
+                        frame=1, fstop=8.0, focus=(0.0, 0.36, 0.23), bare=True, blur=True, no_curtain=True,
+                        no_own_tool=True),
 }
 # ATC rack travel: 150.3 mm to the front stops, measured (task 36 log, 11 Dec 2026).
 RACK_FASTENERS = ("ATC HGH15CA Carriages (16x", "ATC CY3B10 Sliders (8x", "ATC Fork Pairs (14x")
@@ -672,6 +673,8 @@ def set_view(view: str) -> None:
         hide = v.get("bare", False) and any(k in ch for k in ("V6 Enclosure & HMI", "Pneumatic Panel", "Backplate", "Bulkhead"))
         # the soft curtain is pushed aside by the rack; a rigid one would be cut by the tools
         hide = hide or ((v.get("no_curtain") or v.get("rack", 0.0) != 0.0) and "Curtain" in o.name)
+        # the holder that comes with the spindle STEP; the clips put a rack holder there instead
+        hide = hide or (v.get("no_own_tool", False) and o.name.endswith(" iso  10"))
         o.hide_render = hide
         o.hide_viewport = hide
     bpy.data.objects["R_led_bar"].hide_render = v.get("bare", False)

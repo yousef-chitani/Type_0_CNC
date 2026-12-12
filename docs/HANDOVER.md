@@ -7,11 +7,13 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 12 Dec 2026 (83rd session): task 36 done, final stills and both clips
-- **Done:** 10 final stills (`docs/img/renders/v6_*.png`, 256 samples), motion clip `v6_machine_moving.mp4` (14.8 s: turning screws, constant feed, motion blur, slow orbit) and front-row tool change `v6_tool_change.mp4` (14 s, curtain hidden). Round 1 files `v6_hero_open.png` and `v6_closeup.png` removed.
+- **Done:** 10 final stills (`docs/img/renders/v6_*.png`, 256 samples), motion clip `v6_machine_moving.mp4` (15.2 s: turning screws, constant feed, motion blur, slow orbit) and front-row tool change `v6_tool_change.mp4` (14 s, curtain hidden). Round 1 files `v6_hero_open.png` and `v6_closeup.png` removed.
 - **Plywood:** rotary-cut faces, plies only on cut edges (7 per 18 mm sheet, 5 per 12 mm), gloss varnish. **Colour and ply count are a guess:** B&Q still answers curl with 503 (5 tries). A bench still was sent to the owner. Also fixed: the drain pipe and the keyboard-tray slides were drawn as plywood.
-- **Not real in the clips:** the spindle blur is not the real speed; motors and belt pulleys do not turn; no cutters are modelled; the holder was not seated exactly (Z -168.6); the motion clip borrows one rack holder for the spindle.
-- **Scripts:** `animate.py` has `motion_clip()` and `tool_change_clip()`; new `tools/blender/render_clip.py` renders them in a headless Blender (about 4 to 10 s a frame at 1080p, 128 samples; a stopped run resumes).
+- **Not real in the clips:** the spindle blur is not the real speed; motors and belt pulleys do not turn; no cutters are modelled; the motion clip borrows one rack holder for the spindle.
+- **Scripts:** `animate.py` has `motion_clip()` and `tool_change_clip()`; new `tools/blender/render_clip.py` renders them in a headless Blender (about 3 to 4 s a frame at 1080p, 48 samples, was 9 s; a stopped run resumes).
 - **Blender on the owner's PC hung** (deadlock, 0 % CPU) while the clip rig was built under the live Cycles viewport. It was left open: close it without saving, the scripts rebuild everything from the saved `.blend`.
+- **Clips redone after the owner's review:** the spindle STEP carries its own ISO20 holder, which I had taken for the nose. Hidden in the clips; rack tools now seat on the real nose (Z -200.4, was -168.6).
+- **New design problems from the corrected seat (not changed in Fusion):** rear 7 tools: the coolant ring also hits the ATC top cover, so shorter front stops alone do not fix them; fork tops are 0.95 mm above the holder flange face; top-cover side bolts run 7 mm into the Y roller sideplates. Details: "Seat height corrected" in the task file, and `.claude/TASKS.md`.
 - **Left (later):** cloth simulation of the curtain (owner would like it). The ATC rear-row fix stays HIGH PRIORITY in `.claude/TASKS.md`.
 - **Exact next step:** the E12 + P3/P4 bundle in `.claude/NEXT_PROMPT.md` (unchanged).
 
