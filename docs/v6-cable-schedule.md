@@ -121,6 +121,8 @@ Nothing here is routed yet. Positions are X, Y, Z in mm, gantry and spindle as m
 - **Bend radius:** 55 makes 145 high overall, 2 more than the 143 between the mounting plates. 75 makes 185; nothing stands above the moving end up to Z 600, so it can rise 42. 75 suits the spindle cable (65) and the stiffer hose (65); 55 does not.
 - **Found, with any chain size: the X chain's loop runs into the left rear bellows.** The chain lies to the left of its fixed end, so with the spindle at X -235 the loop reaches a radius plus half the chain's height beyond the moving end at X -300: to about -372 with radius 55, while the bellows start at -310. Move the moving end's bracket about 75 to the right (radius 55) or 90 (radius 75). The fixed end moves 15 inwards anyway. Prove both in the model with the real chain.
 
+Sketch: `docs/sketches/v6-chain-too-small.png`.
+
 **Chain prices, 25 x 77 inside, 12 Dec 2026 (inc VAT, 2 x 1 m, both chains). Owner to choose; `E14` not changed.**
 
 | Chain | Bend | Outside (H x W) | 2 m | End brackets | STEP | Checked by |
