@@ -8,7 +8,7 @@
 
 ## 12 Dec 2026 (85th session): high-priority issues measured, plan written
 - **Done:** plan `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (9 problems with evidence, 4 owner decisions, 4 tasks). Fusion read-only; no model, BOM or order change, no new D-number.
-- **New findings:** the gantry sideplates rub the splash tub (0.0 gap, both sides); only the coolant ring's single rear boss hits the ATC cover; the Loc-Line nozzles were never modelled and would hit the forks, so "the front 7 work" holds only without nozzles; the tub is 6 mm in the model but 5 mm in `N02`; 4 Wave 1 lines hold estimates (£117.99).
+- **New findings:** the gantry sideplates rub the splash tub (0.0 gap, both sides); only the coolant ring's single rear boss hits the ATC cover; the Loc-Line nozzles were never modelled and would hit the forks, so "the front 7 work" holds only without nozzles; the tub is 6 mm in the model but 5 mm in `N02`; 4 BOM lines hold estimates (£117.99: `E32`–`E34` in Wave 1, `T18` in Wave 2).
 - **Confirmed:** rear 7 tools need Y 442.2, home is 441.47; forks 1.0 above the flange; cover bolts hit the sideplates. The `E12` divider can be 300 instead of 302.
 - **Left:** everything in the plan. The fix poses were tested on the bare ring only (no nozzles, hose or clamp screw).
 - **Exact next step:** the owner answers the 4 decisions; then `.claude/NEXT_PROMPT.md`.
