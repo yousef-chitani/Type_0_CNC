@@ -6,7 +6,7 @@ session), M (one session), L (may need two: say where you stopped). Owner-only i
 (saving Fusion, browser prices, sending messages) are in `docs/owner-todo.txt`, not here.
 
 ## HIGH PRIORITY FIX: ATC rear 7 tools cannot be changed (found 12 Dec 2026, task 36)
-**Measured in Fusion and planned (85th session): `docs/superpowers/plans/2026-12-12-high-priority-fixes.md`. Use the plan; the notes below are the first findings. Waits for the owner's 4 decisions there.**
+**Measured in Fusion and planned (85th session): `docs/superpowers/plans/2026-12-12-high-priority-fixes.md`. Use the plan; the notes below are the first findings. Decided (D-433 to D-438); ready to start. The plan also holds the cable runs (Task 5) and the assembly rehearsal (Task 6).**
 - [ ] In `Type_0_v6`, a tool must back out 14.5 mm to clear its fork, the gantry has 13.8 mm (rack stroke 150.3 mm, D-392 planned 168). Front 7 are fine. Likely fix: printed front stops (`ATC CY3B10 Stepped Mounts`) 5 mm shorter, Y 344 to 339, gives about 18.8 mm. **That is not enough on its own (12 Dec, corrected seat height): the coolant ring also hits the fixed ATC top cover at the rear 7, 4 mm seated and 18 mm backed out (ring bottom Z 262.4, cover top 268).** **Not modelled, not verified, not decided (no D-number).** Settle before the mounts are printed. Evidence: "Tool-change study" in `docs/tasks/36-blender-renders.md`.
 - [ ] Same area, from the glb, check in Fusion: (a) fork tops are 0.95 mm above the holders' flange face, so a flush spindle nose lands on the forks first; (b) the ATC top-cover M5x16 side bolts (to X ±332) run 7 mm into the Y roller inner sideplates (from X ±325), and the sideplates touch the splash shield. Evidence: "Seat height corrected" in `docs/tasks/36-blender-renders.md`.
 

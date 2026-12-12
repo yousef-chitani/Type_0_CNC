@@ -1,8 +1,8 @@
 # High-priority fixes: gantry rub, tool changer, Wave 1
 
-> **For agentic workers:** REQUIRED SUB-SKILL: use superpowers:executing-plans, task by task. Steps use checkboxes. Do not start Tasks 1 to 3 until the owner has answered "Decisions" below.
+> **For agentic workers:** REQUIRED SUB-SKILL: use superpowers:executing-plans, task by task. Steps use checkboxes. The owner's decisions are recorded below.
 
-**Goal:** the gantry clears the splash tub, all 14 tools can be changed, and Wave 1 can be ordered on 4 Jan 2027 with confirmed prices.
+**Goal:** the gantry clears the splash tub, all 14 tools can be changed, Wave 1 can be ordered on 4 Jan 2027 with confirmed prices, and the whole machine, cables included, has been assembled once in Fusion before custom parts are bought.
 
 **Architecture:** one read-only Fusion check script proves the faults first, then proves each fix. Fixes go into printed, sheet-metal or not-yet-ordered parts, so the `M17` Y-roller plates stay as exported.
 
@@ -30,18 +30,27 @@ Also found: the BOM buys the tub as **5 mm foam PVC** (`N02`), the model draws i
 
 Checked and fine: Z 200 to 230 between the tub and the sideplate plane is empty along the whole travel (room for problem 2's bolts).
 
-## Decisions for the owner (before Tasks 1 to 3)
+## Owner's decisions (12 Dec 2026)
 
-1. **Gap between tub and gantry.** Recommended: **2 mm spacer washers between the tub and the Y frame**. The tub becomes 4 narrower outside (X ±323). `M17` plates stay as exported. Alternative: inner sideplates 2 thinner, which means redoing 2 of the `M17` STEPs and rechecking their counterbores.
-2. **Coolant jets.** Recommended: **drop the rear boss and the Loc-Lines; print short angled jets into the ring, nothing below Z 472.8 as modelled.** Fewer parts, and the `S10` nozzles go. The cost: jets cannot be re-aimed by hand. Alternative: turn the ring 180°; that clears the cover bare, but not once nozzles are fitted.
-3. **Front stops 5 shorter (Y 344 to 339).** Recommended. Side effect: a front-row tool then backs out to Y 343.2, 18.2 behind the fixture plate. Tools hanging more than 48 below the nose must be **at most Ø36** there (Ø38 today); bigger ones go in the rear row.
-4. **Front slot (D-273, "on hold, high priority").** It was set for the V3 tub. Does it still apply to V6? It must be answered before the base mould is drawn. Not planned here.
+1. **Tub gap (D-433):** ordinary washers or nuts as spacers between the tub and the Y frame. Used here: **2 stacked M6 washers (3.2 in all) on each of the 8 existing M6x20 screws**. The `M17` plates stay as exported and can be quoted now.
+2. **Coolant (D-434):** short printed jets, no rear boss, no Loc-Lines. A wrong SLA print is dear and slow to replace, so the jets must meet in the useful range with high confidence, proven before SLA is ordered.
+3. **Front stops 5 shorter, Y 344 to 339 (D-435).** Long tools in the front row (more than 48 below the nose): at most Ø36.
+4. **Front slot dropped (D-436).**
+5. After the fixes: **model and colour-code every cable run** (Task 5, D-437). Then a **dress rehearsal of the assembly in Fusion** (Task 6, D-438).
+
+### Why the ring becomes a collar (measured 12 Dec)
+
+Straight jets from the ring's present underside (59 above the nose) **cannot hit the tool**: the Ø80 body and Ø72 nose block them. Even from the ring's outer edge they first meet 135 below the nose; tool tips are at most about 78 below. The jets must start beside the nose.
+
+- **Room:** a collar around the spindle down to nose level was tested as a plain keep-out cylinder, seated and at 7, 14.5 and 16.5 out, in 4 columns of both rows, with stops at 339. Radius **43: clear everywhere**. 45: touches only the curtain strip at 16.5 out. 47 and up: hits the neighbouring holders.
+- **Jets:** 6 holes, 2.5 bore, at radius 41 and 2 above the nose, in opposed pairs aimed at 45, 55 and 65 below the nose. By geometry at least one pair passes within 5 of the tool tip for tips 40 to 70 below the nose, and within 8 at 78.
+- **Not proven:** real spray shape, pump pressure, and clearance to the ER16 nut (not modelled). Task 2 covers these.
 
 ## Which parts each fix touches
 
 | Fix | Files and BOM lines | Must be settled before |
 |---|---|---|
-| Tub spacers | `N02` panel cut sizes, splash extensions, front wall; `X18` (8 spacers) | Cutting tub panels; **quoting `M17`** (if the alternative is chosen) |
+| Tub spacers | `N02` panel cut sizes, splash extensions, front wall; `X18` (16 extra M6 washers) | Cutting tub panels |
 | Cover bolts | `A12` top-cover STEP and its JLCCNC price; curtain DXF width check | Ordering `A12` |
 | Front stops | `ATC CY3B10 Stepped Mounts` print; the not-quoted 6061 `ATC_CY3B10_Front_Mount` STEP | Printing the mounts (P4) |
 | Coolant ring | Ring print; `S10` | Printing the ring (P4) |
@@ -52,7 +61,7 @@ Checked and fine: Z 200 to 230 between the tub and the sideplate plane is empty 
 - Never save Fusion documents: the owner saves. Never `exec` Fusion scripts with `python`.
 - No stand-ins for real parts: if a bought nozzle is kept, stop and ask the owner for its STEP or drawing.
 - Prices only from a live page (curl, never the browser) or from the owner, with the date. Never estimate.
-- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-433).
+- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-439).
 - `docs/bom.csv`: CRLF; edit only the changed rows; run generators with `PYTHONUTF8=1`.
 - Ask the owner before sending any message. Orders are placed by the owner, from 4 Jan 2027.
 
@@ -66,7 +75,7 @@ Checked and fine: Z 200 to 230 between the tub and the sideplate plane is empty 
 
 ## Order
 
-Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before 4 Jan → Tasks 2 and 3 before any ATC part is printed or ordered.
+Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before 4 Jan → Task 2 → Task 5 (cables) → Task 6 (rehearsal). Task 3 waits for the spindle. Order `M12`, `M17`, `M18`, `A12` and the SLA collar only after Task 6 passes, unless the owner decides otherwise.
 
 ---
 
@@ -78,7 +87,7 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 
 - [ ] **Step 1: Write `check_gantry()`.** On transient copies, move the gantry group by Y 0, -50 … -400. Assert: minimum distance from each `Sideplate_Inner` to the tub and splash extensions ≥ 1.5; overlap with every top-cover bolt, nut and washer = 0.
 - [ ] **Step 2: Run it with `readOnly: true`.** Expected now: FAIL (gap 0.0; 6 bolts and 6 nuts hit over the sweep). If it passes, the check is wrong.
-- [ ] **Step 3: Tub.** Draw the panels 5 thick, as bought (`N02`). Move each side panel and its extension 2 inboard (outer face X ±323); front wall, rear panel and top cover 4 narrower; 8 spacers, 2 thick, on the existing M6x20 screws. These still pass through the 6 mm frame wall (tip X ±335.4, wall ends ±331).
+- [ ] **Step 3: Tub.** Draw the panels 5 thick, as bought (`N02`). Put the outer face of each side panel and its extension at X ±321.8 (inner face ±316.8); front wall, rear panel and top cover to suit (cover 633.6 wide, was 638). Two M6 washers (3.2) behind the panel on each of the 8 M6x20 screws: 9.8 is taken by panel and washers, leaving 10.2 for the 6 mm frame wall. The curtain (X ±314) still fits.
 - [ ] **Step 4: Cover bolts.** Lengthen the cover's two side flanges downwards from Z 243 and put the 6 side bolts at Z 215, below the sideplates (Z 230).
 - [ ] **Step 5: Run `check_gantry()`.** Expected: all PASS. Check the Fusion timeline has no new errors.
 - [ ] **Step 6: Record** the D-number, new panel sizes in `N02`, spacers in `X18`; ask the owner to save; commit.
@@ -92,7 +101,9 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 - [ ] **Step 1: Write `check_tool_change()`.** For all 14 pockets (X -168 to 168 step 56; parked rows Y 513 and 578), rack out by the stroke read from the model, spindle Z -200.4. Poses: seated, 14.5 out, 16.5 out, then raised 60. Moving set: spindle (without its own `iso 10` holder), clamp, ring, ring screw and nut, inlet fitting if modelled. Fixed set: cover, curtain strip (not the soft curtain), forks, the other 13 holders, mounts, fixture plate. Assert overlap = 0, ring to cover gap ≥ 4, exit Y ≤ 439.5. Print the largest front-row tool diameter that clears the fixture plate.
 - [ ] **Step 2: Run it.** Expected now: the rear 7 FAIL on exit Y (442.2) and on ring against cover.
 - [ ] **Step 3: Stops.** Recess the front mounts' stop face from Y 344 to 339 over the carriage only (X ±193 to ±227, Z 140 to 164). The cylinder nut face stays at Y 344, leaving 13 of the 18 thickness.
-- [ ] **Step 4: Ring.** Apply decision 2. Also take 1.0 off the ring's top face where it meets the tram plate (problem 7).
+- [ ] **Step 4: Collar.** Replace the three bosses with a close collar, outside radius at most 43 below Z 472.8, ending 2 above the nose, with the 6 jets above. Use the 7 mm between the Ø72 nose step and radius 43 for the gallery. Feed it from the existing inlet. Take 1.0 off the ring's top face where it meets the tram plate (problem 7). **Show the owner before exporting:** D-400 ruled out a lower spindle skirt because of chips; this is a close collar, not a dust boot, but they should see it.
+- [ ] **Step 4a: Jet check in Fusion.** Extend each jet axis as a 5 mm cylinder to 80 below the nose. Assert: no contact with the spindle, the holder or the real ER16 nut (ask the owner for its STEP); distance from the nearest pair to the tool axis at most 5 for tips 40 to 70, at most 8 at 78.
+- [ ] **Step 4b: PETG flow test before any SLA order.** Print the collar on the P1S, fit it to the spindle or an Ø80/Ø72 printed dummy, run it from the `S10` pump, and mark where the jets land on a rod at 40, 55, 70 and 78 below the nose. Pass: at least one pair wets the rod at every mark. Correct the angles and reprint until it passes. Order SLA from that exact file, and only if PETG is not good enough to keep.
 - [ ] **Step 5: Run the script.** Expected: 14 of 14 PASS, rear exit Y 437.2, cylinder slider about 19.7 short of its front nut.
 - [ ] **Step 6: Export** the mounts and ring to `cad/v6/print/`, add them to `docs/printed-parts.md`, replace the 6061 front-mount STEP, re-export the top cover. Ask the owner to re-quote the `A12` sheet-metal pack and update `S10`. Remove the "do not print" warning from `docs/owner-todo.txt`. Commit.
 
@@ -114,3 +125,41 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 - [ ] **Step 5: Re-price** `X18`, `X20`, `X21` from the owner's Westfield cart. First settle M5x16 or M5x20 for the rails: `X20` names one and prices the other.
 - [ ] **Step 6: Regenerate and check.** `grep -c "Est\. £" docs/bom.csv` gives 0; unpriced Wave 1 lines = 0; totals in `docs/phase1-schedule.md` match `docs/phase1-cost.md`. Commit.
 - [ ] **Step 7: Budget.** Put the new total to the owner against £5,500. Offer a saving only with a live price or quote behind it.
+- [ ] **Step 8: Cable lines.** Before ordering `S04` (1 × 5 m spindle cable) and `E14` (1 m of chain), check both lengths against Task 5. If Task 5 is not finished by 4 Jan, tell the owner those two lines are unproven.
+
+### Task 5: Every cable run modelled and colour-coded (after Tasks 1 and 2)
+
+**Files:** create `docs/v6-cable-schedule.md`, `tools/fusion/v6_cables.py`. Update `docs/electrical.md`: it still describes the old 600 × 400 cabinet and G-Penny VFD.
+
+**Produces:** Fusion component `V6 Cables`, one body per run, named `C01 ...` as in the schedule.
+
+- [ ] **Step 1: Schedule first.** One row per run: ID, from terminal, to terminal, bulkhead connector, cable type, real outside diameter and minimum bend radius (from a datasheet), fixed or moving, colour, BOM line. Sources: `docs/electrical.md` sections 1 to 8, then D-409 to D-417, which override it. Cover mains, PSUs, VFD and spindle, 4 motors and encoders, Z brake, sensors, e-stops and door interlock, Mesa, PC, monitor, pumps, fans, lights and valves. Include air and coolant hoses, as they share the routes. Ask the owner about any run the documents leave open.
+- [ ] **Step 2: Owner approves the schedule and the colours.** Proposed model colours:
+
+| Colour | Runs |
+|---|---|
+| Brown | 230 V mains |
+| Red | VFD to spindle, screened |
+| Orange | 48 V and motor phases |
+| Dark blue | 24 V DC |
+| Yellow | E-stop and door interlock |
+| Green | Protective earth |
+| Violet | Encoders, sensors, step/dir |
+| Grey | Data: Ethernet, USB, HDMI, RS-485 |
+| Light blue / white | Coolant hose / air hose |
+
+These are labels for the model. Real mains cores keep the UK colours: brown, blue, green-yellow.
+- [ ] **Step 3: Route.** Sweep each run at its real diameter through the existing chains, ducts, glands and connectors. Model ducts, clips and chains from real parts only.
+- [ ] **Step 4: Check.** No overlap with any part; bends at or above the minimum radius; chain fill within the chain maker's limit; moving runs checked at both ends of X, Y and Z and with the rack in and out; VFD and spindle cable kept apart from signal runs, crossing only at right angles. List every failure and fix it.
+- [ ] **Step 5: Lengths to the BOM.** Run length plus termination allowance per run; correct `S04`, `E13`, `E14` and connector counts. Owner saves; commit.
+
+### Task 6: Dress rehearsal of the assembly in Fusion (after Task 5)
+
+**Files:** create `docs/v6-assembly-steps.md` (the old `docs/assembly-steps.md` is for the fixed gantry), `tools/fusion/v6_rehearsal.py`.
+
+- [ ] **Step 1: Write the order of assembly:** bench, base and bottom plate, Y frame and rails, Y drives, rollers, X gantry, X drive, Z, spindle, tub, enclosure, electronics, cables; then Phase 2: ATC, coolant, pneumatics. Each step lists parts, fasteners with sizes and counts, tools, and whether the sub-assembly is built on the bench first.
+- [ ] **Step 2: Rehearse each step on transient copies,** showing only what is already fitted. Check: every part has a clear path in; every screw can be inserted along its axis; a hex key or socket (real tool sizes) reaches it and can turn; nuts can be held; alignment and tramming can be done with what is fitted; one person can lift it, or the hoist is named (mass from the model).
+- [ ] **Step 3: Rehearse servicing:** remove the spindle, a ballscrew, a Y motor belt, the rack and the electronics backplate without stripping the machine.
+- [ ] **Step 4: Compare counts.** Parts and fasteners used in the steps against `docs/bom.csv`: none missing, none left over.
+- [ ] **Step 5: Log every failure** with the step, part and proposed fix. Ask the owner, fix, then repeat the affected steps.
+- [ ] **Step 6: Pass** = every step done in order with no open failure. Save one screenshot per step. Only then release the custom parts for order.

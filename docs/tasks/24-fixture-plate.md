@@ -4,7 +4,7 @@
 
 ## Decided (19 Nov 2026)
 - The plate Y roller is dropped; `Type_0_v3` keeps the PrintNC tube Y rollers (D-229).
-- Front slot through the front of the cast tub floor, and the plate over it, for long parts clamped upright (D-230).
+- **Dropped (D-436, 12 Dec 2026):** Front slot through the front of the cast tub floor, and the plate over it, for long parts clamped upright (D-230).
 - Plate: 6082 460 x 330 x 25 (M11, as now), M6 on a 50 grid plus dowel holes (D-231).
 - Plate held to the floor by cast-in fixings (D-232).
 - Order: **plate first**, then the slot. The bench question (a matching hole under the slot) waits.

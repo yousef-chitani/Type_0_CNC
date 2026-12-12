@@ -7,7 +7,7 @@ Checked against `docs/requirements.md`, the decisions it cites and the task 24 d
 | # | Spec | Design now | Gap |
 |---|---|---|---|
 | 1 | Fixture plate: **10 hold-down bolts** (owner, D-240) | **8 bolts**: the inner rear pair (X ±25, Y 228) was removed (D-241) | 2 bolts short |
-| 2 | Front slot through the tub floor and the plate (D-230) | Not sized or modelled (task 24, item 6) | Open: on hold, high priority (D-273) |
+| 2 | Front slot through the tub floor and the plate (D-230) | Not sized or modelled (task 24, item 6) | **Dropped (D-436, 12 Dec 2026)** |
 | 3 | Table to spindle nose clearance **about 180 to 200** (D-09) | Plate top Z 70, nose travel Z 95 to 245 (D-214): **25 to 175** | 5 to 25 short at the top |
 | 4 | Travel **X 570** (D-79, includes the old ATC reach) | X slider 430 (reach X -222.5 to 207.5) | 140 short. The 400 work width is met. The 570 was for the old rack; the ATC is now a front-corner wheel (D-138), so 570 may no longer apply |
 | 5 | Layout: **fixed gantry, moving table** (requirements) | Moving gantry, fixed table in a cast tub (D-137) | Changed by decision; `requirements.md` not updated |

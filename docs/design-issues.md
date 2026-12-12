@@ -16,7 +16,7 @@ Collected from `HANDOVER.md`, `tasks/README.md`, `machine-assessment.md`, `spec-
 9. Frame mass not summed. Probably under 200 kg. **Done: about 165 kg (requirements.md).**
 
 ## C. Layout items not yet in the model
-10. **Front slot** through the tub floor and plate (task 24 item 6): not sized or modelled. Limits: X ±107.5, ending by Y 210. Must also leave the ATC zone clear. **On hold, high priority (D-273).**
+10. **DROPPED (D-436, 12 Dec 2026).** **Front slot** through the tub floor and plate (task 24 item 6): not sized or modelled. Limits: X ±107.5, ending by Y 210. Must also leave the ATC zone clear. **On hold, high priority (D-273).**
 11. **ATC keep-out**: nothing in front of the tub from X 88 to 312, up to about 250 forward. Bench top, slot bench and enclosure must respect it. **Rear ATC dropped (D-288, `rear-atc-reach.md`): the keep-out applies again. It overlaps the front slot limit (X ±107.5) by 19.5; settle with item 10.**
 12. **D-251 / D-253 ATC strip** in the tub floor front face (X 200, Z -10 to 40): must go on the mould drawing before the pour. **On again (D-288): goes on the mould drawing. D-289: now 80 x 10 x 50; D-291: 2 x M6 at Z 30 only (model still has 4).**
 13. **Y soft limit**: ATC pickup is only 3 from the Y stop. Set the limit at -86 or beyond and check on the built machine.

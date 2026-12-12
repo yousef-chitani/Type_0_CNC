@@ -7,11 +7,12 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 12 Dec 2026 (85th session): high-priority issues measured, plan written
-- **Done:** plan `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (9 problems with evidence, 4 owner decisions, 4 tasks). Fusion read-only; no model, BOM or order change, no new D-number.
+- **Done:** plan `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (9 problems with evidence, 6 tasks). Owner's answers recorded as **D-433 to D-438**: washers behind the tub, printed jets, stops 5 shorter, front slot dropped, then all cable runs modelled and colour-coded, then a dress rehearsal of the assembly. Fusion read-only; no model, BOM or order change.
 - **New findings:** the gantry sideplates rub the splash tub (0.0 gap, both sides); only the coolant ring's single rear boss hits the ATC cover; the Loc-Line nozzles were never modelled and would hit the forks, so "the front 7 work" holds only without nozzles; the tub is 6 mm in the model but 5 mm in `N02`; 4 BOM lines hold estimates (£117.99: `E32`–`E34` in Wave 1, `T18` in Wave 2).
+- **Coolant jets:** straight jets from the present ring height are blocked by the spindle nose. A collar of radius 43 down to nose level is clear in every tool-change pose tested; jets from there reach the tool tip by geometry. Shape not modelled, flow not tested.
 - **Confirmed:** rear 7 tools need Y 442.2, home is 441.47; forks 1.0 above the flange; cover bolts hit the sideplates. The `E12` divider can be 300 instead of 302.
 - **Left:** everything in the plan. The fix poses were tested on the bare ring only (no nozzles, hose or clamp screw).
-- **Exact next step:** the owner answers the 4 decisions; then `.claude/NEXT_PROMPT.md`.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: plan Task 4 steps 1 to 3, then Task 1.
 
 ## 12 Dec 2026 (84th session): LinkedIn post from the renders
 - **Done:** draft post in `docs/linkedin-post-2026-12-12-renders.md`: a showcase of the machine with the film; stills listed as an alternative. The owner wants the rear-row tool-change problem kept out of it, for a post of its own once solved. No design change, no new D-number.
@@ -24,7 +25,7 @@
 - **eBay allowed for new items only (no second-hand).** Few vendors; prefer B&Q / Screwfix (local), then RS. Flag swaps costing > 10% or £5 more.
 - Supplier sites block this cloud session. Prices and vendor CAD come from the owner's **local browser session** via task files (`docs/price-check-task-N.md`, `docs/cad-download-task.md`). The owner logs in themselves; the session never handles credentials.
 - **Cast, not welded.** Keep the frame in carriable pieces.
-- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-432**).
+- Write plainly; record every decision in `docs/decisions.md` with a D-number (last: **D-438**).
 - Design small low-load parts for printing (PETG) rather than buying (D-100, D-101).
 - The owner uses **Fusion 360**; deliver CAD as STEP with named components.
 
@@ -33,7 +34,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-432 |
+| `docs/decisions.md` | Decision log D-01 … D-438 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
