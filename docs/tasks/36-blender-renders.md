@@ -10,7 +10,7 @@
 - Gotchas: in Blender 5.3 never change `hide_viewport` while iterating `collection.all_objects` (crashes Blender: copy with `list()` first). Each MCP call is a fresh namespace: `exec` both scripts every call. The MCP add-on and Online access are lost if Blender crashes before preferences are saved.
 - 11 Dec 2026 (81st session, cont.): motion clip `docs/img/renders/v6_machine_moving.mp4` from `tools/blender/animate.py` + `render_animation()`; ~3.4 s/frame at 128 spp. Animation renders run longer than the MCP's 5 min timeout: start, then count the PNGs from the shell. Encode with `/c/ffmpeg/bin/ffmpeg`.
 
-## Round 2 brief (owner, 11 Dec 2026): not started
+## Round 2 brief (owner, 11 Dec 2026): steps 1-4 and 6 done, waiting for the owner's OK on the check stills
 The owner saw round 1 and said: "the scene is very very bright", do improvements 1, 2, 3 and 5, more camera angles, **render some stills to check first**, look into a tool change.
 
 **Order**
@@ -27,3 +27,26 @@ The owner saw round 1 and said: "the scene is very very bright", do improvements
 - Each MCP call is a fresh namespace: `exec` the scripts every time. Never change visibility while iterating `all_objects` without `list()` (crashes Blender). MCP calls time out at 5 min: start animations, then count PNGs from the shell. `animate()` raises if a moving mesh sits under another moving mesh.
 - Blender's Online access and MCP add-on must be on (port 9876). The owner declined screen control of Blender.
 - The vice, stock and cutter (improvement 4) were **not** asked for.
+
+### Tool-change study (11 Dec 2026, 82nd session; Fusion `Type_0_v6` read-only on transient copies, gantry collision check on the glb)
+| Check | Result |
+|---|---|
+| Rack stroke | **150.3 mm**: the front HGH15CA seals meet the printed front stops (Y 344). D-392 said 168, D-422/D-423 text says 150 to 168. |
+| Pockets, rack out | front row Y 362.7, rear row Y 427.7; X -168 to +168 |
+| Spindle reach | X -235 to about +223, Y up to 441.5 (rearmost; Y blocks hit the BF12 risers within 1.5 mm more), Z needs 169 of 220 |
+| Leaving the fork sideways | the holder must move **14.5 mm** out before it can be lifted |
+| **Front row (7 tools)** | opens to the front (-Y): **works**, no clash with gantry, covers or rack at X -168, -56, 0, 168 |
+| **Rear row (7 tools)** | opens to the rear (+Y): only **13.8 mm** to the Y limit, 0.7 short and **no margin**: does not work as modelled |
+| Rack sliding out | no clash except the curtain (soft, meant to be pushed); holder tops Z 258, 1 mm under the curtain strip (Z 259) |
+| Bent rack sheet | holders, and tools up to Ø38, leave it clear |
+- Likely fix (owner's call, not modelled): front stop pads 5 mm shorter (Y 344 to 339, printed part) gives about 155 stroke and 18.8 mm for the rear row; the CY3B10 slider still has 20 mm spare to the front nut.
+- Clip proposal: one **front-row** change (drop one tool, take another). The curtain is soft and cannot honestly be animated as a rigid part: ask the owner whether to hide it.
+- `animate.py` bug found: `M5x20 (9)` (Z 117 to 142) holds the **fixed** Y chain end, it must not move with the gantry.
+
+### Round 2 check stills (12 Dec 2026, 82nd session)
+- 10 views in `cad/v6/render/r2_check/` (local, gitignored): hero_low, front_open, hero_closed, rear, machine, gantry_side, gantry_rear, spindle, atc_rack (rack out 150 mm, curtain hidden), top. 50 %, 64 samples, 1 to 2 s each.
+- Light: about 5300 W of area lights became about 400 W, plus Blender's bundled `studio.exr` at 0.16 for reflections; the camera sees a near-black backdrop, and the floor fades into it. A small light stands in for the N03 LED bar.
+- Measured (sRGB 0 to 255): rear white ACP mean 170, max 206; RAL 7016 tube mean (51, 59, 62); at most 0.17 % of any picture at 250 or above.
+- Materials: rendered 0.4 mm edge bevels, plywood grain and plies, brushed and milled metal. Coloured CAD parts were metallic (glTF default): now plastic. HMI flat panels set to white ACP like the rest (D-407), they were bare metal in the CAD.
+- MCP: every call that renders loses its reply (5 min timeout) even when queued on a timer, but the renders finish: count the PNGs from the shell. `animate()` must have run before `run()` (working views use frame 62).
+- **Left:** owner's OK on the stills, then finals (256 spp, 100 %) to `docs/img/renders/`, the motion clip (step 5) and a front-row tool-change clip. Round 1 images still in `docs/img/renders/`.

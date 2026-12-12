@@ -6,6 +6,12 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 12 Dec 2026 (82nd session): task 36 round 2, check stills sent, tool change studied
+- **Done:** `tools/blender/render_setup.py` reworked: dark set, soft side light, bundled HDRI, edge bevels, wood grain, brushed/milled metal, 10 cameras at 75 to 85 mm with depth of field. 10 check stills in `cad/v6/render/r2_check/` (local). `render_stills()` added; `animate.py` no longer moves the fixed Y chain screws.
+- **Found (tool change, modelled `Type_0_v6`):** front 7 pockets work. Rear 7 do not: the rack stroke is 150.3 mm (D-392 said 168), so a tool can only back out 13.8 mm before the Y limit, and the fork needs 14.5 mm. Likely fix: printed front stops 5 mm shorter. Table in `docs/tasks/36-blender-renders.md`. Not decided, nothing changed in Fusion.
+- **Left:** owner's OK on the stills; owner's answer on the rear-row fix; final stills, motion clip, front-row tool-change clip.
+- **Exact next step:** after the OK, `render_stills(r"D:/Repos/Type_0_CNC/docs/img/renders", samples=256, percent=100, prefix="v6_")`, then step 5 of the Round 2 brief. The P3/P4 order bundle in `.claude/NEXT_PROMPT.md` is unchanged.
+
 ## 11 Dec 2026 (81st session): task 36 done, 5 Blender 5.3 renders of `Type_0_v6`
 - **Done:** `Type_0_v6` (saved, mm) exported to STEP via the Fusion MCP → `tools/step_to_gltf.py` (OCP XDE → glb, names and colours kept, 370 meshes, bbox 1250 × 1000 × 1609 mm) → imported into Blender 5.3.1 via the Blender MCP. `tools/blender/render_setup.py`: Cycles on OptiX (RTX 3080; device pref switched from CUDA), **DLSS as the rendered-viewport denoiser** (picked from the enum `AUTO/OPTIX/OPENIMAGEDENOISE/DLSS`), OptiX denoiser for finals, AgX, materials by part name per D-397/D-404/D-407, studio lights, 5 cameras. `tools/blender/render_views.py`: deferred F12 renders.
 - **Renders (1920 × 1080, 256 spp, ~6 s each):** `docs/img/renders/v6_hero_open.png`, `v6_hero_closed.png`, `v6_rear.png`, `v6_machine.png` (enclosure hidden), `v6_closeup.png` (spindle + ATC). Plan views changed: the ATC rack is behind the opaque rear ACP and the roof is opaque, so the plan's "rear shows ATC" and "top" views were replaced by `machine` and `closeup`.
@@ -14,12 +20,6 @@
 - **Motion render:** `docs/img/renders/v6_machine_moving.mp4` (7.5 s, 180 frames, 1920 × 1080, 24 fps): rapid, plunge, rectangular pass over the fixture plate, retract, home. `tools/blender/animate.py` sorts 131 parts into X/Y/Z axes by name (Z rides on X, X on Y), travel inside the modelled rails. It is an illustrative air move, not a real toolpath; ballscrews and spindle do not turn; cable chains are not modelled.
 - **Owner feedback:** scene far too bright; wants darker light, better surfaces, more camera angles, check stills first, better motion, and a tool-change study. Not started: the session was past the 130k limit.
 - **Exact next step:** "Round 2 brief" in `docs/tasks/36-blender-renders.md`, starting with lighting and check stills. The P3/P4 order bundle in `.claude/NEXT_PROMPT.md` is unchanged and comes after, or in its own session.
-
-## 11 Dec 2026 (80th session): task 36 plan, Blender 5.3 renders via the Blender MCP
-- **Done:** plan `docs/superpowers/plans/2026-12-11-blender-renders.md` (4 tasks: probe Blender, export `Type_0_v6` STEP → glTF with names, scene + DLSS rendered-viewport denoiser picked from the 5.3 enum, deferred F12 renders). Task file `docs/tasks/36-blender-renders.md`, row 36.
-- **Found:** Blender Lab MCP add-on 1.0.3 is installed in Blender 5.3 (socket bridge, port 9876, needs *Online access*), but no Claude-side MCP client is configured and nothing listened on 9876. The Fusion MCP did not start. blender.org/lab/mcp-server gives 403 to curl.
-- **Left:** owner connects the Blender MCP (and Fusion MCP), answers the 6 plan questions (views, resolution, enclosure, bench, where outputs go, which image is the deliverable).
-- **Exact next step:** new session, check the Blender MCP tools are listed, then plan Task 1. The P3/P4 bundle in `.claude/NEXT_PROMPT.md` is unchanged and still next for orders.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

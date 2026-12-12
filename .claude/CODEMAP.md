@@ -126,12 +126,12 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
-- `tools/blender/animate.py` (109) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
+- `tools/blender/animate.py` (114) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
   axis_of(o), groups(), animate(path), reset_pose()
-- `tools/blender/render_setup.py` (366) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
-  pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), set_view(view), add_cameras(views), import_model(), run()
-- `tools/blender/render_views.py` (80) F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).  
-  render(view, out, samples, percent), render_animation(view, out_dir, samples, percent), check_is_finished()
+- `tools/blender/render_setup.py` (593) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
+  pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), set_rack(dy), set_view(view), add_cameras(names), import_model(), ...
+- `tools/blender/render_views.py` (103) F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).  
+  render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  

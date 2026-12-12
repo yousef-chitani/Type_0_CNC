@@ -3,11 +3,11 @@
 After tools/blender/render_setup.py has run in the same Blender session:
 
     exec(open(r"D:/Repos/Type_0_CNC/tools/blender/render_views.py").read())
-    render("hero_open", r"D:/Repos/Type_0_CNC/docs/img/renders/v6_hero_open.png", samples=256)
+    render("hero_low", r"D:/Repos/Type_0_CNC/docs/img/renders/v6_hero_low.png", samples=256)
     # the MCP then polls check_is_finished() -> {"file", "seconds"} (None while busy)
 
 Uses bpy.ops.render.render('INVOKE_DEFAULT') so Blender's UI stays responsive; never a
-blocking EXEC_DEFAULT render over the MCP.
+blocking EXEC_DEFAULT render over the MCP for finals (render_stills() blocks, for quick checks).
 """
 import os
 import time
@@ -46,6 +46,29 @@ def render(view: str, out: str, samples: int = 256, percent: int = 100) -> None:
     bpy.app.handlers.render_cancel.append(_on_cancel)
     _STATE.update(done=False, cancelled=False, t0=time.time(), file=out)
     bpy.ops.render.render("INVOKE_DEFAULT", write_still=True)
+
+
+def render_stills(out_dir: str, views=None, samples: int = 64, percent: int = 50, prefix: str = "r2_") -> list:
+    """Queue stills on a Blender timer and return at once; count the PNGs from the shell.
+    (A batch in the MCP call itself runs into its 5 min limit.) Blender's UI is busy meanwhile."""
+    todo = list(views or VIEWS)
+    os.makedirs(out_dir, exist_ok=True)
+
+    def _next():
+        if not todo:
+            return None
+        view, sc = todo.pop(0), bpy.context.scene
+        set_view(view)  # from render_setup.py
+        sc.cycles.samples = samples
+        sc.render.resolution_percentage = percent
+        sc.render.filepath = os.path.join(out_dir, "%s%s.png" % (prefix, view))
+        t0 = time.time()
+        bpy.ops.render.render(write_still=True)
+        print("still", view, round(time.time() - t0, 1), "s")
+        return 0.5 if todo else None
+
+    bpy.app.timers.register(_next, first_interval=4.0)
+    return list(todo)
 
 
 def render_animation(view: str, out_dir: str, samples: int = 128, percent: int = 100) -> None:

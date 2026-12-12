@@ -1,7 +1,7 @@
 # Next session
 
 ## Context (≤5 lines)
-**81st session (11 Dec 2026):** task 36 done (5 Blender renders in `docs/img/renders/`, `docs/HANDOVER.md` 81st entry). **Renders session: do "Round 2 brief" in `docs/tasks/36-blender-renders.md` and read only that file plus `tools/blender/*.py`.** The order bundle below is unchanged, for its own session.
+**81st session (11 Dec 2026):** task 36 done (5 Blender renders in `docs/img/renders/`, `docs/HANDOVER.md` 81st entry). **Renders session: round 2 check stills are done (82nd session); after the owner's OK, follow "Left" at the end of `docs/tasks/36-blender-renders.md`; read only that file plus `tools/blender/*.py`.** The order bundle below is unchanged, for its own session.
 **79th session (11 Dec 2026):** Express Metals quote 0000748600 checked; steel split applied (`G16` £263.13 = K I Metals tubes/flat £147.93 live + Express 6 mm plate £115.20; `E12` £83.20); `F01` +1 × 1.26 kg Ampreg (7.18 kg, covers blend P1 up to 13 %). Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced). New `docs/stock-metal-sourcing.md`. A Gmail draft to Phil (Express) is **not sent**: re-quote plate 810×710, E12 galv 820×330 + 150×302, E33 alu 820×170×3, M11 6082 450×280×25. Details: `docs/HANDOVER.md` 79th entry.
 
 ## Do this bundle: E12 divider check, then P3 (Wave 1 order lock-in) + P4

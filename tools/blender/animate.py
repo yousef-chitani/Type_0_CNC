@@ -25,7 +25,7 @@ Y_KEYS = ("XGantry", "XAxis Hardware", "XAxis Printed-Milled", "V6 X Motor & HM1
           "Y2 DFU1605 Nut", "Mod Y-Roller", "Y M8 NPN-NC", "Y2 M8 NPN-NC", "YRoller Sensor Mount",
           "Y2Roller Sensor Mount", "XAxis Chain Fixed End", "XAxis Chain Support",
           "YAxis Cable Chain Trav")
-Y_FASTENERS = ("M6x12 (5)", "M6x20 (4)", "M5x20 (9)")  # Y roller / Y2 chain end, under YAxisFasteners
+Y_FASTENERS = ("M6x12 (5)", "M6x20 (4)")  # Y roller, under YAxisFasteners; M5x20 (9) is the fixed chain end
 
 # (frame, X mm, Y mm, Z mm): rapid in, plunge, cut a rectangle, retract, home. 24 fps.
 PATH = [
@@ -83,6 +83,11 @@ def animate(path=PATH) -> dict:
                 if p.name in moved:
                     raise RuntimeError("%s is under moved %s" % (o.name, p.name))
                 p = p.parent
+    for o in list(bpy.data.collections["Type_0_v6"].all_objects):  # keys left by an older grouping
+        if "base_matrix" in o and o.name not in moved:
+            o.animation_data_clear()
+            o.matrix_world = mathutils.Matrix([o["base_matrix"][i * 4:i * 4 + 4] for i in range(4)])
+            del o["base_matrix"]
     sc.frame_start, sc.frame_end = path[0][0], path[-1][0]
     sc.render.fps = 24
     for v in g.values():
