@@ -15,6 +15,7 @@ import re
 
 import bpy
 import mathutils
+import numpy as np
 
 COLL = "Type_0_v6"
 ROOT = "Type_0_v6"
@@ -44,6 +45,15 @@ VIEWS = {
                         res=WIDE, frame=1, fstop=5.6, focus=(0.0, 0.37, 0.24), bare=True, rack=-0.150),
     "top":         dict(dir=(0.0, -0.001, 1.0), fit="machine", margin=1.05, lens=85, res=WIDE, frame=WORK,
                         fstop=8.0, focus=(0.0, 0.3, 0.3), bare=True),
+}
+EXTRA_VIEWS = {  # cameras that are not among the 10 final stills
+    "bench": dict(dir=(-0.95, -1.15, 0.50), fit=(-0.43, -0.17, -0.52, 0.60, 0.60, 0.09), margin=0.92, lens=75, res=WIDE,
+                  frame=WORK, fstop=8.0, focus=(-0.42, -0.17, 0.05), bare=True),
+    # clips: animate.py's motion_clip() and tool_change_clip() move these cameras
+    "clip_motion": dict(dir=(-0.85, -1.2, 0.42), fit="machine", margin=1.10, lens=75, res=WIDE, frame=1,
+                        fstop=5.6, focus=(-0.1, 0.15, 0.35), bare=True, blur=True),
+    "clip_tool":   dict(dir=(-0.55, -1.0, 0.50), fit=(-0.27, 0.22, 0.14, 0.27, 0.50, 0.42), margin=1.0, lens=85, res=WIDE,
+                        frame=1, fstop=8.0, focus=(0.0, 0.36, 0.23), bare=True, blur=True, no_curtain=True),
 }
 # ATC rack travel: 150.3 mm to the front stops, measured (task 36 log, 11 Dec 2026).
 RACK_FASTENERS = ("ATC HGH15CA Carriages (16x", "ATC CY3B10 Sliders (8x", "ATC Fork Pairs (14x")
@@ -213,34 +223,179 @@ def _granite():
     return m
 
 
+PLY_SHEETS = (12.0, 18.0, 36.0)  # mm: T06, T05 and the bench top of 2 x T05
+PLY_CORE = 3.2  # mm, core veneer. Guess: B&Q gives 3.2 for another 18 mm hardwood ply; T05/T06 pages are blocked
+
+
+def _ply_attributes(o) -> dict:
+    """Sort the plywood faces of one mesh into veneer faces and cut edges (a coplanar patch that is
+    exactly one sheet thick along an axis) and store per corner:
+    ply_edge = (1 on a cut edge, depth into the sheet in mm, sheet thickness in mm)
+    ply_face = (m along the face grain, m across it, number of the patch).
+    The drain pipe is in the same body and colour as the bench: it gets its own black plastic slot."""
+    me, w = o.data, np.array(o.matrix_world)
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = (co.reshape(-1, 3) @ w[:3, :3].T + w[:3, 3]) * 1000.0
+    _, weld = np.unique(np.round(co * 20).astype(np.int64), axis=0, return_inverse=True)
+    weld = weld.ravel()
+    par = {}
+
+    def root(a):
+        par.setdefault(a, a)
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+
+    polys, key = [], {}
+    for p in me.polygons:
+        m = o.material_slots[p.material_index].material
+        if m is None or m.name != "R_plywood":
+            continue
+        a, b, c = (co[v] for v in p.vertices[:3])
+        n = np.cross(b - a, c - a)
+        n = n / max(np.linalg.norm(n), 1e-12)
+        key[p.index] = (*np.round(n, 2).tolist(), round(float(n @ a), 1))
+        polys.append(p)
+        r = root((key[p.index], weld[p.vertices[0]]))
+        for v in p.vertices[1:]:
+            par[root((key[p.index], weld[v]))] = r
+    patches = {}
+    for p in polys:
+        patches.setdefault(root((key[p.index], weld[p.vertices[0]])), []).append(p)
+    edge = np.zeros((len(me.loops), 3), np.float32)
+    face = np.zeros((len(me.loops), 3), np.float32)
+    count = {"edges": 0, "faces": 0, "pipe": 0}
+    for i, (k, ps) in enumerate(patches.items()):
+        loops = [l for p in ps for l in p.loop_indices]
+        pts = co[[me.loops[l].vertex_index for l in loops]]
+        lo, ext = pts.min(0), np.ptp(pts, 0)
+        if np.hypot(pts[:, 0] - 0.0, pts[:, 1] - 660.0).max() < 25.5:  # drain drop, dia 50 at (0, 660)
+            if "R_PETG_black" not in [s.material.name for s in o.material_slots if s.material]:
+                me.materials.append(bpy.data.materials["R_PETG_black"])
+            for p in ps:
+                p.material_index = [s.material.name for s in o.material_slots].index("R_PETG_black")
+            count["pipe"] += len(ps)
+            continue
+        ax = next((j for j in (2, 0, 1) if min(abs(ext[j] - t) for t in PLY_SHEETS) < 0.3), None)
+        nz = int(np.argmax(np.abs(k[0][:3])))
+        # 1220 x 1000 tops come across the 2440 sheet: grain along Y. Upright panels: grain up.
+        g = {2: 1, 0: 2, 1: 2}[nz] if ax is None else next(j for j in (0, 1, 2) if j != ax and j != nz)
+        x = next(j for j in (0, 1, 2) if j != g and j != nz)
+        face[loops] = np.column_stack([pts[:, g] / 1000, pts[:, x] / 1000, np.full(len(loops), i * 3.7)])
+        if ax is None:
+            count["faces"] += 1
+        else:
+            count["edges"] += 1
+            edge[loops] = np.column_stack([np.ones(len(loops)), pts[:, ax] - lo[ax],
+                                           np.full(len(loops), min(round(ext[ax]), 18))])
+    for name, data in (("ply_edge", edge), ("ply_face", face)):
+        at = me.attributes.get(name) or me.attributes.new(name, "FLOAT_VECTOR", "CORNER")
+        at.data.foreach_set("vector", data.ravel())
+    me.update()
+    return count
+
+
+def _plies(sheet):
+    """Constant colour-ramp stops (0..1 through one sheet): thin face veneers, 3.2 mm cores, glue lines."""
+    n = int(sheet // PLY_CORE) if sheet // PLY_CORE % 2 else int(sheet // PLY_CORE) - 1
+    cuts = [0.0] + [(sheet - n * PLY_CORE) / 2 + i * PLY_CORE for i in range(n + 1)]
+    long_, end = [(0.50, 0.335, 0.215), (0.47, 0.305, 0.19)], [(0.335, 0.205, 0.125), (0.365, 0.23, 0.14)]
+    stops = []
+    for i, c in enumerate(cuts):
+        stops += [(c / sheet, (0.10, 0.055, 0.03)), ((c + 0.14) / sheet, (end if i % 2 else long_)[i // 2 % 2])]
+    return stops[1:]
+
+
 def _plywood():
-    """Birch ply: long grain on faces, 1.5 mm veneers on the front/back (Y) edges."""
-    m = _mat("R_plywood", (0.4, 0.27, 0.15), rough=0.5)
+    """B&Q hardwood plywood BB/CC (T05 18 mm, T06 12 mm) under clear gloss varnish (T13). Rotary-cut
+    face veneer: broad, wandering, low-contrast figure. Plies only on cut edges (_ply_attributes).
+    Colour and ply count are a guess: B&Q refuses curl (503)."""
+    m = _mat("R_plywood", (0.47, 0.31, 0.19), rough=0.42)
     nt = m.node_tree
-    tc = _node(nt, "coord", "ShaderNodeTexCoord")
-    sep = _node(nt, "n", "ShaderNodeSeparateXYZ")
-    geo = _node(nt, "geo", "ShaderNodeNewGeometry")
-    nt.links.new(geo.outputs["True Normal"], sep.inputs["Vector"])
-    cols = [(0.32, (0.33, 0.205, 0.105)), (0.68, (0.52, 0.36, 0.205))]
-    top = _ramp(nt, "c_top", _grain(nt, "g_top", (1.5, 45.0, 45.0), 1.0, 6.0).outputs["Fac"], cols)
-    side = _ramp(nt, "c_side", _grain(nt, "g_side", (45.0, 45.0, 1.5), 1.0, 6.0).outputs["Fac"], cols)
-    w = _node(nt, "plies", "ShaderNodeTexWave", Scale=0.314 / 0.003)
-    w.bands_direction = "Z"
-    nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
-    edge = _ramp(nt, "c_edge", w.outputs["Fac"], [(0.4, (0.20, 0.115, 0.055)), (0.6, (0.46, 0.31, 0.17))])
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.09
 
-    def pick(name, axis, a, b):
-        ab = _node(nt, name + "_abs", "ShaderNodeMath")
-        ab.operation = "ABSOLUTE"
-        nt.links.new(sep.outputs[axis], ab.inputs[0])
-        mx = _node(nt, name, "ShaderNodeMixRGB")
-        nt.links.new(ab.outputs["Value"], mx.inputs["Fac"])
-        nt.links.new(a, mx.inputs["Color1"])
-        nt.links.new(b, mx.inputs["Color2"])
-        return mx.outputs["Color"]
+    def math_(name, op, x, y=None, z=None):
+        n = _node(nt, name, "ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((x, y, z)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            elif v is not None:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs["Value"]
 
-    col = pick("by_y", "Y", pick("by_z", "Z", side.outputs["Color"], top.outputs["Color"]), edge.outputs["Color"])
-    nt.links.new(col, nt.nodes["Principled BSDF"].inputs["Base Color"])
+    def mix(name, fac, c1, c2, blend="MIX"):
+        n = _node(nt, name, "ShaderNodeMixRGB")
+        n.blend_type = blend
+        for v, i in zip((fac, c1, c2), ("Fac", "Color1", "Color2")):
+            if isinstance(v, float):
+                n.inputs[i].default_value = v
+            elif isinstance(v, tuple):
+                n.inputs[i].default_value = (*v, 1)
+            else:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs["Color"]
+
+    def noise(name, vec, stretch, detail, distortion=0.0, rough=0.5):
+        mp = _node(nt, name + "_map", "ShaderNodeMapping", Scale=stretch)
+        nt.links.new(vec, mp.inputs["Vector"])
+        n = _node(nt, name, "ShaderNodeTexNoise", Scale=1.0, Detail=detail, Distortion=distortion, Roughness=rough)
+        nt.links.new(mp.outputs["Vector"], n.inputs["Vector"])
+        return n.outputs["Fac"]
+
+    fa, ea = _node(nt, "face", "ShaderNodeAttribute"), _node(nt, "edge_attr", "ShaderNodeAttribute")
+    fa.attribute_name, ea.attribute_name = "ply_face", "ply_edge"
+    f = fa.outputs["Vector"]
+    sep = _node(nt, "e", "ShaderNodeSeparateXYZ")
+    nt.links.new(ea.outputs["Vector"], sep.inputs["Vector"])
+
+    # veneer: growth rings cut nearly along themselves = contour lines of a slow height field
+    field = noise("field", f, (0.9, 4.2, 1.0), 2.5, 0.35, 0.42)
+    rings = math_("rings", "SINE", math_("rings_x", "MULTIPLY", field, 95.0))
+    fade = noise("fade", f, (1.3, 5.0, 1.7), 2.0)  # the figure comes and goes
+    figure = math_("figure", "MULTIPLY", rings, math_("fade_x", "SUBTRACT", fade, 0.18))
+    tone = math_("tone", "MULTIPLY_ADD", noise("broad", f, (0.5, 2.6, 2.3), 3.0, 0.6), 0.9, 0.05)
+    col = _ramp(nt, "c_face", math_("tone2", "MULTIPLY_ADD", figure, 0.21, tone),
+                [(0.28, (0.385, 0.235, 0.14)), (0.74, (0.545, 0.37, 0.235))]).outputs["Color"]
+    pores = noise("pores", f, (55.0, 1500.0, 1.0), 2.0)
+    dark = _range(nt, "pore_dark", pores, 0.80, 1.06).outputs["Result"]
+    grey = _node(nt, "pore_rgb", "ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(dark, grey.inputs[i])
+    veneer = mix("veneer", 1.0, col, grey.outputs["Color"], "MULTIPLY")
+
+    # cut edges: the two layers of the top repeat every 18 mm
+    depth = {}
+    for t in (12.0, 18.0):
+        frac = math_("frac%d" % t, "FRACT", math_("in%d" % t, "DIVIDE", sep.outputs["Y"], t))
+        r = _node(nt, "plies%d" % t, "ShaderNodeValToRGB")
+        r.color_ramp.interpolation = "CONSTANT"
+        el = r.color_ramp.elements
+        while len(el) > 1:
+            el.remove(el[-1])
+        stops = _plies(t)
+        el[0].position, el[0].color = 0.0, (*stops[0][1], 1)
+        for pos, c in stops[1:]:
+            el.new(pos).color = (*c, 1)
+        nt.links.new(frac, r.inputs["Fac"])
+        depth[t] = r.outputs["Color"]
+    stack = mix("by_sheet", math_("is18", "GREATER_THAN", sep.outputs["Z"], 15.0), depth[12.0], depth[18.0])
+    cv = _node(nt, "edge_vec", "ShaderNodeCombineXYZ")
+    fs = _node(nt, "fs", "ShaderNodeSeparateXYZ")
+    nt.links.new(f, fs.inputs["Vector"])
+    nt.links.new(fs.outputs["X"], cv.inputs["X"])
+    nt.links.new(sep.outputs["Y"], cv.inputs["Y"])
+    sawn = _range(nt, "sawn", noise("saw", cv.outputs["Vector"], (90.0, 1.1, 1.0), 3.0), 0.80, 1.14).outputs["Result"]
+    sgrey = _node(nt, "saw_rgb", "ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(sawn, sgrey.inputs[i])
+    edge = mix("edge_col", 1.0, stack, sgrey.outputs["Color"], "MULTIPLY")
+    nt.links.new(mix("face_or_edge", sep.outputs["X"], veneer, edge), b.inputs["Base Color"])
+    _finish(m, pores, 0.000012)
     return m
 
 
@@ -293,6 +448,7 @@ RULES = [
     (lambda n: any(k in n for k in ("304SS", "Way Covers", "Bent Rack", "Belt Plates")), {"mat_0"}, "stainless"),
     (lambda n: any(k in n for k in ("6061", "Fixture Plate (450", "Alu", "Riser")), {"mat_0", "mat_1"}, "alu"),
     (lambda n: any(k in n for k in ("PrintNC Structure", "Steel Bottom Plate", "YFrame", "XGantry")), {"mat_0"}, "paint_7016"),
+    (lambda n: "Keyboard Tray (D-408)" in n, {"mat_0"}, "steel_bright"),  # the tray's ball-bearing slides
     (lambda n: "V6 Bench" in n, {"mat_0"}, "plywood"),
 ]
 BY_MATERIAL = {"mat_0": "steel", "mat_16": "acp_white", "mat_1": "steel_bright"}
@@ -308,7 +464,7 @@ def _chain(o):
 
 def assign_materials() -> dict:
     mats = materials()
-    counts, unmatched = {}, 0
+    counts, unmatched, ply = {}, 0, {}
     for o in list(bpy.data.collections[COLL].all_objects):
         if o.type != "MESH":
             continue
@@ -332,7 +488,9 @@ def assign_materials() -> dict:
                 slot.link = "OBJECT"
             slot.material = m
             counts[tgt] = counts.get(tgt, 0) + 1
-    return {"assigned": counts, "kept_source_colour": unmatched}
+        if "V6 Bench" in chain and any(s.material and s.material.name == "R_plywood" for s in o.material_slots):
+            ply[o.name] = _ply_attributes(o)
+    return {"assigned": counts, "kept_source_colour": unmatched, "ply": ply}
 
 
 def _remember_sources():
@@ -489,20 +647,22 @@ def set_doors(open_: bool) -> None:
             o.matrix_world = closed
 
 
+def rack_parts() -> list:
+    return [o for o in list(bpy.data.collections[COLL].all_objects) if o.type == "MESH"
+            and ("ATC Moving Carriage" in _chain(o) or o.name.startswith(RACK_FASTENERS))]
+
+
 def set_rack(dy: float) -> None:
     """Slide the ATC rack (m, negative = out). 0 is the modelled, parked pose."""
-    for o in list(bpy.data.collections[COLL].all_objects):
-        if o.type != "MESH":
-            continue
-        if "ATC Moving Carriage" in _chain(o) or o.name.startswith(RACK_FASTENERS):
-            if "rack_y" not in o:
-                o["rack_y"] = o.location.y
-            o.location.y = o["rack_y"] + dy
+    for o in rack_parts():
+        if "rack_y" not in o:
+            o["rack_y"] = o.location.y
+        o.location.y = o["rack_y"] + dy
 
 
 def set_view(view: str) -> None:
     """Pose, doors, rack, picture size and visibility for one view; makes its camera active."""
-    v, sc = VIEWS[view], bpy.context.scene
+    v, sc = (VIEWS | EXTRA_VIEWS)[view], bpy.context.scene
     sc.frame_set(v["frame"])
     sc.render.resolution_x, sc.render.resolution_y = v["res"]
     set_doors(v.get("doors", False))
@@ -511,10 +671,11 @@ def set_view(view: str) -> None:
         ch = _chain(o)
         hide = v.get("bare", False) and any(k in ch for k in ("V6 Enclosure & HMI", "Pneumatic Panel", "Backplate", "Bulkhead"))
         # the soft curtain is pushed aside by the rack; a rigid one would be cut by the tools
-        hide = hide or (v.get("rack", 0.0) != 0.0 and "Curtain" in o.name)
+        hide = hide or ((v.get("no_curtain") or v.get("rack", 0.0) != 0.0) and "Curtain" in o.name)
         o.hide_render = hide
         o.hide_viewport = hide
     bpy.data.objects["R_led_bar"].hide_render = v.get("bare", False)
+    sc.render.use_motion_blur = v.get("blur", False)
     bpy.context.view_layer.update()
     sc.camera = bpy.data.objects["CAM_" + view]
 
@@ -525,15 +686,17 @@ def add_cameras(names=None) -> list:
     if cc.name not in sc.collection.children:
         sc.collection.children.link(cc)
     for o in list(cc.objects):  # cameras of views that no longer exist
-        if o.name[4:] not in VIEWS:
+        if o.name[4:] not in VIEWS | EXTRA_VIEWS:
             bpy.data.objects.remove(o)
     done = []
-    for view in names or VIEWS:
-        v, name = VIEWS[view], "CAM_" + view
+    for view in names or VIEWS | EXTRA_VIEWS:
+        v, name = (VIEWS | EXTRA_VIEWS)[view], "CAM_" + view
         cam = bpy.data.objects.get(name)
         if cam is None:
             cam = bpy.data.objects.new(name, bpy.data.cameras.new(name))
             cc.objects.link(cam)
+        cam.animation_data_clear()
+        cam.data.animation_data_clear()
         set_view(view)
         cam.data.lens = v["lens"]
         cam.data.clip_start, cam.data.clip_end = 0.01, 100.0
@@ -588,6 +751,6 @@ def run() -> dict:
         "preview_denoising": sc.cycles.use_preview_denoising is True,
         "dlss": sc.cycles.preview_denoiser == pick_dlss(),
         "viewports_rendered": bool(areas) and all(t == "RENDERED" for t in areas),
-        "cameras": len(cams) == len(VIEWS),
+        "cameras": len(cams) == len(VIEWS | EXTRA_VIEWS),
     }
     return {"ok": all(check.values()), "imported": imported, "check": check, "cycles": cyc, "materials": mats, "cameras": cams}
