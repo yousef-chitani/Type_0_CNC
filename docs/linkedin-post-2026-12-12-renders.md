@@ -9,7 +9,7 @@ This is Type 0, the CNC mill I'm going to build in my shed.
 
 Until now I've only shared CAD screenshots, so I put the whole model into Blender to see what it will look like finished.
 
-It's a steel moving-gantry mill on a cast epoxy-granite base, made for small, precise parts in aluminium, brass and steel. The 2.2 kW spindle changes its own tools from a 14-tool rack that slides out from behind the fixture plate. It's fully enclosed for flood coolant, and it all sits on a plywood bench with the coolant tank underneath and drawers for everything else.
+It's a steel gantry mill on an epoxy-granite base, for small, precise parts in aluminium, brass and steel. It has an automatic tool changer, flood coolant and a full enclosure, all on a plywood bench with drawers.
 
 I start ordering parts in January. I can't wait to see the real one next to this.
 
