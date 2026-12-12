@@ -1,6 +1,6 @@
 # Bill of materials (summary)
 
-Full list: [bom.csv](bom.csv). **112 line items, 108 priced.** Prices were read from live pages on 2026-11-04/05 (by this session and a local browser session).
+Full list: [bom.csv](bom.csv). **112 line items, 109 priced.** Prices were read from live pages on 2026-11-04/05 (by this session and a local browser session).
 
 **Pricing rule:** `price_listed` is exactly what the page showed. `price_gbp` is the GBP line total (all units + listed shipping), inc VAT where known. Lines marked *VAT?* may get VAT added, and import VAT may apply to non-UK orders. EUR/USD prices are not converted.
 
@@ -11,19 +11,19 @@ Full list: [bom.csv](bom.csv). **112 line items, 108 priced.** Prices were read 
 | Spindle | 9 | 9 | £1,632.04 |
 | Tool changer | 3 | 3 | £192.54 |
 | Pneumatics | 5 | 5 | £92.60 |
-| Electronics | 30 | 28 | £740.54 |
+| Electronics | 30 | 29 | £763.52 |
 | Enclosure | 4 | 4 | £356.30 |
 | Stand | 16 | 16 | £322.41 |
 | Metrology | 6 | 6 | £147.17 |
 | Fixings | 4 | 4 | £115.14 |
-| **All** | **112** | **108** | **£5,665.70** |
+| **All** | **112** | **109** | **£5,688.68** |
 
-**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£5,665.70**. Not priced yet: M17, M18, E32, E34.
+**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£5,688.68**. Not priced yet: M17, M18, E32.
 
 ## Phase totals (D-66, D-86)
 | Phase | What | GBP priced |
 |---|---|---|
-| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £4,904.37 |
+| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £4,927.35 |
 | 2 | ATC spindle + holders, air, mist, enclosure, tool wheel (D-86) | £761.33 |
 
 Lines still TO PRICE: see the list above.
@@ -165,5 +165,5 @@ Lines still TO PRICE: see the list above.
 | E31 | 1 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | 12× Wago 221-415 5-port lever connectors + 4× 3-slot DIN-35 rail carrier mounts (modelled in V6 Open Backplate Electronics) | [product](https://www.tlc-direct.co.uk/Products/WA415C.html) | £14.40 inc VAT (£12.00 ex VAT, TLC-Direct WA 415C, 25-pack genuine Wago 221-415; 4× DIN holders 3D-printed on P1S; 9 Dec 2026) | 14.40 | 9 Dec 2026: genuine Wago 221-415 25-pack at TLC-Direct (WA 415C, £14.40 inc VAT; 12 used on backplate + 13 spares); 4× 3-way DIN rail carrier mounts 3D-printed in PETG on P1S (saves £3.60 vs £18.00 est.). |
 | E32 | 1 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | 25 × 25 mm slotted PVC panel trunking with cover, 1 m length (cut to 4 × 180 mm = 720 mm per V6 Open Backplate Electronics) | [product](https://uk.rs-online.com/web/p/cable-trunking/3011924) |  |  | 12 Dec 2026: estimate removed, not priced. The exact size is at RS (301-1924 or 136-9146, 2 m; check the pack size), which blocks curl: read it in the owner's RS basket. Amazon UK by curl had no small pack of slotted 25 × 25; nearest is TEW 25 × 40 slotted with lid, 2 × 1 m, £18.94 (B0FTZLDMDZ). 8 Dec 2026: added from Type_0_v6 Fusion audit (4× Cable Duct 180mm 25x25 modelled on backplate). |
 | E33 | 1 | Removable 3 mm aluminium hybrid bulkhead sub-plate (820 × 170 × 3 mm, V6 Sealed Upper Bulkhead) | 1 pcs | 820 × 170 × 3 mm aluminium plate with circular GX20/GX16, D-HDMI, PowerCON True1 & M20 EMC cutouts (D-413, D-415) | [product]() | Est. £18.00 inc VAT (3 mm alu sheet 820×170 mm; add to Express Metals Swansea quote) | 18.00 | 8 Dec 2026: added from Type_0_v6 Fusion audit (Removable Alu Hybrid Sub-Plate 820x170x3 modelled in V6 Sealed Upper Bulkhead; cutouts updated to GX20/GX16 circular holes). Estimate — include in local metal quote. |
-| E34 | 1 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | Panel-mount 63 A non-fused rotary disconnect (RS PRO 466-138 equiv; sole main isolator) + 1× 22 mm flush Red Stop pushbutton (VESA plate & switch box P1S-printed or offcut) | [product](https://www.amazon.co.uk/dp/B0GXCQQM32) |  |  | 12 Dec 2026: estimate removed, not priced. Stop button live: Gebildet 22 mm red, normally closed, pack of 2, £7.99 (Amazon UK B0GXCQQM32). Isolator: RS PRO 466-138 is at RS, which blocks curl: read it in the owner's RS basket. Amazon UK has unbranded 63 A 4-pole panel-mount padlockable ones (B0HPPMHKGQ £14.99); this is the only main isolator, so the owner decides whether unbranded is acceptable. 8 Dec 2026: added from Type_0_v6 Fusion audit. Sole main isolator (DIN isolator dropped from E17). |
+| E34 | 1 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | Panel-mount 63 A non-fused rotary disconnect (unbranded, Amazon, D-442; sole main isolator; the model shows RS PRO 466-138) + 1× 22 mm flush Red Stop pushbutton (VESA plate & switch box P1S-printed or offcut) | [product](https://www.amazon.co.uk/dp/B0HPPMHKGQ) | Amazon UK (curl 12 Dec 2026), inc VAT: 63 A 4-pole panel-mount padlockable rotary isolator, unbranded £14.99 (B0HPPMHKGQ) + Gebildet 22 mm red push button, normally closed, pack of 2 £7.99 (B0GXCQQM32) = £22.98 | 22.98 | 12 Dec 2026: the owner chose the unbranded isolator for now (D-442): rated 63 A, and the machine draws at most 13 A from the socket. On arrival check its markings (IEC 60947-3, CE or UKCA), that both live and neutral open when OFF, and its panel hole pattern against the HMI plate, which is drawn for the RS part. Earth is never switched. 8 Dec 2026: added from Type_0_v6 Fusion audit. Sole main isolator (DIN isolator dropped from E17). |
 | T18 | 1 | Bench drawers, pull-out keyboard tray & wet-bay door hardware (V6 Bench D-408) | 1 lot | 6× drawer fronts/boxes (1 extra 12 mm ply sheet) + 6× 250 mm drawer slide pairs + 1× 250 mm keyboard tray slide pair + 8× pulls (6 drawers, tray, wet-bay door) + 2× wet-bay door hinges (modelled in V6 Bench Drawers & Keyboard Tray + Door - Bench Wet Bay) | [product](https://www.amazon.co.uk/dp/B00OEX9CBC) | Curl 12 Dec 2026, inc VAT: B&Q 12 mm hardwood ply 2440 × 1220 £27.65 + Amazon UK: 7 × 250 mm full-extension runner pair, 35 mm high, at £5.85 = £40.95 (B00OEX9CBC) + Qrity 128 mm pulls ×10 £8.99 (B07TMKKDNJ) + zinc hinge pair 38 mm £4.99 (B00N4QBE4I) = £82.58 | 82.58 | 12 Dec 2026: priced live (was an estimate of £68.00, so £14.58 dearer). Runner length 250 mm is Claude's reading of the 270 mm deep bay and the 250 mm tray slides in the model; the drawer runners are not modelled. A cheaper 5-pair set (VADANIA B09P16YYZY £22.53) was not used: its page says both 250 and 304 mm. Pulls: 8 in the model, not 7. Black paint for the fronts (D-432) is not in this price. 8 Dec 2026: added from Type_0_v6 Fusion audit. |

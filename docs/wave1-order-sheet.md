@@ -55,7 +55,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M08 | Flexible coupling D25L35, 10 mm to 10 mm (X, Z, Y) | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
 | ☐ | M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | 2 x $19.14 less 10 % (LiMo HM12-60 C7, owner basket 17 Nov 2026) | 26.06 | 2026-11-17 | [page](https://limobearing.com/) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
 
-## Other: £1,556.79
+## Other: £1,579.77
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -66,10 +66,10 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | E30 | D-413 bulkhead D-type HDMI panel-mount coupler (2-pack, replaces RS NAHDMI-W) | 1 pack (2 pcs) | £12.99 inc VAT for 2-pack, free UK delivery (£35+ / Prime) (Amazon UK, 2 Dec 2026) | 12.99 | 2026-12-02 | [page](https://www.amazon.co.uk/dp/B0F53YCMNM) |  |
 | ☐ | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 inc VAT (£12.00 ex VAT, TLC-Direct WA 415C, 25-pack genuine Wago 221-415; 4× DIN holders 3D-printed on P1S; 9 Dec 2026) | 14.40 | 2026-12-09 | [page](https://www.tlc-direct.co.uk/Products/WA415C.html) |  |
 | ☐ | E33 | Removable 3 mm aluminium hybrid bulkhead sub-plate (820 × 170 × 3 mm, V6 Sealed Upper Bulkhead) | 1 pcs | Est. £18.00 inc VAT (3 mm alu sheet 820×170 mm; add to Express Metals Swansea quote) | 18.00 | 2026-12-08 | — | Unconfirmed estimate — include in Express Metals Swansea / local metal quote |
-| ☐ | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set |  | to price | 2026-12-12 | [page](https://www.amazon.co.uk/dp/B0GXCQQM32) | Unconfirmed estimate — confirm live price/link (sole main isolator) |
+| ☐ | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | Amazon UK (curl 12 Dec 2026), inc VAT: 63 A 4-pole panel-mount padlockable rotary isolator, unbranded £14.99 (B0HPPMHKGQ) + Gebildet 22 mm red push button, normally closed, pack of 2 £7.99 (B0GXCQQM32) = £22.98 | 22.98 | 2026-12-12 | [page](https://www.amazon.co.uk/dp/B0HPPMHKGQ) | Unconfirmed estimate — confirm live price/link (sole main isolator) |
 | ☐ | S01 | Jianken JGL-80/2.2R24-20 ATC spindle (Phase 1 from start, D-414) | 1 pcs | $1,500 USD DDP UK = £1,154.36 (owner-confirmed 8 Dec 2026; FX 0.76957 GBP/USD, VAT & duty included) | 1154.36 | 2026-12-08 | [page](https://www.alibaba.com/product-detail/Jianken-JGL-80-2-2KW-24000RPM_1601249825246.html) |  |
 | ☐ | S02 | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 inc VAT, free UK delivery (Amazon UK, Huanyang GT-2R2G-2, live curl 8 Dec 2026; was £171.91) | 171.29 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B077KS9LRY) |  |
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
 
-**Wave 1 total: £3,141.82** (40 lines, 2 not priced; phase1-schedule.md says £3,141.82)
+**Wave 1 total: £3,164.80** (40 lines, 1 not priced; phase1-schedule.md says £3,164.80)

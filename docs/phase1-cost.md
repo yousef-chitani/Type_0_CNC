@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,904.37** (budget £4,200, D-127). Not priced yet: M17, M18, E32, E34. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,927.35** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,400.53 |
 | Spindle | £1,520.64 |
-| Electronics | £732.05 |
+| Electronics | £755.03 |
 | Stand | £322.41 |
 | Metrology | £147.17 |
 | Fixings | £115.14 |
-| **Total** | **£4,904.37** |
+| **Total** | **£4,927.35** |
 
 ## Frame
 
@@ -103,7 +103,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 |
 | E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | to price |
 | E33 | Removable 3 mm aluminium hybrid bulkhead sub-plate (820 × 170 × 3 mm, V6 Sealed Upper Bulkhead) | 1 pcs | £18.00 |
-| E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | to price |
+| E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.98 |
 
 ## Stand
 

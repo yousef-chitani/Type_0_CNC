@@ -14,6 +14,9 @@ Decisions recorded (D-433 to D-438). Your part:
    Antigravity is running docs/price-check-task-20.md (bellows 250 tall).
 1. MONDAY 14 DEC 2026: quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
    pieces split. Best not to ORDER custom parts before the Fusion rehearsal.
+   MONDAY 14 DEC 2026, also: decide whether to allow the Fusion tool in the
+   Claude Code settings (mcp__Autodesk_Fusion__fusion_mcp_execute), so Claude
+   can do the saves you approve. It allows every Fusion script, not only saves.
 2. S06 is ISO20-ER16-35MS with the 22 mm mini nut:
    - nut STEP received (12 Dec). When a holder arrives, measure from the
      flange to the nut face: the coolant jets assume 35 mm.
@@ -22,10 +25,8 @@ Decisions recorded (D-433 to D-438). Your part:
      12 Dec, reply awaited). Or measure the stud on the holder that comes with the
      spindle before ordering the 8 (29 Mar).
 3. Refresh the LiMo and StepperOnline baskets before 4 Jan.
-4. Read these RS prices in your basket (RS blocks Claude): 25 x 25 slotted
-   trunking with lid, 301-1924 or 136-9146 (E32), and the 63 A panel isolator
-   466-138 (E34). Amazon has an unbranded isolator for 14.99 (B0HPPMHKGQ):
-   decide if that is acceptable, it is the only main isolator.
+4. Read this RS price in your basket (RS blocks Claude): 25 x 25 slotted
+   trunking with lid, 301-1924 or 136-9146 (E32). (E34 isolator: decided, D-442.)
 5. X21 screws: three types are not sold in 12.9 zinc at Westfield. Priced
    instead: M5x14 low-head in A2 stainless, M5x18 in black 12.9, M6x20
    low-head in black 10.9. OK?
