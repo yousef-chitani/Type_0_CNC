@@ -85,7 +85,7 @@ def check_gantry(root):
 AXIS = (-235.0, 441.47)          # spindle axis in the modelled pose
 SEAT_DZ = -200.4                 # modelled pose to nose seated on a rack tool
 EXITS = (0, 7, 14.5, 16.5)       # mm out of the fork; 14.5 clears it
-RAISE = 60                       # then up, mm
+RAISE = range(10, 61, 10)        # then up, mm: every step, as the collar passes the curtain strip and cover edge
 EXIT_Y_MAX = 439.5               # spindle axis at 14.5 out: 2 short of home (441.47)
 RING_GAP = 4                     # ring above the cover, mm
 
@@ -172,13 +172,15 @@ def check_tool_change(root, trial_ring=None, nut=None):
         still = fixed + [(p, c) for p, b, c in out if b != held and b.entityToken != held.entityToken]
         still += [('collet nut', moved(n, dy=-stroke)) for k, n in nuts.items() if k != (px, py)]
         hits = {}
-        poses = [(e, 0) for e in EXITS] + [(EXITS[-1], RAISE)]
-        for e, up in poses:
+        # slide out with the tool, then rise with it; and rise off a tool left in its fork (also the way down on to one)
+        poses = [(e, 0, True) for e in EXITS] + [(e, up, e > 0) for e in (0, *EXITS[-2:]) for up in RAISE]
+        for e, up, holding in poses:
             back = -e if front else e
             dx, dy, dz = px - AXIS[0], py - stroke + back - AXIS[1], SEAT_DZ + up
             parts = [(p, moved(b, dx, dy, dz)) for p, b in moving]
-            parts.append(('held tool', moved(held, dy=back - stroke, dz=up)))
-            if nuts:
+            if holding:
+                parts.append(('held tool', moved(held, dy=back - stroke, dz=up)))
+            if nuts and holding:
                 parts.append(('held nut', moved(nuts[(px, py)], dy=back - stroke, dz=up)))
             for p, c in parts:
                 for q, f in still:
@@ -186,7 +188,7 @@ def check_tool_change(root, trial_ring=None, nut=None):
                     if p == 'held tool' and 'Fork Pairs' in q and e < 14.5:
                         grip = max(grip, v)          # the fork grips the holder's groove
                     elif v > 0.01:
-                        k = (p.split('+')[-1][:24], q.split('+')[-1][:24], '%g out%s' % (e, ', up' if up else ''))
+                        k = (p.split('+')[-1][:24], q.split('+')[-1][:24], '%g out%s' % (e, ', up %d' % up if up else ''))
                         hits[k] = round(hits.get(k, 0) + v, 1)
             for p, b in ring:
                 low = moved(b, dx, dy, dz - RING_GAP)

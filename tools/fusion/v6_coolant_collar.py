@@ -11,10 +11,12 @@ AX, AY, NOSE = -235.0, 441.47, 413.8
 TOP_RING = 472.8                 # underside of the D-400 ring disc, kept
 BOTTOM = NOSE + 2
 STEP = 426.8                     # spindle: 72 nose below, 80 body above
-R_OUT = 43                       # collar; the down pipes and jet bosses stand out from it at 60 deg steps
+R_OUT = 43                       # collar; the down pipes and jet bosses stand out from it
 R_PIPE, R_LOBE, R_BORE = 46, 5, 3
-JETS = [(30, 54), (90, 68), (150, 54), (210, 68), (270, 54), (330, 68)]  # angle, aim below the nose
-PIPES = (30, 150, 210, 330)      # 90: curtain strip in the way; 270: clamp split. Those two feed from the gallery
+# (angle, aim below the nose). Nothing may stand out past 43 towards +Y (90 deg): at a rear pocket it would hit the
+# curtain strip and the cover edge on the way up. Near 0 and 180 the neighbouring holders are in the way.
+JETS = [(50, 54), (130, 68), (215, 54), (250, 68), (290, 54), (325, 68)]
+PIPES = (50, 130, 215, 325)      # 250 and 290 feed from the lower gallery: the clamp and its split are above them
 JET_R, JET_D = 41, 2.5           # jet axis radius at BOTTOM, bore
 GAL = (38.2, 41.4, 422.3, 425.3)  # lower gallery r, r, z, z
 REPO = 'D:/Repos/Type_0_CNC/'

@@ -39,9 +39,9 @@ docs/  (207 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (67 files)  # calc scripts, BOM generators, hook
+tools/  (68 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (28 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (29 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -154,11 +154,11 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(dx_mm), turn_about_y(x_mm, z_mm), placed(t1, extra), run(_context)
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
-- `tools/fusion/v6_atc_change_check.py` (211) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
+- `tools/fusion/v6_atc_change_check.py` (213) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
   bodies(root, match), moved(body, dx, dy, dz), boxes_touch(a, b), overlap(a, b), report(ok, text), check_gantry(root), box(x0, x1, y0, y1, z0, z1), common(a, b), rack_s...
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
-- `tools/fusion/v6_coolant_collar.py` (170) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
+- `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
   tb(), pt(x, y, z), polar(r, a, z), cyl(p, q, r), obb(c, u, v, lu, lv, lw), box(x0, x1, y0, y1, z0, z1), add(a, b), cut(a, b), ring_occ(root), jet_point(a, aim, z), bui...
 - `tools/fusion/v6_dfu1605_check.py` (48) Read-only clash check of the 3 DFU1605 nuts in Type_0_v6 (P2 step 1a). Run through  
   near(a, b, tol), run(_context)
@@ -196,6 +196,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
+- `tools/fusion/v6_tub_spacers.py` (173) Splash tub spaced off the Y frame, top-cover side bolts lowered, splash extensions dropped (high-priority fixe  
+  tb(), box(x0, x1, y0, y1, z0, z1), op(a, b, kind), keep(a, *lims), add(a, b), drill(a, axis, u, v, d, lo, hi), moved(b, dx, dy, dz), occ(root, text), swap(o, new, feat...
 - `tools/fusion/v6_y1_sensor_screws.py` (51) Add `Y1 2x M6x12 SHCS (Sensor->Sideplate)` to `Mod Y-Roller Fasteners` in Type_0_v6 (D-427,  
   run(_context)
 - `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  

@@ -14,7 +14,14 @@ Decisions recorded (D-433 to D-438). Your part:
      Z 215, D-441 splash extensions out, bellows from Z 270. Checks pass:
      14 of 14 tools (no inlet fitting or hose yet), tub gap 3.2 mm.
 0a. LOOK AT the coolant collar: docs/sketches/v6-coolant-collar-below.png and
-   -section.png. OK to go on to the print file?
+   -section.png. OK to go on to the print file? Please note:
+   - four pipes and two bosses stand out to radius 51 (D-434 said 43): the
+     wall beside the spindle body is too thin (2.75 mm) to carry coolant.
+   - at any one tool length, three of the six jets hit well; the other three
+     are aimed for shorter or longer tools.
+   - it passes 2.2 mm from the next tool and 2.6 mm from the curtain strip.
+   Also OK: curtain sheet and strips 627 wide, not 628? They touch the
+   narrower cover's bends by 0.2 mm otherwise.
 0b. FETCH a STEP or drawing of the coolant inlet fitting you will buy (G1/8
    male to 8 mm hose barb, S10), and tell me the hose's outside diameter and
    smallest bend radius. The fitting must be 15 mm or less across its corners

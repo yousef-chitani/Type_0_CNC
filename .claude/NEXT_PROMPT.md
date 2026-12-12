@@ -25,7 +25,7 @@ Phase 1 £4,927.35 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until 
 - Fitting: the inlet axis is +X at Y 491.97, Z 480.3, ending at X -175. The fitting must be 15.0 or less across the corners while under the spindle clamp (underside Z 487.8, to X -161), and fitting and hose 15.8 or less to stay 4 above the top cover. If the real one is bigger, move the inlet in `build()`. "Rack out" is tested at full stroke only, not swept.
 - `check_tool_change()` and `check_gantry()`: run them in separate calls (5 min limit). The moving set is found by `Coolant Ring` in the component path.
 - `tools/fusion/v6_tub_spacers.py` has been run: **do not run it again**. `write()` in `v6_coolant_collar.py` also runs once; to change the collar, edit `build()` and replace the body.
-- Collar: 4 down pipes at 30/150/210/330° and jet bosses at 90/270°, to radius 51; the plan's radius 43 leaves only a 2.75 wall beside the Ø80 body.
+- Collar: 4 down pipes at 50/130/215/325° and jet bosses at 250/290°, to radius 51. Nothing may stand out past 43 at 90° (curtain strip, on the way up) or near 0/180° (neighbouring holders); the plan's radius 43 leaves only a 2.75 wall beside the Ø80 body.
 - A STEP cannot be loaded in a read-only script: `cad/vendor/er16m_nut_22.smt` is the nut saved by Fusion for that.
 - Found, not fixed: see "Found, not fixed" in the 88th handover entry (curtain DXFs, belt cover lids 0.2 into the bellows, cheek step 3.2, X chain support cuts the right rear bellows, pump flow).
 - `git commit` here needs `-c user.name=Claude -c user.email=noreply@anthropic.com`.
