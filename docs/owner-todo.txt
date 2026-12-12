@@ -11,7 +11,8 @@ Decisions recorded (D-433 to D-438). Your part:
    the X rail end. Proposal: drop them and start the bellows at Z 270 (250
    tall, was 215). Also: OK to send the Gmail draft to Phil?
    Sketch: docs/sketches/v6-splash-strip-clash.png. SAVE Type_0_v6 (grease
-   fittings hidden, D-440).
+   fittings hidden, D-440; text gone from the X-roller lid, whose STL is
+   re-exported: use the new file).
    BEFORE THAT, HIGH PRIORITY: give Antigravity docs/price-check-task-20.md
    (bellows 250 tall, 4 pieces).
 1. Quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo

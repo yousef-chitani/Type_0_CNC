@@ -117,7 +117,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   H(name, axis, sign, at, d, depth, cb_d, cb_depth, edge, thread, engage), F(group, size, length, axis, sign, seat, into), hole_segment(plate, h), seg_gap(s1, s2), box_s...
 - `cad/v6/mod_x_roller_jigs.py` (211) PETG edge drill jigs for the V6 Mod X-Roller plates (task 35; D-428 method, D-429..D-431).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, pre), check(name, p, j), main()
-- `cad/v6/mod_x_roller_lid.py` (109) PETG press-fit lid for the V6 Mod X-Roller (task 35, D-431).  
+- `cad/v6/mod_x_roller_lid.py` (105) PETG press-fit lid for the V6 Mod X-Roller (task 35, D-431).  
   box(x0, x1, y0, y1, z0, z1), opening(), ribs(), lid(), check(s), main()
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()

@@ -64,10 +64,6 @@ def lid():
     rs, _ = ribs()
     for r in rs:
         s = s.union(box(r[0], r[1], r[2], r[3], TOP - PLUG + 1.0, TOP))   # 1 mm lead-in at the bottom
-    # engraved label on top
-    s = s.cut(cq.Workplane(cq.Plane(origin=((x0 + x1) / 2, (y0 + y1) / 2, TOP + SKIN), xDir=(1, 0, 0),
-                                    normal=(0, 0, 1)))
-              .text("MOD X-ROLLER LID  PETG", 6.0, -0.6, combine=False, halign="center", valign="center"))
     return s.val()
 
 
