@@ -50,3 +50,15 @@ The owner saw round 1 and said: "the scene is very very bright", do improvements
 - Materials: rendered 0.4 mm edge bevels, plywood grain and plies, brushed and milled metal. Coloured CAD parts were metallic (glTF default): now plastic. HMI flat panels set to white ACP like the rest (D-407), they were bare metal in the CAD.
 - MCP: every call that renders loses its reply (5 min timeout) even when queued on a timer, but the renders finish: count the PNGs from the shell. `animate()` must have run before `run()` (working views use frame 62).
 - **Left:** owner's OK on the stills, then finals (256 spp, 100 %) to `docs/img/renders/`, the motion clip (step 5) and a front-row tool-change clip. Round 1 images still in `docs/img/renders/`.
+
+## Round 2 finish (owner's answers, 12 Dec 2026): do this next
+Lighting and framing are **approved**. Clips: hide the curtain, front-row change only, no front-stop change in Fusion.
+1. **Plywood** (`_plywood()` in `tools/blender/render_setup.py`): now straight, high-contrast stripes, reads as solid oak. The real stock is B&Q hardwood plywood BB/CC: T05 18 mm (bench top 2 layers = 36 mm, shelf) and T06 12 mm (side and back panels). Make the faces rotary-cut veneer: broad, irregular, low contrast. Plies only on cut edges, and today they show on every Y-facing face: check they suit 2 x 18 mm and 12 mm. B&Q answers curl with **503** (2 tries, 12 Dec): retry slowly, never the browser; if still blocked, tell the owner the colour is a guess.
+2. Send the owner **one new still of the bench** for the wood. No new OK needed for light or framing.
+3. **Final stills:** `render_stills(r"D:/Repos/Type_0_CNC/docs/img/renders", samples=256, percent=100, prefix="v6_")` (10 views). Round 1 files with other names (`v6_hero_open.png`, `v6_closeup.png`) are then out of date.
+4. **Motion clip** (step 5 of the brief): turning screws and spindle, motion blur, slow orbit, constant feed with fast rapids. View `machine`; 24 fps.
+5. **Front-row tool-change clip.** Animated rack needed (`set_rack` is a static pose; carriage chain plus `RACK_FASTENERS`, 0 to -150 mm in Y). Curtain hidden. Offsets from the modelled pose (mm): pocket X = px + 235 with px in -168..168 step 56; pocket Y = -78.5; fork exit = 15 more towards -Y; Z engaged about -168.6 (nose Z 213.2 against the flange top at 212.2; the exact seat was not measured). Order: rack out; spindle with tool down in front of an empty pocket; +Y 15 into the fork; Z up at least 60; X to the next pocket; Z down on the taper; -Y 15 out; Z to the top; rack in. The carried holders must follow the spindle, then the rack. No cutters are modelled.
+6. Handover, commit (`-c user.name=Claude -c user.email=noreply@anthropic.com`), push.
+
+**Later improvement (owner would like it):** cloth simulation of the soft ATC curtain in the tool-change clip.
+**Tell the owner, do not change:** BOM T18 plans the drawer fronts in 12 mm ply, the model and renders show them black.

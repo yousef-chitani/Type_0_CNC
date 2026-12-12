@@ -4,6 +4,12 @@ Do these in any order. When you have results, open a new session and paste
 them in. Everything mentioned is in the docs folder of the repo.
 
 
+=== HIGH PRIORITY, 12 DEC: TOOL CHANGER REAR ROW ===
+1. The rear 7 of the 14 tools cannot be changed as modelled. A tool must slide
+   14.5 mm to get out of its fork; the gantry only has 13.8 mm left.
+   Likely fix: make the 2 printed front stops 5 mm shorter (not modelled or
+   checked yet). DO NOT PRINT the ATC cylinder mounts until this is settled.
+
 === NEW 10 DEC: MOD X-ROLLER (TASK 35, D-429..D-431) ===
 1. SAVE `Type_0_v6` in Fusion 360: the Mod X-Roller is ported in (5 plates,
    34 SHCS, printed lid; old XRollers tube/shim/nut plates/tram bar HIDDEN,

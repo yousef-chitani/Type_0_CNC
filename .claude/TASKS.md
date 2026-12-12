@@ -5,6 +5,9 @@ Groups the open work so each session loads its context once. Task state and deci
 session), M (one session), L (may need two: say where you stopped). Owner-only items
 (saving Fusion, browser prices, sending messages) are in `docs/owner-todo.txt`, not here.
 
+## HIGH PRIORITY FIX: ATC rear 7 tools cannot be changed (found 12 Dec 2026, task 36)
+- [ ] In `Type_0_v6`, a tool must back out 14.5 mm to clear its fork, the gantry has 13.8 mm (rack stroke 150.3 mm, D-392 planned 168). Front 7 are fine. Likely fix: printed front stops (`ATC CY3B10 Stepped Mounts`) 5 mm shorter, Y 344 to 339, gives about 18.8 mm. **Not modelled, not verified, not decided (no D-number).** Settle before the mounts are printed. Evidence: "Tool-change study" in `docs/tasks/36-blender-renders.md`.
+
 ## Order
 1. A, B, E1 and E2 for Y done (54th session). Next: **C** once the owner has saved `Type_0_v5` and put the bed STEP in `cad/vendor/`; else **D** (tool rack).
 2. Then C (needs the owner's bed STEP), D, E2, F.
