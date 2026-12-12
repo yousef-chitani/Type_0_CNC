@@ -21,7 +21,7 @@ Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17
 - Run the check: `exec` the repo file inside `fusion_mcp_execute` (readOnly) and call `run(None)`. Takes well under a minute. Keep printed output short: the full body list is long.
 - Model: `Y Splash Shields` is made of 6 extrudes, a move and an extend (sketch-driven); top cover, its bolts and the M6 tub bolts are Base Features. The timeline has 99 items not healthy **before** any change: compare against 99.
 - Top cover now: flanges X ±319 outside, Z 243 to 268, holes Ø5.5 at Y 510/590/670, Z 251. Tub sides and extensions X ±319..325; the left one hits the rail.
-- The Ø22 nut STEP is in `cad/vendor/er16m_nut_22.step` (owner's, untracked: do not commit, not measured yet).
+- The Ø22 nut STEP is in `cad/vendor/er16m_nut_22.step` (committed 67d4dab; measured, the jets clear it by 2.0 mm, see the plan).
 - The plan's measurements. Straight jets from the ring's present height cannot reach the tool; use the close collar (radius ≤ 43). The Jianken drawing does not give the nose-to-flange gap.
 - Express Metals: collect only, quotes valid 24 h, hollow sections and flat bar only as full bars. The 80×80×3 SHS and 80×8 flat are not needed.
 - K I Metals: Store API works by curl (`/wp-json/wc/store/products?search=<SKU>`): per metre ex VAT, 2 cuts free then £1. RHS 120×80×6 £45.28, SHS 120×120×8 £67.05, flat 20×6 £2.31 (11 Dec).
