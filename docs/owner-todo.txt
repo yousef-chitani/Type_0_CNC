@@ -9,7 +9,7 @@ Plan: docs/superpowers/plans/2026-12-12-high-priority-fixes.md
 Decisions recorded (D-433 to D-438). Your part:
 0. DECIDE (found 12 Dec): the two splash extension strips (Z 270 to 305) hit
    the X rail end. Proposal: drop them and start the bellows at Z 270 (250
-   tall, was 215). Also: OK to send the Gmail draft to Phil?
+   tall, was 215). (Email to Phil sent 12 Dec.)
    Sketch: docs/sketches/v6-splash-strip-clash.png. SAVE Type_0_v6 (grease
    fittings hidden, D-440; text gone from the X-roller lid, whose STL is
    re-exported: use the new file).

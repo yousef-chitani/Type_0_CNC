@@ -121,7 +121,7 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 
 **Files:** `docs/bom.csv`, `docs/stock-metal-sourcing.md`, `docs/phase1-schedule.md`, 5 generated outputs.
 
-- [ ] **Step 1: Divider. (Edits done 12 Dec; draft updated, not sent.)** Change `E12` and `docs/stock-metal-sourcing.md` from 150 × 302 to 150 × 300, and the Gmail draft to Phil. Show the owner the draft; send only on their yes.
+- [x] **Step 1: Divider. (Done 12 Dec; email sent with the owner's OK.)** Change `E12` and `docs/stock-metal-sourcing.md` from 150 × 302 to 150 × 300, and the Gmail draft to Phil. Show the owner the draft; send only on their yes.
 - [ ] **Step 2: Owner quotes `M17` and `M18`** on JLCCNC (after decision 1), and says how the 10 promo pieces split. There are 19 candidates: `M17` 10, `M18` 5, `M12` 4 (2 BK12 risers, HM12 riser, tram plate).
 - [ ] **Step 3: Owner refreshes the LiMo and StepperOnline baskets:** LiMo DDP sea shipping, HM12-60 hole spacing (49.5 or 50), StepperOnline German VAT and shipping.
 - [ ] **Step 4: Replace the 4 estimates** (`E32`, `E34`, `T18` by curl; `E33` from Phil) with live prices, links and dates. Where curl fails, blank the price so it shows as unpriced.

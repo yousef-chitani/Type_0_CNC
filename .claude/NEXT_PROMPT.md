@@ -1,13 +1,13 @@
 # Next session
 
 ## Context (≤5 lines)
-**86th session (12 Dec 2026):** divider `E12` now 150 × 300 (BOM, docs, Gmail draft to Phil, **not sent**). `tools/fusion/v6_atc_change_check.py` has `check_gantry()` (fails as it should). Model: only the 9 grease fittings hidden (D-440) and the X-roller lid text removed, **not saved**.
+**86th session (12 Dec 2026):** divider `E12` now 150 × 300 (BOM, docs, email to Phil **sent 12 Dec**: look for his reply in Gmail). `tools/fusion/v6_atc_change_check.py` has `check_gantry()` (fails as it should). Model: only the 9 grease fittings hidden (D-440) and the X-roller lid text removed, **not saved**.
 **Blocked:** plan Task 1 step 3. The splash extensions (Z 270 to 305) cut the X rail end, and D-433's move makes it worse (plan problem 10). Ask the owner first: drop them and start the bellows at Z 270? Record as D-441. Sketch: `docs/sketches/v6-splash-strip-clash.png`.
 Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
 - [ ] **0. HIGH PRIORITY: bellows price check, 250 tall** (`docs/price-check-task-20.md`). **The owner gives this to Antigravity; Claude does not run it,** only reads the results table. `N01` holds 245 mm bellows said to stretch about 550; the front pair needs 627.
-- [ ] **1. Plan Task 4 steps 1 to 3:** owner's yes to send the draft to Phil; owner quotes `M17`/`M18`; owner refreshes the LiMo and StepperOnline baskets.
+- [ ] **1. Plan Task 4 steps 1 to 3:** email to Phil is sent: put his prices in `G16`, `E12`, `E33`, `M11` when he replies (valid 24 h); owner quotes `M17`/`M18`; owner refreshes the LiMo and StepperOnline baskets.
 - [ ] **2. Plan Task 1 steps 3 to 6** (after the owner's answer), then Task 4 steps 4 to 8.
 - [ ] **3. Plan Task 2** (all 14 tools). Task 3 waits for the real spindle.
 - [ ] **4. Plan Task 5** (cable schedule, then all runs in Fusion, colour-coded), then **Task 6** (assembly rehearsal). Each is its own session or more.

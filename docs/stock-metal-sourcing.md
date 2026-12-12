@@ -36,6 +36,6 @@ The live K I Metals price (£147.93) is about £44 under the £192.41 held in `G
 
 ## Open
 
-1. Send the draft to Phil (Express) asking for the plate at 810 × 710, the E12 galv pieces, the E33 alu sheet and the M11 6082 plate.
+1. Email sent to Phil (Express) on 12 Dec 2026, reply awaited: asks for the plate at 810 × 710, the E12 galv pieces, the E33 alu sheet and the M11 6082 plate.
 2. K I Metals: confirm the cut charge and collection at SA2 on the cart.
 3. When Express replies: update `G16` (plate at 710), `E12`, `E33`, `M11` in `bom.csv` and regenerate the BOM outputs.
