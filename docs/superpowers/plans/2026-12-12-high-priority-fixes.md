@@ -61,7 +61,7 @@ Straight jets from the ring's present underside (59 above the nose) **cannot hit
 
 ## Global Constraints
 
-- Never save Fusion documents: the owner saves. Never `exec` Fusion scripts with `python`.
+- Fusion: save only with the owner's approval for that save (owner, 12 Dec 2026), with a version note. Never `exec` Fusion scripts with `python`.
 - No stand-ins for real parts: if a bought nozzle is kept, stop and ask the owner for its STEP or drawing.
 - Prices only from a live page (curl, never the browser) or from the owner, with the date. Never estimate.
 - Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-442).

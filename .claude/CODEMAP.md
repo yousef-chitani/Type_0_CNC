@@ -6,14 +6,14 @@ because they grow every session.
 
 ## Overview
 - A DIY CNC mill in planning. **The live CAD is the Fusion 360 document `Type_0_v6`** (PrintNC V4
-  Metalcutter, re-sized; V6 from D-383). It is **not in git** and is often unsaved: only the owner saves it.
+  Metalcutter, re-sized; V6 from D-383). It is **not in git** and is often unsaved: saved only with the owner's approval.
 - The repo holds the decisions, BOM, design notes, price checks, calc scripts (Python 3.13) and the
   LinuxCNC config. `cad/v2`, `cad/type0_*.py`, `cad/v4` are history (fixed gantry, V4).
 - No build. Scripts: `python tools/<script>.py` (PowerShell: set `$env:PYTHONUTF8=1` first; stdlib; some need numpy/scipy/
   matplotlib/openpyxl; `cad/` needs `pip install cadquery`). Checks: `python tools/v5_sizes.py`
   (prints PASS), `python tools/v5_parts_check.py`, `python tools/codemap.py --check`.
 - Fusion scripts (`tools/fusion/*.py`) run inside Fusion through the MCP `fusion_mcp_execute`
-  (paste the file; `readOnly` for checks). Never with `python`. Never save Fusion documents.
+  (paste the file; `readOnly` for checks). Never with `python`. Save only with the owner's approval.
 - LinuxCNC: `linuxcnc linuxcnc/type0/type0_sim.ini`, then `python linuxcnc/type0/sim/test_sim.py`
   (needs a LinuxCNC 2.9 PC or Debian 12 Docker; `docs/linuxcnc.md` §4).
 

@@ -35,7 +35,7 @@ Phase 1 £4,904.37, Phase 1+2 £5,665.70 (£165.70 over the £5,500 target; `M17
 - EG blend P1 (`docs/eg-mix-test-plan.md`): 50 % quartz / 40 % sand / 10 % whiting; resin 10–13 %. Bag counts in F03/F04/F06 are right.
 - Bead-blast saving in `v6-cost-savings-2026-12-08.md` is not evidenced: don't use it.
 - Run BOM generators with `PYTHONUTF8=1`. `docs/bom.csv`: CRLF; edit only the changed rows.
-- Fusion: never save documents. Big scripts: one Fusion read can take minutes. No stand-ins for real parts. `git commit` needs `-c user.name=... -c user.email=...`. Never commit untracked owner `*.step` files.
+- Fusion: save only with the owner's approval for that save (owner, 12 Dec 2026), with a version note: what changed, D-number, check result. Saving by script with a note is untested: read the version and its `dataFile.description` back. Big scripts: one Fusion read can take minutes. No stand-ins for real parts. `git commit` needs `-c user.name=... -c user.email=...`. Never commit untracked owner `*.step` files.
 
 ## Done when
 - The plan's checks pass; Wave 1 has 0 unpriced and 0 estimated lines; schedule synced; 5 BOM outputs regenerated; `python tools/codemap.py --check` passes.
