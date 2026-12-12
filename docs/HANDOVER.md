@@ -11,6 +11,7 @@
 - **New finding (plan problem 10):** the left splash extension (X -325..-319, Z 270..305) already cuts the X rail end (X -320, Z 292; 206 mm³) and the X block's grease fitting (X -319.7, Z 281; 21 mm³). Moving it in by the D-433 washers makes it 660 and 173 mm³, and the HGW20CC (X -316.9) then touches. So **Task 1 step 3 cannot be done as written**. Lowest gantry part in that zone: M6 heads Z 270 (inboard, X -302.5); beyond |X| 303 the lowest is Z 277. The tub sides themselves (Z 110..270) clear everything; their bottoms must follow the sloped floor (Z 122 -> 110). The lower rear cheeks (X ±319..325, from Y 708.8) already overlap the tub's last 1.2 mm in Y and must be suited too.
 - **Sketch:** `docs/sketches/v6-splash-strip-clash.png`. The grease fitting clash no longer counts (D-440); the rail and block remain.
 - **Proposed, needs the owner:** drop both splash extensions and start the bellows at Z 270 instead of 305 (250 tall, `N01` says 215). Not modelled or priced.
+- **Price check for Antigravity (high priority, owner):** `docs/price-check-task-20.md`, bellows 250 tall. New: the front pair must stretch to 627, `N01` says about 550.
 - **Left:** all other steps of the plan. `M17`, `M18` still unpriced; 4 estimates still in the BOM.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: get the owner's answer on the extensions, then Task 1 steps 3 to 6.
 

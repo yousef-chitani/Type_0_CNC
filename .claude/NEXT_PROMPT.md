@@ -6,6 +6,7 @@
 Phase 1 £4,892.60, Phase 1+2 £5,653.93 (£153.93 over the £5,500 target, `M17`/`M18` unpriced).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
+- [ ] **0. HIGH PRIORITY: bellows price check, 250 tall** (`docs/price-check-task-20.md`). **The owner gives this to Antigravity; Claude does not run it,** only reads the results table. `N01` holds 245 mm bellows said to stretch about 550; the front pair needs 627.
 - [ ] **1. Plan Task 4 steps 1 to 3:** owner's yes to send the draft to Phil; owner quotes `M17`/`M18`; owner refreshes the LiMo and StepperOnline baskets.
 - [ ] **2. Plan Task 1 steps 3 to 6** (after the owner's answer), then Task 4 steps 4 to 8.
 - [ ] **3. Plan Task 2** (all 14 tools). Task 3 waits for the real spindle.
