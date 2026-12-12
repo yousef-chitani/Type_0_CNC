@@ -1,0 +1,125 @@
+# V6 cable and hose schedule (Task 5, D-437): DRAFT for the owner, 12 Dec 2026
+
+**State: step 1 of plan Task 5 drafted. Not approved, nothing routed in Fusion.** Sources, newest first: `docs/bom.csv` (8 to 12 Dec), the live `Type_0_v6` (version 63), D-409 to D-417, `docs/electrical.md`. Where they disagree the newest is used and the point is listed under "Owner to decide".
+
+**Missing before routing:** outside diameters and bend radii (asked of Antigravity 12 Dec) and a STEP of the cable chain (none in `cad/vendor/`). No stand-ins.
+
+## Route points in the model (mm)
+| Point | X, Y, Z |
+|---|---|
+| Electronics backplate (upper bay, right) | X 367 to 517, Y -50 to 770, Z 542 to 872 |
+| Bulkhead connectors, on the bay floor | stepper plugs X 625; signal plugs X 698; plate Z 532; plugs hang to about Z 500, PowerCON plugs to Z 449 |
+| Spindle EMC gland | 660, 695, 532 |
+| Y chain, right side (X 405 to 505) | fixed end Y 626 to 758, Z 130; moving end on the gantry Y 526 to 570, Z 287 (gantry at home), 400 of travel |
+| X chain, behind the gantry (Y 677 to 777) | fixed end X 285 to 329, Z 367; moving end X -300 to -256, Z 510 (spindle at X -235) |
+| Both chains | the model leaves 143 between the two mounting plates: bend radius x 2 + the chain's outer height must suit |
+
+**Zones:** A = upper bay, fixed. B = lower right bay, fixed. C = left side and front, fixed. Y = through the Y chain. XY = through the Y chain and the X chain.
+
+## Runs
+Screens are joined at the cabinet end only. Every screened cable's screen goes to its connector's metal shell, not to a pin.
+
+| ID | From | To | Bulkhead | Cable (cores used) | Zone | Colour | BOM |
+|---|---|---|---|---|---|---|---|
+| **Mains, 230 V** | | | | | | | |
+| C01 | 13 A plug | rotary isolator, HMI console | - | 3-core flex | B | brown | not in BOM |
+| C02 | isolator | PowerCON inlet | PowerCON IN | 3-core flex | B | brown | plug `E28`, cable not in BOM |
+| C03 | PowerCON inlet | MCBs C16, C6, C6 | - | 1.5 mm² singles | A | brown | `E13` |
+| C04 | C16 | EMC filter `E09`, contactor `E07` poles 1 and 2, VFD | - | 1.5 mm² | A | brown | `E13` |
+| C05 | C6 | contactor pole 3, 48 V PSU `E04` | - | 1.5 mm² | A | brown | `E13` |
+| C06 | C6 | 24 V PSU `E05`; exhaust fan `E18` | - | 1.5 mm² | A | brown | `E13` |
+| C07 | pump relay `E23` | coolant pump `S10` | PowerCON OUT | 3-core flex | A, B | brown | plug `E28`; pump's own lead |
+| C08 | (open, question 3) | spindle cooling pump `S05` | none free | pump's own lead | B | brown | `S05` |
+| C09 | own plug | PC and monitor | - | their own leads | A, B | brown | `E02`, `E03` |
+| **Spindle** | | | | | | | |
+| C10 | VFD U, V, W, PE | spindle plug | M20 EMC gland | 4 x 1.5 screened (4) | XY | red | `S04` |
+| **48 V and motor phases** | | | | | | | |
+| C11 | 48 V PSU | 4 x CL57T | - | one pair each | A | orange | not in BOM (`E13` has 1.5 mm² for mains and 18 AWG for 24 V) |
+| C12 | drive X | X motor, right end of the gantry | GX20-4 | motor cable (4) | Y | orange | `E14`, not priced |
+| C13 | drive Y1 | Y1 motor, front left | GX20-4 | motor cable (4) | B, C | orange | `E14`, not priced |
+| C14 | drive Y2 | Y2 motor, front right | GX20-4 | motor cable (4) | B | orange | `E14`, not priced |
+| C15 | drive Z | Z motor, top of the Z axis | GX20-4 | motor cable (4) | XY | orange | `E14`, not priced |
+| **24 V** | | | | | | | |
+| C20 | 24 V PSU | Wago rail, Mesa TB1 (2 A fuse) and TB3, relay, contactor coil | - | 18 AWG | A | dark blue | `E13` |
+| C21 | Mesa OUT1 through the safety contact (question 1) | Z brake, TVS `E25` across the coil | GX16-8 (2) | 2-core | XY | dark blue | not in BOM |
+| C22 | Mesa OUT4, 5, 6 and 2 more | 5 valve coils on the air panel | GX16-8 (5 + common) | 6-core | B | dark blue | Phase 2, not in BOM |
+| C23 | 24 V, switch not decided | LED bar `N03`, roof | none free | 2-core | A or B, roof | dark blue | Phase 2, not in BOM |
+| **E-stop and door** | | | | | | | |
+| C30 | safety circuit | e-stop, start, stop, HMI console | GX16-6 | see pin check: 8 needed | B | yellow | `E08`, `E21`, `E34` |
+| C31 | console e-stop (in series) | bench-front e-stop `E26` | - | 4-core | B, C | yellow | not in BOM |
+| C32 | safety circuit | door interlock `E15`, roof front (0, -64, 856) | GX20-12 (4) | 4-core | B, roof | yellow | Phase 2, not in BOM |
+| **Earth** | | | | | | | |
+| C40 | PE terminal | backplate, divider, VFD, PSUs, doors | - | green-yellow | A | green | `E13` |
+| C41 | PE terminal | base bottom plate, Y frame, enclosure frame, bulkhead plate | not shown | green-yellow | B | green | not in BOM |
+| C42 | Y frame | gantry (the rollers and blocks are not a reliable earth) | - | green-yellow, flexible | Y | green | not in BOM |
+| **Encoders, sensors, step/dir** | | | | | | | |
+| C50 to C53 | drives X, Y1, Y2, Z | encoders, same routes as C12 to C15 | 4 x GX16-6 | encoder cable (6: A+, A-, B+, B-, 5 V, 0 V) | as motors | violet | `E14`, not priced |
+| C54 | Mesa TB2 | 4 drives, PUL and DIR | - | 4 screened twisted pairs x 2 | A | violet | not in BOM |
+| C55 | Mesa TB6, TB5 | 4 drives, ENA and ALM | - | 18 AWG or thinner | A | violet | `E13` |
+| C56 | Mesa IN0 | X home, on the X roller (-200, 684, 495) | GX20-12 (1) | sensor lead (3) | XY | violet | `E10` |
+| C57 | Mesa IN1 | Y1 home, on the left roller (-412, 627, 265) | GX20-12 (1) | sensor lead (3) | Y, then along the gantry tube | violet | `E10` |
+| C58 | Mesa IN15 | Y2 home, on the right roller (412, 627, 265) | GX20-12 (1) | sensor lead (3) | Y | violet | `E10` |
+| C59 | Mesa IN2 | Z home (-235, 590, 583) | GX20-12 (1) | sensor lead (3) | XY | violet | `E10` |
+| C60 | Mesa IN7 | flow switch, spindle water | GX20-12 (1) | 2-core | B | violet | `S05` |
+| C61 | Mesa IN8 | tool length setter `A05`, place not set | GX20-12 (1) | 2-core | not set | violet | Phase 2 |
+| C62 | Mesa IN11, IN12 | spindle clamped and released sensors | none assigned | 4-core | XY | violet | `S01` |
+| C63 | Mesa IN10 | air pressure switch `P03` | none assigned | 3-core | B | violet | Phase 2 |
+| C64 | Mesa, 2 inputs | 2 reed switches on the tool rack cylinders | none assigned | 2 x 2-core | B, C | violet | `A12`, Phase 2 |
+| **Data** | | | | | | | |
+| C70 | mini-PC | Mesa | - | Ethernet | A | grey | not in BOM |
+| C71 | mini-PC, USB adapter `E24` | VFD RS+, RS- | - | screened pair | A | grey | `E24`, cable not in BOM |
+| C72 | mini-PC | monitor | HDMI coupler `E30` | HDMI | A, front | grey | cable not in BOM |
+| **Water and coolant** | | | | | | | |
+| H01, H02 | bucket pump `S05` | spindle in and out | not through the bay | 8 mm inside, braided | XY | light blue | `S05`, 5 m in all |
+| H03 | sump pump `S10` | coolant collar on the spindle | not through the bay | 8 mm inside | XY | light blue | `S10` |
+| **Air** | | | | | | | |
+| A01 | rear bulkhead plate | air panel | - | 8 x 5 | B | white | `P05` |
+| A02 | air-seal regulator, 1.0 bar | spindle bearing seal | - | 6 x 4 | XY | white | `P05` |
+| A03 | drawbar valve | spindle drawbar cylinder | - | 8 x 5 | XY | white | `P05` |
+| A04 | cone-clean valve | spindle | - | 6 x 4 | XY | white | `P05` |
+| A05 | mist or air blast valve | spindle | - | 6 x 4 | XY | white | `P05` |
+| A06, A07 | 5/2 valve | 2 rack cylinders, both ends | - | 6 x 4 | B, C | white | `A12`, `P05` |
+
+## Checks done on paper
+**Pins at the bulkhead**
+
+| Connector | Needs | Has | Result |
+|---|---|---|---|
+| 4 x GX20-4, motors | 4 each | 4 | fits |
+| 4 x GX16-6, encoders | 6 each | 6 | fits, none spare |
+| GX16-8, valves and Z brake | 5 coils + their 0 V + brake + and - = 8 | 8 | fits, none spare |
+| GX20-12 | 4 home + flow + setter + 24 V + 0 V + door 4 = 12 | 12 | fits, none spare |
+| GX16-6, HMI console | e-stop 4 + start 2 + stop 2 = 8, more if the lamp is wired | 6 | **2 short** |
+| GX16-6, spare | clamp sensors 2 + pressure 1 + reeds 2 + 24 V + 0 V = 7 | 6 | **1 short** |
+| nothing left | LED bar 2 | 0 | **no connector** |
+
+**Chain:** one end of each chain sits near one end of the travel, so each needs about the full reach plus half a turn (3.14 x 55 = 173). Y: 173 + about 500 = 0.68 m. X: 173 + about 585 = 0.76 m. **About 1.45 m in all; `E14` buys 1 m.**
+
+**Spindle cable `S04`:** VFD to gland 0.35, to the Y chain 0.65, Y chain 0.68, to the X chain 0.43, X chain 0.76, to the spindle 0.44, Z loop 0.30 = **about 3.6 m, so 5 m is enough** (paths measured square, to be confirmed by the model).
+
+**Water hoses `S05`:** flow and return each follow the same two chains from the bench shelf, so each is at least as long as the spindle cable from the Y chain on (2.6 m) plus the drop to the shelf. **5 m for both is too short.**
+
+**Chain fill, the biggest open risk.** The X chain must carry C10, C15, C53, C21, C56, C59, C62, H01, H02, H03 and A02 to A05: 14 runs, of which 3 are water hoses. The Y chain carries those plus C12, C50, C57, C58 and C42. `E14` is 25 high x 38 wide inside. Cannot be judged until the outside diameters are known; three hoses in a row will probably not leave room.
+
+**The X chain's fixed end passes through the right rear bellows** (its support by 2, its zip-tie plate fully; 5 with 15 deep folds). Everything for X, Z and the spindle crosses the bellows there.
+
+## Owner to decide
+1. **Z brake on an e-stop.** The BOM dropped the safety relay on 8 Dec (`E06`: the circuit now latches on the contactor's own spare contact). D-93 ran the Z brake through that relay, and D-35 asks for a safety relay; neither was changed, and no contact is left for the brake. Options: put the XPSAC5121 back, or add a second relay driven with the contactor. Until then an e-stop drops the brake only if the PC does it.
+2. **Console and spare plugs are short of pins** (3 pins and the LED bar). Simplest: HMI plug GX16-6 to GX16-8 and spare GX16-6 to GX20-12, both holes in a plate not yet made.
+3. **Spindle water pump.** Two 230 V pumps, one switched outlet. Own wall plug (runs whenever the machine is on), or a third PowerCON?
+4. **Home sensors.** The model shows M8 NPN-NC (PrintNC's); the BOM buys LJ12A3, M12 PNP-NO. The mounts need the M12 size.
+5. **Colours** below.
+
+| Colour | Runs |
+|---|---|
+| Brown | 230 V mains |
+| Red | VFD to spindle, screened |
+| Orange | 48 V and motor phases |
+| Dark blue | 24 V |
+| Yellow | E-stop and door |
+| Green | Earth |
+| Violet | Encoders, sensors, step/dir |
+| Grey | Data |
+| Light blue / white | Water and coolant / air |
+
+These label the model only. Real mains cores stay brown, blue and green-yellow.

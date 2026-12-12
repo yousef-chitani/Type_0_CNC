@@ -30,18 +30,18 @@ cad/  (285 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (72 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (62 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (208 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (210 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
-  sketches/  (27 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (28 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (68 files)  # calc scripts, BOM generators, hook
+tools/  (70 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (29 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (30 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -126,6 +126,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
+- `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
+  draw(ax, tall, zoom)
 - `tools/blender/animate.py` (449) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/render_clip.py` (53) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
@@ -156,6 +158,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_atc_change_check.py` (213) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
   bodies(root, match), moved(body, dx, dy, dz), boxes_touch(a, b), overlap(a, b), report(ok, text), check_gantry(root), box(x0, x1, y0, y1, z0, z1), common(a, b), rack_s...
+- `tools/fusion/v6_bellows_check.py` (66) Read-only: do the enclosure's side bellows fit at a given height and fold depth? Type_0_v6, 12 Dec 2026.  
+  near(root), check_bellows(root), x_reach(root), run(_context)
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
@@ -293,7 +297,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - V5 numbers → `docs/v5-sizes.md`; beam/price → `docs/price-check-v5.md`
 - A price or vendor → `docs/bom.csv` columns `price_gbp,date_checked,link` (CRLF, `""` quotes)
 - Phase 1 total → `docs/phase1-cost.md` (generated)
-- Wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
+- Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
 - LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`

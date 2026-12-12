@@ -64,7 +64,7 @@ Straight jets from the ring's present underside (59 above the nose) **cannot hit
 - Fusion: save only with the owner's approval for that save (owner, 12 Dec 2026), with a version note. Never `exec` Fusion scripts with `python`.
 - No stand-ins for real parts: if a bought nozzle is kept, stop and ask the owner for its STEP or drawing.
 - Prices only from a live page (curl, never the browser) or from the owner, with the date. Never estimate.
-- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-445).
+- Each owner answer gets the next D-number in `docs/decisions.md` (next free: D-446).
 - `docs/bom.csv`: CRLF; edit only the changed rows; run generators with `PYTHONUTF8=1`.
 - Ask the owner before sending any message. Orders are placed by the owner, from 4 Jan 2027.
 
@@ -136,7 +136,7 @@ Task 4 steps 1 to 3 (quotes have lead time) → Task 1 → rest of Task 4 before
 
 **Produces:** Fusion component `V6 Cables`, one body per run, named `C01 ...` as in the schedule.
 
-- [ ] **Step 1: Schedule first.** One row per run: ID, from terminal, to terminal, bulkhead connector, cable type, real outside diameter and minimum bend radius (from a datasheet), fixed or moving, colour, BOM line. Sources: `docs/electrical.md` sections 1 to 8, then D-409 to D-417, which override it. Cover mains, PSUs, VFD and spindle, 4 motors and encoders, Z brake, sensors, e-stops and door interlock, Mesa, PC, monitor, pumps, fans, lights and valves. Include air and coolant hoses, as they share the routes. Ask the owner about any run the documents leave open.
+- [ ] **Step 1: (Drafted 12 Dec, 90th session: `docs/v6-cable-schedule.md`. LEFT: outside diameters, bend radii, `docs/electrical.md`.) Schedule first.** One row per run: ID, from terminal, to terminal, bulkhead connector, cable type, real outside diameter and minimum bend radius (from a datasheet), fixed or moving, colour, BOM line. Sources: `docs/electrical.md` sections 1 to 8, then D-409 to D-417, which override it. Cover mains, PSUs, VFD and spindle, 4 motors and encoders, Z brake, sensors, e-stops and door interlock, Mesa, PC, monitor, pumps, fans, lights and valves. Include air and coolant hoses, as they share the routes. Ask the owner about any run the documents leave open.
 - [ ] **Step 2: Owner approves the schedule and the colours.** Proposed model colours:
 
 | Colour | Runs |
