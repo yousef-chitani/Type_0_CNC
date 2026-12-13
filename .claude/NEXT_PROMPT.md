@@ -7,6 +7,7 @@ Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend rad
 Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
+- [ ] **0a0. Rail seats, before anything in `M12` is ordered (93rd session).** In `Type_0_v6` (read-only), measure the gap between each HGR20 rail underside and its tube face. 0 means no seats: ask the owner how the rails are to sit flat (`docs/printnc-community-review.md` finding 1, `docs/v5-rail-seats.md`). Also ask: four-point squaring instead of D-133.
 - [ ] **0. Fluid runs, first (D-451).** Read "Fluid runs first" in `docs/v6-cable-schedule.md` and show `docs/sketches/v6-fluid-runs.png`. In this order:
   - a. Antigravity, in `C:/Users/FQN/claude-antigravity/outbox/`: cable and chain sizes are in the schedule (open the makers' PDFs to check them). Still to read: `20261212075025-8c7d64.json` (relay, plugs, M8 sensors) and `20261212083604-5b8fd3.json` (spindle air ports, wall seals). Do not send them again.
   - b. **The 25 x 38 chain is too small:** a bigger one fits (about 77 inside, at most 94 outside, radius 75; see "Does a bigger chain fit?" in the schedule). Prices are in the schedule (igus 2400.07.075.0 £179.30, Amazon £114.08); get the owner's choice, then its STEP. The X loop also hits the left rear bellows: move its moving bracket right by 75 to 90, and raise both moving ends about 42. Sketch: `docs/sketches/v6-chain-too-small.png`.

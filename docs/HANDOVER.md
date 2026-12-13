@@ -6,26 +6,19 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 13 Dec 2026 (93rd session): PrintNC wiki and community tips checked
+- **Done:** `docs/printnc-community-review.md`: the PrintNC wiki, the laser-level method, two squaring PDFs, a UK parts list and tool tips.
+- **Most urgent:** no plan found for flat rail seats in V6 (V5 had 3 mm epoxy seats). Not checked in the model: Fusion was not reachable. If there are none, the owner must choose before 4 Jan, because seats change the riser heights in `M12`.
+- **For the owner to approve:** four-point squaring instead of the 300 mm square (D-133).
+- **Nothing decided or changed** in the BOM, decisions or Fusion.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 (rail seats), then the hose size.
+
 ## 12 Dec 2026 (92nd session): CNC course checked against the design
 - **Done:** read the parts of the Hendrixx Design CNC course that touch the Type 0: `docs/cnc-course-review.md`, 9 findings with sources. The course is a good topic list, but some of its formulas are wrong: do not take numbers from it.
 - **Changes item 0b:** the 25 x 77 chain only fits hoses of 13 outside or less (igus asks 15 to 20 % spare on water hoses, we had used 10), and the sizes of the small cables are unknown. Choose the hose before the chain.
 - **For the owner to approve:** spindle cable screen connected at both ends (the VFD's own manual); antifreeze with inhibitor in the spindle water. **To look up:** which RCD protects the shed socket.
 - **Nothing decided or changed** in the BOM, decisions or Fusion. Not checked: `E09` leakage, `E04` switch-on current, LiMo's greasing advice.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0, with the hose size first.
-
-## 12 Dec 2026 (91st session): fluid runs planned first, colours and X limit decided
-- **Owner's answers (voice):** colours approved (D-449); X soft limit -225 (D-450, checked: the work area, rack and fixture plate stay whole); coolant and air runs before the electrical ones (D-451).
-- **Fusion:** nothing to save. The 265 bellows are in version 65 (12 Dec, 07:55), read back with no unsaved changes. No model change this session.
-- **Fluid runs, done:** end points of H01 to H03 and A01 to A07 measured, with three proposals, in `docs/v6-cable-schedule.md` ("Fluid runs first") and `docs/sketches/v6-fluid-runs.png`. **Not approved yet, nothing routed.**
-- **Found:** about 11 m of 8 mm hose needed, BOM has 5 (`S05`; `S10` lists none); all 4 spindle air fittings take 6 mm tube; nobody has written down what each of the 4 does (ask Jianken); BOM prices cheap air parts where the model shows SMC.
-- **Antigravity bridge is healthy.** The log's EPERM lines are caught and retried 2 s later: no restart needed. Bellows so far: listing, manual (read by Claude) and 35 reviews give no squashed length and nothing on cutting; ends are resin plates. **So keep 4 bellows.** Cable/chain sizes and relay/plug/sensor prices still to come, in `C:/Users/FQN/claude-antigravity/outbox/` (`20261212074404-301bcd.json`, `20261212075025-8c7d64.json`). Do not send them again.
-- **Later the same session:** D-452 (air entries). Hose, tube and cable sizes are in; **the 25 x 38 cable chain is too small** for three 13 to 14 mm hoses, even without cables.
-- **Bigger chain, worked out on paper, nothing modelled:** about 77 inside, 94 outside at most, radius 75; it fits Y easily and X only just. It is not a drop-in: moving ends rise about 42 on both axes. Sketch `docs/sketches/v6-chain-too-small.png`; room, changes and prices in `docs/v6-cable-schedule.md`.
-- **Found:** with any chain size, the X chain's loop reaches X -372 and the left rear bellows start at -310: move its moving bracket about 75 (radius 55) to 90 (radius 75) to the right.
-- **Prices, 2 m with end brackets:** igus 2400.07.075.0 £179.30 (recommended: 93 wide, free STEP), Amazon generic £114.08 (outside size not stated). `E14` (£16.09) not changed.
-- **All Antigravity answers are in, none outstanding.** Not read yet: relay, plugs, M8 sensors (`20261212075025-8c7d64.json`), and spindle air ports and wall seals (`20261212083604-5b8fd3.json`).
-- **Stopped exactly here, waiting for the owner:** (1) which chain, and the OK to download igus's STEP; (2) the bench hole at (545, 690); (3) the shop air spot on the right side. Then the wall seal and the relay, once those answers are checked. The fluid sketch still shows the old shop air entry.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

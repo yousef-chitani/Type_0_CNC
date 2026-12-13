@@ -2,6 +2,20 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 12 Dec 2026 (91st session): fluid runs planned first, colours and X limit decided
+- **Owner's answers (voice):** colours approved (D-449); X soft limit -225 (D-450, checked: the work area, rack and fixture plate stay whole); coolant and air runs before the electrical ones (D-451).
+- **Fusion:** nothing to save. The 265 bellows are in version 65 (12 Dec, 07:55), read back with no unsaved changes. No model change this session.
+- **Fluid runs, done:** end points of H01 to H03 and A01 to A07 measured, with three proposals, in `docs/v6-cable-schedule.md` ("Fluid runs first") and `docs/sketches/v6-fluid-runs.png`. **Not approved yet, nothing routed.**
+- **Found:** about 11 m of 8 mm hose needed, BOM has 5 (`S05`; `S10` lists none); all 4 spindle air fittings take 6 mm tube; nobody has written down what each of the 4 does (ask Jianken); BOM prices cheap air parts where the model shows SMC.
+- **Antigravity bridge is healthy.** The log's EPERM lines are caught and retried 2 s later: no restart needed. Bellows so far: listing, manual (read by Claude) and 35 reviews give no squashed length and nothing on cutting; ends are resin plates. **So keep 4 bellows.** Cable/chain sizes and relay/plug/sensor prices still to come, in `C:/Users/FQN/claude-antigravity/outbox/` (`20261212074404-301bcd.json`, `20261212075025-8c7d64.json`). Do not send them again.
+- **Later the same session:** D-452 (air entries). Hose, tube and cable sizes are in; **the 25 x 38 cable chain is too small** for three 13 to 14 mm hoses, even without cables.
+- **Bigger chain, worked out on paper, nothing modelled:** about 77 inside, 94 outside at most, radius 75; it fits Y easily and X only just. It is not a drop-in: moving ends rise about 42 on both axes. Sketch `docs/sketches/v6-chain-too-small.png`; room, changes and prices in `docs/v6-cable-schedule.md`.
+- **Found:** with any chain size, the X chain's loop reaches X -372 and the left rear bellows start at -310: move its moving bracket about 75 (radius 55) to 90 (radius 75) to the right.
+- **Prices, 2 m with end brackets:** igus 2400.07.075.0 £179.30 (recommended: 93 wide, free STEP), Amazon generic £114.08 (outside size not stated). `E14` (£16.09) not changed.
+- **All Antigravity answers are in, none outstanding.** Not read yet: relay, plugs, M8 sensors (`20261212075025-8c7d64.json`), and spindle air ports and wall seals (`20261212083604-5b8fd3.json`).
+- **Stopped exactly here, waiting for the owner:** (1) which chain, and the OK to download igus's STEP; (2) the bench hole at (545, 690); (3) the shop air spot on the right side. Then the wall seal and the relay, once those answers are checked. The fluid sketch still shows the old shop air entry.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`.
+
 ## 12 Dec 2026 (90th session): bellows fit checked, cable schedule drafted
 - **Bellows, done:** `tools/fusion/v6_bellows_check.py` (read-only) and the results table in `docs/price-check-task-20.md`. 15 deep folds fit if they grow inwards (X 325 to 310); 245 and 265 clash with the same things. 265 stands at Z 270 to 535 and laps the top rail by 15; 245 leaves 5 to 10 open. Sketch: `docs/sketches/v6-bellows-245-vs-265.png`. `N01` now says 1500 long.
 - **Found:** (1) at spindle X -235 the clamp is 1.0 from 15 deep folds and nothing stops it there: proposed soft limit X -225 (not decided); (2) the X chain's fixed-end support and zip-tie plate go through the right rear bellows (already with 12 deep): move it at least 15 inwards; (3) one 1500 bellows may make a front and a rear, so 2 pieces might do instead of 4, if it can be cut and squashes enough.
