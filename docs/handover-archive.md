@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 12 Dec 2026 (92nd session): CNC course checked against the design
+- **Done:** read the parts of the Hendrixx Design CNC course that touch the Type 0: `docs/cnc-course-review.md`, 9 findings with sources. The course is a good topic list, but some of its formulas are wrong: do not take numbers from it.
+- **Changes item 0b:** the 25 x 77 chain only fits hoses of 13 outside or less (igus asks 15 to 20 % spare on water hoses, we had used 10), and the sizes of the small cables are unknown. Choose the hose before the chain.
+- **For the owner to approve:** spindle cable screen connected at both ends (the VFD's own manual); antifreeze with inhibitor in the spindle water. **To look up:** which RCD protects the shed socket.
+- **Nothing decided or changed** in the BOM, decisions or Fusion. Not checked: `E09` leakage, `E04` switch-on current, LiMo's greasing advice.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0, with the hose size first.
+
 ## 12 Dec 2026 (91st session): fluid runs planned first, colours and X limit decided
 - **Owner's answers (voice):** colours approved (D-449); X soft limit -225 (D-450, checked: the work area, rack and fixture plate stay whole); coolant and air runs before the electrical ones (D-451).
 - **Fusion:** nothing to save. The 265 bellows are in version 65 (12 Dec, 07:55), read back with no unsaved changes. No model change this session.
