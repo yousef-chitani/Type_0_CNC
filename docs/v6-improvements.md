@@ -21,7 +21,7 @@ From the PrintNC wiki, the CNC course, the laser and squaring material, the UK p
 | A11 | **VFD listing contradicts itself** on RS-485 and the brake resistor. | Reported | Ask the seller before paying |
 | A12 | **About £60 import VAT is missing** on the German StepperOnline parcel. With it, the all-China order is only about £22 dearer. | Reported | Add it, then compare again |
 | A13 | **Spindle cable `S04`:** its type is not for moving chains, and the spindle manual says better not over 2 m (ours is 5). | Length checked; type from our own cable schedule | Do not buy it yet. Choose a chain-rated screened cable with the chain, kept as short as possible |
-| A14 | **`E10` is still the old M12 sensor**, six of them. D-448 says M8 PNP-NC; V6 needs four and a spare. | Checked | Change the line |
+| A14 | `E10` was the old M12 sensor, six of them. | Checked | **Done 14 Dec (D-463):** five M8 PNP-NC, £21.45 |
 
 ## B. Decide before the base is cast
 - **Fixings with no part or BOM line:** 8 M8 inserts for the fixture plate, 10 M4 fixings for the rack rails, 12 M8 studs, about 20 bolts from the Y frame to the bottom plate, 32 dowels. (Reported by two agents.)

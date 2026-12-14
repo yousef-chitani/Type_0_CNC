@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,998.98** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,006.57** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,400.34 |
 | Spindle | £1,543.25 |
-| Electronics | £804.96 |
+| Electronics | £812.55 |
 | Stand | £322.41 |
 | Metrology | £147.17 |
 | Fixings | £114.42 |
-| **Total** | **£4,998.98** |
+| **Total** | **£5,006.57** |
 
 ## Frame
 
@@ -93,7 +93,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E07 | Contactors with 24 V coil, two in series | 2 pcs | £54.38 |
 | E08 | E-stop buttons 2 NC (×5) | 1 set | £11.80 |
 | E09 | EMC filter for VFD (CW4L2-20A-S) | 1 pcs | £10.19 |
-| E10 | Inductive proximity switches 24 V | 6 pcs | £13.86 |
+| E10 | Inductive proximity switches M8, PNP normally closed, 24 V | 5 pcs | £21.45 |
 | E12 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | £83.20 |
 | E13 | DIN rail, terminals, end stops, ferrules + crimper, wire | 1 lot | £47.86 |
 | E14 | Cable chain and shielded motor cables | 1 lot | £16.09 |

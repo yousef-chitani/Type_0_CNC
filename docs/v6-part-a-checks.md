@@ -285,7 +285,7 @@ What is left to ask:
 - 8 x 10 coupling: LiMo $3.21, rated 6 Nm; enough for the 3 Nm motor. No need to buy elsewhere.
 
 ## Owner's answers and what followed (101st session, 14 Dec)
-**Approved:** `E04` kept and turned down (D-461), chain cable `S04` (D-462, in the BOM), five M8 sensors `E10` (D-463, BOM line waits for the variant check), download of LiMo's files. **Refused: the Festo hose, too dear.** The owner did not pick the LiMo or VFD message: nothing sent.
+**Approved:** `E04` kept and turned down (D-461), chain cable `S04` (D-462, in the BOM), five M8 sensors `E10` (D-463, now in the BOM), download of LiMo's files. **Refused: the Festo hose, too dear.** The owner did not pick the LiMo or VFD message: nothing sent.
 
 **LiMo's files are in** (`cad/vendor/limo_hm10_60.step`, `limo_hm12_60.step`, `drawings/limo_sfu1204_bk10_bf10_ends.pdf`), measured with CadQuery:
 - Motor holes on both: M5 (4.2 drill) on **49.5**, as the drawing pictures say. The mismatch with our 50 stands.
@@ -297,6 +297,13 @@ What is left to ask:
 **VFD `S02`:** the maker's manual ([GT series](https://buildbotics.com/upload/vfd/Huanyang-GT-manual.pdf), pages 11 to 18) shows RS-485 terminals 485+ and 485- on the control board, with a jumper for the 1.5 to 2.2 kW models: **built in.** Braking resistor: the manual draws terminals P and Pr for 0.75 to 2.2 kW, but only under a 380 V heading, and the seller's page says no. Not settled, and not needed: there is no resistor in the BOM, so the spindle stops on a slower ramp. The seller message is no longer needed.
 
 **Hose:** the spindle's water barbs are 9.0 across, so a soft 8 mm bore hose with the clips already in `S05` fits: no push-in fittings. Braided PVC is £12.77 for 10 m (The Hosemaster, curl 14 Dec; outside size, VAT and delivery not seen), but no braided PVC found states that it may move in a chain. hosesuk.co.uk is trade only, £500 minimum. Asked Antigravity for 12 x 8 ether polyurethane by the metre ("Cheaper 12x8 hose and M8 PNP-NC sensor").
+
+**Answer (Antigravity, 14 Dec; it ran out of Google quota at 10:58, so there is no final table, but both helper reports were read from its chat):**
+- **Sensor, reported:** option "AY PNP NC" can be selected, £4.29 each, 9 left, free shipping over £8: £21.45 for five. 2 mm sensing, M8 x 50, 1.2 m cable. "3-wire" is not written on the page. The 1.2 m cable needs lengthening. `E10` changed.
+- **No hose rated for chains, or stated as ether polyurethane, was found under £35.** Cheapest ether: FT Pro PUET12/080CB-25, 25 m, £80.04 plus delivery (WFP UK, reported). igus CFAIR CAPU.A.12.0 is made for chains but needs a 120 radius (our chain: 75) and costs £100.06 for 11 m. Altec soft EPDM 8 x 11.2: £81.90 for 15 m (£4.55 a metre ex VAT, read by curl).
+- **Plain polyurethane 12 x 8**, ether or ester not stated: Amazon UK [B0FNWFX6G9](https://www.amazon.co.uk/dp/B0FNWFX6G9), 6 m £12.99 (curl), so £25.98 for 12 m. The ester kind is sold as unsuitable for water. Not suggested.
+- **Braided PVC, 8 x 13:** Prevost's datasheet ([SURFLEX 8](https://docs.rs-online.com/cfb4/A700000014194662.pdf)) gives 8 x 13 and a **56 radius**, inside our 75, 15 bar. It does not mention chains. RS PRO CR 8 x 13.5 has a 29 radius, but is over the 13 that fits the 25 x 77 chain. So the size and bend work; life in the chain is unknown.
+- **Suggested:** braided PVC 8 x 13, treated as a part to inspect and replace. Outside size must be stated as 13 or less. Still to do after the owner's yes: a UK listing with the outside size, live price and delivery (The Hosemaster's £12.77 does not show it). Buy with the chain.
 
 **Rack stop, what (a) means:** the 2 mm is our own margin in the check script, not a limit of any part. At 1.27 from home the tools still clear their forks and nothing touches. What is given up is 0.73 of room for adjusting the Y home position or the rack when the machine is built. If more is needed then, the soft limit refuses the move, it does not crash; (b) can still be done, as the parts are printed in Phase 2. Suggested: (a). Owner to decide.
 

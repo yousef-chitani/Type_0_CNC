@@ -26,14 +26,14 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (CN warehouse, 2 in stock) + £37.89 shared CN FedEx Express IEN shipping (w/ E05) + £30.81 prepaid CN DDP estimated tax (StepperOnline live cart, 2 Dec 2026) | 127.92 | 2026-12-02 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | CN warehouse low stock (2 left); ships with E05 via FedEx DDP |
 | ☐ | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £34.21 (DE warehouse, 12 in stock; ships with M09 in £28.22 DE DHL Paket; CN £28.75, 487 in stock) (StepperOnline live cart, 2 Dec 2026) | 34.21 | 2026-12-02 | [page](https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41) | DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP) |
 
-## AliExpress (log in, UK delivery): £245.24
+## AliExpress (log in, UK delivery): £252.83
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E07 | Contactors with 24 V coil, two in series | 2 pcs | 2 x £27.19 inc VAT = £54.38, free shipping (AliExpress logged in, LC1D09BDC DC24, 8 Dec 2026) | 54.38 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005005356561757.html) | Genuine part not verified |
 | ☐ | E08 | E-stop buttons 2 NC (×5) | 1 set | £11.80 inc VAT for 5 (Copper Contact; Silver £12.86), free shipping (AliExpress logged in, BS544-2NC 5pcs, 8 Dec 2026) | 11.80 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005008293871583.html) |  |
 | ☐ | E09 | EMC filter for VFD (CW4L2-20A-S) | 1 pcs | £10.19 inc VAT, free Choice shipping (AliExpress logged in, CW4L2-20A-S, 8 Dec 2026) | 10.19 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005010519550019.html) |  |
-| ☐ | E10 | Inductive proximity switches 24 V | 6 pcs | 6 × £1.99 + £1.92 flat shipping = £13.86 inc VAT (AliExpress logged in, LJ12A3-4-ZBY, 8 Dec 2026) | 13.86 | 2026-12-08 | [page](https://www.aliexpress.com/item/32987128959.html) |  |
+| ☐ | E10 | Inductive proximity switches M8, PNP normally closed, 24 V | 5 pcs | 5 × £4.29 = £21.45 inc VAT, free shipping over £8 (AliExpress, Finglai Electric, option "AY PNP NC", read in the browser by Antigravity 14 Dec 2026) | 21.45 | 2026-12-14 | [page](https://www.aliexpress.com/item/32697192127.html) |  |
 | ☐ | E13 | DIN rail, terminals, end stops, ferrules + crimper, wire | 1 lot | AliExpress: DIN rail 2×£5.55 (£11.10, only 3 left), crimper £7.83, 18 AWG £3.65 (£22.58). Amazon UK: Kalitec 10 m H07V-K 1.5 mm² £15.29 (£10.80+£4.49) + Riisoyu 20× UK2.5B + 2 end clamps £9.99 (£25.28) = £47.86 (8 Dec 2026) | 47.86 | 2026-12-08 | [page](https://www.aliexpress.com/item/4000151397971.html) | DIN rail low stock (3 left); verify ferrule/crimper/wire basket quantities |
 | ☐ | E14 | Cable chain and shielded motor cables | 1 lot | £16.09 inc VAT, free shipping (AliExpress logged in, QB-25x38mm R55 1 m, 8 Dec 2026) | 16.09 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005012723966521.html) | Chain length to fix (1 m priced) |
 | ☐ | E17 | MCBs (C16 + 2× C6; main rotary isolator in E34) | 1 set | C16 £3.99 + 2 × C6 £4.09 = £12.17 inc VAT, Choice free ship >£8 (AliExpress logged in, 8 Dec 2026) | 12.17 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005002971655457.html) |  |
@@ -72,4 +72,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
 
-**Wave 1 total: £3,237.15** (40 lines, 1 not priced; phase1-schedule.md says £3,237.15)
+**Wave 1 total: £3,244.74** (40 lines, 1 not priced; phase1-schedule.md says £3,244.74)

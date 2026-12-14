@@ -7,8 +7,8 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 14 Dec 2026 (101st session): owner's answers, LiMo files, VFD manual
-- **Done:** D-461 (`E04` kept, 43 to 45 V), D-462 (`S04` chain cable, in the BOM), D-463 (`E10` M8 sensors, BOM line waits). LiMo's two mount STEPs and the 1204 screw-end drawing are in `cad/vendor/` and measured. The VFD manual answers RS-485: built in. Phase 1 now £4,998.98. Details: `docs/v6-part-a-checks.md`, last section.
-- **Left:** the rack stop (owner asked what it means; explained, suggestion (a), no answer yet). **The Festo hose is refused as too dear:** a cheaper one and the PNP-NC option of `E10` are with Antigravity. The motor mount holes, 49.5 against 50, still need a choice.
+- **Done:** D-461 (`E04` kept, 43 to 45 V), D-462 (`S04` chain cable, in the BOM), D-463 (`E10` five M8 sensors, £21.45, in the BOM). LiMo's two mount STEPs and the 1204 screw-end drawing are in `cad/vendor/` and measured. The VFD manual answers RS-485: built in. Phase 1 now £5,006.57. Details: `docs/v6-part-a-checks.md`, last section.
+- **Left:** the rack stop (owner asked what it means; explained, suggestion (a), no answer yet). **The Festo hose is refused as too dear:** no chain-rated or ether hose was found under £35; braided PVC 8 x 13 suggested as a replaceable part, no answer yet. The motor mount holes, 49.5 against 50, still need a choice.
 - **Not sent:** anything to anyone. Fusion not touched.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
 
