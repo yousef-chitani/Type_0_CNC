@@ -265,5 +265,19 @@ What is left to ask:
 - **Curl check, 14 Dec:** only one price could be confirmed, John Guest PM011213E (12 mm to 3/8 BSPP) £3.72 at FluidAirFittings, in stock, as reported. Roladex, EOTrader, Hosemaster and Pipestock refused twice, also slowly. Check the chosen part again before it goes in the BOM.
 - 12 mm push-in fittings stated for water: John Guest straight to G3/8 £3.30, to G1/2 £2.68 (Pipestock, £11.99 delivery); bulkhead £6.93 (Amazon). Check with the maker that they suit soft polyurethane tube.
 
+## Steel, epoxy and electrical prices (Antigravity, 14 Dec; BOM not changed)
+"Checked" = read by Claude's curl too; the rest is reported. All inc VAT.
+| For | Best find | Price | Notes |
+|---|---|---|---|
+| Z plate stock (`M12`) | Ground O1 tool steel 125 x 15 x 500, [Engineering Supplies](https://www.engineeringsupplies.co.uk/SKUSSGPM15x125x500.html) | **£80.16, checked**, in stock, + £5.95 to £9.95 | Flat to 0.005 in per 18 in (0.13 over 457). Needs cutting to 350 |
+| | Same steel cut to 125 x 15 x 350, [Coventry Grinders](https://www.coventry-grinders.co.uk/product/metric-gauge-plate/) | £62.74 + delivery (not shown) | Not confirmed by curl. Flatness only 1 in 1000 |
+| | Plain mild steel 130 x 15 x 350, [K I Metals](https://kimetals.co.uk/materials/mild-steel/mild-steel-flat-bar/kim150936) | £22.58 + delivery | Mill surface: would need facing both sides |
+| Rail seats (D-455) | 2 x 1 kg GlassCast 10, [Easy Composites](https://www.easycomposites.co.uk/glasscast-10-clear-epoxy-casting-resin) + Everbuild 450CL silicone | £47.90 + delivery; **£7.99 checked** | Thin enough (450 mPa.s), poured up to 10 deep, 15 °C or warmer, 7 days to full cure. The PrintNC wiki itself names EPO 652, not this one |
+| A3 | Pizzato CS AR-22V024 safety relay, [LED Controls](https://www.ledcontrols.co.uk/sensors-machine-safety/safety-relays/cs-ar-22v024-pizzato-safety-module-3no1nc-category-3/) | **£117.30, checked**, 3 in stock, + £8.00 | £17 less than the Wieland delivered |
+| A14, `E10` | 5 x M8 PNP-NC, [Finglai Electric](https://www.aliexpress.com/item/32697192127.html) | £21.45 delivered | The only cheap one whose page says "PNP NC". Aisson Store is £13.85 but does not say clearly |
+| A13, `S04` | igus CF140.15.04.UL, 5 m, [page](https://www.igus.co.uk/product/CF140_UL?artnr=CF140.15.04.UL) | **£44.10 (£7.35 a metre before VAT, checked)**, free delivery | Made for chains, screened, 9.5 outside, bends to 71 (our chain: 75). `S04` now is £21.49 and not for chains. CF881 is cheaper but needs 106 |
+
+- **The steel prices are for the bar only.** Drilling, counterbores, pocket and threads are not priced: quote `M12_2Z_ZPlate_125x350x15_steel.step` (JLCCNC or a local shop). `M12` stays as it is until then.
+
 ## Not done
 LiMo's STEP files (owner's yes to download). RS `E32` (blocked).
