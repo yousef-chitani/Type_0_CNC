@@ -7,8 +7,8 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 14 Dec 2026 (99th session): 15 mm steel Z plate and 12.9 rail screws decided
-- **Done:** D-457 (Z plate steel, 15 mm, if it stays a very minor change) and D-458 (rail screws 12.9). `X20` changed at a live price (4.96, was 5.68); Phase 1 is now 4,926.44. Fusion was only read: how the Z parts are held together is written down in `docs/v6-part-a-checks.md`, "Putting the 15 mm plate into Fusion".
-- **Left:** the plate is **not drawn yet**. Class C or H rails (explained to the owner, not answered: H suggested, about 8 pounds more). Not yet put to the owner: A3, A10 to A14, LiMo and VFD messages. All five Antigravity answers are still missing, so **the tube question has no new prices**. Stopped at the token limit.
+- **Done:** D-457 (Z plate steel, 15 mm, if it stays a very minor change) , D-458 (rail screws 12.9) and D-459 (class H rails; `M01` to `M03` still show the class C price until LiMo confirms). `X20` changed at a live price (4.96, was 5.68); Phase 1 is now 4,926.44. Fusion was only read: how the Z parts are held together is written down in `docs/v6-part-a-checks.md`, "Putting the 15 mm plate into Fusion".
+- **Left:** the plate is **not drawn yet**. Not yet put to the owner: A3, A10 to A14, LiMo and VFD messages. All five Antigravity answers are still missing, so **the tube question has no new prices**. Stopped at the token limit.
 - **Not sent:** anything to anyone.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 to c.
 

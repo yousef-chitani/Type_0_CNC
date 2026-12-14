@@ -211,12 +211,13 @@ Sums on the BOM's 2 and 8 Dec prices, 20 % VAT:
 ## LiMo message, updated (draft, not sent; replaces the one in the night check)
 > Hi Amy,
 >
-> Five quick questions before we order in early January:
+> Six quick questions before we order in early January:
 > 1. For the SFU1204 Z screw with BK10 ends, is the HM10-60 the right motor mount, and is the drive end 8 mm diameter?
 > 2. Could you send the drawing of the HM10-60 with its mounting holes?
 > 3. How much axial play does the single SFU1204 nut have?
 > 4. Is the motor hole spacing on the HM12-60 and HM10-60 49.5 or 50 mm?
 > 5. If we order on 4 January, can everything ship before 27 January, ahead of your holiday?
+> 6. We would like accuracy class H on all three rail sets (HGW20CC 650 mm x 2, HGH15CA 350 mm x 1), preload ZA. What is the price for each set?
 >
 > Thanks
 
