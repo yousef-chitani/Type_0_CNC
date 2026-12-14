@@ -35,7 +35,7 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 | Step | Give to Gemini | Keep in Claude |
 |---|---|---|
 | 1. Decisions | Finding datasheets, drawings and part options: rail seat epoxy, safety relay, M8 sensors, chain-rated spindle cable | Questions to the owner, recommendations, D-numbers |
-| 2. CAD | Finding STEP files and drawings (links only) | All Fusion work and stiffness sums |
+| 2. CAD | Finding STEP files and drawings (links only); **first drafts of simple parts in a separate Fusion document** | Checking each draft with `docs/cad-check-list.md`, all changes to `Type_0_v6`, stiffness sums |
 | 3. Rehearsal | First draft of the assembly order from the repo; second reader who looks for missing steps, tools and screws | Checks in Fusion, the final steps |
 | 4. BOM | **Live price, stock, delivery and link for every Wave 1 line,** one seller per question; a read of `bom.csv` for lines that contradict each other | Checking the answers, editing `bom.csv` |
 | 5. Cost | Two or three cheaper matches for each of the dearest lines | Whether the part really fits |
@@ -47,4 +47,6 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 - Put several questions in the queue at once and do other work meanwhile. One runs at a time, at most 10 an hour.
 - Check by sample: open the page for anything dear, safety related or surprising, and every price before it goes into the BOM.
 
-**Limits today:** Gemini may read this repo and the sites on the bridge's list, but not change files, log in, message people or buy. Its browser failed on 14 Dec unless that chat was open in an Antigravity window.
+**Browser (owner, 14 Dec):** Gemini now has a skill, `playwright-flash`, that drives Microsoft Edge in the background with the owner's logins. Ask for it by name in every price question. It may read baskets but must not change them or check out. **Not yet tested through the Claude bridge:** the bridge's permission list names websites only, so the first run may need the owner's approval in Antigravity.
+
+**Limits:** through the bridge, Gemini may read this repo but not change files, message people or buy. The bridge's own rules do not mention Fusion, so Fusion drafts are started by the owner in Antigravity for now, with a brief written by Claude.
