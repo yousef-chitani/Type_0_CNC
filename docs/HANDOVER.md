@@ -9,7 +9,7 @@
 ## 14 Dec 2026 (98th session): first part A answers, grinding drawing, steel Z plate
 - **Done:** D-453 to D-456 from the owner by voice. Fusion checked (`check_gantry()` passes, 99 known warnings) and saved as version 66. Steel Z plate compared at 12, 15 and 20, with STEPs to quote. **New find: any plate thicker than 12 pushes the spindle forward, and the rear seven tools are then out of reach** (by 1 at 15, by 6 at 20) unless the rack comes further forward. Drawing and draft email for grinding the rail tubes. `M13` and `M08` changed to fit the Z screw; Phase 1 is now 4,927.16.
 - **Left:** steel thickness, rest of part A (A3, A4, A10 to A14, rail class), five Antigravity answers (tube, Z mount, steel, epoxy, electrical) not back yet, so **the tube question has no new prices**. No CAD geometry changed: it waits for the thickness and the mount's drawing.
-- **Not sent:** LiMo, VFD seller, grinding shops.
+- **Not sent:** LiMo, VFD seller, and the grinding email to Gemmak (the owner rang them: they can do it from a drawing; draft and PDF ready).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
 
 ## 14 Dec 2026 (97th session): taller Z plate support, error budget, tube, A10 to A12

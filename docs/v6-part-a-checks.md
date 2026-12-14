@@ -70,14 +70,14 @@ The owner prefers a steel plate and no change to the X roller. Tool movement in 
 ## Grinding the rail tubes (98th session, D-455)
 - **Drawing:** `docs/sketches/v6-tube-grinding.pdf` (`tools/gen_tube_grinding_drawing.py`): two 120 x 80 x 6, 710 long, and one 120 x 120 x 8, 810 long. The beam is included because it carries rails on its top and bottom.
 - **Advantage:** the whole face is ground, so the risers stay level with the rails and `M12` needs no 3 mm change. Epoxy under the rails only would put every riser 3 too low.
-- **"GMAC / Gemac" was not found near Swansea.** Nearest name: Gemmak Engineering, Swansea, sales@gemmak.co.uk (pipework and fabrication; its home page does not mention grinding).
-- **Shops that say they surface grind:** I&G Engineering, near Swansea ([page](https://www.iandgengineering.co.uk/surface-grinding/), blocks curl, no email seen); Formagrind, Neath ([page](https://www.formagrind.co.uk/), no email seen); Gilbert Engineering, Cardiff, bed 3200 x 1370, info@gilbertengineering.co.uk ([page](https://www.gilbertengineering.co.uk/surface-grinding)).
+- **Gemmak Engineering, Swansea, sales@gemmak.co.uk: the owner rang them (14 Dec) and they can do the grinding if sent a drawing.** The email below goes to them, with the PDF. Not sent yet. Ask whether 0.02 is possible: not stated on the phone as far as noted.
+- **Other shops, if a second quote is wanted:** I&G Engineering, near Swansea ([page](https://www.iandgengineering.co.uk/surface-grinding/), blocks curl, no email seen); Formagrind, Neath ([page](https://www.formagrind.co.uk/), no email seen); Gilbert Engineering, Cardiff, bed 3200 x 1370, info@gilbertengineering.co.uk ([page](https://www.gilbertengineering.co.uk/surface-grinding)).
 - Dyfed Steels grinds too, but only to 0.2: not enough.
 
 Draft (not sent), with the PDF attached:
 > Hi,
 >
-> Could you quote for surface grinding two opposite faces on three steel box sections? They are the rail mounting faces for a small CNC machine. Drawing attached.
+> I rang you about some grinding, and you asked for a drawing. It is attached. Could you quote for surface grinding two opposite faces on three steel box sections? They are the rail mounting faces for a small CNC machine.
 >
 > - 2 off 120 x 80 x 6, 710 mm long
 > - 1 off 120 x 120 x 8, 810 mm long
