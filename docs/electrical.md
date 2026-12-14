@@ -21,6 +21,24 @@ PC + monitor: own plug (or the third C6 MCB).
 
 ## 2. Safety chain (hardwired, D-35)
 
+### Two contactors (D-460, 14 Dec 2026): this is the design; draft, check on the bench before mains
+K1 and K2 are the two `E07` contactors, each with one LADN11 block (`E06`). Their main poles are in series: both must be in.
+
+```
+Mains:     L, N ─ K1 poles 1, 2 ─ K2 poles 1, 2 ─ VFD          L ─ K1 pole 3 ─ K2 pole 3 ─ 48 V PSU
+Channel 1: Mesa "PC alive" output ─ [E-stop 1 NC-a] ─ [E-stop 2 NC-a] ─ [reset NO-a, or K1's own NO 13-14] ─ K1 coil ─ 0V
+Channel 2: +24V (fused)           ─ [E-stop 1 NC-b] ─ [E-stop 2 NC-b] ─ [reset NO-b, or K2's own NO 13-14] ─ K2 coil ─ 0V
+Z brake:   Mesa OUT1 ─ K1 block NO ─ K2 block NO ─ brake coil (TVS E25 across it) ─ 0V
+Feedback:  +24V ─ K1 block NC ─ K2 block NC ─ Mesa input "both dropped out"
+```
+- **E-stop pressed:** both coils lose power, the drives and the VFD lose mains, and the brake grips. If one contactor has welded, the other still does all of it.
+- **PC, Mesa or link dies:** the Mesa's watchdog drops its outputs, K1 drops, so the mains goes off and the brake grips. It does not come back until reset is pressed.
+- **Finding a weld:** LinuxCNC must see "both dropped out" before it allows a new start. This is a software check, less than a safety relay gives.
+- **To check:** the Mesa output can carry K1's coil (about 0.1 to 0.25 A), if not use a small relay; reset button `E21` really has 2 NO; the console needs 8 wires for e-stop and reset alone, its GX16-6 plug has 6. "Machine power OK" (IN3) now has no contact of its own: use the new input, inverted, or add a block.
+- Still needed in the VFD: PC.04 and PC.05 set so it stops on lost contact (A3).
+
+### Before D-460 (safety relay XPSAC5121, dropped 8 Dec 2026)
+
 ```
 +24V ─ A1 Schneider XPSAC5121 (E06) A2 ─ 0V
 Channel 1: S11 ─ [E-stop 1 NC-a] ─ [E-stop 2 NC-a] ─ S12

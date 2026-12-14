@@ -279,5 +279,10 @@ What is left to ask:
 
 - **The steel prices are for the bar only.** Drilling, counterbores, pocket and threads are not priced: quote `M12_2Z_ZPlate_125x350x15_steel.step` (JLCCNC or a local shop). `M12` stays as it is until then.
 
+## Z motor mount elsewhere (Antigravity, 14 Dec, reported)
+- **Nobody states 50 mm motor holes.** Two AliExpress drawings give the same as LiMo: M5 threads on 49.5, recess 50, feet 45 x 46, centre height 22. So the mismatch is normal for this type: plan on M4 screws with nuts, or opening the motor's holes to 6, unless LiMo agrees to 50.
+- LiMo's is the cheapest (C5 $24.86, shipped with the rest). Next: [Gearmotion](https://www.aliexpress.com/item/1005012362784776.html), C5 £30.91 delivered.
+- 8 x 10 coupling: LiMo $3.21, rated 6 Nm; enough for the 3 Nm motor. No need to buy elsewhere.
+
 ## Not done
 LiMo's STEP files (owner's yes to download). RS `E32` (blocked).

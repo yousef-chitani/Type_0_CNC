@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,926.44** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,976.37** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,400.34 |
 | Spindle | £1,520.64 |
-| Electronics | £755.03 |
+| Electronics | £804.96 |
 | Stand | £322.41 |
 | Metrology | £147.17 |
 | Fixings | £114.42 |
-| **Total** | **£4,926.44** |
+| **Total** | **£4,976.37** |
 
 ## Frame
 
@@ -89,8 +89,8 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E28 | D-413 bulkhead power & EMC gland (Neutrik PowerCON True1 + Lapp M20 EMC gland) | 1 lot | £44.30 |
 | E29 | D-413 bulkhead aviation connectors: 4× GX20-4, 6× GX16-6, 1× GX16-8, 1× GX20-12 (replaces Deutsch DT, D-415) | 12 pairs | £28.12 |
 | E30 | D-413 bulkhead D-type HDMI panel-mount coupler (2-pack, replaces RS NAHDMI-W) | 1 pack (2 pcs) | £12.99 |
-| E06 | E-stop latching circuit (hardwired on E07 contactor NO/NC aux; no separate safety relay) | 1 pcs | £0.00 |
-| E07 | Contactor with 24 V coil | 1 pcs | £27.19 |
+| E06 | E-stop contact blocks (clip on the two E07 contactors; no separate safety relay) | 2 pcs | £22.74 |
+| E07 | Contactors with 24 V coil, two in series | 2 pcs | £54.38 |
 | E08 | E-stop buttons 2 NC (×5) | 1 set | £11.80 |
 | E09 | EMC filter for VFD (CW4L2-20A-S) | 1 pcs | £10.19 |
 | E10 | Inductive proximity switches 24 V | 6 pcs | £13.86 |

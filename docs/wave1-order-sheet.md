@@ -26,11 +26,11 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (CN warehouse, 2 in stock) + £37.89 shared CN FedEx Express IEN shipping (w/ E05) + £30.81 prepaid CN DDP estimated tax (StepperOnline live cart, 2 Dec 2026) | 127.92 | 2026-12-02 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | CN warehouse low stock (2 left); ships with E05 via FedEx DDP |
 | ☐ | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £34.21 (DE warehouse, 12 in stock; ships with M09 in £28.22 DE DHL Paket; CN £28.75, 487 in stock) (StepperOnline live cart, 2 Dec 2026) | 34.21 | 2026-12-02 | [page](https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41) | DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP) |
 
-## AliExpress (log in, UK delivery): £239.54
+## AliExpress (log in, UK delivery): £266.73
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
-| ☐ | E07 | Contactor with 24 V coil | 1 pcs | £27.19 inc VAT, free shipping (AliExpress logged in, LC1D09BDC DC24, 8 Dec 2026) | 27.19 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005005356561757.html) | Genuine part not verified |
+| ☐ | E07 | Contactors with 24 V coil, two in series | 2 pcs | 2 x £27.19 inc VAT = £54.38, free shipping (AliExpress logged in, LC1D09BDC DC24, 8 Dec 2026) | 54.38 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005005356561757.html) | Genuine part not verified |
 | ☐ | E08 | E-stop buttons 2 NC (×5) | 1 set | £11.80 inc VAT for 5 (Copper Contact; Silver £12.86), free shipping (AliExpress logged in, BS544-2NC 5pcs, 8 Dec 2026) | 11.80 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005008293871583.html) |  |
 | ☐ | E09 | EMC filter for VFD (CW4L2-20A-S) | 1 pcs | £10.19 inc VAT, free Choice shipping (AliExpress logged in, CW4L2-20A-S, 8 Dec 2026) | 10.19 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005010519550019.html) |  |
 | ☐ | E10 | Inductive proximity switches 24 V | 6 pcs | 6 × £1.99 + £1.92 flat shipping = £13.86 inc VAT (AliExpress logged in, LJ12A3-4-ZBY, 8 Dec 2026) | 13.86 | 2026-12-08 | [page](https://www.aliexpress.com/item/32987128959.html) |  |
@@ -55,11 +55,11 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
 | ☐ | M13 | Motor mounts with fixed bearing: X HM12-60-V, Z HM10-60 (replace the Z and X BK) | 2 pcs | $19.14 (HM12-60 C7) + $18.86 (HM10-60 C7), LiMo page 14 Dec 2026, less 10 % (discount not re-checked) | 25.87 | 2026-12-14 | [page](https://limobearing.com/motor-integrated-mounts-bracket) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
 
-## Other: £1,579.77
+## Other: £1,602.51
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
-| ☐ | E06 | E-stop latching circuit (hardwired on E07 contactor NO/NC aux; no separate safety relay) | 1 pcs | £0.00 (uses existing E07 LC1D09BDC NO/NC auxiliary contacts + E08 + E21; 8 Dec 2026) | 0.00 | 2026-12-08 | — |  |
+| ☐ | E06 | E-stop contact blocks (clip on the two E07 contactors; no separate safety relay) | 2 pcs | 2 x £11.37 inc VAT = £22.74, free delivery over £10 (Medlocks, live curl 14 Dec 2026) | 22.74 | 2026-12-14 | [page](https://www.medlocks.co.uk/schneider-electric-tesys-auxiliary-contact-block-1no1nc-ladn11) |  |
 | ☐ | E12 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | metals4U 2 mm galv steel sheet 1000×1000 mm (free custom cutting): £57.33 ex VAT / £68.80 inc VAT (live curl 8 Dec 2026) + £12.00 ex / £14.40 inc delivery (the G16 plate moved to Express Metals, so no free delivery) = £83.20 inc VAT | 83.20 | 2026-12-11 | [page](https://www.metals4u.co.uk/materials/mild-steel/mild-steel-sheet/sheet-galvanised/2942-p) | Free metals4U delivery only if ordered with G16 (>£150 ex VAT); else +£14.40 inc VAT |
 | ☐ | E23 | Coolant pump relay (DIN interface relay, 24 V DC coil) | 1 pcs | £11.12 inc VAT, free delivery (£35+) (Amazon UK, genuine Phoenix Contact 2966171 PLC-RSC-24DC/21 relay + DIN base, 2 Dec 2026) | 11.12 | 2026-12-02 | [page](https://www.amazon.co.uk/dp/B0180W5GRG) |  |
 | ☐ | E24 | USB-RS485 adapter for the VFD link | 1 pcs | £16.31 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, Waveshare Industrial USB to RS485 FT232RL, 8 Dec 2026) | 16.31 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B082D5PXJ4) | Photos must show A+/B-/GND screw terminals (open question 1) |
@@ -72,4 +72,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
 
-**Wave 1 total: £3,164.61** (40 lines, 1 not priced; phase1-schedule.md says £3,164.61)
+**Wave 1 total: £3,214.54** (40 lines, 1 not priced; phase1-schedule.md says £3,214.54)
