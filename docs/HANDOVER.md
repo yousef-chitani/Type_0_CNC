@@ -6,18 +6,17 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 14 Dec 2026 (99th session): 15 mm steel Z plate and 12.9 rail screws decided
+- **Done:** D-457 (Z plate steel, 15 mm, if it stays a very minor change) and D-458 (rail screws 12.9). `X20` changed at a live price (4.96, was 5.68); Phase 1 is now 4,926.44. Fusion was only read: how the Z parts are held together is written down in `docs/v6-part-a-checks.md`, "Putting the 15 mm plate into Fusion".
+- **Left:** the plate is **not drawn yet**. Class C or H rails (explained to the owner, not answered: H suggested, about 8 pounds more). Not yet put to the owner: A3, A10 to A14, LiMo and VFD messages. All five Antigravity answers are still missing, so **the tube question has no new prices**. Stopped at the token limit.
+- **Not sent:** anything to anyone.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 to c.
+
 ## 14 Dec 2026 (98th session): first part A answers, grinding drawing, steel Z plate
 - **Done:** D-453 to D-456 from the owner by voice. Fusion checked (`check_gantry()` passes, 99 known warnings) and saved as version 66. Steel Z plate compared at 12, 15 and 20, with STEPs to quote. **New find: any plate thicker than 12 pushes the spindle forward, and the rear seven tools are then out of reach** (by 1 at 15, by 6 at 20) unless the rack comes further forward. Drawing and draft email for grinding the rail tubes. `M13` and `M08` changed to fit the Z screw; Phase 1 is now 4,927.16.
 - **Left:** steel thickness, rest of part A (A3, A4, A10 to A14, rail class), five Antigravity answers (tube, Z mount, steel, epoxy, electrical) not back yet, so **the tube question has no new prices**. No CAD geometry changed: it waits for the thickness and the mount's drawing.
 - **Not sent:** LiMo, VFD seller, and the grinding email to Gemmak (the owner rang them: they can do it from a drawing; draft and PDF ready).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
-
-## 14 Dec 2026 (97th session): taller Z plate support, error budget, tube, A10 to A12
-- **Done:** all in `docs/v6-part-a-checks.md`. Raising the X roller's front wall and end plates behind the Z plate, with a 20 mm plate, cuts the tool movement at the top of travel from 31 to 65 down to 7 to 21 um at 200 N (sketch `docs/sketches/v6-taller-x-roller.png`). First V6 error budget (`tools/v6_error_budget.py`): improved, about 18 to 40 um in X and Y at 200 N, so finishing cuts must be light; +/-0.02 still not shown. Tube: Festo 12 x 8 suits the chain but needs push-in fittings, not the `S05` barbs. `E04` can be turned down to 41.8 V. The VFD listing does contradict itself. Import VAT missing: 60.19.
-- **Left:** the owner's answers on part A; HM10-60 drawing from LiMo; basket shipping and `E32` (browser).
-- **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. Fusion was only read; **it reports unsaved changes** that Claude did not make this session. Not saved.
-- **Plan to 4 January:** `docs/run-up-to-order.md` (owner's goals, 14 Dec, in order).
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b: part A with the owner, starting with the taller roller, because `M18` is being quoted.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

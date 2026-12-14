@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 14 Dec 2026 (97th session): taller Z plate support, error budget, tube, A10 to A12
+- **Done:** all in `docs/v6-part-a-checks.md`. Raising the X roller's front wall and end plates behind the Z plate, with a 20 mm plate, cuts the tool movement at the top of travel from 31 to 65 down to 7 to 21 um at 200 N (sketch `docs/sketches/v6-taller-x-roller.png`). First V6 error budget (`tools/v6_error_budget.py`): improved, about 18 to 40 um in X and Y at 200 N, so finishing cuts must be light; +/-0.02 still not shown. Tube: Festo 12 x 8 suits the chain but needs push-in fittings, not the `S05` barbs. `E04` can be turned down to 41.8 V. The VFD listing does contradict itself. Import VAT missing: 60.19.
+- **Left:** the owner's answers on part A; HM10-60 drawing from LiMo; basket shipping and `E32` (browser).
+- **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. Fusion was only read; **it reports unsaved changes** that Claude did not make this session. Not saved.
+- **Plan to 4 January:** `docs/run-up-to-order.md` (owner's goals, 14 Dec, in order).
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b: part A with the owner, starting with the taller roller, because `M18` is being quoted.
+
 ## 14 Dec 2026 (96th session): Z plate sum, hose suggestion, prices
 - **Done:** `docs/v6-part-a-checks.md` and `tools/v6_z_stiffness.py`. The 12 mm Z plate lets the tool move 31 to 65 um at 200 N at the top of travel; 20 mm aluminium 18 to 33, 20 mm steel 12 to 21. The plate is the weak part, not the roller. Hose suggestion 12 x 8 polyether polyurethane. LiMo prices unchanged; the German CL57T driver (`M14`) is out of stock. Both older Antigravity answers read.
 - **Left:** the V6 error budget, a taller support behind the Z plate, A10 to A12, HM10-60 foot holes, basket shipping and `E32` (need a browser). Stopped at the token limit.

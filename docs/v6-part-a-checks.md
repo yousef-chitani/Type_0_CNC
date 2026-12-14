@@ -67,6 +67,17 @@ The owner prefers a steel plate and no change to the X roller. Tool movement in 
 - **STEPs to quote:** `cad/v6/jlc-step/mill-steel/` (`tools/zplate_steel_steps.py`). Same holes; the M6 counterbores are deeper, so the same screws fit. The M4 rail holes go right through: 14 to tap in steel.
 - Already on the old plate: the mount's top M6 pair is 6 from the plate's top edge (1.0 times the screw; the check list aims for 1.5). Settle it with the new Z mount's drawing.
 
+## Putting the 15 mm plate into Fusion (99th session, D-457): read only, not drawn yet
+World positions in the modelled pose, Y in mm; smaller Y is further forward.
+- **Plate:** `2Z 350mm ZPlate`, Y 536.5 to 548.5. The back stays; the front goes to 533.5. Do not just offset the front face: its 1 mm chamfer would probably grow. Build the body as `tools/zplate_steel_steps.py` does, or use `cad/v6/jlc-step/mill-steel/M12_2Z_ZPlate_125x350x15_steel.step`.
+- **Stay put:** 6 M6x16 plate to front wall, M6x12 `Bottom Roller (1)`, M4x16 `(1)` at Z 583 (plate to `Z Sensor Mount`), the sensor mount, the X roller.
+- **Forward by 3, all else under `Zaxis Dual Carriage HGH15CA`:** rails and their screws, blocks, tram plate and blocks, nut and nut block, clamp, spindle, other fasteners. Also the Z ballscrew set (screw, coupler, HM10-57), Z motor, `HM10 Toolhead Adapter`, ZAxis fasteners M6x30 (2), M4x16 (2) and M4x8 pan head, the coolant ring, and its clamp screw and nut. Motor, mount and coupling are the old ones: move them, do not replace them yet.
+- **Z sensor:** its tip is at Y 535.2, 1.3 in front of the present plate. Slide it 3 forward in its mount to keep its gap to the nut block; check what it senses and that its nuts still have thread.
+- **Why a plain move will probably not hold:** rigid group `V6_XCarriage_And_ZPlate` ties the Z rails to the plate, and as-built slider `V6_Z_Axis_Slider` ties the tram plate to the plate. Every other link is inside the group that moves. Idea, **not tried:** suppress those two, `transformOccurrences(..., ignoreJoints=True)` on all movers at once, take a snapshot, then make both links again at the end of the timeline. The spindle is a linked file (`jianken_jgl80_2.2r24`), so its bodies cannot be moved, only the whole occurrence. A snapshot was already pending in version 66.
+- **Pass before saving (D-453):** still 99 unhealthy timeline items, and every body's Y either unchanged or exactly 3 less.
+- **Rack front stop:** 1 forward, in `CY3B10 Stepped Mounts`.
+- **Then change the scripts:** `AXIS` Y 438.47 and `EXIT_Y_MAX` 436.5 in `tools/fusion/v6_atc_change_check.py`, `AY` 438.47 in `v6_coolant_collar.py`. Lowering `EXIT_Y_MAX` alone would place the spindle 3 off every pocket.
+
 ## Grinding the rail tubes (98th session, D-455)
 - **Drawing:** `docs/sketches/v6-tube-grinding.pdf` (`tools/gen_tube_grinding_drawing.py`): two 120 x 80 x 6, 710 long, and one 120 x 120 x 8, 810 long. The beam is included because it carries rails on its top and bottom.
 - **Advantage:** the whole face is ground, so the risers stay level with the rails and `M12` needs no 3 mm change. Epoxy under the rails only would put every riser 3 too low.

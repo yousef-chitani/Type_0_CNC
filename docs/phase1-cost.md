@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,927.16** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,926.44** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -12,8 +12,8 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Electronics | £755.03 |
 | Stand | £322.41 |
 | Metrology | £147.17 |
-| Fixings | £115.14 |
-| **Total** | **£4,927.16** |
+| Fixings | £114.42 |
+| **Total** | **£4,926.44** |
 
 ## Frame
 
@@ -143,5 +143,5 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 |---|---|---|---|
 | X03 | Socket cap screws (M5/M6/M8/M10/M12) | 1 lot | £31.33 |
 | X18 | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring) | 1 lot | £27.81 |
-| X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 pcs, Type_0_v6) | 44 pcs | £5.68 |
+| X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 pcs, Type_0_v6) | 44 pcs | £4.96 |
 | X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £50.32 |
