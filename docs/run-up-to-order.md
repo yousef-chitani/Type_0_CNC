@@ -13,8 +13,8 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 **So the casting and mould do not hold up Wave 1,** unless the owner wants everything ordered in January. But whatever changes a bought part must be settled before 4 January. LiMo is closed 28 Jan to 14 Feb, so its parts must leave before then.
 
 ## Order of work
-1. **Decide (owner, one sitting).** Taller X roller and 20 mm Z plate first (`docs/sketches/v6-taller-x-roller.png`), then A1 to A14 in `docs/v6-improvements.md`. Biggest for the order: rail seats (A1), Z screw mount and coupling (A2), safety relay (A3), class C or H rails. Send the LiMo and VFD seller messages now: their answers take days.
-2. **Finish the CAD.** Put the decisions into `Type_0_v6`: X roller, Z plate, motor and mount on Z, rail seats and risers. First ask the owner about the unsaved changes in Fusion.
+1. **Decide (owner, one sitting).** Part done 14 Dec (D-453 to D-456: steel Z plate, no taller roller). Left: plate thickness, then A1 to A14 in `docs/v6-improvements.md`. Biggest for the order: rail seats (A1), Z screw mount and coupling (A2), safety relay (A3), class C or H rails. Send the LiMo and VFD seller messages now: their answers take days.
+2. **Finish the CAD.** Put the decisions into `Type_0_v6`: X roller, Z plate, motor and mount on Z, rail seats and risers.
 3. **Dress rehearsal, mechanical parts** (plan Task 6, without cables). Log each failure, fix it, repeat that step. It must also give the fastener counts.
 4. **BOM complete for Wave 1.** Every line: exact part, live price, link, date. Known gaps: `E32`, `E33`, `E14`, `S04`, `E10`, `M08`, `M13`, `M14`, German import VAT (£60.19), tube and its fittings. `X20` (Wave 2) must change to 12.9.
 5. **Cost pass,** after the CAD is fixed. Phase 1 stood at £4,927.35 on 12 Dec and Phase 1+2 was £189.52 over £5,500, before `M17`, `M18`, `E32` and the VAT.

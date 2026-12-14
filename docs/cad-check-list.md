@@ -6,7 +6,7 @@ The owner's list of what usually goes wrong in our CAD: **thin sections, too lit
 1. Claude writes the brief: real sizes, what it must mount to, limits in X, Y and Z, and which vendor STEP files to use. No stand-ins.
 2. **Gemini draws the first draft in a new, separate document. Never in `Type_0_v6`.**
 3. Claude checks it against the list below and fixes it or sends it back.
-4. Only Claude puts it into `Type_0_v6`. Saving still needs the owner's yes for that save.
+4. Only Claude puts it into `Type_0_v6`. Saving is allowed if the model is not broken (D-453).
 5. Only one of them works in Fusion at a time: both drive the same open program.
 
 Best for Gemini: simple single parts such as brackets, covers, printed guides and mounts. Not: changes inside `Type_0_v6`, moving assemblies, castings.

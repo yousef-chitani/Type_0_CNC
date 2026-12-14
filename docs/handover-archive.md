@@ -2,6 +2,12 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 14 Dec 2026 (96th session): Z plate sum, hose suggestion, prices
+- **Done:** `docs/v6-part-a-checks.md` and `tools/v6_z_stiffness.py`. The 12 mm Z plate lets the tool move 31 to 65 um at 200 N at the top of travel; 20 mm aluminium 18 to 33, 20 mm steel 12 to 21. The plate is the weak part, not the roller. Hose suggestion 12 x 8 polyether polyurethane. LiMo prices unchanged; the German CL57T driver (`M14`) is out of stock. Both older Antigravity answers read.
+- **Left:** the V6 error budget, a taller support behind the Z plate, A10 to A12, HM10-60 foot holes, basket shipping and `E32` (need a browser). Stopped at the token limit.
+- **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. The Fusion document was only read.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0.
+
 ## 14 Dec 2026 (95th session): night check, Fusion part only
 - **Done (read-only):** `docs/v6-night-check-2026-12-14.md`. No rail seats: the gap is 0 on X and Y. The Z screw's drive end is 8 mm, and the model has an HM10-57, an 8 x 8 coupling and a NEMA 23 motor, not what the BOM buys. Real Z plate sizes taken. A LiMo message is drafted, not sent.
 - **Left:** the Z plate sum, the V6 error budget, the two Antigravity answers, A10 to A12. Stopped at the token limit; none of these needs the owner.

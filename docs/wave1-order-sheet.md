@@ -44,7 +44,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M15 | HTD-5M timing pulleys 20T, 15 mm belt, 10 mm bore (Type_0_v6 Y1/Y2 belt drives) | 4 pcs | 4 × £4.29 inc VAT = £17.16, free Choice shipping (AliExpress logged in, Bore 10mm / Width 15mm, 8 Dec 2026) | 17.16 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005001814162235.html) |  |
 | ☐ | M16 | HTD 300-5M-15 timing belts, 15 mm wide, 60T (Type_0_v6 Y1/Y2 belt drives) | 2 pcs | 2 × £4.70 + £1.73 shipping = £11.13 inc VAT (AliExpress logged in, 15mm / 5M-300mm, 8 Dec 2026) | 11.13 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005008251503633.html) |  |
 
-## LiMo (DDP sea, code 10OFF): £584.41
+## LiMo (DDP sea, code 10OFF): £584.22
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -52,8 +52,8 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M02 | HGR20 rail set X: 2 × 625 mm (order 650 mm) + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | $44.84 less 10 % = $40.36 (LiMo HGW20CC 650 mm set, live page 2 Dec 2026) | 30.53 | 2026-12-02 | [page](https://limobearing.com/linear-guide-set-hgw15-20-25-30) |  |
 | ☐ | M03 | HGR15 rail set Z: 2 × 350 mm + 4 HGH15CA blocks (Type_0_v6) | 2 pcs | $32.43 less 10 % = $29.19 (LiMo HGH15CA 350 mm set, live page 2 Dec 2026) | 22.08 | 2026-12-02 | [page](https://limobearing.com/linear-guide-set-hgh15-20-25-30) |  |
 | ☐ | M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 725 (DFU1605 double nut) / Z 300 (1204) | 4 pcs | 3 × $159.57 (DFU1605 C5 750 mm + steel house + BKBF12) + $66.39 (SFU1204 C5 300 mm + alu house + BKBF10) = $545.10 less 10 % ($490.59) + DDP sea $129 (Checkout7 shipping, NOT re-checked) (live pages 2 Dec 2026) | 468.65 | 2026-12-02 | [page](https://limobearing.com/dfu1605-2005-2505-2510-double-nut-ball-screw-set-c5-gound) | Re-check LiMo 4-screw V6 DDP sea shipping (currently old $129 V4 Checkout7 figure); LiMo 6a answers; steel housing size; code 10OFF |
-| ☐ | M08 | Flexible coupling D25L35, 10 mm to 10 mm (X, Z, Y) | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
-| ☐ | M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | 2 x $19.14 less 10 % (LiMo HM12-60 C7, owner basket 17 Nov 2026) | 26.06 | 2026-11-17 | [page](https://limobearing.com/) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
+| ☐ | M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
+| ☐ | M13 | Motor mounts with fixed bearing: X HM12-60-V, Z HM10-60 (replace the Z and X BK) | 2 pcs | $19.14 (HM12-60 C7) + $18.86 (HM10-60 C7), LiMo page 14 Dec 2026, less 10 % (discount not re-checked) | 25.87 | 2026-12-14 | [page](https://limobearing.com/motor-integrated-mounts-bracket) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
 
 ## Other: £1,579.77
 
@@ -72,4 +72,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
 
-**Wave 1 total: £3,164.80** (40 lines, 1 not priced; phase1-schedule.md says £3,164.80)
+**Wave 1 total: £3,164.61** (40 lines, 1 not priced; phase1-schedule.md says £3,164.61)

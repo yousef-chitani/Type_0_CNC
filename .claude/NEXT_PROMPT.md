@@ -1,10 +1,10 @@
 # Next session
 
 ## Context (≤5 lines)
-**97th (14 Dec):** taller Z plate support, error budget, tube, A10 to A12: `docs/v6-part-a-checks.md`. **Fusion reports unsaved changes not made by Claude: ask the owner, do not save.** **95th:** night check, Fusion part done. **91st session (12 Dec 2026):** colours approved (D-449), X limit -225 (D-450), fluid runs go first (D-451) and are planned, not routed. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
-Saved in Fusion as version 65 with the 265 bellows (12 Dec). Never close or reload the document.
+**97th (14 Dec):** taller Z plate support, error budget, tube, A10 to A12: `docs/v6-part-a-checks.md`. **98th (14 Dec): D-453 to D-456; Fusion saved as version 66.** **95th:** night check, Fusion part done. **91st session (12 Dec 2026):** colours approved (D-449), X limit -225 (D-450), fluid runs go first (D-451) and are planned, not routed. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
+Saved in Fusion as version 66, before that 65 with the 265 bellows (12 Dec). Never close or reload the document.
 Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend radius.
-Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
+Phase 1 £4,927.16, Phase 1+2 £5,689.33, £189.33 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 **Order of work until 4 January: `docs/run-up-to-order.md`. Follow its steps 1 to 7; the items below are the detail.** The owner also wants a cheaper water tube (end of that page).
 
@@ -14,8 +14,10 @@ Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `
 - [ ] **0a0. Part A of `docs/v6-improvements.md`, before any Wave 1 order.** Read `docs/v6-night-check-2026-12-14.md` first: A1 and A2 are measured, do not measure them again.
   - a. **Done (97th session), all in `docs/v6-part-a-checks.md`:** Z plate held higher up, V6 error budget, tube answer, A10, A11, A12. HM10-60 holes are not on LiMo's page: LiMo must send the drawing. Do not redo these. **Still open, no owner needed:** 12 mm push-in fittings for the Festo tube (the `S05` barbs do not suit it), and how it joins the spindle's water ports.
   - a2. **Baskets and `E32`** (owner, 14 Dec: ask Antigravity). It failed: its browser needs the chat open in an Antigravity window. When the owner has opened it, ask again with `--conversation 5ceffca4-0d90-487e-ad6c-9746a021b9d2`, only for what "Not seen" lists. `M14` needs a new source: Germany is out of stock.
-  - b. **With the owner:** **first the taller X roller and 20 mm Z plate** (show `docs/sketches/v6-taller-x-roller.png`; `M18` is being quoted), then A1 to A14 with the Q&A tool, in order; record answers as D-numbers, then change the BOM. Show the LiMo and VFD seller drafts and the Festo tube (end of `docs/v6-part-a-checks.md`).
-  - c. **After a yes to the taller roller:** change `cad/v6/mod_x_roller.py` (Front_Wall, both ends, new holes; M4 edge holes 13.5 deep against the new M6), the lid (D-431), the edge jigs and `M18` STEPs; check the Z plate 8 further forward against doors and tool rack, and the raised ends against the bigger X chain. HM10-60 holes first.
+  - b0. **Read the Antigravity answers first** (`C:/Users/FQN/claude-antigravity/outbox/`): `20261214042955-20f057` tube, `...043828-a7e351`, `...043830-681ac5`, `...043832-5fa0cb`, `...043834-beb3d8` (Z mount, steel plate, epoxy, safety relay + M8 sensors + chain cable). Check by curl before using any price.
+  - b. **Decided (D-453 to D-456):** steel Z plate and no taller roller; best documented rail seats (epoxy) priced against a grinding quote; Z mount and coupling may change. All figures and drafts: the two "98th session" sections of `docs/v6-part-a-checks.md`.
+  - b1. **Ask the owner:** steel thickness (15 suggested; 20 needs the rack to come 6 further forward); which shop gets the grinding email; then A3, A4, rail class C or H, A10, A11, A12, A13, A14, and the LiMo and VFD messages (A8, A9 are in the LiMo one). Nothing has been sent.
+  - c. **When the thickness is chosen:** Z plate in `Type_0_v6` (front parts forward by the added thickness), rack front stop, `cad/v6/jlc-step/mill-steel/`, `M12` (take the plate out of the aluminium pack); run `docs/cad-check-list.md` and the tool-change check with `EXIT_Y_MAX` lowered by the same amount. **When the mount's drawing is in:** HM10 mount, 8 x 10 coupling and the NEMA 24 brake motor (STEP is in `cad/vendor/`).
   - Do not order `M12`, `M18`, `M13`, `M08`, `X20`, `S04`, `E10` as they stand.
 - [ ] **0. Fluid runs, first (D-451).** Read "Fluid runs first" in `docs/v6-cable-schedule.md` and show `docs/sketches/v6-fluid-runs.png`. In this order:
   - a. Antigravity: the older answers are read; results in `docs/v6-part-a-checks.md`. Cable and chain sizes are in the schedule (open the makers' PDFs to check them).
@@ -59,7 +61,7 @@ Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `
 - EG blend P1 (`docs/eg-mix-test-plan.md`): 50 % quartz / 40 % sand / 10 % whiting; resin 10–13 %. Bag counts in F03/F04/F06 are right.
 - Bead-blast saving in `v6-cost-savings-2026-12-08.md` is not evidenced: don't use it.
 - Run BOM generators with `PYTHONUTF8=1`. `docs/bom.csv`: CRLF; edit only the changed rows.
-- Fusion: save only with the owner's approval for that save (owner, 12 Dec 2026), with a version note: what changed, D-number, check result. Saving by script with a note is untested: read the version and its `dataFile.description` back. Big scripts: one Fusion read can take minutes. No stand-ins for real parts. `git commit` needs `-c user.name=... -c user.email=...`. Never commit untracked owner `*.step` files.
+- Fusion: saving is allowed if the model is not broken (D-453), with a version note: what changed, D-number, check result. Saving by script works (version 66): read the version and its `dataFile.description` back. Big scripts: one Fusion read can take minutes. No stand-ins for real parts. `git commit` needs `-c user.name=... -c user.email=...`. Never commit untracked owner `*.step` files.
 
 ## Done when
 - The plan's checks pass; Wave 1 has 0 unpriced and 0 estimated lines; schedule synced; 5 BOM outputs regenerated; `python tools/codemap.py --check` passes.

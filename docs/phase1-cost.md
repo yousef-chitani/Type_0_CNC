@@ -1,19 +1,19 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,927.35** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,927.16** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
 | Subsystem | £ |
 |---|---|
 | Frame | £666.43 |
-| Motion | £1,400.53 |
+| Motion | £1,400.34 |
 | Spindle | £1,520.64 |
 | Electronics | £755.03 |
 | Stand | £322.41 |
 | Metrology | £147.17 |
 | Fixings | £115.14 |
-| **Total** | **£4,927.35** |
+| **Total** | **£4,927.16** |
 
 ## Frame
 
@@ -48,7 +48,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 725 (DFU1605 double nut) / Z 300 (1204) | 4 pcs | £468.65 |
 | M06 | BK12 + BF12 end supports, C5 (in the screw sets) | 3 sets | £0.00 |
 | M07 | Steel nut housings (in the screw sets) | 3 pcs | £0.00 |
-| M08 | Flexible coupling D25L35, 10 mm to 10 mm (X, Z, Y) | 3 pcs | £6.56 |
+| M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 3 pcs | £6.56 |
 | M09 | NEMA 24 closed-loop stepper + driver about 4 Nm (X, Y1, Y2 — Type_0_v6) | 3 sets | £212.68 |
 | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £127.92 |
 | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £34.21 |
@@ -58,7 +58,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | M12 | Type_0_v6 JLCCNC CNC & sheet-metal pack (2× Y_Drive_BK12_Riser, 2× Y_Motor_Belt_Plate 304SS, ZPlate, Tram Plate, XRoller Bottom 3mm 304SS) | 1 lot | £229.31 |
 | M17 | V6 Mod Y-Roller plates, 6061-T6 (Y1 & Y2: 2× Bottom, 2× Front, 2× Back face-only, 4 sideplates; 10 pcs) | 10 pcs | to price |
 | M18 | V6 Mod X-Roller plates, 6061-T6 (Floor, Front_Wall, Back_Wall face-only, End_Minus_X, End_Plus_X; 5 pcs) | 5 pcs | to price |
-| M13 | Z and X motor mounts and fixed bearings HM12-60-V (replace the Z and X BK12) | 2 pcs | £26.06 |
+| M13 | Motor mounts with fixed bearing: X HM12-60-V, Z HM10-60 (replace the Z and X BK) | 2 pcs | £25.87 |
 
 ## Spindle
 

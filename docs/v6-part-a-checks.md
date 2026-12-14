@@ -50,6 +50,44 @@ The top of travel is the model's drawn position: from there the blocks can go do
 - **`M18` must not be ordered as it stands** until this is decided.
 - Sketch: `docs/sketches/v6-taller-x-roller.png`.
 
+## Steel Z plate without the taller roller (98th session, D-454)
+The owner prefers a steel plate and no change to the X roller. Tool movement in Y at 200 N (glued to screws-only), and what the added thickness does:
+
+| Steel | Top of travel | Plate weight | Spindle forward by | Tool changer |
+|---|---|---|---|---|
+| 12 | 24 to 45 | 3.9 kg | 0 | as now |
+| 15 | 18 to 33 | 4.8 kg | 3 | rear row misses by 1 |
+| 20 | 12 to 21 | 6.4 kg | 8 | rear row misses by 6 |
+
+- The 12 mm aluminium plate is 31 to 65 and 1.3 kg.
+- **Tool changer (checked in Fusion, rack out, all 14 pockets):** the rear seven tools need the spindle axis to come back to Y 437.2 and stay 2 short of home. Home is 441.47 now, 438.47 with 15 mm and 433.47 with 20 mm. No part touches another; only the reach fails. **Any 20 mm plate has this problem, the aluminium one too.**
+- **Fix:** let the rack come further forward: its front stop 1 forward for 15 mm, 6 for 20 mm (rounded up, stroke 155.3 now). The front row then also comes nearer the fixture plate: the largest front-row tool below the plate top falls from 36.4 to 34.4 or 24.4. Rack stops are printed and Phase 2, so this does not hold up 4 January.
+- **Front:** at full Y travel and 8 forward the coolant collar, the front-most part, is at Y -34; the closed doors are at Y -94.
+- Not checked: the bellows, hoses and cables with the spindle forward; the doors' swing.
+- **STEPs to quote:** `cad/v6/jlc-step/mill-steel/` (`tools/zplate_steel_steps.py`). Same holes; the M6 counterbores are deeper, so the same screws fit. The M4 rail holes go right through: 14 to tap in steel.
+- Already on the old plate: the mount's top M6 pair is 6 from the plate's top edge (1.0 times the screw; the check list aims for 1.5). Settle it with the new Z mount's drawing.
+
+## Grinding the rail tubes (98th session, D-455)
+- **Drawing:** `docs/sketches/v6-tube-grinding.pdf` (`tools/gen_tube_grinding_drawing.py`): two 120 x 80 x 6, 710 long, and one 120 x 120 x 8, 810 long. The beam is included because it carries rails on its top and bottom.
+- **Advantage:** the whole face is ground, so the risers stay level with the rails and `M12` needs no 3 mm change. Epoxy under the rails only would put every riser 3 too low.
+- **"GMAC / Gemac" was not found near Swansea.** Nearest name: Gemmak Engineering, Swansea, sales@gemmak.co.uk (pipework and fabrication; its home page does not mention grinding).
+- **Shops that say they surface grind:** I&G Engineering, near Swansea ([page](https://www.iandgengineering.co.uk/surface-grinding/), blocks curl, no email seen); Formagrind, Neath ([page](https://www.formagrind.co.uk/), no email seen); Gilbert Engineering, Cardiff, bed 3200 x 1370, info@gilbertengineering.co.uk ([page](https://www.gilbertengineering.co.uk/surface-grinding)).
+- Dyfed Steels grinds too, but only to 0.2: not enough.
+
+Draft (not sent), with the PDF attached:
+> Hi,
+>
+> Could you quote for surface grinding two opposite faces on three steel box sections? They are the rail mounting faces for a small CNC machine. Drawing attached.
+>
+> - 2 off 120 x 80 x 6, 710 mm long
+> - 1 off 120 x 120 x 8, 810 mm long
+> - Faces flat and parallel within 0.02 mm
+>
+> I would bring the tubes to you. Is 0.02 realistic on box section, and how much would it cost if 0.05 is easier?
+>
+> Thanks,
+> Yousef
+
 ## A6 / part E. V6 error budget
 `python tools/v6_error_budget.py` (under a minute). Two separate questions: how far the tool is pushed, and how straight the machine runs. Do not add them up.
 
