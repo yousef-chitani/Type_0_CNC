@@ -6,17 +6,16 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 14 Dec 2026 (96th session): Z plate sum, hose suggestion, prices
+- **Done:** `docs/v6-part-a-checks.md` and `tools/v6_z_stiffness.py`. The 12 mm Z plate lets the tool move 31 to 65 um at 200 N at the top of travel; 20 mm aluminium 18 to 33, 20 mm steel 12 to 21. The plate is the weak part, not the roller. Hose suggestion 12 x 8 polyether polyurethane. LiMo prices unchanged; the German CL57T driver (`M14`) is out of stock. Both older Antigravity answers read.
+- **Left:** the V6 error budget, a taller support behind the Z plate, A10 to A12, HM10-60 foot holes, basket shipping and `E32` (need a browser). Stopped at the token limit.
+- **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. The Fusion document was only read.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0.
+
 ## 14 Dec 2026 (95th session): night check, Fusion part only
 - **Done (read-only):** `docs/v6-night-check-2026-12-14.md`. No rail seats: the gap is 0 on X and Y. The Z screw's drive end is 8 mm, and the model has an HM10-57, an 8 x 8 coupling and a NEMA 23 motor, not what the BOM buys. Real Z plate sizes taken. A LiMo message is drafted, not sent.
 - **Left:** the Z plate sum, the V6 error budget, the two Antigravity answers, A10 to A12. Stopped at the token limit; none of these needs the owner.
 - **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. The Fusion document was only read.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0.
-
-## 13 Dec 2026 (94th session): whole repo and all sources read, V6 list made
-- **Done:** eight agents read the wiki, the course, the laser thread and PDFs, and the repo. Reports: `docs/knowledge/`. Ranked list for V6, main claims rechecked: **`docs/v6-improvements.md`**.
-- **Before the 4 Jan order (part A):** rail seats, Z screw mount and coupling, hardwired brake and spindle stop, rail screw grade, Z plate thickness, roller stiffness, and the rehearsal that our own plan requires first.
-- **The target of 0.02 is not shown for V6:** no error budget covers it.
-- **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. Fusion was not opened.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0.
 
 ## 5. Owner's rules

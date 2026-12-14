@@ -1,20 +1,21 @@
 # Next session
 
 ## Context (≤5 lines)
-**95th (14 Dec):** night check, Fusion part done. **91st session (12 Dec 2026):** colours approved (D-449), X limit -225 (D-450), fluid runs go first (D-451) and are planned, not routed. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
+**96th (14 Dec):** Z plate sum, hose suggestion, prices: `docs/v6-part-a-checks.md`. **95th:** night check, Fusion part done. **91st session (12 Dec 2026):** colours approved (D-449), X limit -225 (D-450), fluid runs go first (D-451) and are planned, not routed. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
 Saved in Fusion as version 65 with the 265 bellows (read back 12 Dec, no unsaved changes). Never close or reload the document.
 Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend radius.
 Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
 - [ ] **0a0. Part A of `docs/v6-improvements.md`, before any Wave 1 order.** Read `docs/v6-night-check-2026-12-14.md` first: A1 and A2 are measured, do not measure them again.
-  - a. **No owner needed:** (1) the Z plate sum with the sizes in that file, for 12, 15 and 20 mm aluminium and 12 mm steel, with the 10 mm wall and 3 mm bracket as real supports (new script; `tools/z_plate_stiffness.py` has V3 sizes fixed in it, reuse its `element()` and `grid()`); (2) one V6 error budget (A6, part E), a source for each figure, assumptions marked; (3) the two unread Antigravity answers (item 0a), checked with curl; (4) A10, A11, A12; (5) the brake motor's shaft size and the HM10-60 foot holes.
+  - a. **No owner needed** (read `docs/v6-part-a-checks.md` first): (1) support the Z plate higher up: check in Fusion (read-only) what is behind it at Z 540 to 624, then try a taller roller front wall or ribs in `tools/v6_z_stiffness.py`, with 12 and 20 mm plates; (2) one V6 error budget (A6, part E) with that result, a source for each figure, assumptions marked; (3) Antigravity's 12 x 8 tube answer, `C:/Users/FQN/claude-antigravity/outbox/20261214030506-4116d6.json`; (4) A10, A11, A12; (5) the HM10-60 foot holes (LiMo `motor-integrated-mounts-bracket` page pictures). Done: Z plate sum, brake motor shaft (10), both older Antigravity answers.
+  - a2. **Baskets and `E32`** (owner, 14 Dec: ask Antigravity). It failed: its browser needs the chat open in an Antigravity window. When the owner has opened it, ask again with `--conversation 5ceffca4-0d90-487e-ad6c-9746a021b9d2`, only for what "Not seen" lists. `M14` needs a new source: Germany is out of stock.
   - b. **With the owner:** A1 to A14 with the Q&A tool, in order; record answers as D-numbers, then change the BOM. Show the LiMo draft.
   - Do not order `M12`, `M13`, `M08`, `X20`, `S04`, `E10` as they stand.
 - [ ] **0. Fluid runs, first (D-451).** Read "Fluid runs first" in `docs/v6-cable-schedule.md` and show `docs/sketches/v6-fluid-runs.png`. In this order:
-  - a. Antigravity, in `C:/Users/FQN/claude-antigravity/outbox/`: cable and chain sizes are in the schedule (open the makers' PDFs to check them). Still to read: `20261212075025-8c7d64.json` (relay, plugs, M8 sensors) and `20261212083604-5b8fd3.json` (spindle air ports, wall seals). Do not send them again.
+  - a. Antigravity: the older answers are read; results in `docs/v6-part-a-checks.md`. Cable and chain sizes are in the schedule (open the makers' PDFs to check them).
   - b. **The 25 x 38 chain is too small:** a bigger one fits (about 77 inside, at most 94 outside, radius 75; see "Does a bigger chain fit?" in the schedule). Prices are in the schedule (igus 2400.07.075.0 £179.30, Amazon £114.08); get the owner's choice, then its STEP. The X loop also hits the left rear bellows: move its moving bracket right by 75 to 90, and raise both moving ends about 42. Sketch: `docs/sketches/v6-chain-too-small.png`.
-  - b2. **Before buying the chain (92nd session):** 25 x 77 only fits water hoses of 13 outside or less (12 is safer). Settle the hose, and get the outside sizes of the motor and encoder cables. Sums: `docs/cnc-course-review.md`.
+  - b2. **Before buying the chain (92nd session):** 25 x 77 only fits water hoses of 13 outside or less (12 is safer). Hose suggested to the owner 14 Dec: 12 x 8 polyether polyurethane (waiting for a yes). Then get the outside sizes of the motor and encoder cables. Sums: `docs/cnc-course-review.md`.
   - c. Owner: confirm the bench hole (545, 690); pick the shop air spot on the right side (D-452; only doors there now); pick the wall seal from 2 or 3 real parts. Never email Jianken about the ports.
   - d. When the chain STEP is in `cad/vendor/`: move the X chain's fixed-end support at least 15 inwards, out of the right rear bellows; then route A02 to A05 and H01 to H03, then A01, A06, A07. Check moving runs at both ends of travel (X -225 to 225).
   - e. Correct `S05`, `S10` (about 11 m of 8 mm hose, not 5) and `P05` with live prices.
@@ -29,7 +30,7 @@ Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `
 - Waiting on Wafer (Jianken): email sent 12 Dec, reply awaited, thread "Quote: JGL-80/2.2R24-20 spindle, DDP UK": pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).
 
 ## Files to load (exact paths + line ranges)
-- For item 0a0: `docs/v6-night-check-2026-12-14.md`, `docs/v6-improvements.md`, `tools/z_plate_stiffness.py`
+- For item 0a0: `docs/v6-part-a-checks.md`, `docs/v6-night-check-2026-12-14.md`, `docs/v6-improvements.md`, `tools/v6_z_stiffness.py`
 - For items 0 and 4: `docs/price-check-task-20.md`, `docs/v6-cable-schedule.md`
 - `.claude/CODEMAP.md`
 - `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (whole)

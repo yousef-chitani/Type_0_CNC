@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 13 Dec 2026 (94th session): whole repo and all sources read, V6 list made
+- **Done:** eight agents read the wiki, the course, the laser thread and PDFs, and the repo. Reports: `docs/knowledge/`. Ranked list for V6, main claims rechecked: **`docs/v6-improvements.md`**.
+- **Before the 4 Jan order (part A):** rail seats, Z screw mount and coupling, hardwired brake and spindle stop, rail screw grade, Z plate thickness, roller stiffness, and the rehearsal that our own plan requires first.
+- **The target of 0.02 is not shown for V6:** no error budget covers it.
+- **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. Fusion was not opened.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0.
+
 ## 13 Dec 2026 (93rd session): PrintNC wiki and community tips checked
 - **Done:** `docs/printnc-community-review.md`: the PrintNC wiki, the laser-level method, two squaring PDFs, a UK parts list and tool tips.
 - **Most urgent:** no plan found for flat rail seats in V6 (V5 had 3 mm epoxy seats). Not checked in the model: Fusion was not reachable. If there are none, the owner must choose before 4 Jan, because seats change the riser heights in `M12`.
