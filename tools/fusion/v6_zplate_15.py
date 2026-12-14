@@ -178,3 +178,20 @@ def relink():
     lim.minimumValue, lim.maximumValue = (-22.0, 0.0) if up else (0.0, 22.0)
     print(members.count, 'in the group; slider', j.jointMotion.slideDirectionVector.asArray(), lim.minimumValue,
           lim.maximumValue, 'at', j.jointMotion.slideValue)
+
+
+def pocket():
+    """Raise the floor of the motor mount's pocket until it meets the mount's foot: 4.75 deep, not 9. plate() had
+    left the floor where it was, 4.25 behind the foot (and it was 1.25 behind it on the 12 mm plate)."""
+    o = occ(PLATE)
+    floor = max((f for f in o.bRepBodies.item(0).faces if f.geometry.objectType.endswith('Plane')
+                 and abs(f.centroid.y - 54.25) < 1e-4), key=lambda f: f.area)
+    mount = occ(HW + '+Z 1204 Ballscrew Set:1+Z HM10-57:1').bRepBodies.item(0)
+    foot = max((f for f in mount.faces if f.geometry.objectType.endswith('Plane')
+                and abs(f.geometry.normal.y) > 0.999), key=lambda f: f.area)
+    up = floor.centroid.y - foot.centroid.y
+    assert 0 < up < 0.6 and 20 < floor.area < 23, (up, floor.area)
+    e = o.component.features.extrudeFeatures.addSimple(
+        floor.nativeObject, adsk.core.ValueInput.createByReal(up), adsk.fusion.FeatureOperations.JoinFeatureOperation)
+    e.name = 'D-457 motor mount pocket 4.75 deep'
+    print('floor raised %.3f mm' % (up * 10))

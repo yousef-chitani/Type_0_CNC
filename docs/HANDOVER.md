@@ -7,9 +7,9 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 14 Dec 2026 (100th session): 15 mm steel Z plate drawn
-- **Done:** the plate is in `Type_0_v6`, saved as version 67; parts in front are 3 forward, the Z sensor 2. Every body was compared with a table saved before; `check_gantry()` passes; no new contact over the travel. Check scripts follow the new spindle position. Details: `docs/v6-part-a-checks.md`, "Done in Fusion". Sketch: `docs/sketches/v6-zplate-15.png`.
+- **Done:** the plate is in `Type_0_v6`, saved as version 68 (67 had the motor mount hanging 4.25 clear of its pocket; fixed, also in the STEPs); parts in front are 3 forward, the Z sensor 2. Every body was compared with a table saved before; `check_gantry()` passes; no new contact over the travel. Check scripts follow the new spindle position. Details: `docs/v6-part-a-checks.md`, "Done in Fusion". Sketch: `docs/sketches/v6-zplate-15.png`.
 - **Not done: the rack stop.** 1 deeper would leave 0.25 beside a screw hole. Until the owner chooses, `check_tool_change()` gives 7 of 14: the rear row is 0.7 short on reach, with no contact. Phase 2 only.
-- **Left:** the owner's answers (rack stop, LiMo and VFD messages, A3, then A10 to A14); live steel price for `M12`. The tube search timed out without an answer and was asked to finish (05:20); the other four are queued or running. BOM not changed.
+- **Left:** the owner's answers (rack stop, LiMo and VFD messages, A3, then A10 to A14); live steel price for `M12`. Tube and basket answers are in (Festo stays cheapest of the proven tubes); **new find: LiMo's HM10-60 and HM12-60 have 49.5 holes, our motors 50, so they do not bolt up as sold.** Four Antigravity searches are queued or running. BOM not changed.
 - **Not sent:** anything to anyone.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
 

@@ -78,8 +78,9 @@ World positions in the modelled pose, Y in mm; smaller Y is further forward.
 - **Rack front stop:** 1 forward, in `CY3B10 Stepped Mounts`.
 - **Then change the scripts:** `AXIS` Y 438.47 and `EXIT_Y_MAX` 436.5 in `tools/fusion/v6_atc_change_check.py`, `AY` 438.47 in `v6_coolant_collar.py`. Lowering `EXIT_Y_MAX` alone would place the spindle 3 off every pocket.
 
-### Done in Fusion (100th session, 14 Dec): version 67
-- **Plate drawn:** 125 x 350 x 15, mild steel, 4.81 kg; volume and faces match `cad/v6/jlc-step/mill-steel/M12_2Z_ZPlate_125x350x15_steel.step`. 32 components (135 bodies) are exactly 3.00 forward, the other 1862 bodies unchanged, 99 timeline notes as before. Script and method: `tools/fusion/v6_zplate_15.py` (run once, do not run again).
+### Done in Fusion (100th session, 14 Dec): version 68
+- **Plate drawn:** 125 x 350 x 15, mild steel, 4.88 kg; volume and faces match `cad/v6/jlc-step/mill-steel/M12_2Z_ZPlate_125x350x15_steel.step`. 32 components (135 bodies) are exactly 3.00 forward, the other 1862 bodies unchanged, 99 timeline notes as before. Script and method: `tools/fusion/v6_zplate_15.py` (run once, do not run again).
+- **Motor mount pocket: 4.75 deep** (it was 6 in the 12 mm plate). Version 67 had left its floor where it was, so the mount's foot hung 4.25 clear of it, and an overlap check cannot see a gap. Fixed in version 68 and in the STEPs to quote. In the 12 mm plate and its 6061 STEP the gap is 1.25: **do not order the aluminium one either.** Final depth depends on the real 1204 nut housing.
 - **Z sensor 2 forward, not 3:** as drawn before, its tip stood 0.3 inside the ball nut. Now 0.78 gap to the nut, tip 0.25 in front of the plate.
 - **Passes:** `check_gantry()` (least gap 3.20); no contact in X, Y or Z travel that was not there before (tested with the hidden enclosure too). Coolant ring at full Y forward: 15.9 to the left front bellows, 65 to the closed doors. Nut and nut block to plate: 1.03, as before.
 - **Does not pass: tool changer, rear 7 pockets.** No contact, but the spindle axis needs Y 437.2 and the limit is 436.5 (2 short of home, 438.47).
@@ -222,19 +223,46 @@ The owner wants the site and basket checked first, and an email only for the res
 | Question | Answer on the site |
 |---|---|
 | Motor mount for the Z screw | Standard ends: SFU1204 fits BK10 + BF10 ([screw page](https://limobearing.com/sfu1204-1605-1610-2005-ground-c5-ball-screw-set)), so a 10 mm bearing mount. Drive end size: in LiMo's PDF "SFU1204 with BKBF10" |
-| HM10-60 and HM12-60 holes | **LiMo has CAD files** on the [mount page](https://limobearing.com/motor-integrated-mounts-bracket), on Google Drive: "LiMo 10-60" (5.9 MB STEP), "LiMo 12-60" (5.3 MB STEP), and the PDF (1.1 MB, [drawings page](https://limobearing.com/ball-screw-drawings)). Not downloaded: needs the owner's yes. Earlier notes that LiMo must send the drawing are wrong |
+| HM10-60 and HM12-60 sizes | **Drawing pictures on the [mount page](https://limobearing.com/motor-integrated-mounts-bracket), read by Claude 14 Dec:** see below. Also STEP files on Google Drive ("LiMo 10-60", 5.9 MB; "LiMo 12-60", 5.3 MB) and a PDF of the screw ends (1.1 MB, [drawings page](https://limobearing.com/ball-screw-drawings)): not downloaded, needs the owner's yes |
 | Play in the 1204 nut | C5 ground sets come with light preload (P2) as standard, so no play is expected; no figure given |
 | Holiday | Closed 28 Jan to 14 Feb. Air 5 to 15 workdays, sea 15 to 35. How long before an order leaves is not stated |
-| Class H | Not on the rail pages. LiMo's answer of 18 Nov: class H is 10 % more than class C. **Basket not checked** |
+| Class H | Not on the rail pages. LiMo's answer of 18 Nov: class H is 10 % more than class C. The basket offers no choice of class (Antigravity, reported) |
 
-What is left, only if the basket has no class H choice:
+What is left to ask:
 > Hi Amy,
 >
-> We would like class H on three rail sets (2 x HGW20CC 650 mm, 1 x HGH15CA 350 mm). How do we order and pay for that in your online store?
->
-> If we order on 4 January, will everything ship before your holiday on 28 January?
+> Three questions before we order in early January:
+> 1. We would like class H on three rail sets (2 x HGW20CC 650 mm, 1 x HGH15CA 350 mm). How do we order and pay for that in your online store?
+> 2. Our NEMA 24 motors have 5.1 mm holes on a 50 mm square. The HM10-60 and HM12-60 have M5 threads at 49.5 mm. Can you make them at 50 mm?
+> 3. If we order on 4 January, will everything ship before your holiday on 28 January?
 >
 > Thanks
 
+### HM10-60 and HM12-60 against our motors
+| | HM10-60 | HM12-60 | Our motors (makers' drawings) |
+|---|---|---|---|
+| Motor holes | M5 threads, 49.5 square | M5 threads, 49.5 square | 5.1 through, 50 square (Z ± 0.2, X ± 0.25) |
+| Recess for the motor's pilot | 50 | 50 | Z 36, X 38.1 |
+| Foot holes | 4 of 6.7: 46 wide, 45 long, first 29 from the motor face | 6 of 6.7: 46 wide, 70 long, first 40 (does not add up with length 89) | - |
+| Centre height, bore, length | 22, 10, 84 | 25, 12, 89 | - |
+
+- **They do not bolt up as they are.** The holes miss by 0.35 at each corner; an M5 screw in a 5.1 hole has about 0.05. Same for X and Z, so `M13` stays "not ready to order" for both.
+- **Ways out:** LiMo makes them at 50; or M4 screws with nuts through both (0.5 of play); or open the motor's four holes to 6. The recess is too big to centre either motor, so line the motor up by the coupling, or print or turn a ring.
+- **Good news for the plate:** HM10-60's foot holes match the plate's pair at Z 605 and the adapter at Z 650. It has no holes at Z 618, so the top M6 pair, the one only 6 from the edge, can go if this mount is chosen.
+
+## Baskets, 14 Dec (Antigravity's late answer, reported; unit prices agree with Claude's curl)
+- **LiMo:** $726.56 with both mounts in C5; code `10OFF` gives $653.88; DDP sea $129, so **$782.88**. No VAT line shown. The C7 mounts in `M13` are $11.72 cheaper before the discount.
+- **StepperOnline Germany** (3 kits, driver, 48 V supply): £293.73 in one parcel, import VAT on top (20 % is about £58.75). Driver `M14` is on backorder there, about 12 to 14 January.
+- **StepperOnline China** (brake motor, 24 V supply): £155.54 with tax. Brake motor: 2 left. The 24 V supply is a pre-order, about 17 days.
+- `E04` has a "+V ADJ" screw in the product photo: agrees with A10.
+- RS `E32`: still blocked.
+
+## Tube 12 x 8: second search (Antigravity, 14 Dec; prices reported unless marked)
+- **Nothing stated as polyether beats Festo at RS (£76.29 for 25 m delivered).** Next: Roladex PUET12/080CB-25, £91.06; Tameson, £103.63 for 11 m.
+- Far cheaper: AliExpress polyurethane 20 m £30.99 delivered, but the page does not say ether or ester. Ester breaks down in water: do not use it for this.
+- Braided PVC, 8 inside and 11.2 outside, 10 m for £11.59 delivered (EOTrader): only for parts that do not move. No bend life given, so not for the chain.
+- **One 25 m Festo pack covers all 11 m, so mixing saves nothing.** Suggestion stays: Festo.
+- 12 mm push-in fittings stated for water: John Guest straight to G3/8 £3.30, to G1/2 £2.68 (Pipestock, £11.99 delivery); bulkhead £6.93 (Amazon). Check with the maker that they suit soft polyurethane tube.
+
 ## Not done
-HM10-60 foot holes (LiMo's CAD file, waiting for the owner's yes to download). Basket shipping and `E32` (need a browser).
+LiMo's STEP files (owner's yes to download). RS `E32` (blocked).
