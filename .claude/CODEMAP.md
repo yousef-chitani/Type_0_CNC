@@ -40,9 +40,9 @@ docs/  (232 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (79 files)  # calc scripts, BOM generators, hook
+tools/  (80 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (31 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (32 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -209,6 +209,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   tb(), box(x0, x1, y0, y1, z0, z1), op(a, b, kind), keep(a, *lims), add(a, b), drill(a, axis, u, v, d, lo, hi), moved(b, dx, dy, dz), occ(root, text), swap(o, new, feat...
 - `tools/fusion/v6_y1_sensor_screws.py` (51) Add `Y1 2x M6x12 SHCS (Sensor->Sideplate)` to `Mod Y-Roller Fasteners` in Type_0_v6 (D-427,  
   run(_context)
+- `tools/fusion/v6_zplate_15.py` (180) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
+  design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink()
 - `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
 - `tools/gen_phase1_cost.py` (29) Regenerate docs/phase1-cost.md from docs/bom.csv (Phase 1 lines only).
