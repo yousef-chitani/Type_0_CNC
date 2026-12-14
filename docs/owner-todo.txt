@@ -19,6 +19,10 @@ Decisions recorded (D-433 to D-438). Your part:
    X-roller lid: the
    STL is re-exported without text, use the new file.
    Antigravity is running docs/price-check-task-20.md (bellows 250 tall).
+0c. 14 DEC, BEFORE QUOTING M18: the X roller's Front_Wall and both end plates
+   may get 84 mm taller, and the Z plate (in M12) 20 mm instead of 12. Sketch:
+   docs/sketches/v6-taller-x-roller.png. M17 is not affected.
+   Fusion also shows unsaved changes in Type_0_v6: check what they are.
 1. MONDAY 14 DEC 2026: quote M17 and M18 on JLCCNC (plates unchanged) and say how the 10 promo
    pieces split. Best not to ORDER custom parts before the Fusion rehearsal.
    MONDAY 14 DEC 2026, also: decide whether to allow the Fusion tool in the

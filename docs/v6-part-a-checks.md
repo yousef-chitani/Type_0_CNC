@@ -1,4 +1,4 @@
-# Part A checks, second part (14 Dec 2026, 96th session)
+# Part A checks, second part (14 Dec 2026, 96th and 97th sessions)
 
 Follows `docs/v6-night-check-2026-12-14.md`. Nothing ordered, sent, decided or changed in the BOM, CAD or LinuxCNC. Sizes in mm.
 
@@ -48,12 +48,49 @@ The top of travel is the model's drawn position: from there the blocks can go do
 - **Still to change or check:** the PETG lid (D-431, Z 534 to 542) needs a new shape; the bigger X chain (item 0b) is not modelled; spindle 8 forward against doors and tool rack.
 - **Checks:** today's 12 mm figures came out the same again (31.2 and 65.2). Mesh 9 against 14, wall and ends up: 33.2 against 32.6 (12 mm), 21.8 against 21.0 (20 mm), 25.9 against 25.4 (steel).
 - **`M18` must not be ordered as it stands** until this is decided.
+- Sketch: `docs/sketches/v6-taller-x-roller.png`.
 
-## A6 / part E. V6 error budget: not done
-Use the table above for the Z plate and X roller. Still needed with sources: block stiffness, beam, Y rollers, bolted joints, rail running error.
+## A6 / part E. V6 error budget
+`python tools/v6_error_budget.py` (under a minute). Two separate questions: how far the tool is pushed, and how straight the machine runs. Do not add them up.
+
+### 1. Pushed by the cut: µm at the tool at 200 N
+Half the force gives half the movement. Ranges are glued to screws-only.
+
+| Part | X | Y | Z | Source |
+|---|---|---|---|---|
+| Z blocks and Z screw | 7.4 | 7.1 | 1 to 4 | HIWIN, class ZA: 365 N/µm per HG15 block; screw root 9.9 **assumed** |
+| X blocks and X screw | 7 (top) to 14 (bottom) | 0.1 to 1.3 | 0.7 | HIWIN ZA: 460 N/µm per HG20 block; screw root 12.8 |
+| Y blocks and Y screws | 0.4 | 2 to 3 | 1.5 | as X |
+| Beam 120 x 120 x 8 | 0.3 to 0.9 | 1.5 to 4.1 | 2.6 | hand formulas, as `tools/v5_beam.py` |
+| Z plate, roller, bracket: now | 8 to 26 | 7 to 65 | 2 to 14 | solid model, above |
+| Z plate, roller, bracket: 20 mm and taller roller | 6 to 18 | 4 to 21 | 1 to 6 | solid model, above |
+| **Sum, now** | **25 to 46** | **23 to 76** | **10 to 20** | |
+| **Sum, with both changes** | **21 to 40** | **18 to 32** | **7 to 15** | |
+
+**Not in the sum:**
+- Beam to Y roller joints: 0 to 10 in X, 0 to 7 in Y, 0 to 3 in Z. **Assumed** range (1e9 to 1e10 N mm/rad, from `tools/v4_joint_sweep.py`); nobody has measured or calculated ours.
+- **No source at all:** tram plate, spindle clamp, spindle bearings and tool, Y roller plates, ballnuts and screw bearings, Y frame on the base.
+- Block figures are HIWIN's; ours are LiMo. The 8 forward shift with a 20 plate is ignored.
+
+**What it says:**
+- With both changes the plate stops being the one big item in Y. What is left is spread over the blocks, plate and beam.
+- **At 200 N V6 is not inside 20 µm in X or Y, even improved.** At 50 N the improved sum is 5 to 10 in X and 5 to 8 in Y. So the last pass must be a light one.
+- **The Z blocks cost 7 in X and Y because they are only 64 apart.** At 100 apart the Y figure falls to about 2.5 (hand sum), but it takes 36 off the Z travel or needs longer rails. Not proposed, only noted.
+
+### 2. Running straight, with no cutting force
+| Item | µm | Source |
+|---|---|---|
+| X and Y rails (625 long), class C | 20 each | HIWIN Table 3.14, `v5-rail-seats.md` |
+| Z rails (350), class C | 17 | same |
+| Same, class H | 13, 13 and 12 | same; LiMo: class H costs about 10 % more (18 Nov) |
+| Screw lead, C5 | 23 per 300 | ISO 3408, from `knowledge/03-course.md`; LinuxCNC can correct it if measured |
+| Rail seats, squareness, heat, 1204 nut play | no figure yet | A1 (no seats in V6), part D, LiMo question |
+
+- These are the makers' limits for a rail on a true face. **V6 has no true faces yet (A1),** so the real figure depends more on the seats than on class C or H.
+- **±0.02 is therefore still not shown.** It needs rail seats, light finishing cuts, and measuring and correcting the finished machine.
 
 ## Brake motor
-Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flange (maker's drawing A4717, `cad/vendor/24hs34_brake_motor.pdf`). With the 8 mm screw end the coupling is **8 x 10**. HM10-60 foot holes: not found yet; LiMo's page is below.
+Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flange (maker's drawing A4717, `cad/vendor/24hs34_brake_motor.pdf`). With the 8 mm screw end the coupling is **8 x 10**. HM10-60 foot holes: **LiMo's page has one photo and no sizes** (checked 14 Dec), so the drawing must come from LiMo.
 
 ## Hose suggestion: 12 outside, 8 inside, polyether polyurethane, all three lines
 | Limit | 12 x 8 | 10 x 6.5 | 13 x 8 braided |
@@ -70,6 +107,34 @@ Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flang
 - **Best product found (Antigravity, 14 Dec): Festo PUN-H-12X2-RT-25,** ether-based, 25 m pack, £66.79 inc VAT at [RS 851-657](https://uk.rs-online.com/web/p/air-hoses/0851657), 23 in stock, £9.50 delivery for a private order under £60 ex VAT. One pack covers all three lines (about 11 m). Price not confirmed by Claude (RS blocks curl). [Maker's datasheet](https://docs.rs-online.com/c601/A700000015927987.pdf): smallest bend 33, or 62 without narrowing the flow, both under the chain's 75; stated suitable for energy chains; water up to 3 bar.
 - **The 8 mm barbs in `S05` do not suit it.** It needs 12 mm push-in fittings (none priced). How it joins the spindle's water ports is open.
 - **Not stated by Festo:** 5 to 8 % oil coolant. Parker Legris 1025U12R04 is reported good for cutting oil, but £124.08 and no chain rating. SMC TU1208: SMC says not for moving use or coolant.
+
+### Antigravity's answer on 12 x 8 tube (97th session)
+| | Festo PUN-H-12X2-RT-25 | Parker Legris 1025U12R04 | SMC TU1208B-20 |
+|---|---|---|---|
+| Price inc VAT at RS (**reported**, RS blocks curl) | £66.79 per 25 m | £124.08 per 25 m | £91.74 per 20 m |
+| Ether type | yes, **checked** | yes, **checked** | reported |
+| Smallest bend radius | 33, or 62 for full flow, **checked** | 35, **checked** | 35, reported |
+| For cable chains | **yes, checked** | not stated | SMC advises against |
+| Water | yes, **3 bar at most, checked** | reported: yes, and cutting oil | reported: water yes, coolant oil no |
+
+- All three bend inside the chain's 75.
+- **The 8 mm barbs in `S05` do not suit this tube.** Festo lists only 12 mm push-in fittings for it, and Legris grips the outside of such tube. So `S05` and `S10` need 12 mm push-in fittings (not priced).
+- **Suggested: Festo,** the only one its maker passes for cable chains. Festo does not say whether it stands 5 to 8 % soluble oil: ask, or soak a piece in coolant first. Pump pressure must stay under 3 bar.
+- Datasheets opened: [Festo](https://docs.rs-online.com/c601/A700000015927987.pdf), [Legris](http://lefort.be/wp-content/uploads/LEGRIS-TUBING.pdf).
+
+## A10. 48 V supply `E04`: it can be turned down
+The [S-500-48 manual](https://www.oyostepper.com/images/upload/File/S-500-48%20Switching%20Power%20Supply%20User%20Manual.pdf) gives an adjustable range of **41.8 to 52.1 V**. So `E04` can stay. Set it to 43 to 45 V with the drivers disconnected, before first use. The manual is on Oyostepper's site, same model number; StepperOnline's page blocks curl.
+
+## A11. VFD listing `S02`: the contradiction is real
+Read by curl 14 Dec ([page](https://www.amazon.co.uk/dp/B077KS9LRY), £171.37, in stock). It says both "Support brake resistance installation" and "does not support brake resistor installation", and calls RS-485 both built in and an optional extension. Message for the seller (draft, not sent):
+> Hi, before I order the GT-2R2G-2: is RS-485 Modbus built in, or does it need an extension card? And can a braking resistor be connected to this unit as sold?
+
+## A12. Import VAT on the German parcel
+Sums on the BOM's 2 and 8 Dec prices, 20 % VAT:
+- As in the BOM (`M09`, `M14`, `E04` from Germany): £300.93 x 20 % = **£60.19 missing**. Confirmed.
+- **Germany now has no `M14`.** With it from China instead: £266.72 x 20 % = £53.34 for the German parcel.
+- All from China, tax paid, was £473.88. The split order with VAT and `M14` from China is about £445 (without `E04`). **The split saves only about £29,** less whatever `M14` adds to the Chinese shipping.
+- A fresh basket must settle it. Watch the brake motor `M10`: 2 left.
 
 ## Prices seen by curl, 14 Dec 2026 (BOM not changed)
 | Item | Price | Against the BOM |
@@ -95,5 +160,17 @@ Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flang
 - **The air seal must run whenever the spindle turns,** and repairs are chargeable without it. So Phase 1 needs dry air all the time the spindle runs: check the compressor.
 - Wall seal, for four 6 mm tubes: **WISKA ESKV-L 12 LG gland**, £0.53 each + £7.50 delivery, locknut extra, 15 mm thread, suits 5 or 6 mm walls. Grommet £0.48 (5 mm wall at most, £20 minimum order). SMC KQ2E06-00A bulkhead £5.99, no panel seal, and SMC warns against coolant. Suggested: the gland.
 
+## LiMo message, updated (draft, not sent; replaces the one in the night check)
+> Hi Amy,
+>
+> Five quick questions before we order in early January:
+> 1. For the SFU1204 Z screw with BK10 ends, is the HM10-60 the right motor mount, and is the drive end 8 mm diameter?
+> 2. Could you send the drawing of the HM10-60 with its mounting holes?
+> 3. How much axial play does the single SFU1204 nut have?
+> 4. Is the motor hole spacing on the HM12-60 and HM10-60 49.5 or 50 mm?
+> 5. If we order on 4 January, can everything ship before 27 January, ahead of your holiday?
+>
+> Thanks
+
 ## Not done
-A6 budget, A10 (the `E04` datasheet link did not give a readable PDF), A11, A12, HM10-60 foot holes.
+HM10-60 foot holes (LiMo must send the drawing). Basket shipping and `E32` (need a browser).

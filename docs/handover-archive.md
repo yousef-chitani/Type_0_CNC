@@ -2,6 +2,12 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 14 Dec 2026 (95th session): night check, Fusion part only
+- **Done (read-only):** `docs/v6-night-check-2026-12-14.md`. No rail seats: the gap is 0 on X and Y. The Z screw's drive end is 8 mm, and the model has an HM10-57, an 8 x 8 coupling and a NEMA 23 motor, not what the BOM buys. Real Z plate sizes taken. A LiMo message is drafted, not sent.
+- **Left:** the Z plate sum, the V6 error budget, the two Antigravity answers, A10 to A12. Stopped at the token limit; none of these needs the owner.
+- **Nothing decided or changed** in the BOM, decisions, CAD or LinuxCNC. The Fusion document was only read.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0.
+
 ## 13 Dec 2026 (94th session): whole repo and all sources read, V6 list made
 - **Done:** eight agents read the wiki, the course, the laser thread and PDFs, and the repo. Reports: `docs/knowledge/`. Ranked list for V6, main claims rechecked: **`docs/v6-improvements.md`**.
 - **Before the 4 Jan order (part A):** rail seats, Z screw mount and coupling, hardwired brake and spindle stop, rail screw grade, Z plate thickness, roller stiffness, and the rehearsal that our own plan requires first.

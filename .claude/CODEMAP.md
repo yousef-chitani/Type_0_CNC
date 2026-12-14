@@ -30,17 +30,17 @@ cad/  (285 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (72 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (62 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (227 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (228 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (31 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (32 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (75 files)  # calc scripts, BOM generators, hook
+tools/  (77 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (31 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
@@ -249,6 +249,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), wire(ax, pts, color, lw, ls, label, zorder), build()
 - `tools/v6_chain_size_sketch.py` (78) Why the 25 x 38, R55 cable chain does not work for the X axis (sizes: docs/v6-cable-schedule.md).  
   chain(ax, x, w_in, w_out, y), ring(ax, x, y, d, colour, ec, ls), dim(ax, x0, x1, y, text, colour), small(ax, x, y), main(out)
+- `tools/v6_error_budget.py` (92) V6 error budget (A6, part E of docs/v6-improvements.md): tool movement at 200 N, term by term.  
+  springs(tool, items), screw(root, length), z_axis(tool, drop), x_axis(tool), y_axis(tool), beam(tool), joint(tool, k)
 - `tools/v6_fluid_runs_sketch.py` (81) Plan-view sketch of the proposed coolant and air runs (D-451), from positions measured in Type_0_v6 v65.  
   box(ax, x0, x1, y0, y1, label, fc, ls, fs, ty), run(ax, pts, colour, ls), num(ax, x, y, n), main(out)
 - `tools/v6_inboard_enclosure_sketch.py` (219) True-scale 3-view sketch comparing the compact inboard gantry-slot enclosure  
@@ -267,8 +269,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), build()
 - `tools/v6_sump_sketch.py` (397) Type_0_v6 flood-coolant drip pan & 3-stage sump engineering sketch (D-397).  
   dim_h(ax, x0, x1, y, label, color, offset, fontsize), dim_v(ax, x, y0, y1, label, color, offset, fontsize, rot), draw_plan(ax), draw_side_section(ax), draw_sump_detail...
-- `tools/v6_z_stiffness.py` (257) V6 Z plate and X roller stiffness (A5, A6): how far the tool moves at 200 N.  
-  brick(a, b, c, E, nu), parts(mat, t, lid), joints(t), class Model, check_brick()
+- `tools/v6_taller_roller_sketch.py` (56) Sketch for the owner: X roller wall and ends raised behind the Z plate (A5), to scale.  
+  box(ax, a0, a1, z0, z1, c)
+- `tools/v6_z_stiffness.py` (286) V6 Z plate and X roller stiffness (A5, A6): how far the tool moves at 200 N.  
+  brick(a, b, c, E, nu), parts(mat, t, lid, up), joints(t, up), class Model, check_brick()
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()
 <!-- /AUTO:scripts -->
@@ -318,7 +322,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 ## Docs map (`docs/`; read only what a task names)
 - **Live:** `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
   `requirements.md`, `owner-todo.txt`, `open-questions.md`, `design-issues.md`, `spec-gaps.md`,
-  `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `printnc-community-review.md`, `v6-improvements.md` (ranked list), `v6-part-a-checks.md` (Z plate sum, hose, prices 14 Dec), `v6-night-check-2026-12-14.md` (measured rail gaps, Z screw, Z plate), `knowledge/` (its 8 source reports),
+  `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `printnc-community-review.md`, `v6-improvements.md` (ranked list), `v6-part-a-checks.md` (Z plate sum, taller roller, error budget, hose, A10 to A12, prices 14 Dec), `v6-night-check-2026-12-14.md` (measured rail gaps, Z screw, Z plate), `knowledge/` (its 8 source reports),
   `feedback-discord-2026-11-2*.md`, `supplier-messages.md`, `electrical.md`, `linuxcnc.md`,
   `printed-parts.md`, `phase1-schedule.md`.
 - **V4 (frozen, D-324; RFQ on hold):** `v4-*.md`, `price-check-v4.md`, `task28-folds-and-footprint.md`.
