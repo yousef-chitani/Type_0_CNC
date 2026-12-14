@@ -28,3 +28,23 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 The owner thinks £66.79 for 25 m at RS is too dear, and suggests AliExpress or Screwfix. Not checked yet. About 11 m is needed, so half of that pack would be waste: look for cut lengths too.
 Must have: 12 outside x 8 inside, polyether (not polyester) polyurethane, bend radius under 75, usable in a moving chain, water with 5 to 8 % soluble oil. A seller that does not state ether is not a match. Price the fittings with the tube, as `S05`'s barbs do not suit it. Ask Antigravity.
 Also worth pricing: cheaper hose for the parts that do not move, with the good tube only in the chain.
+
+## Who does what: Claude or Gemini (in Antigravity)
+The owner has roughly five times more weekly quota on Gemini than on Claude, and rates it slightly worse (owner, 14 Dec). So Gemini does the long reading and searching; Claude decides, models and checks. Use `C:/Users/FQN/claude-antigravity/ask.mjs`.
+
+| Step | Give to Gemini | Keep in Claude |
+|---|---|---|
+| 1. Decisions | Finding datasheets, drawings and part options: rail seat epoxy, safety relay, M8 sensors, chain-rated spindle cable | Questions to the owner, recommendations, D-numbers |
+| 2. CAD | Finding STEP files and drawings (links only) | All Fusion work and stiffness sums |
+| 3. Rehearsal | First draft of the assembly order from the repo; second reader who looks for missing steps, tools and screws | Checks in Fusion, the final steps |
+| 4. BOM | **Live price, stock, delivery and link for every Wave 1 line,** one seller per question; a read of `bom.csv` for lines that contradict each other | Checking the answers, editing `bom.csv` |
+| 5. Cost | Two or three cheaper matches for each of the dearest lines | Whether the part really fits |
+| 6. Baskets | Comparing basket contents the owner pastes in against the BOM | Final line-by-line check; the owner logs in and pays |
+| 7. Casting, mould | Long reading on epoxy granite, release agents, melamine moulds | Mould drawing, quantities |
+
+**To really save Claude's quota**
+- One seller or one subject per question, with exact sizes and what counts as a match. Ask for a table of at most 15 lines: part, price, stock, link, what it could not see. Long answers cost Claude as much to read as they save.
+- Put several questions in the queue at once and do other work meanwhile. One runs at a time, at most 10 an hour.
+- Check by sample: open the page for anything dear, safety related or surprising, and every price before it goes into the BOM.
+
+**Limits today:** Gemini may read this repo and the sites on the bridge's list, but not change files, log in, message people or buy. Its browser failed on 14 Dec unless that chat was open in an Antigravity window.
