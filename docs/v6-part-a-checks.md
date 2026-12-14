@@ -20,11 +20,34 @@ Follows `docs/v6-night-check-2026-12-14.md`. Nothing ordered, sent, decided or c
 - A closed lid on the roller (sixth plate, 10 thick) with the 12 mm plate: 24 to 57 at the top. It helps less than a 20 mm plate.
 - **Why:** the plate stands 84 free above the roller wall, and at the top of travel the Z blocks sit on that free part.
 - **No plain plate tried is clearly inside 20 µm at the top of travel** at 200 N. Movement falls in proportion to the cutting force.
-- **Not tried:** holding the plate higher up, for example a taller roller front wall or ribs behind the plate. It attacks the cause, so try it before choosing a thickness. Clearance behind the plate must be checked in Fusion first.
+- Holding the plate higher up has now been tried: see below.
 - **Checks:** brick element against beam theory -0.4 %. Meshes 14, 9 and 7 for the 12 mm plate: 65, 71 and 68 (screws only) and 31, 33 and 32 (glued). Hand sum for the bare plate above the wall: 68.
 - **Left out:** X and Z blocks, tram plate, clamp, spindle, beam, Y rollers. Holes are ignored. So the real total is higher. Stick-out 50 below the nut is assumed; 20 and 25 mm plates push the spindle forward by the added thickness (clearance to doors and rack not checked).
 
 The top of travel is the model's drawn position: from there the blocks can go down 220 and stay on the rails.
+
+### Holding the plate higher up (97th session): works, if the roller's end plates go up too
+`python tools/v6_z_stiffness.py 14 --up` (about 4 min). Same model and force. Tool movement in Y, µm at 200 N, glued to screws-only.
+
+| Plate | Roller | Top of travel | Middle | Bottom |
+|---|---|---|---|---|
+| 6061 x 12 | as it is | 31 to 65 | 20 to 39 | 7 to 23 |
+| 6061 x 12 | front wall up to the plate top, 8 more screws | 21 to 50 | 19 to 38 | 7 to 23 |
+| 6061 x 12 | **wall and both end plates up** | **9 to 33** | 18 to 34 | 7 to 23 |
+| 6061 x 15 | wall and ends up | 8 to 28 | 15 to 27 | 6 to 18 |
+| **6061 x 20** | **wall and ends up** | **7 to 21** | **11 to 18** | **4 to 13** |
+| steel x 12 | wall and ends up | 8 to 25 | 13 to 23 | 5 to 15 |
+| steel x 15 | wall and ends up | 7 to 21 | 10 to 17 | 4 to 12 |
+
+- **What was added:** front wall from Z 540 to 624; end plates raised to 624 over only the front 60 (Y 548.5 to 608.5). Going the full 128 deep gains 2 or less. No new parts: three of the five `M18` plates get taller.
+- **A taller wall on its own hardly helps** (31 to 65 becomes 21 to 50): two thin plates side by side. Without new screws it does almost nothing on the screws-only figure. The depth in Y of the end plates does the work.
+- **After this the middle of travel is as bad as the top.** Nothing can be fixed behind the plate there: the beam's face is 8 behind it (Y 556.5). Only a thicker or steel plate helps, so the taller roller does not replace a thicker plate.
+- **Suggested: taller roller and 20 mm 6061.** 12 mm steel is nearly as good and does not push the spindle forward by 8, but is about 2.7 kg heavier on X and Y.
+- **Screws in the model:** 8 more M6 from plate to wall, at X ±32 (Z 549, 573) and ±23 (Z 605, 618, the motor mount's own holes, longer screws); 2 more M4 from each end plate into the wall. Two more checks before drawing: the HM10-60's real holes, and 13.5 deep M4 edge holes next to the M6 at ±32.
+- **Room, read in Fusion (bodies' outer boxes, as drawn):** behind the plate at Z 540 to 624 there is only the Z sensor and its mount (X ±19.5 from the centre, Z 575.8 to 590.2, back to Y 590). The model has a window for it, 44 x 22. Over the whole X and Y travel nothing fixed stands within X ±325 at Z 540 to 660 except the doors and rear panel, so the raised ends (X ±317.5 at most) clear by 7 or more.
+- **Still to change or check:** the PETG lid (D-431, Z 534 to 542) needs a new shape; the bigger X chain (item 0b) is not modelled; spindle 8 forward against doors and tool rack.
+- **Checks:** today's 12 mm figures came out the same again (31.2 and 65.2). Mesh 9 against 14, wall and ends up: 33.2 against 32.6 (12 mm), 21.8 against 21.0 (20 mm), 25.9 against 25.4 (steel).
+- **`M18` must not be ordered as it stands** until this is decided.
 
 ## A6 / part E. V6 error budget: not done
 Use the table above for the Z plate and X roller. Still needed with sources: block stiffness, beam, Y rollers, bolted joints, rail running error.

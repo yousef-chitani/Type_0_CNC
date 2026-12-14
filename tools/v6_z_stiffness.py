@@ -6,7 +6,9 @@ Type_0_v6 (docs/v6-night-check-2026-12-14.md, 14 Dec 2026) and cad/v6/mod_x_roll
 Joints are bounded two ways: "bolts" ties parts only at patches round the screws and fixes the
 blocks at their screws; "bonded" ties every touching face. The real machine is between the two.
 Rigid here: Z blocks, tram plate, clamp, spindle, X rails, beam. Holes are left out.
-X = Fusion X + 235. Run: python tools/v6_z_stiffness.py   (needs numpy, scipy; a few minutes)
+X = Fusion X + 235. Run: python tools/v6_z_stiffness.py [mesh]          plates as they are
+                         python tools/v6_z_stiffness.py [mesh] --up    Z plate held higher up
+(needs numpy, scipy; a few minutes)
 """
 import os
 import sys
@@ -28,6 +30,12 @@ STICKOUT = 50.0                    # tool tip below the nut face (assumed, as to
 ARM = 95.0 - 7.5                   # spindle axis to rail middle; does not change with plate thickness
 BRACKET_M6 = [(-32, 286.5), (0, 286.5), (32, 286.5), (-32, 310.5), (32, 310.5)]
 ALU, STEEL, SS = (68.9e3, 0.33), (205e3, 0.30), (193e3, 0.29)
+# Taller support (14 Dec 2026): the roller's front wall goes up to the plate top, with a window for
+# the Z sensor (its mount is X +-19.5, Z 575.8 to 590.2). New screws miss the rails (+-52), the nut
+# block (+-25) and the motor mount foot; the top four are the mount's own M6, made longer.
+WINDOW = (-22, 22, 572, 594)
+UP_M6 = [(-32, 549), (32, 549), (-32, 573), (32, 573), (-23, 605), (23, 605), (-23, 618), (23, 618)]
+UP_END_M4 = (560, 605)             # extra raised-end to wall screws, Y 553.5
 RAIL = (0.75 * 205e3, 0.30)        # 25 % off a solid bar for grooves and holes (estimate)
 
 
@@ -53,7 +61,7 @@ def brick(a, b, c, E, nu):
     return K[:24, :24] - K[:24, 24:] @ np.linalg.solve(K[24:, 24:], K[24:, :24])
 
 
-def parts(mat, t, lid):
+def parts(mat, t, lid, up=None):
     """name -> (boxes added, boxes cut, material)"""
     sh = lambda b: (b[0] - X0, b[1] - X0) + tuple(b[2:])
     out = {'Z': ([(-62.5, 62.5, BACK - t, BACK, 274, 624)], [], mat),
@@ -62,31 +70,41 @@ def parts(mat, t, lid):
         out[n] = ([(s * RAIL_X - 7.5, s * RAIL_X + 7.5, BACK - t - 15, BACK - t) + RAIL_Z], [], RAIL)
     for n, p in mx.PLATES.items():
         out[n] = ([sh(p['box'])], [sh(c['box']) for c in p['cuts']], ALU)
+    if up:                         # dict(wall=top Z, ends=depth in Y of the raised ends, screws=bool)
+        add, cut, m = out['Front_Wall']
+        b = add[0]
+        x0, x1, z0, z1 = WINDOW
+        out['Front_Wall'] = ([b[:5] + (up['wall'],)], cut + [(x0, x1, b[2], b[3], z0, z1)], m)
+        for n in ('End_Minus_X', 'End_Plus_X') if up.get('ends') else ():
+            b = out[n][0][0]
+            out[n][0].append(b[:2] + (b[2], b[2] + up['ends'], 540.0, up['wall']))
     if lid:                        # sixth plate, 10 thick, on top of the box, closing it
         out['Lid'] = ([(-82.5, 82.5, 548.5, 676.5, 540, 550)], [], ALU)
     return out
 
 
-def joints(t):
+def joints(t, up=None):
     """(part, part, plane axis, plane value, screw centres in the other two axes, half patch)"""
     f, back = BACK - t, 671.5
-    j = [('Z', 'Front_Wall', 1, BACK, [(x - X0, z) for x, z in mx.ZPLATE], 8),
+    more = UP_M6 if up and up.get('screws') else []
+    ends = UP_END_M4 if up and up.get('ends') else ()
+    j = [('Z', 'Front_Wall', 1, BACK, [(x - X0, z) for x, z in mx.ZPLATE] + more, 8),
          ('Z', 'Bracket', 1, BACK, BRACKET_M6, 8),
          ('Front_Wall', 'Floor', 1, 558.5, [], 0), ('Front_Wall', 'Floor', 2, 465.0, [], 0),
          ('Back_Wall', 'Floor', 1, 666.5, [(x - X0, 467.5) for x in mx.BACK_M4], 5)]
     rail = [299 + 60 * i for i in range(6)]
     j += [('Z', n, 1, f, [(s * RAIL_X, z) for z in rail], 7.5) for s, n in ((-1, 'RailL'), (1, 'RailR'))]
     for n, x in (('End_Minus_X', -72.5), ('End_Plus_X', 72.5)):
-        j += [(n, 'Front_Wall', 0, x, [(553.5, z) for z in (490, 525)], 5),
+        j += [(n, 'Front_Wall', 0, x, [(553.5, z) for z in (490, 525) + tuple(ends)], 5),
               (n, 'Back_Wall', 0, x, [(back, z) for z in (490, 525)], 5),
               (n, 'Floor', 0, x, [(y, 467.5) for y in mx.END_Y_M5], 7.5)]
     return j + [('Lid', n, 2, 540.0, 'all', 0) for n in ('Front_Wall', 'Back_Wall', 'End_Minus_X', 'End_Plus_X')]
 
 
 class Model:
-    def __init__(self, mat, t, joint, kblock=None, lid=False, step=9.0, soft=1.0):
-        P = parts(mat, t, lid)
-        J = joints(t)
+    def __init__(self, mat, t, joint, kblock=None, lid=False, step=9.0, up=None):
+        P = parts(mat, t, lid, up)
+        J = joints(t, up)
         keys = [set(), set(), set()]
         for add, cut, _ in P.values():
             for b in add + cut:
@@ -243,9 +261,20 @@ def check_brick():
 if __name__ == '__main__':
     fe, hand = check_brick()
     print('Brick check: model %.4f mm, hand %.4f mm (%+.1f %%)' % (fe, hand, 100 * (fe / hand - 1)))
-    step = float(sys.argv[1]) if len(sys.argv) > 1 else 9.0
+    num = [a for a in sys.argv[1:] if not a.startswith('-')]
+    step = float(num[0]) if num else 9.0
     fmt = lambda r: ' '.join('%5.1f' % r[a] for a in 'XYZ')
     print('um at the tool, %g N, X Y Z at top | middle | bottom of travel' % FORCE)
+    if '--up' in sys.argv:
+        wall = dict(wall=624.0, screws=True)
+        for mn, mat, t in (('6061', ALU, 12), ('6061', ALU, 15), ('6061', ALU, 20), ('steel', STEEL, 12), ('steel', STEEL, 15)):
+            for name, up in (('as it is', None), ('wall, no new screws', dict(wall=624.0)), ('wall + 8 screws', wall),
+                             ('+ ends 60 deep', dict(wall, ends=60.0)), ('+ ends full depth', dict(wall, ends=128.0))):
+                for joint in ('bonded', 'bolts'):
+                    m = Model(mat, t, joint, step=step, up=up)
+                    print('%-7s %s x %d %-20s %s' % (joint, mn, t, name, ' | '.join(
+                        fmt(m.tool(d)) for d in (0, TRAVEL / 2, TRAVEL))), flush=True)
+        sys.exit()
     opts = [('6061 x 12', ALU, 12), ('6061 x 15', ALU, 15), ('6061 x 20', ALU, 20), ('steel x 12', STEEL, 12),
             ('rigid plate', (1e9, 0.3), 12)]
     for joint in ('bolts', 'bonded'):
