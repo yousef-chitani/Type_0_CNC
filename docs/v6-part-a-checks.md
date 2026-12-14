@@ -104,9 +104,6 @@ Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flang
 - 10 x 6.5 loses too much for a small pump; 13 and 14 do not leave enough room in the chain. Losses are for water in smooth, straight tube: fittings, height and the spindle's own passages come on top.
 - The 19 kept for the 10 small cables is still a guess. Get the motor and encoder cable sizes before buying the chain.
 - **Ether, not ester:** ester polyurethane breaks down in water.
-- **Best product found (Antigravity, 14 Dec): Festo PUN-H-12X2-RT-25,** ether-based, 25 m pack, £66.79 inc VAT at [RS 851-657](https://uk.rs-online.com/web/p/air-hoses/0851657), 23 in stock, £9.50 delivery for a private order under £60 ex VAT. One pack covers all three lines (about 11 m). Price not confirmed by Claude (RS blocks curl). [Maker's datasheet](https://docs.rs-online.com/c601/A700000015927987.pdf): smallest bend 33, or 62 without narrowing the flow, both under the chain's 75; stated suitable for energy chains; water up to 3 bar.
-- **The 8 mm barbs in `S05` do not suit it.** It needs 12 mm push-in fittings (none priced). How it joins the spindle's water ports is open.
-- **Not stated by Festo:** 5 to 8 % oil coolant. Parker Legris 1025U12R04 is reported good for cutting oil, but £124.08 and no chain rating. SMC TU1208: SMC says not for moving use or coolant.
 
 ### Antigravity's answer on 12 x 8 tube (97th session)
 | | Festo PUN-H-12X2-RT-25 | Parker Legris 1025U12R04 | SMC TU1208B-20 |
@@ -119,6 +116,8 @@ Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flang
 
 - All three bend inside the chain's 75.
 - **The 8 mm barbs in `S05` do not suit this tube.** Festo lists only 12 mm push-in fittings for it, and Legris grips the outside of such tube. So `S05` and `S10` need 12 mm push-in fittings (not priced).
+- **One 25 m pack covers all three lines** (about 11 m): £66.79 + £9.50 delivery on a private RS order ([RS 851-657](https://uk.rs-online.com/web/p/air-hoses/0851657), 23 in stock, reported).
+- **Open:** how the tube joins the spindle's water ports.
 - **Suggested: Festo,** the only one its maker passes for cable chains. Festo does not say whether it stands 5 to 8 % soluble oil: ask, or soak a piece in coolant first. Pump pressure must stay under 3 bar.
 - Datasheets opened: [Festo](https://docs.rs-online.com/c601/A700000015927987.pdf), [Legris](http://lefort.be/wp-content/uploads/LEGRIS-TUBING.pdf).
 
