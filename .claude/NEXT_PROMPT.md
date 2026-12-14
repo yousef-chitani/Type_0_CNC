@@ -6,6 +6,8 @@ Saved in Fusion as version 65 with the 265 bellows (12 Dec). Never close or relo
 Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend radius.
 Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
+**Order of work until 4 January: `docs/run-up-to-order.md`. Follow its steps 1 to 7; the items below are the detail.** The owner also wants a cheaper water tube (end of that page).
+
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
 - [ ] **0a0. Part A of `docs/v6-improvements.md`, before any Wave 1 order.** Read `docs/v6-night-check-2026-12-14.md` first: A1 and A2 are measured, do not measure them again.
   - a. **Done (97th session), all in `docs/v6-part-a-checks.md`:** Z plate held higher up, V6 error budget, tube answer, A10, A11, A12. HM10-60 holes are not on LiMo's page: LiMo must send the drawing. Do not redo these. **Still open, no owner needed:** 12 mm push-in fittings for the Festo tube (the `S05` barbs do not suit it), and how it joins the spindle's water ports.
