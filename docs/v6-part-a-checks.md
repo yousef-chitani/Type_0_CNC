@@ -78,6 +78,15 @@ World positions in the modelled pose, Y in mm; smaller Y is further forward.
 - **Rack front stop:** 1 forward, in `CY3B10 Stepped Mounts`.
 - **Then change the scripts:** `AXIS` Y 438.47 and `EXIT_Y_MAX` 436.5 in `tools/fusion/v6_atc_change_check.py`, `AY` 438.47 in `v6_coolant_collar.py`. Lowering `EXIT_Y_MAX` alone would place the spindle 3 off every pocket.
 
+### Done in Fusion (100th session, 14 Dec): version 67
+- **Plate drawn:** 125 x 350 x 15, mild steel, 4.81 kg; volume and faces match `cad/v6/jlc-step/mill-steel/M12_2Z_ZPlate_125x350x15_steel.step`. 32 components (135 bodies) are exactly 3.00 forward, the other 1862 bodies unchanged, 99 timeline notes as before. Script and method: `tools/fusion/v6_zplate_15.py` (run once, do not run again).
+- **Z sensor 2 forward, not 3:** as drawn before, its tip stood 0.3 inside the ball nut. Now 0.78 gap to the nut, tip 0.25 in front of the plate.
+- **Passes:** `check_gantry()` (least gap 3.20); no contact in X, Y or Z travel that was not there before (tested with the hidden enclosure too). Coolant ring at full Y forward: 15.9 to the left front bellows, 65 to the closed doors. Nut and nut block to plate: 1.03, as before.
+- **Does not pass: tool changer, rear 7 pockets.** No contact, but the spindle axis needs Y 437.2 and the limit is 436.5 (2 short of home, 438.47).
+- **The rack stop was not moved.** The front stop recess (D-435) already leaves only **1.2** between it and the 5.5 screw hole at X ±195 in each front mount; 1 more would leave 0.2. Ways out: (a) let the rear pockets come to 1.27 from home instead of 2, nothing to redraw; (b) move that screw hole and its base insert 2 forward (centre Y 335 to 333), then cut 1 deeper: 2.25 left at the hole, 4.25 to the front face. Owner to choose. Printed, Phase 2: does not hold up 4 January.
+- **Found, not fixed:** the Z sensor's mount and front nut are drawn 1.3 into the back of the plate (already so with the old plate).
+- **CAD check list, not checked:** bellows folding, chains, hoses and cables with the spindle forward; doors swinging; keys reaching the screws. The M6 heads now sit 9 deep instead of 6. The top M6 pair is still 6 from the plate's top edge (1.0 times the screw). Ask the steel shop about 14 M4 threads through 15 mm: only the front 6.3 is used.
+
 ## Grinding the rail tubes (98th session, D-455)
 - **Drawing:** `docs/sketches/v6-tube-grinding.pdf` (`tools/gen_tube_grinding_drawing.py`): two 120 x 80 x 6, 710 long, and one 120 x 120 x 8, 810 long. The beam is included because it carries rails on its top and bottom.
 - **Advantage:** the whole face is ground, so the risers stay level with the rails and `M12` needs no 3 mm change. Epoxy under the rails only would put every riser 3 too low.

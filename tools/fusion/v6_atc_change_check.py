@@ -82,11 +82,11 @@ def check_gantry(root):
     return ok
 
 
-AXIS = (-235.0, 441.47)          # spindle axis in the modelled pose
+AXIS = (-235.0, 438.47)          # spindle axis in the modelled pose
 SEAT_DZ = -200.4                 # modelled pose to nose seated on a rack tool
 EXITS = (0, 7, 14.5, 16.5)       # mm out of the fork; 14.5 clears it
 RAISE = range(10, 61, 10)        # then up, mm: every step, as the collar passes the curtain strip and cover edge
-EXIT_Y_MAX = 439.5               # spindle axis at 14.5 out: 2 short of home (441.47)
+EXIT_Y_MAX = 436.5               # spindle axis at 14.5 out: 2 short of home (438.47)
 RING_GAP = 4                     # ring above the cover, mm
 
 

@@ -7,7 +7,7 @@ Local frame: origin on the spindle axis, angles from +X towards +Y, Z as in the 
 import math
 import adsk.core, adsk.fusion
 
-AX, AY, NOSE = -235.0, 441.47, 413.8
+AX, AY, NOSE = -235.0, 438.47, 413.8
 TOP_RING = 472.8                 # underside of the D-400 ring disc, kept
 BOTTOM = NOSE + 2
 STEP = 426.8                     # spindle: 72 nose below, 80 body above
