@@ -2,6 +2,12 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 14 Dec 2026 (99th session): 15 mm steel Z plate and 12.9 rail screws decided
+- **Done:** D-457 (Z plate steel, 15 mm, if it stays a very minor change) , D-458 (rail screws 12.9) and D-459 (class H rails; `M01` to `M03` still show the class C price until LiMo confirms). `X20` changed at a live price (4.96, was 5.68); Phase 1 is now 4,926.44. Fusion was only read: how the Z parts are held together is written down in `docs/v6-part-a-checks.md`, "Putting the 15 mm plate into Fusion".
+- **Left:** the plate is **not drawn yet**. Not yet put to the owner: A3, A10 to A14, LiMo and VFD messages. All five Antigravity answers are still missing, so **the tube question has no new prices**. Stopped at the token limit.
+- **Not sent:** anything to anyone.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 to c.
+
 ## 14 Dec 2026 (98th session): first part A answers, grinding drawing, steel Z plate
 - **Done:** D-453 to D-456 from the owner by voice. Fusion checked (`check_gantry()` passes, 99 known warnings) and saved as version 66. Steel Z plate compared at 12, 15 and 20, with STEPs to quote. **New find: any plate thicker than 12 pushes the spindle forward, and the rear seven tools are then out of reach** (by 1 at 15, by 6 at 20) unless the rack comes further forward. Drawing and draft email for grinding the rail tubes. `M13` and `M08` changed to fit the Z screw; Phase 1 is now 4,927.16.
 - **Left:** steel thickness, rest of part A (A3, A4, A10 to A14, rail class), five Antigravity answers (tube, Z mount, steel, epoxy, electrical) not back yet, so **the tube question has no new prices**. No CAD geometry changed: it waits for the thickness and the mount's drawing.

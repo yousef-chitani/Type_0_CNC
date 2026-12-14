@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £4,976.37** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £4,998.98** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -8,12 +8,12 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 |---|---|
 | Frame | £666.43 |
 | Motion | £1,400.34 |
-| Spindle | £1,520.64 |
+| Spindle | £1,543.25 |
 | Electronics | £804.96 |
 | Stand | £322.41 |
 | Metrology | £147.17 |
 | Fixings | £114.42 |
-| **Total** | **£4,976.37** |
+| **Total** | **£4,998.98** |
 
 ## Frame
 
@@ -67,7 +67,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | S01 | Jianken JGL-80/2.2R24-20 ATC spindle (Phase 1 from start, D-414) | 1 pcs | £1,154.36 |
 | S02 | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 |
 | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 |
-| S04 | Screened 4-core cable 16 AWG, 1 × 5 m (spindle only; steppers in E14/kits, D-416) | 1 × 5 m | £21.49 |
+| S04 | Screened 4-core chain cable 1.5 mm², igus CF140.15.04.UL, 5 m (spindle only; steppers in E14/kits, D-416) | 1 × 5 m | £44.10 |
 | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | £53.13 |
 | S06 | ISO20 ER16 holders with pull studs (Phase 1, D-414) | 8 pcs | £82.32 |
 | S07 | ER16 collet set (Phase 1, D-414) | 1 set | £16.06 |

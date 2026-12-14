@@ -26,7 +26,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (CN warehouse, 2 in stock) + £37.89 shared CN FedEx Express IEN shipping (w/ E05) + £30.81 prepaid CN DDP estimated tax (StepperOnline live cart, 2 Dec 2026) | 127.92 | 2026-12-02 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | CN warehouse low stock (2 left); ships with E05 via FedEx DDP |
 | ☐ | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £34.21 (DE warehouse, 12 in stock; ships with M09 in £28.22 DE DHL Paket; CN £28.75, 487 in stock) (StepperOnline live cart, 2 Dec 2026) | 34.21 | 2026-12-02 | [page](https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41) | DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP) |
 
-## AliExpress (log in, UK delivery): £266.73
+## AliExpress (log in, UK delivery): £245.24
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,6 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | E18 | Cabinet filter fan 120 mm (9803 series; exhaust grille dropped D-412/D-416) | 1 set | Fan 9803-230 £7.69 + £10.28 shipping = £17.97 inc VAT (AliExpress logged in, 8 Dec 2026; grille dropped D-412) | 17.97 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005003027013500.html) |  |
 | ☐ | E21 | Reset button 22 mm green (in your basket) | 1 pcs | £4.51 inc VAT, Choice free ship >£8 (AliExpress logged in, green 24V 2NO momentary, 8 Dec 2026) | 4.51 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005006872683640.html) |  |
 | ☐ | E29 | D-413 bulkhead aviation connectors: 4× GX20-4, 6× GX16-6, 1× GX16-8, 1× GX20-12 (replaces Deutsch DT, D-415) | 12 pairs | AliExpress logged in, Choice free shipping (8 Dec 2026): 4× GX20-4 £13.88 + 1× GX20-12 £4.12 + 6× GX16-6 £8.64 + 1× GX16-8 £1.48 = £28.12 inc VAT | 28.12 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005013559009860.html) |  |
-| ☐ | S04 | Screened 4-core cable 16 AWG, 1 × 5 m (spindle only; steppers in E14/kits, D-416) | 1 × 5 m | £21.49 inc VAT, free shipping (AliExpress logged in, 4X1.5mm RVVP copper shielded 5 m, 8 Dec 2026) | 21.49 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005005214623826.html) |  |
 | ☐ | M15 | HTD-5M timing pulleys 20T, 15 mm belt, 10 mm bore (Type_0_v6 Y1/Y2 belt drives) | 4 pcs | 4 × £4.29 inc VAT = £17.16, free Choice shipping (AliExpress logged in, Bore 10mm / Width 15mm, 8 Dec 2026) | 17.16 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005001814162235.html) |  |
 | ☐ | M16 | HTD 300-5M-15 timing belts, 15 mm wide, 60T (Type_0_v6 Y1/Y2 belt drives) | 2 pcs | 2 × £4.70 + £1.73 shipping = £11.13 inc VAT (AliExpress logged in, 15mm / 5M-300mm, 8 Dec 2026) | 11.13 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005008251503633.html) |  |
 
@@ -55,7 +54,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
 | ☐ | M13 | Motor mounts with fixed bearing: X HM12-60-V, Z HM10-60 (replace the Z and X BK) | 2 pcs | $19.14 (HM12-60 C7) + $18.86 (HM10-60 C7), LiMo page 14 Dec 2026, less 10 % (discount not re-checked) | 25.87 | 2026-12-14 | [page](https://limobearing.com/motor-integrated-mounts-bracket) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
 
-## Other: £1,602.51
+## Other: £1,646.61
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -67,9 +66,10 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 inc VAT (£12.00 ex VAT, TLC-Direct WA 415C, 25-pack genuine Wago 221-415; 4× DIN holders 3D-printed on P1S; 9 Dec 2026) | 14.40 | 2026-12-09 | [page](https://www.tlc-direct.co.uk/Products/WA415C.html) |  |
 | ☐ | E33 | Removable 3 mm aluminium hybrid bulkhead sub-plate (820 × 170 × 3 mm, V6 Sealed Upper Bulkhead) | 1 pcs | Est. £18.00 inc VAT (3 mm alu sheet 820×170 mm; add to Express Metals Swansea quote) | 18.00 | 2026-12-08 | — | Unconfirmed estimate — include in Express Metals Swansea / local metal quote |
 | ☐ | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | Amazon UK (curl 12 Dec 2026), inc VAT: 63 A 4-pole panel-mount padlockable rotary isolator, unbranded £14.99 (B0HPPMHKGQ) + Gebildet 22 mm red push button, normally closed, pack of 2 £7.99 (B0GXCQQM32) = £22.98 | 22.98 | 2026-12-12 | [page](https://www.amazon.co.uk/dp/B0HPPMHKGQ) | Unconfirmed estimate — confirm live price/link (sole main isolator) |
+| ☐ | S04 | Screened 4-core chain cable 1.5 mm², igus CF140.15.04.UL, 5 m (spindle only; steppers in E14/kits, D-416) | 1 × 5 m | £7.35 per m ex VAT (igus UK, live curl 14 Dec 2026) × 5 m = £36.75 ex / £44.10 inc VAT; free delivery reported, not checked | 44.10 | 2026-12-14 | [page](https://www.igus.co.uk/product/CF140_UL?artnr=CF140.15.04.UL) |  |
 | ☐ | S01 | Jianken JGL-80/2.2R24-20 ATC spindle (Phase 1 from start, D-414) | 1 pcs | $1,500 USD DDP UK = £1,154.36 (owner-confirmed 8 Dec 2026; FX 0.76957 GBP/USD, VAT & duty included) | 1154.36 | 2026-12-08 | [page](https://www.alibaba.com/product-detail/Jianken-JGL-80-2-2KW-24000RPM_1601249825246.html) |  |
 | ☐ | S02 | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 inc VAT, free UK delivery (Amazon UK, Huanyang GT-2R2G-2, live curl 8 Dec 2026; was £171.91) | 171.29 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B077KS9LRY) |  |
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
 
-**Wave 1 total: £3,214.54** (40 lines, 1 not priced; phase1-schedule.md says £3,214.54)
+**Wave 1 total: £3,237.15** (40 lines, 1 not priced; phase1-schedule.md says £3,237.15)

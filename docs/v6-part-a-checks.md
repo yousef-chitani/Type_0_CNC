@@ -243,7 +243,7 @@ What is left to ask:
 |---|---|---|---|
 | Motor holes | M5 threads, 49.5 square | M5 threads, 49.5 square | 5.1 through, 50 square (Z ± 0.2, X ± 0.25) |
 | Recess for the motor's pilot | 50 | 50 | Z 36, X 38.1 |
-| Foot holes | 4 of 6.7: 46 wide, 45 long, first 29 from the motor face | 6 of 6.7: 46 wide, 70 long, first 40 (does not add up with length 89) | - |
+| Foot holes | 4 of 6.7: 46 wide, 45 long, first 29 from the motor face | 6 of 6.7: 46 wide, rows 40, 70 and 83 from the motor face (STEP) | - |
 | Centre height, bore, length | 22, 10, 84 | 25, 12, 89 | - |
 
 - **They do not bolt up as they are.** The holes miss by 0.35 at each corner; an M5 screw in a 5.1 hole has about 0.05. Same for X and Z, so `M13` stays "not ready to order" for both.
@@ -284,5 +284,21 @@ What is left to ask:
 - LiMo's is the cheapest (C5 $24.86, shipped with the rest). Next: [Gearmotion](https://www.aliexpress.com/item/1005012362784776.html), C5 £30.91 delivered.
 - 8 x 10 coupling: LiMo $3.21, rated 6 Nm; enough for the 3 Nm motor. No need to buy elsewhere.
 
+## Owner's answers and what followed (101st session, 14 Dec)
+**Approved:** `E04` kept and turned down (D-461), chain cable `S04` (D-462, in the BOM), five M8 sensors `E10` (D-463, BOM line waits for the variant check), download of LiMo's files. **Refused: the Festo hose, too dear.** The owner did not pick the LiMo or VFD message: nothing sent.
+
+**LiMo's files are in** (`cad/vendor/limo_hm10_60.step`, `limo_hm12_60.step`, `drawings/limo_sfu1204_bk10_bf10_ends.pdf`), measured with CadQuery:
+- Motor holes on both: M5 (4.2 drill) on **49.5**, as the drawing pictures say. The mismatch with our 50 stands.
+- HM10-60: foot holes 6.7 at 46 wide, rows **29 and 74** from the motor face; centre height 22; recess Ø50, then Ø36 bore.
+- HM12-60: foot holes 6.7 at 46 wide, rows **40, 70 and 83** from the motor face. So the "70" in the table above is the second row, not a length. Same rows as the owner's third-party model `hm12_60.step`.
+- 1204 screw, BK10/BF10 ends: Ø10 bearing end 39 long with M10 x 1 x 14, then **drive end Ø8 x 15**. So the 8 x 10 coupling is right (`M08`).
+- By arithmetic (screw shoulder at the mount's outer bearing face, which is an assumption): screw end and motor shaft are 14 apart, and the D25L35 coupling grips about 10.5 of each. Not modelled yet.
+
+**VFD `S02`:** the maker's manual ([GT series](https://buildbotics.com/upload/vfd/Huanyang-GT-manual.pdf), pages 11 to 18) shows RS-485 terminals 485+ and 485- on the control board, with a jumper for the 1.5 to 2.2 kW models: **built in.** Braking resistor: the manual draws terminals P and Pr for 0.75 to 2.2 kW, but only under a 380 V heading, and the seller's page says no. Not settled, and not needed: there is no resistor in the BOM, so the spindle stops on a slower ramp. The seller message is no longer needed.
+
+**Hose:** the spindle's water barbs are 9.0 across, so a soft 8 mm bore hose with the clips already in `S05` fits: no push-in fittings. Braided PVC is £12.77 for 10 m (The Hosemaster, curl 14 Dec; outside size, VAT and delivery not seen), but no braided PVC found states that it may move in a chain. hosesuk.co.uk is trade only, £500 minimum. Asked Antigravity for 12 x 8 ether polyurethane by the metre ("Cheaper 12x8 hose and M8 PNP-NC sensor").
+
+**Rack stop, what (a) means:** the 2 mm is our own margin in the check script, not a limit of any part. At 1.27 from home the tools still clear their forks and nothing touches. What is given up is 0.73 of room for adjusting the Y home position or the rack when the machine is built. If more is needed then, the soft limit refuses the move, it does not crash; (b) can still be done, as the parts are printed in Phase 2. Suggested: (a). Owner to decide.
+
 ## Not done
-LiMo's STEP files (owner's yes to download). RS `E32` (blocked).
+RS `E32` (blocked).

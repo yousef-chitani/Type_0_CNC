@@ -6,18 +6,18 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 14 Dec 2026 (101st session): owner's answers, LiMo files, VFD manual
+- **Done:** D-461 (`E04` kept, 43 to 45 V), D-462 (`S04` chain cable, in the BOM), D-463 (`E10` M8 sensors, BOM line waits). LiMo's two mount STEPs and the 1204 screw-end drawing are in `cad/vendor/` and measured. The VFD manual answers RS-485: built in. Phase 1 now £4,998.98. Details: `docs/v6-part-a-checks.md`, last section.
+- **Left:** the rack stop (owner asked what it means; explained, suggestion (a), no answer yet). **The Festo hose is refused as too dear:** a cheaper one and the PNP-NC option of `E10` are with Antigravity. The motor mount holes, 49.5 against 50, still need a choice.
+- **Not sent:** anything to anyone. Fusion not touched.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
+
 ## 14 Dec 2026 (100th session): 15 mm steel Z plate drawn
 - **Done:** the plate is in `Type_0_v6`, saved as version 68 (67 had the motor mount hanging 4.25 clear of its pocket; fixed, also in the STEPs); parts in front are 3 forward, the Z sensor 2. Every body was compared with a table saved before; `check_gantry()` passes; no new contact over the travel. Check scripts follow the new spindle position. Details: `docs/v6-part-a-checks.md`, "Done in Fusion". Sketch: `docs/sketches/v6-zplate-15.png`.
 - **Not done: the rack stop.** 1 deeper would leave 0.25 beside a screw hole. Until the owner chooses, `check_tool_change()` gives 7 of 14: the rear row is 0.7 short on reach, with no contact. Phase 2 only.
 - **Left:** the owner's answers (rack stop, LiMo and VFD messages, A10, A12 to A14); live steel price for `M12`. Tube and basket answers are in (Festo stays cheapest of the proven tubes); **new find: LiMo's HM10-60 and HM12-60 have 49.5 holes, our motors 50, so they do not bolt up as sold.** Steel bar, epoxy, relay, sensor and cable prices are in too; nobody sells a Z mount with 50 mm holes. The steel plate's machining is not priced. **D-460: second contactor for the e-stop** (`E06`, `E07` changed, Phase 1 now 4,976.37).
 - **Not sent:** anything to anyone.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
-
-## 14 Dec 2026 (99th session): 15 mm steel Z plate and 12.9 rail screws decided
-- **Done:** D-457 (Z plate steel, 15 mm, if it stays a very minor change) , D-458 (rail screws 12.9) and D-459 (class H rails; `M01` to `M03` still show the class C price until LiMo confirms). `X20` changed at a live price (4.96, was 5.68); Phase 1 is now 4,926.44. Fusion was only read: how the Z parts are held together is written down in `docs/v6-part-a-checks.md`, "Putting the 15 mm plate into Fusion".
-- **Left:** the plate is **not drawn yet**. Not yet put to the owner: A3, A10 to A14, LiMo and VFD messages. All five Antigravity answers are still missing, so **the tube question has no new prices**. Stopped at the token limit.
-- **Not sent:** anything to anyone.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 to c.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
@@ -34,7 +34,7 @@
 |---|---|
 | `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
-| `docs/decisions.md` | Decision log D-01 … D-440 |
+| `docs/decisions.md` | Decision log D-01 … D-463 |
 | `docs/open-questions.md` | What's still open, in priority order |
 | `docs/portal-relocation.md` | Assessment: how the portal goes back in the same place after a move |
 | `docs/handoff-opus-tasks.md` | Routine tasks with ready-to-paste briefs for a session on Opus 5.5 |
