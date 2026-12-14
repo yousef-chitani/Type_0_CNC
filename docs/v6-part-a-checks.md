@@ -262,6 +262,7 @@ What is left to ask:
 - Far cheaper: AliExpress polyurethane 20 m £30.99 delivered, but the page does not say ether or ester. Ester breaks down in water: do not use it for this.
 - Braided PVC, 8 inside and 11.2 outside, 10 m for £11.59 delivered (EOTrader): only for parts that do not move. No bend life given, so not for the chain.
 - **One 25 m Festo pack covers all 11 m, so mixing saves nothing.** Suggestion stays: Festo.
+- **Curl check, 14 Dec:** only one price could be confirmed, John Guest PM011213E (12 mm to 3/8 BSPP) £3.72 at FluidAirFittings, in stock, as reported. Roladex, EOTrader, Hosemaster and Pipestock refused twice, also slowly. Check the chosen part again before it goes in the BOM.
 - 12 mm push-in fittings stated for water: John Guest straight to G3/8 £3.30, to G1/2 £2.68 (Pipestock, £11.99 delivery); bulkhead £6.93 (Amazon). Check with the maker that they suit soft polyurethane tube.
 
 ## Not done
