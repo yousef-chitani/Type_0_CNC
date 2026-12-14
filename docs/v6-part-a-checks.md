@@ -217,18 +217,24 @@ Sums on the BOM's 2 and 8 Dec prices, 20 % VAT:
 - **The air seal must run whenever the spindle turns,** and repairs are chargeable without it. So Phase 1 needs dry air all the time the spindle runs: check the compressor.
 - Wall seal, for four 6 mm tubes: **WISKA ESKV-L 12 LG gland**, £0.53 each + £7.50 delivery, locknut extra, 15 mm thread, suits 5 or 6 mm walls. Grommet £0.48 (5 mm wall at most, £20 minimum order). SMC KQ2E06-00A bulkhead £5.99, no panel seal, and SMC warns against coolant. Suggested: the gland.
 
-## LiMo message, updated (draft, not sent; replaces the one in the night check)
+## LiMo message, cut down (100th session, 14 Dec; draft, not sent)
+The owner wants the site and basket checked first, and an email only for the rest. Read by curl, 14 Dec:
+| Question | Answer on the site |
+|---|---|
+| Motor mount for the Z screw | Standard ends: SFU1204 fits BK10 + BF10 ([screw page](https://limobearing.com/sfu1204-1605-1610-2005-ground-c5-ball-screw-set)), so a 10 mm bearing mount. Drive end size: in LiMo's PDF "SFU1204 with BKBF10" |
+| HM10-60 and HM12-60 holes | **LiMo has CAD files** on the [mount page](https://limobearing.com/motor-integrated-mounts-bracket), on Google Drive: "LiMo 10-60" (5.9 MB STEP), "LiMo 12-60" (5.3 MB STEP), and the PDF (1.1 MB, [drawings page](https://limobearing.com/ball-screw-drawings)). Not downloaded: needs the owner's yes. Earlier notes that LiMo must send the drawing are wrong |
+| Play in the 1204 nut | C5 ground sets come with light preload (P2) as standard, so no play is expected; no figure given |
+| Holiday | Closed 28 Jan to 14 Feb. Air 5 to 15 workdays, sea 15 to 35. How long before an order leaves is not stated |
+| Class H | Not on the rail pages. LiMo's answer of 18 Nov: class H is 10 % more than class C. **Basket not checked** |
+
+What is left, only if the basket has no class H choice:
 > Hi Amy,
 >
-> Six quick questions before we order in early January:
-> 1. For the SFU1204 Z screw with BK10 ends, is the HM10-60 the right motor mount, and is the drive end 8 mm diameter?
-> 2. Could you send the drawing of the HM10-60 with its mounting holes?
-> 3. How much axial play does the single SFU1204 nut have?
-> 4. Is the motor hole spacing on the HM12-60 and HM10-60 49.5 or 50 mm?
-> 5. If we order on 4 January, can everything ship before 27 January, ahead of your holiday?
-> 6. We would like accuracy class H on all three rail sets (HGW20CC 650 mm x 2, HGH15CA 350 mm x 1), preload ZA. What is the price for each set?
+> We would like class H on three rail sets (2 x HGW20CC 650 mm, 1 x HGH15CA 350 mm). How do we order and pay for that in your online store?
+>
+> If we order on 4 January, will everything ship before your holiday on 28 January?
 >
 > Thanks
 
 ## Not done
-HM10-60 foot holes (LiMo must send the drawing). Basket shipping and `E32` (need a browser).
+HM10-60 foot holes (LiMo's CAD file, waiting for the owner's yes to download). Basket shipping and `E32` (need a browser).
