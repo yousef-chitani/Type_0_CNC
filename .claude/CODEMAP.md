@@ -30,9 +30,10 @@ cad/  (285 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (72 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (62 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (12 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (215 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (225 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
+  knowledge/  (9 files)
   sketches/  (31 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
@@ -315,7 +316,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 ## Docs map (`docs/`; read only what a task names)
 - **Live:** `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
   `requirements.md`, `owner-todo.txt`, `open-questions.md`, `design-issues.md`, `spec-gaps.md`,
-  `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `printnc-community-review.md`, `v6-improvements.md` (ranked list), `knowledge/` (its 8 source reports),
+  `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `printnc-community-review.md`, `v6-improvements.md` (ranked list), `v6-night-check-2026-12-14.md` (measured rail gaps, Z screw, Z plate), `knowledge/` (its 8 source reports),
   `feedback-discord-2026-11-2*.md`, `supplier-messages.md`, `electrical.md`, `linuxcnc.md`,
   `printed-parts.md`, `phase1-schedule.md`.
 - **V4 (frozen, D-324; RFQ on hold):** `v4-*.md`, `price-check-v4.md`, `task28-folds-and-footprint.md`.

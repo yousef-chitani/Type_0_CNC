@@ -1,13 +1,16 @@
 # Next session
 
 ## Context (≤5 lines)
-**91st session (12 Dec 2026):** colours approved (D-449), X limit -225 (D-450), fluid runs go first (D-451) and are planned, not routed. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
+**95th (14 Dec):** night check, Fusion part done. **91st session (12 Dec 2026):** colours approved (D-449), X limit -225 (D-450), fluid runs go first (D-451) and are planned, not routed. **88th:** coolant collar (D-434) and tub changes (D-433, D-441) are in `Type_0_v6`. `check_gantry()` passes; 14 of 14 tools pass **without the coolant inlet fitting and hose**, which are not modelled (no STEP). Nothing exported.
 Saved in Fusion as version 65 with the 265 bellows (read back 12 Dec, no unsaved changes). Never close or reload the document.
 Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend radius.
 Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
-- [ ] **0a0. Part A of `docs/v6-improvements.md`, before any Wave 1 order (94th session).** Take the owner through A1 to A14 with the Q&A tool, in order; record answers as D-numbers, then change the BOM. Check in `Type_0_v6` (read-only): the Z screw end, mount and coupling (A2), and the rail-to-tube gap (A1). Then redo the Z plate sum with the real shape (A5) and write one V6 error budget (A6, part E). Do not order `M12`, `M13`, `M08`, `X20`, `S04`, `E10` as they stand.
+- [ ] **0a0. Part A of `docs/v6-improvements.md`, before any Wave 1 order.** Read `docs/v6-night-check-2026-12-14.md` first: A1 and A2 are measured, do not measure them again.
+  - a. **No owner needed:** (1) the Z plate sum with the sizes in that file, for 12, 15 and 20 mm aluminium and 12 mm steel, with the 10 mm wall and 3 mm bracket as real supports (new script; `tools/z_plate_stiffness.py` has V3 sizes fixed in it, reuse its `element()` and `grid()`); (2) one V6 error budget (A6, part E), a source for each figure, assumptions marked; (3) the two unread Antigravity answers (item 0a), checked with curl; (4) A10, A11, A12; (5) the brake motor's shaft size and the HM10-60 foot holes.
+  - b. **With the owner:** A1 to A14 with the Q&A tool, in order; record answers as D-numbers, then change the BOM. Show the LiMo draft.
+  - Do not order `M12`, `M13`, `M08`, `X20`, `S04`, `E10` as they stand.
 - [ ] **0. Fluid runs, first (D-451).** Read "Fluid runs first" in `docs/v6-cable-schedule.md` and show `docs/sketches/v6-fluid-runs.png`. In this order:
   - a. Antigravity, in `C:/Users/FQN/claude-antigravity/outbox/`: cable and chain sizes are in the schedule (open the makers' PDFs to check them). Still to read: `20261212075025-8c7d64.json` (relay, plugs, M8 sensors) and `20261212083604-5b8fd3.json` (spindle air ports, wall seals). Do not send them again.
   - b. **The 25 x 38 chain is too small:** a bigger one fits (about 77 inside, at most 94 outside, radius 75; see "Does a bigger chain fit?" in the schedule). Prices are in the schedule (igus 2400.07.075.0 £179.30, Amazon £114.08); get the owner's choice, then its STEP. The X loop also hits the left rear bellows: move its moving bracket right by 75 to 90, and raise both moving ends about 42. Sketch: `docs/sketches/v6-chain-too-small.png`.
@@ -26,6 +29,7 @@ Phase 1 £4,927.35, Phase 1+2 £5,689.52, £189.52 over £5,500 (`M17`, `M18`, `
 - Waiting on Wafer (Jianken): email sent 12 Dec, reply awaited, thread "Quote: JGL-80/2.2R24-20 spindle, DDP UK": pull stud and nose-to-flange gap (`docs/supplier-messages.md` §7).
 
 ## Files to load (exact paths + line ranges)
+- For item 0a0: `docs/v6-night-check-2026-12-14.md`, `docs/v6-improvements.md`, `tools/z_plate_stiffness.py`
 - For items 0 and 4: `docs/price-check-task-20.md`, `docs/v6-cable-schedule.md`
 - `.claude/CODEMAP.md`
 - `docs/superpowers/plans/2026-12-12-high-priority-fixes.md` (whole)

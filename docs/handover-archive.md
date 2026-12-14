@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 13 Dec 2026 (93rd session): PrintNC wiki and community tips checked
+- **Done:** `docs/printnc-community-review.md`: the PrintNC wiki, the laser-level method, two squaring PDFs, a UK parts list and tool tips.
+- **Most urgent:** no plan found for flat rail seats in V6 (V5 had 3 mm epoxy seats). Not checked in the model: Fusion was not reachable. If there are none, the owner must choose before 4 Jan, because seats change the riser heights in `M12`.
+- **For the owner to approve:** four-point squaring instead of the 300 mm square (D-133).
+- **Nothing decided or changed** in the BOM, decisions or Fusion.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 (rail seats), then the hose size.
+
 ## 12 Dec 2026 (92nd session): CNC course checked against the design
 - **Done:** read the parts of the Hendrixx Design CNC course that touch the Type 0: `docs/cnc-course-review.md`, 9 findings with sources. The course is a good topic list, but some of its formulas are wrong: do not take numbers from it.
 - **Changes item 0b:** the 25 x 77 chain only fits hoses of 13 outside or less (igus asks 15 to 20 % spare on water hoses, we had used 10), and the sizes of the small cables are unknown. Choose the hose before the chain.
