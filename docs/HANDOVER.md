@@ -6,17 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 16 Dec 2026 (102nd session): Antigravity bridge made two-way (D-464)
+- **Done:** Antigravity can ask Claude mid-task (`ask.mjs` exits 4 with the question; `--answer <id> --file` replies, its clock stops meanwhile; no reply in 30 min: it chooses itself). Its agent (`[[TO CLAUDE]]`) or the owner (`@claude` in any Antigravity chat) can message an open Claude session running `listen.mjs`. Files outside the repo: `C:/Users/FQN/claude-antigravity/` (README, `ask.mjs`, `listen.mjs`, old version in `backup-20261216/`), `C:/Users/FQN/.gemini/config/sidecars/claude-bridge/bridge.mjs`, `C:/Users/FQN/.gemini/GEMINI.md` (tells Antigravity the markers). Passed an offline test with a stub agentapi.
+- **Left:** the owner turns the Claude bridge off and on in Antigravity (Automations) so the new `bridge.mjs` loads; then one live test with `--model flash`. Until then, MORE TIME requests are not granted (the old bridge does not read `extend/`).
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
+
 ## 14 Dec 2026 (101st session): owner's answers, LiMo files, VFD manual
 - **Done:** D-461 (`E04` kept, 43 to 45 V), D-462 (`S04` chain cable, in the BOM), D-463 (`E10` five M8 sensors, £21.45, in the BOM). LiMo's two mount STEPs and the 1204 screw-end drawing are in `cad/vendor/` and measured. The VFD manual answers RS-485: built in. Phase 1 now £5,006.57. Details: `docs/v6-part-a-checks.md`, last section.
 - **Left:** the rack stop (owner asked what it means; explained, suggestion (a), no answer yet). **The Festo hose is refused as too dear:** no chain-rated or ether hose was found under £35; braided PVC 8 x 13 suggested as a replaceable part, no answer yet. The motor mount holes, 49.5 against 50, still need a choice.
 - **Not sent:** anything to anyone. Fusion not touched.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
-
-## 14 Dec 2026 (100th session): 15 mm steel Z plate drawn
-- **Done:** the plate is in `Type_0_v6`, saved as version 68 (67 had the motor mount hanging 4.25 clear of its pocket; fixed, also in the STEPs); parts in front are 3 forward, the Z sensor 2. Every body was compared with a table saved before; `check_gantry()` passes; no new contact over the travel. Check scripts follow the new spindle position. Details: `docs/v6-part-a-checks.md`, "Done in Fusion". Sketch: `docs/sketches/v6-zplate-15.png`.
-- **Not done: the rack stop.** 1 deeper would leave 0.25 beside a screw hole. Until the owner chooses, `check_tool_change()` gives 7 of 14: the rear row is 0.7 short on reach, with no contact. Phase 2 only.
-- **Left:** the owner's answers (rack stop, LiMo and VFD messages, A10, A12 to A14); live steel price for `M12`. Tube and basket answers are in (Festo stays cheapest of the proven tubes); **new find: LiMo's HM10-60 and HM12-60 have 49.5 holes, our motors 50, so they do not bolt up as sold.** Steel bar, epoxy, relay, sensor and cable prices are in too; nobody sells a Z mount with 50 mm holes. The steel plate's machining is not priced. **D-460: second contactor for the e-stop** (`E06`, `E07` changed, Phase 1 now 4,976.37).
-- **Not sent:** anything to anyone.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
 
 ## 5. Owner's rules

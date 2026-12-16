@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 14 Dec 2026 (100th session): 15 mm steel Z plate drawn
+- **Done:** the plate is in `Type_0_v6`, saved as version 68 (67 had the motor mount hanging 4.25 clear of its pocket; fixed, also in the STEPs); parts in front are 3 forward, the Z sensor 2. Every body was compared with a table saved before; `check_gantry()` passes; no new contact over the travel. Check scripts follow the new spindle position. Details: `docs/v6-part-a-checks.md`, "Done in Fusion". Sketch: `docs/sketches/v6-zplate-15.png`.
+- **Not done: the rack stop.** 1 deeper would leave 0.25 beside a screw hole. Until the owner chooses, `check_tool_change()` gives 7 of 14: the rear row is 0.7 short on reach, with no contact. Phase 2 only.
+- **Left:** the owner's answers (rack stop, LiMo and VFD messages, A10, A12 to A14); live steel price for `M12`. Tube and basket answers are in (Festo stays cheapest of the proven tubes); **new find: LiMo's HM10-60 and HM12-60 have 49.5 holes, our motors 50, so they do not bolt up as sold.** Steel bar, epoxy, relay, sensor and cable prices are in too; nobody sells a Z mount with 50 mm holes. The steel plate's machining is not priced. **D-460: second contactor for the e-stop** (`E06`, `E07` changed, Phase 1 now 4,976.37).
+- **Not sent:** anything to anyone.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
+
 ## 14 Dec 2026 (99th session): 15 mm steel Z plate and 12.9 rail screws decided
 - **Done:** D-457 (Z plate steel, 15 mm, if it stays a very minor change) , D-458 (rail screws 12.9) and D-459 (class H rails; `M01` to `M03` still show the class C price until LiMo confirms). `X20` changed at a live price (4.96, was 5.68); Phase 1 is now 4,926.44. Fusion was only read: how the Z parts are held together is written down in `docs/v6-part-a-checks.md`, "Putting the 15 mm plate into Fusion".
 - **Left:** the plate is **not drawn yet**. Not yet put to the owner: A3, A10 to A14, LiMo and VFD messages. All five Antigravity answers are still missing, so **the tube question has no new prices**. Stopped at the token limit.
