@@ -8,7 +8,7 @@
 
 ## 16 Dec 2026 (103rd session): two CNC books reviewed with Gemini
 - **Done:** Antigravity read *The CNC Handbook* (Kief et al., 2022) and Overby's *CNC Machining Handbook* (2011) and messaged Claude. Claude checked the findings against `docs/` and the key sentences in the books. Agreed: no design or BOM change. New `docs/cnc-books-review.md`: window note for the Phase 2 doors (`N02`: BOM had priced 4 mm against D-401/D-404; owner confirmed 6 mm, `N02` corrected), ISO20 taper sticking above about 10,000 rpm (operating rule), and commissioning notes (circle test, speed limits at 80 % of drive alarm, probe before finish pass). Pointer added in `linuxcnc.md` section 7.
-- **Left:** price the 6 mm doors (2 x 776 x 323 clear solid PC): plasticsheets.com blocks curl and Antigravity (Cloudflare), so the owner checks it in a browser or another supplier is asked; `N02` total still holds the 4 mm £49.58. No touch probe is in the BOM; the probe workflow needs one (owner's choice, later).
+- **Left:** choose the door supplier: `N02` now holds the owner's PlasticSheets price, £37.18 each (lot £158.98); Simply Plastics is £63.42 delivered for both (saves £10.94; in the `N02` note). No touch probe is in the BOM; the probe workflow needs one (owner's choice, later).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
 
 ## 16 Dec 2026 (102nd session): Antigravity bridge made two-way (D-464)
