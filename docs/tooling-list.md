@@ -65,3 +65,5 @@ Not priced, nothing decided: a first list for the owner to cut down before prici
 | | **Total** | **217.32** | |
 
 Not chosen: screwless toolmaker's vise £66.83 (grinding vise, light grip), raseparter 3" CNC vise £79.51 (height not stated), WilTec 100 mm £46.99 (tall tilting vise), Rennie Tool 6 mm end mills £14.99 each, Noga deburrer £25.65 + £4.49. Cromwell and eBay blocked the search. **The kit has only 2 clamps:** the vise needs 2 side clamps, so nothing is left to clamp plates; add a second kit later if needed.
+
+**Vise mounting sketch:** `docs/sketches/v6-vise-on-fixture-plate.svg` (QGG88 sizes from the seller's chart, sent by the owner 16 Dec: L 320, A 245, B 88, H 80, E 40, F 33, G 0 to 127, 8.13 kg). Body along X on the grid centre, two strap clamps from the M8 grid holes at (X -50, Y 65) and (X 50, Y 215), toes in the side slots, heels on step blocks.
