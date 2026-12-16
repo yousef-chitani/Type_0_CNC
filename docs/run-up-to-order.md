@@ -7,7 +7,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 ## What 4 January really needs
 | Order | Date | Needs finished first |
 |---|---|---|
-| **Wave 1:** motion parts, motors, spindle, electronics (£3,164.80 on 12 Dec) | **4 Jan** | Sizes of everything bought: part A decisions, rehearsal of the moving parts, no open BOM lines in the wave, baskets checked |
+| **Wave 1:** motion parts, motors, spindle, electronics (£3,164.80 on 12 Dec) | **15 Jan** (moved from 4 Jan, D-465) | Sizes of everything bought: part A decisions, rehearsal of the moving parts, no open BOM lines in the wave, baskets checked |
 | Wave 2: frame steel, bench, mould, screws | 15 Feb | Rehearsal, fastener counts, mould drawing |
 | Wave 3: epoxy and sand | 1 Mar | Casting final |
 | Wave 4: JLCCNC plates, fixture plate | 29 Mar | CAD final, all plates (`M12`, `M17`, `M18`) |
@@ -20,8 +20,8 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 3. **Dress rehearsal, mechanical parts** (plan Task 6, without cables). Log each failure, fix it, repeat that step. It must also give the fastener counts.
 4. **BOM complete for Wave 1.** Every line: exact part, live price, link, date. Known gaps: `E32`, `E33`, `E14`, `S04`, `E10`, `M08`, `M13`, `M14`, German import VAT (£60.19), tube and its fittings. `X20` (Wave 2) must change to 12.9.
 5. **Cost pass,** after the CAD is fixed. Phase 1 stood at £4,927.35 on 12 Dec and Phase 1+2 was £189.52 over £5,500, before `M17`, `M18`, `E32` and the VAT.
-6. **Baskets (28 Dec to 3 Jan).** Fill each seller's basket, then check line by line against the BOM: part number, quantity, shipping, VAT. The owner logs in and pays.
-7. **4 Jan: the owner orders Wave 1.**
+6. **Baskets (28 Dec to 14 Jan; re-check 11 to 14 Jan).** Fill each seller's basket, then check line by line against the BOM: part number, quantity, shipping, VAT. The owner logs in and pays.
+7. **15 Jan: the owner orders Wave 1** (D-465; was 4 Jan, moved after the 14 Jan exam).
 8. **After that:** cable runs, casting changes (part B of `docs/v6-improvements.md`), mould drawing, then Waves 2 to 4.
 
 **If time runs short:** hold back `S04` and `E14` (cable and chain lengths depend on the cable runs). They are small and can follow later.

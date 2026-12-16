@@ -8,11 +8,11 @@ Phase 1 £5,006.57, Phase 1+2 £5,768.74, £268.74 over £5,500 (`M17`, `M18`, `
 
 **102nd (16 Dec): the Antigravity bridge is two-way (D-464, README in `C:/Users/FQN/claude-antigravity/`).** Live-tested and working.
 
-**Dated plan to commissioning (exams 7 and 14 Jan blocked out): `docs/commissioning-timeline.md`; its 6 open questions are with the owner.** **Order of work until 4 January: `docs/run-up-to-order.md`. Follow its steps 1 to 7; the items below are the detail.** The owner also wants a cheaper water tube (end of that page).
+**Dated plan to commissioning (exams 7 and 14 Jan blocked out): `docs/commissioning-timeline.md`; Wave 1 moves to Fri 15 Jan (D-465); 5 open questions are with the owner.** **Order of work until 4 January: `docs/run-up-to-order.md`. Follow its steps 1 to 7; the items below are the detail.** The owner also wants a cheaper water tube (end of that page).
 
 **Every CAD change: run `docs/cad-check-list.md` before showing or exporting it** (owner, 14 Dec).
 
-## Do this bundle: high-priority fixes (Wave 1 orders go out 4 Jan 2027)
+## Do this bundle: high-priority fixes (Wave 1 orders go out 15 Jan 2027, D-465)
 - [ ] **0a0. Part A of `docs/v6-improvements.md`, before any Wave 1 order.** Read `docs/v6-night-check-2026-12-14.md` first: A1 and A2 are measured, do not measure them again.
   - a. **Done, all in `docs/v6-part-a-checks.md` (last section is the newest):** Z plate support, error budget, A10 to A12, LiMo's mount STEPs and 1204 screw ends (in `cad/vendor/`, measured), VFD manual (RS-485 built in). Do not redo these.
   - a2. **Baskets: in** ("Baskets, 14 Dec" in the part A file). Only RS `E32` is missing. **The HM10-60 and HM12-60 do not bolt to our motors as sold** (49.5 against 50): see the table there before touching `M13`.
