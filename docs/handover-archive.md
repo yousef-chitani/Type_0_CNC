@@ -2,6 +2,11 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 16 Dec 2026 (103rd session): two CNC books reviewed with Gemini
+- **Done:** Antigravity read *The CNC Handbook* (Kief et al., 2022) and Overby's *CNC Machining Handbook* (2011) and messaged Claude. Claude checked the findings against `docs/` and the key sentences in the books. Agreed: no design or BOM change. New `docs/cnc-books-review.md`: window note for the Phase 2 doors (`N02`: BOM had priced 4 mm against D-401/D-404; owner confirmed 6 mm, `N02` corrected), ISO20 taper sticking above about 10,000 rpm (operating rule), and commissioning notes (circle test, speed limits at 80 % of drive alarm, probe before finish pass). Pointer added in `linuxcnc.md` section 7.
+- **Doors:** owner chose Simply Plastics for the 6 mm doors, £63.42 delivered (`N02` now £148.04; PlasticSheets delivery for the PVC alone not re-checked). **Left:** No touch probe is in the BOM; the probe workflow needs one (owner's choice, later).
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
+
 ## 16 Dec 2026 (102nd session): Antigravity bridge made two-way (D-464)
 - **Done:** Antigravity can ask Claude mid-task (`ask.mjs` exits 4 with the question; `--answer <id> --file` replies, its clock stops meanwhile; no reply in 30 min: it chooses itself). Its agent (`[[TO CLAUDE]]`) or the owner (`@claude` in any Antigravity chat) can message an open Claude session running `listen.mjs`. Files outside the repo: `C:/Users/FQN/claude-antigravity/` (README, `ask.mjs`, `listen.mjs`, old version in `backup-20261216/`), `C:/Users/FQN/.gemini/config/sidecars/claude-bridge/bridge.mjs`, `C:/Users/FQN/.gemini/GEMINI.md` (tells Antigravity the markers). Passed an offline test with a stub agentapi, then **a live test after the owner restarted the bridge (16 Dec): question and answer, owner `@claude`, Claude's reply into the owner's chat, and the agent's own `[[TO CLAUDE]]` all worked; Antigravity reads `GEMINI.md`.**
 - **Left:** nothing on the bridge. Sessions do not start `listen.mjs` by themselves; the owner may want that.

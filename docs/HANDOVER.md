@@ -6,15 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 16 Dec 2026 (105th session): commissioning timeline
+- **Done:** new `docs/commissioning-timeline.md`: dated table from 16 Dec 2026 to commissioning (about 22 Aug 2027, estimate), with who does what (owner, Claude, Gemini), the critical path and 5 open questions. Exams from the owner's calendar: Machines and Control on Thu 7 Jan, Thermofluids 2 on Thu 14 Jan (09:30). Built from the existing plans; it overrides `phase1-schedule.md` where they differ (V6 has no portal casting; spindle lead time from Jianken's quote, about 2 Feb). Linked from `run-up-to-order.md` and `NEXT_PROMPT.md`; task 38 in `tasks/README.md`.
+- **Left:** the owner's answers to the 5 questions (order date 4 or 15 Jan, semester 2 dates, length standard for the ±0.02 check, touch probe, missing lead times). `phase1-schedule.md` itself is still stale (portal pour, spindle 8 to 9 weeks): bring it in line or point it here.
+- **Exact next step:** put the owner's answers into the timeline; then `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
+
 ## 16 Dec 2026 (104th session): chat-log review with Gemini (not CNC work)
 - **Done:** at the owner's request, Claude and Gemini each reviewed the owner's chat history for prompting patterns and AI weaknesses, then agreed a joint report. It was given in chat; working files are local only in `.private/chat-analysis/` (git-ignored via `.git/info/exclude`, never commit). No repo files changed apart from this entry.
 - **Then:** owner adopted all five recommendations: in global `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, memory `joint-review-rules`, and here the CLAUDE.md rule "One writer for the model and BOM".
 - **Left:** nothing.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
-
-## 16 Dec 2026 (103rd session): two CNC books reviewed with Gemini
-- **Done:** Antigravity read *The CNC Handbook* (Kief et al., 2022) and Overby's *CNC Machining Handbook* (2011) and messaged Claude. Claude checked the findings against `docs/` and the key sentences in the books. Agreed: no design or BOM change. New `docs/cnc-books-review.md`: window note for the Phase 2 doors (`N02`: BOM had priced 4 mm against D-401/D-404; owner confirmed 6 mm, `N02` corrected), ISO20 taper sticking above about 10,000 rpm (operating rule), and commissioning notes (circle test, speed limits at 80 % of drive alarm, probe before finish pass). Pointer added in `linuxcnc.md` section 7.
-- **Doors:** owner chose Simply Plastics for the 6 mm doors, £63.42 delivered (`N02` now £148.04; PlasticSheets delivery for the PVC alone not re-checked). **Left:** No touch probe is in the BOM; the probe workflow needs one (owner's choice, later).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
 
 ## 5. Owner's rules
