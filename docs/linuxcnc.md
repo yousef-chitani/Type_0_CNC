@@ -114,7 +114,7 @@ Record the results (and any changes to the CHECK items) in `docs/decisions.md`.
 
 ## 7. Changing things later
 
-- **Speeds:** raise `MAX_VELOCITY`/`MAX_ACCELERATION` in each `[AXIS_*]` and `[JOINT_*]`, `STEPGEN_MAX_VEL` about 25% above, and `[TRAJ]`/`[DISPLAY] MAX_LINEAR_VELOCITY`. Test on the finished machine.
+- **Speeds:** raise `MAX_VELOCITY`/`MAX_ACCELERATION` in each `[AXIS_*]` and `[JOINT_*]`, `STEPGEN_MAX_VEL` about 25% above, and `[TRAJ]`/`[DISPLAY] MAX_LINEAR_VELOCITY`. Test on the finished machine, and stay at 80 % of where the drives alarm. Circle test and probe-before-finish: `cnc-books-review.md` note 3.
 - **Home at the other end:** swap the sign of `HOME_SEARCH_VEL` and `HOME_LATCH_VEL`, and set `HOME_OFFSET`/`HOME` near the lower limit.
 - **Screw compensation (D-10):** add `COMP_FILE` per joint after the mapping run.
 - **Phase 2:** stepgen 3 for the ATC wheel (`num_stepgens=4`), inputs IN8–IN14, outputs OUT4–OUT7, a tool-change routine, door interlock. The Mesa RS-485 port (TB3) stays free for any standard-Modbus device (LinuxCNC's `hm2_modbus`, 2.9.5+).

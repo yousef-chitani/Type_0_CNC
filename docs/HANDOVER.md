@@ -6,16 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 16 Dec 2026 (103rd session): two CNC books reviewed with Gemini
+- **Done:** Antigravity read *The CNC Handbook* (Kief et al., 2022) and Overby's *CNC Machining Handbook* (2011) and messaged Claude. Claude checked the findings against `docs/` and the key sentences in the books. Agreed: no design or BOM change. New `docs/cnc-books-review.md`: window note for the Phase 2 doors (`N02`, 4 mm PC, not 6 as Gemini said), ISO20 taper sticking above about 10,000 rpm (operating rule), and commissioning notes (circle test, speed limits at 80 % of drive alarm, probe before finish pass). Pointer added in `linuxcnc.md` section 7.
+- **Left:** nothing. No touch probe is in the BOM; the probe workflow needs one (owner's choice, later).
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
+
 ## 16 Dec 2026 (102nd session): Antigravity bridge made two-way (D-464)
 - **Done:** Antigravity can ask Claude mid-task (`ask.mjs` exits 4 with the question; `--answer <id> --file` replies, its clock stops meanwhile; no reply in 30 min: it chooses itself). Its agent (`[[TO CLAUDE]]`) or the owner (`@claude` in any Antigravity chat) can message an open Claude session running `listen.mjs`. Files outside the repo: `C:/Users/FQN/claude-antigravity/` (README, `ask.mjs`, `listen.mjs`, old version in `backup-20261216/`), `C:/Users/FQN/.gemini/config/sidecars/claude-bridge/bridge.mjs`, `C:/Users/FQN/.gemini/GEMINI.md` (tells Antigravity the markers). Passed an offline test with a stub agentapi, then **a live test after the owner restarted the bridge (16 Dec): question and answer, owner `@claude`, Claude's reply into the owner's chat, and the agent's own `[[TO CLAUDE]]` all worked; Antigravity reads `GEMINI.md`.**
 - **Left:** nothing on the bridge. Sessions do not start `listen.mjs` by themselves; the owner may want that.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
-
-## 14 Dec 2026 (101st session): owner's answers, LiMo files, VFD manual
-- **Done:** D-461 (`E04` kept, 43 to 45 V), D-462 (`S04` chain cable, in the BOM), D-463 (`E10` five M8 sensors, £21.45, in the BOM). LiMo's two mount STEPs and the 1204 screw-end drawing are in `cad/vendor/` and measured. The VFD manual answers RS-485: built in. Phase 1 now £5,006.57. Details: `docs/v6-part-a-checks.md`, last section.
-- **Left:** the rack stop (owner asked what it means; explained, suggestion (a), no answer yet). **The Festo hose is refused as too dear:** no chain-rated or ether hose was found under £35; braided PVC 8 x 13 suggested as a replaceable part, no answer yet. The motor mount holes, 49.5 against 50, still need a choice.
-- **Not sent:** anything to anyone. Fusion not touched.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
