@@ -1,4 +1,4 @@
-# Workholding and cutting tools (16 Dec 2026; priced, BOM `X24`, D-473)
+# Workholding and cutting tools (16 Dec 2026; priced, BOM `X24`, D-473, D-474)
 
 Not priced, nothing decided: a first list for the owner to cut down before pricing. Bought just in time (D-471), so in **September 2027**, before the first cuts (27 Sep).
 
@@ -52,7 +52,7 @@ Not priced, nothing decided: a first list for the owner to cut down before prici
 ## Chosen and priced (owner, 16 Dec 2026; read in the browser by Antigravity, not re-checked: Amazon and AliExpress block curl)
 | # | Listing | £ inc VAT + delivery | Link |
 |---|---|---|---|
-| W1 | SYS QGG88 screw milling vise: 88 mm jaws, 105 mm opening, 80 mm tall, accuracy under 0.003 mm (chart); side clamp grooves, no base holes | 103.19, free | [AliExpress](https://www.aliexpress.com/item/1005008671071872.html) |
+| W1 | **FUYUMIC QH80 3" milling vise, bolts down (D-474):** 80 mm jaws, 91 mm tall, 0.025 mm/100 mm parallelism and squareness, bolt slots 136 mm apart (slot width and length not stated), swivel base can be left off | 83.99, free | [Amazon B0DD7CKNRY](https://www.amazon.co.uk/dp/B0DD7CKNRY) |
 | W2 | ReflecTime 4-pair hardened parallels, 4.76 × 152 mm, ±0.0003" | 34.74 + 0.99 | [Amazon B0H88B6GF5](https://www.amazon.co.uk/dp/B0H88B6GF5) |
 | W3 | A.D. Int. M8 clamp kit, 8 pc (2 clamps, 2 step blocks, 2 bolts, 2 T-nuts) | 14.99 (free over £35) | [Amazon B07JQ1G37Y](https://www.amazon.co.uk/dp/B07JQ1G37Y) |
 | W4 | GB119 hardened dowel pins 8 × 25, 10 pcs (h6 or m6 **not stated**) | 4.34 + 1.56 | [AliExpress](https://www.aliexpress.com/item/1005009743762080.html) |
@@ -62,8 +62,8 @@ Not priced, nothing decided: a first list for the owner to cut down before prici
 | C6 | 90° DLC chamfer mill, 6 mm, 3F | 7.79 + 1.25 | [AliExpress](https://www.aliexpress.com/item/1005013480551096.html) |
 | C7 | Chowmaster 90° DLC spot drill, 6 mm | 8.29, free | [AliExpress](https://www.aliexpress.com/item/1005007573307447.html) |
 | D1 | DAZZLEEX NB1100 deburrer + 10 blades | 3.75 (free over £8) | [AliExpress](https://www.aliexpress.com/item/1005006436436319.html) |
-| | **Total** | **217.32** | |
+| | **Total** | **198.12** | |
 
-Not chosen: screwless toolmaker's vise £66.83 (grinding vise, light grip), raseparter 3" CNC vise £79.51 (height not stated), WilTec 100 mm £46.99 (tall tilting vise), Rennie Tool 6 mm end mills £14.99 each, Noga deburrer £25.65 + £4.49. Cromwell and eBay blocked the search. **The kit has only 2 clamps:** the vise needs 2 side clamps, so nothing is left to clamp plates; add a second kit later if needed.
+Not chosen: SYS QGG88 screw vise £103.19 (D-473, then dropped: side clamps only, hardened, no bolt holes), screwless toolmaker's vise £66.83 (grinding vise, light grip), raseparter 3" CNC vise £79.51 (height not stated), WilTec 100 mm £46.99 (tall tilting vise), Rennie Tool 6 mm end mills £14.99 each, Noga deburrer £25.65 + £4.49. Cromwell and eBay blocked the search. Also seen for a bolt-down vise: findmall 4" £97.03 (0.15 mm parallelism), Timunr 4" £85.99, waltyotur 4" £131.93, DJ-80120S self-centring £181.40 delivered (accuracy not stated); only FUYUMIC states its bolt spacing. The 2-clamp kit is free for holding plates.
 
-**Vise mounting sketch:** `docs/sketches/v6-vise-on-fixture-plate.svg` (QGG88 sizes from the seller's chart, sent by the owner 16 Dec: L 320, A 245, B 88, H 80, E 40, F 33, G 0 to 127, 8.13 kg). Body along X on the grid centre, two strap clamps from the M8 grid holes at (X -50, Y 65) and (X 50, Y 215), toes in the side slots, heels on step blocks.
+**Vise mounting (D-474):** bolt the FUYUMIC through its two slots with M8 socket caps and washers. Its slots are 136 apart, the grid 150: if the open slots reach the grid holes, use them; if not, tap two extra M8 holes in the fixture plate at 136 (the machine can drill them). Drawn once the vise's own drawing or the vise is in hand (no stand-in). The earlier side-clamp sketch for the QGG88 is deleted.
