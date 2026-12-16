@@ -12,7 +12,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 | Wave 3: mould, epoxy, sand, tent (£428.70) | Mon 1 Mar | Mould drawing, casting final |
 | Wave 4: LiMo and JLCCNC plates (£813.53 + `M17`, `M18`) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
 | Wave 5: spindle set, fasteners, sensors, chain, cable (£1,596.83) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
-| Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£379.67 + tooling) | Mon 6 Sep | Tooling list cut down and priced |
+| Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£596.99) | Mon 6 Sep | Prices re-checked on the day |
 
 **So only Waves 1 and 2 need settling before mid-January;** the rest have weeks to months.
 
@@ -58,7 +58,7 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 ## Purchase order review (16 Dec 2026)
 Owner's choices: D-466 to D-470. Waves: see the just-in-time line below. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
 
-**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £965.05, 25 Jan £920.37, 1 Mar £428.70, 26 Apr £813.53 + `M17`/`M18`, 28 Jun £1,596.83, 6 Sep £379.67 + tooling. The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
+**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £965.05, 25 Jan £920.37, 1 Mar £428.70, 26 Apr £813.53 + `M17`/`M18`, 28 Jun £1,596.83, 6 Sep £596.99 with the tooling (D-473). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
 
 **Not to be ordered as they stand, and what each needs:**
 | Line | Wave | Needs |

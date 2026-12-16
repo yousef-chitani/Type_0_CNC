@@ -27,7 +27,7 @@ Castings are planned for April–May: the epoxy needs about **20 °C** to cure, 
 
 ## Order waves (just in time, D-471, D-472; replaces the four waves of D-94)
 
-Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves 1 to 3, £2,314.12) and all of the 12 Apr 2027 payment, £3,100.12 (Waves 4 to 6, £2,790.03 + `M17`, `M18` and tooling). The owner's balance stays above £500.
+Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves 1 to 3, £2,314.12) and all of the 12 Apr 2027 payment, £3,100.12 (Waves 4 to 6, £3,007.35 + `M17`, `M18`; about £279 left for those two, with £186 carried from January). The owner's balance stays above £500.
 
 | Wave | Order in week | Date | What | £ |
 |---|---|---|---|---|
@@ -36,8 +36,8 @@ Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves
 | 3 | 9 | Mon 01 Mar 2027 | Mould stock, casting materials, curing tent, PPE: F10, F17, F18, F01, F02, F12, F03, F04, F06, F22, F23, F24, X09 | £428.70 (16 Dec 2026, just in time, D-472; 13 lines) |
 | 4 | 17 | Mon 26 Apr 2027 | LiMo motion parts (DDP sea) and JLCCNC plates; ask LiMo first about M13, class H and shipping: M01, M02, M03, M05, M08, M13, M12, M17, M18 | £813.53 (16 Dec 2026, just in time, D-472; 9 lines; to price: M17, M18) |
 | 5 | 26 | Mon 28 Jun 2027 | Spindle, VFD, clamp, cooling loop (D-471); machine fasteners; home sensors, cable chain, spindle cable: S01, S02, S03, S05, X03, X18, X20, X21, E10, E14, S04 | £1,596.83 (16 Dec 2026, just in time, D-472; 11 lines) |
-| 6 | 36 | Mon 06 Sep 2027 | Fixture plate, tool holders, collets, micrometer, touch probe (D-470); workholding and cutting tools (`tooling-list.md`, not priced): M11, S06, S07, X22, X23 | £379.67 (16 Dec 2026, just in time, D-472; 5 lines) |
-| | | | **Total** | **£5,104.15** Phase 1 in `docs/bom.csv` (16 Dec 2026: Waves 1–6 = **£5,104.15** with the micrometer and probe, E32, M17 and M18 to price; Phase 2 = £776.01 after `N02` rose; combined Phase 1+2 = **£5,880.16**, £380.16 over the £5,500 target; the target stays and the cost pass comes after the CAD is final, D-468) |
+| 6 | 36 | Mon 06 Sep 2027 | Fixture plate, tool holders, collets, micrometer, touch probe (D-470); workholding and cutting tools (`tooling-list.md`, D-473): M11, S06, S07, X22, X23, X24 | £596.99 (16 Dec 2026, just in time, D-472; 6 lines; X24 tooling £217.32, D-473) |
+| | | | **Total** | **£5,321.47** Phase 1 in `docs/bom.csv` (16 Dec 2026: Waves 1–6 = **£5,321.47** with the micrometer, probe and tooling, E32, M17 and M18 to price; Phase 2 = £776.01 after `N02` rose; combined Phase 1+2 = **£6,097.48**, £597.48 over the £5,500 target; the target stays and the cost pass comes after the CAD is final, D-468) |
 
 3D-printed parts (D-100, docs/printed-parts.md): fan grills, cable grommet and e-stop box can be printed any time before the bench is fitted out (week 8).
 

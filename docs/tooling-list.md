@@ -1,4 +1,4 @@
-# Workholding and cutting tools: preliminary list (16 Dec 2026)
+# Workholding and cutting tools (16 Dec 2026; priced, BOM `X24`, D-473)
 
 Not priced, nothing decided: a first list for the owner to cut down before pricing. Bought just in time (D-471), so in **September 2027**, before the first cuts (27 Sep).
 
@@ -48,3 +48,20 @@ Not priced, nothing decided: a first list for the owner to cut down before prici
 | C6 | 90° chamfer mill, 6 mm shank | 1 |
 | C7 | 90° spot drill, 6 mm | 1 |
 | D1 | Hand deburring tool | 1 |
+
+## Chosen and priced (owner, 16 Dec 2026; read in the browser by Antigravity, not re-checked: Amazon and AliExpress block curl)
+| # | Listing | £ inc VAT + delivery | Link |
+|---|---|---|---|
+| W1 | SYS QGG88 screw milling vise: 88 mm jaws, 105 mm opening, 80 mm tall, accuracy under 0.003 mm (chart); side clamp grooves, no base holes | 103.19, free | [AliExpress](https://www.aliexpress.com/item/1005008671071872.html) |
+| W2 | ReflecTime 4-pair hardened parallels, 4.76 × 152 mm, ±0.0003" | 34.74 + 0.99 | [Amazon B0H88B6GF5](https://www.amazon.co.uk/dp/B0H88B6GF5) |
+| W3 | A.D. Int. M8 clamp kit, 8 pc (2 clamps, 2 step blocks, 2 bolts, 2 T-nuts) | 14.99 (free over £35) | [Amazon B07JQ1G37Y](https://www.amazon.co.uk/dp/B07JQ1G37Y) |
+| W4 | GB119 hardened dowel pins 8 × 25, 10 pcs (h6 or m6 **not stated**) | 4.34 + 1.56 | [AliExpress](https://www.aliexpress.com/item/1005009743762080.html) |
+| C1 | YanGou 6 mm 3F DLC carbide, × 2 | 14.04, free | [AliExpress](https://www.aliexpress.com/item/1005012974998503.html) |
+| C3 | CHOWMASTER 3 mm 2F uncoated, 3 mm shank, × 3 | 9.60, free | [AliExpress](https://www.aliexpress.com/item/1005007399125457.html) |
+| C4 | GAJ 6 mm 4F TiAlN, × 2 | 9.98 + 2.81 | [AliExpress](https://www.aliexpress.com/item/1005009003669888.html) |
+| C6 | 90° DLC chamfer mill, 6 mm, 3F | 7.79 + 1.25 | [AliExpress](https://www.aliexpress.com/item/1005013480551096.html) |
+| C7 | Chowmaster 90° DLC spot drill, 6 mm | 8.29, free | [AliExpress](https://www.aliexpress.com/item/1005007573307447.html) |
+| D1 | DAZZLEEX NB1100 deburrer + 10 blades | 3.75 (free over £8) | [AliExpress](https://www.aliexpress.com/item/1005006436436319.html) |
+| | **Total** | **217.32** | |
+
+Not chosen: screwless toolmaker's vise £66.83 (grinding vise, light grip), raseparter 3" CNC vise £79.51 (height not stated), WilTec 100 mm £46.99 (tall tilting vise), Rennie Tool 6 mm end mills £14.99 each, Noga deburrer £25.65 + £4.49. Cromwell and eBay blocked the search. **The kit has only 2 clamps:** the vise needs 2 side clamps, so nothing is left to clamp plates; add a second kit later if needed.

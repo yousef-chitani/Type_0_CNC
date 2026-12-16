@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,104.15** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,321.47** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -11,9 +11,9 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Spindle | £1,543.25 |
 | Electronics | £812.55 |
 | Stand | £322.41 |
-| Metrology | £244.75 |
+| Metrology | £462.07 |
 | Fixings | £114.42 |
-| **Total** | **£5,104.15** |
+| **Total** | **£5,321.47** |
 
 ## Frame
 
@@ -137,6 +137,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X06 | Feeler gauge set | 1 pcs | £5.19 |
 | X09 | PPE: nitrile gloves, safety glasses, FFP3 masks | 1 set | £25.40 |
 | X22 | Digital outside micrometer 0-25 mm, 0.001 mm (KATSU 401330A) | 1 pcs | £29.99 |
+| X24 | Workholding and cutting tools: QGG88 screw vise, parallels, M8 clamp kit, 8 mm dowels, carbide end mills, chamfer mill, spot drill, deburring tool (docs/tooling-list.md) | 1 lot | £217.32 |
 | X23 | 3D touch probe, 6 mm shank, NPN normally closed (AliExpress V6 anti-roll) | 1 pcs | £67.59 |
 
 ## Fixings

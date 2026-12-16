@@ -36,7 +36,7 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | 2 to 15 Aug | X and Z axes, Z plate, brake motor, spindle clamp and spindle. | O | 10 h |
 | 16 to 29 Aug | Wire the machine to the cabinet: motors, sensors, e-stops, spindle, cooling, flow switch. | O | 10 h |
 | 30 Aug to 12 Sep | LinuxCNC on the machine: directions, scale, homing, soft limits, spindle; jog every axis. **Phase 1 done: the machine moves (about 12 Sep; was 22 Jul before the assessment block).** About 1 week of slack is inside these two weeks. | O; C fixes the config | 10 h (schedule weeks 27 and 28) |
-| **Mon 6 Sep** | **Order Wave 6** (£379.67 + tooling): fixture plate `M11`, tool holders `S06`, collets `S07`, micrometer `X22`, touch probe `X23`; workholding and cutting tools (`tooling-list.md`, not priced). After Waves 4 to 6, about £496 of the April payment is left for `M17`, `M18` and tooling. | **O pays** | D-472 |
+| **Mon 6 Sep** | **Order Wave 6** (£596.99): fixture plate `M11`, tool holders `S06`, collets `S07`, micrometer `X22`, touch probe `X23`, vise and cutting tools `X24` (£217.32, D-473, `tooling-list.md`). After Waves 4 to 6, about £279 is left for `M17` and `M18`. | **O pays** | D-472 |
 | 13 to 19 Sep | **Commissioning 1.** Tram and squareness with the dial indicator (`X01`) and square (`X10`). Find where each drive alarms, then set `MAX_VELOCITY` and `MAX_ACCELERATION` to **80 %** of that. | O; C edits `type0.ini` | Est. 5 h; `cnc-books-review.md` note 3 |
 | 20 to 26 Sep | **Commissioning 2.** Circle test with the dial indicator (backlash, quadrant spikes, squareness). Fix the mechanics first, then the D-10 screw mapping run and `COMP_FILE`, **warm up first and note the temperature** (5 °C uses up the ±0.02). | O; C | Est. 5 h; `linuxcnc.md` §7, `cnc-course-review.md` item 7 |
 | 27 Sep to 3 Oct | **First cuts.** Air cut, then aluminium facing and a pocket, with a spindle warm-up. Do not leave an ISO20 holder in a hot spindle. | O | Est. 5 h; `cnc-books-review.md` note 2 |
@@ -51,13 +51,13 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 **The biggest risks to the dates:**
 - A grinding turnaround if the tubes are not flat enough (A1). Buying the steel in January (D-466) gives about eight weeks before the 12 Apr pour.
 - LiMo's prices or stock changing by 26 Apr (prices last read 2 Dec), or a slow sea crossing: 45 working days lands on 28 Jun, three weeks before the Y axis. Ask LiMo when it will ship as soon as the order is in.
-- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all, against Phase 1 at £5,104.15 plus `M17`, `M18`, `E32` and tooling. Phase 2 (£776.01) is not funded before the September payment.
+- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all, against Phase 1 at £5,321.47 (with tooling) plus `M17`, `M18`, `E32`. Phase 2 (£776.01) is not funded before the September payment.
 - A shed colder than 18 °C in April. The tent and heater are bought in Wave 3; part B asks for an empty test first.
 - Semester 1 of the next year may start before 10 Oct (not checked): commissioning would then share the weeks with term.
 
 ## Owner only (nobody else can do these)
 - **16 Dec to 14 Jan:** short decisions: rack stop, A12 warehouse, hose, chain, Z motor mount; log in once so the baskets can be refreshed.
-- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £965.05 (then collect the steel), Wave 2 **25 Jan** £920.37, Wave 3 **1 Mar** £428.70, Wave 4 **26 Apr** £813.53 (LiMo, JLCCNC), Wave 5 **28 Jun** £1,596.83 (spindle), Wave 6 **6 Sep** £379.67 + tooling.
+- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £965.05 (then collect the steel), Wave 2 **25 Jan** £920.37, Wave 3 **1 Mar** £428.70, Wave 4 **26 Apr** £813.53 (LiMo, JLCCNC), Wave 5 **28 Jun** £1,596.83 (spindle), Wave 6 **6 Sep** £596.99 (with tooling).
 - **15 to 24 Jan:** build the bench first (D-469).
 - **25 Jan to 7 Feb:** PC set-up; collect the steel, measure the tubes; choose the rail-seat method (D-455) by mid-February.
 - **8 Feb to 7 Mar:** cabinet build, bench tests.
