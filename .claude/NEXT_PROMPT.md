@@ -8,7 +8,7 @@ Phase 1 £5,006.57, Phase 1+2 £5,768.74, £268.74 over £5,500 (`M17`, `M18`, `
 
 **102nd (16 Dec): the Antigravity bridge is two-way (D-464, README in `C:/Users/FQN/claude-antigravity/`).** Live-tested and working.
 
-**Dated plan to commissioning (exams 7 and 14 Jan blocked out): `docs/commissioning-timeline.md`; Wave 1 moves to Fri 15 Jan (D-465); 5 open questions are with the owner.** **Order of work until 4 January: `docs/run-up-to-order.md`. Follow its steps 1 to 7; the items below are the detail.** The owner also wants a cheaper water tube (end of that page).
+**Dated plan to commissioning (exams 7 and 14 Jan blocked out): `docs/commissioning-timeline.md`; Wave 1 moves to Fri 15 Jan (D-465); owner answered 16 Dec (May and June blocked; micrometer and probe to buy; purchase order to be reassessed in its own session).** **Order of work until 4 January: `docs/run-up-to-order.md`. Follow its steps 1 to 7; the items below are the detail.** The owner also wants a cheaper water tube (end of that page).
 
 **Every CAD change: run `docs/cad-check-list.md` before showing or exporting it** (owner, 14 Dec).
 

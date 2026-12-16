@@ -28,16 +28,18 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | **Mon 29 Mar** | **Order Wave 4:** JLCCNC plates, fixture plate, holders (£511.40). `M12` risers wait for the rail-seat height (A1). | **O pays** | JLCCNC lead time **not in the docs** (est. 2 to 3 weeks, from no source: ask) |
 | 5 to 11 Apr | Final mould preparation, release as tested (D-120). | O | 5 h |
 | **12 to 25 Apr** | **Cast the BASE.** Materials indoors for 48 h first. Cure **48 h at 18 °C or more** (thermostat 20 °C), then raise 10 °C an hour to 50 °C, **hold 16 h**, cool overnight in the closed tent, then demould. At least about 4 days from pour to demould. | **O pours** (with a helper; about 44 kg of EG, so about 4 batches of 10 to 12 kg, est. 2 h) | `curing-heat.md`; batch size from `eg-mix-test-plan.md` §4, mass from the V6 base (19.66 L) |
-| 26 Apr to 9 May | Was the portal pour. Now: gantry frame assembly, then buffer. | O | Est.: freed weeks 17 and 18 |
-| 10 to 23 May | **Rail seats** by the method chosen in February. Epoxy: each pour 48 h at 18 °C or more, then 16 h at 50 °C. Measure, then shim or scrape. | O | 8 h (schedule weeks 19 and 20) |
-| 24 May to 6 Jun | Y axis: rails, screws, motors, belts. Gantry on the base, squared to Y. | O | 10 h |
-| 7 to 20 Jun | X and Z axes, Z plate, brake motor, spindle clamp and spindle. | O | 10 h |
-| 21 Jun to 4 Jul | Wire the machine to the cabinet: motors, sensors, e-stops, spindle, cooling, flow switch. | O | 10 h |
-| 5 to 18 Jul | LinuxCNC on the machine: directions, scale, homing, soft limits, spindle; jog every axis. **Phase 1 done: the machine moves (22 Jul).** About 1 week of slack is inside these two weeks. | O; C fixes the config | 10 h (schedule weeks 27 and 28) |
-| 26 Jul to 1 Aug | **Commissioning 1.** Tram and squareness with the dial indicator (`X01`) and square (`X10`). Find where each drive alarms, then set `MAX_VELOCITY` and `MAX_ACCELERATION` to **80 %** of that. | O; C edits `type0.ini` | Est. 5 h; `cnc-books-review.md` note 3 |
-| 2 to 8 Aug | **Commissioning 2.** Circle test with the dial indicator (backlash, quadrant spikes, squareness). Fix the mechanics first, then the D-10 screw mapping run and `COMP_FILE`, **warm up first and note the temperature** (5 °C uses up the ±0.02). | O; C | Est. 5 h; `linuxcnc.md` §7, `cnc-course-review.md` item 7 |
-| 9 to 15 Aug | **First cuts.** Air cut, then aluminium facing and a pocket, with a spindle warm-up. Do not leave an ISO20 holder in a hot spindle. | O | Est. 5 h; `cnc-books-review.md` note 2 |
-| **16 to 22 Aug** | **Accuracy check against ±0.02 mm (D-03).** Cut a test part and measure it at the same temperature. Probe before the finish pass if a probe is bought. **Fully commissioned: about 22 Aug 2027 (estimate).** | O measures; C judges against the error budget | Est. 5 h. `v6-improvements.md` E: ±0.02 is **not shown** for V6 yet (class C rails alone about 0.02; finest tool reads 0.01); a V6 error budget is still to do |
+| 26 Apr to 2 May | Was the portal pour. Now: gantry frame assembly. | O | Est.: freed week 17 |
+| **3 May to 4 Jul** | **ASSESSMENT PERIODS (owner, 16 Dec). No hands-on CNC work for the owner** (assumed: none at all). The cast base waits. | O | Owner |
+| 3 May to 4 Jul | Without the owner: the V6 error budget (`v6-improvements.md` E) and the pass rule for the ±0.02 check; LinuxCNC config fixes from part C; assembly notes. | C, G | Est. |
+| 5 to 18 Jul | **Rail seats** by the method chosen in February. Epoxy: each pour 48 h at 18 °C or more, then 16 h at 50 °C. Measure, then shim or scrape. | O | 8 h (schedule weeks 19 and 20) |
+| 19 Jul to 1 Aug | Y axis: rails, screws, motors, belts. Gantry on the base, squared to Y. | O | 10 h |
+| 2 to 15 Aug | X and Z axes, Z plate, brake motor, spindle clamp and spindle. | O | 10 h |
+| 16 to 29 Aug | Wire the machine to the cabinet: motors, sensors, e-stops, spindle, cooling, flow switch. | O | 10 h |
+| 30 Aug to 12 Sep | LinuxCNC on the machine: directions, scale, homing, soft limits, spindle; jog every axis. **Phase 1 done: the machine moves (about 12 Sep; was 22 Jul before the assessment block).** About 1 week of slack is inside these two weeks. | O; C fixes the config | 10 h (schedule weeks 27 and 28) |
+| 13 to 19 Sep | **Commissioning 1.** Tram and squareness with the dial indicator (`X01`) and square (`X10`). Find where each drive alarms, then set `MAX_VELOCITY` and `MAX_ACCELERATION` to **80 %** of that. | O; C edits `type0.ini` | Est. 5 h; `cnc-books-review.md` note 3 |
+| 20 to 26 Sep | **Commissioning 2.** Circle test with the dial indicator (backlash, quadrant spikes, squareness). Fix the mechanics first, then the D-10 screw mapping run and `COMP_FILE`, **warm up first and note the temperature** (5 °C uses up the ±0.02). | O; C | Est. 5 h; `linuxcnc.md` §7, `cnc-course-review.md` item 7 |
+| 27 Sep to 3 Oct | **First cuts.** Air cut, then aluminium facing and a pocket, with a spindle warm-up. Do not leave an ISO20 holder in a hot spindle. | O | Est. 5 h; `cnc-books-review.md` note 2 |
+| **4 to 10 Oct** | **Accuracy check against ±0.02 mm (D-03).** Calibrate the touch probe (stylus ball and centre offset), cut a test part with probe-before-finish, and measure it **with the micrometer** at the same temperature. **Fully commissioned: about 10 Oct 2027 (estimate).** | O measures; C judges against the error budget | Est. 5 h. Micrometer and touch probe to buy (owner, 16 Dec). `v6-improvements.md` E: ±0.02 is **not shown** for V6 yet (class C rails alone about 0.02) |
 
 ## Critical path
 
@@ -49,7 +51,7 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 - Steel arriving late, or a grinding turnaround if the tubes are not flat enough (A1). This would squeeze the 12 Apr pour.
 - LiMo not shipping in the 9 working days before its 28 Jan closure, which would push arrival to as late as 7 Apr. Ask LiMo when it will ship as soon as the order is in.
 - A shed colder than 18 °C in April. The tent and heater are bought in Wave 3; part B asks for an empty test first.
-- No length standard for the ±0.02 check (see question 2).
+- Semester 1 of the next year may start before 10 Oct (not checked): commissioning would then share the weeks with term.
 
 ## Owner only (nobody else can do these)
 - **16 Dec to 14 Jan:** short decisions: rack stop, A12 warehouse, hose, chain, Z motor mount; log in once so the baskets can be refreshed.
@@ -58,12 +60,14 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 - **February:** build the bench; measure the tubes; choose the rail-seat method (D-455).
 - **March:** build the mould; part B tests; **pour the bricks** (22 Mar to 4 Apr) and pick the epoxy level.
 - **12 to 25 Apr:** **pour the base.**
-- **May:** **pour the rail seats.** Then assembly, wiring and commissioning (all hands-on).
+- **May and June: assessments, no CNC work.**
+- **5 to 18 Jul:** **pour the rail seats.** Then assembly, wiring and commissioning to about 10 Oct (all hands-on).
+- **Buy:** a micrometer and a touch probe (in the purchase-order review).
 - **Approvals:** every design change Claude sketches; every message to a seller.
 
-## Open questions for the owner
-1. **Semester 2:** any exams, deadlines or a placement between April and August? The base pour (12 to 25 Apr) and assembly (May to July) assume about 5 h a week.
-2. **Accuracy check:** the BOM has a 0.01 mm dial indicator, a level, a 500 mm straightedge and a square, but **no length standard or micrometer** (and class C rails alone run to about 0.02: ask LiMo for class H?) for the D-10 mapping run and the ±0.02 check. What will you measure with, and what counts as a pass?
-3. **Touch probe:** buy one for probe-before-finish (none in the BOM), or leave it for later?
-4. **Tube steel first?** A1 says to get the tubes before the order and measure them, but they are in Wave 2 (15 Feb). Should the tube steel be ordered in January, so the rail-seat choice (and any grinding) is not squeezed against the 12 Apr pour?
-5. **Lead times not in the docs:** Mesa (USA), StepperOnline DE, JLCCNC, the Wave 2 steel, and whether Jianken also closes for Chinese New Year. Should Gemini ask these when it checks the baskets?
+## Owner's answers (16 Dec 2026)
+1. **May and June are assessment periods:** blocked out above; everything after the base pour moves by about 7 weeks.
+2. **Micrometer:** to buy, for the ±0.02 check. The screw-mapping run (D-10) over 450 mm may still need a longer reference: settle with the error budget.
+3. **Touch probe:** to buy; the GX20-12 connector already has a probe pin (`E29`).
+4. **Purchase order** (wave contents and timing, tube steel early, the micrometer and probe): to be reassessed in its own session. **Wave dates in this page stand until then.**
+5. **Lead times** are not tracked: a part only has to arrive before the row that uses it.
