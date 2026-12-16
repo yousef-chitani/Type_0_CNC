@@ -4,15 +4,17 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 
 **Dated plan from now to first accurate cuts, with the January exams blocked out: `docs/commissioning-timeline.md` (16 Dec 2026).**
 
-## What 4 January really needs
+## What each order needs (just in time, D-472)
 | Order | Date | Needs finished first |
 |---|---|---|
-| **Wave 1:** motors, spindle, electronics, **bench, frame steel and measuring tools** (£3,367.83 on 16 Dec, D-466, D-469) | **15 Jan** (moved from 4 Jan, D-465) | Sizes of everything bought: part A decisions, rehearsal of the moving parts, no open BOM lines in the wave, baskets checked |
-| Wave 2: mould, screws, **LiMo motion parts** (£781.99, D-467) | 15 Feb | Rehearsal, fastener counts, mould drawing; LiMo's answers on `M13`, class H and shipping |
-| Wave 3: epoxy, sand, tent (£345.35) | 1 Mar | Casting final |
-| Wave 4: JLCCNC plates, fixture plate | 29 Mar | CAD final, all plates (`M12`, `M17`, `M18`) |
+| **Wave 1:** bench, frame steel, measuring tools, Mesa (£965.05) | **Fri 15 Jan** | Bench cut list; steel sizes (`G16`) |
+| Wave 2: cabinet electrics, motors, drivers, belts (£920.37) | Mon 25 Jan | `E32` priced, `E33` quoted; cabinet parts final |
+| Wave 3: mould, epoxy, sand, tent (£428.70) | Mon 1 Mar | Mould drawing, casting final |
+| Wave 4: LiMo and JLCCNC plates (£813.53 + `M17`, `M18`) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
+| Wave 5: spindle set, fasteners, sensors, chain, cable (£1,596.83) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
+| Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£379.67 + tooling) | Mon 6 Sep | Tooling list cut down and priced |
 
-**So the casting and mould do not hold up Wave 1,** unless the owner wants everything ordered in January. But whatever changes a bought part must be settled before 15 January. LiMo is ordered after it reopens on 15 Feb (D-467), so `M13`, `M08` and the rail class are settled in February.
+**So only Waves 1 and 2 need settling before mid-January;** the rest have weeks to months.
 
 ## Order of work
 1. **Decide (owner, one sitting).** Part done 14 Dec (D-453 to D-456: steel Z plate, no taller roller). Left: plate thickness, then A1 to A14 in `docs/v6-improvements.md`. Biggest for the order: rail seats (A1), Z screw mount and coupling (A2), safety relay (A3), class C or H rails. Send the LiMo and VFD seller messages now: their answers take days.
@@ -54,19 +56,19 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 **Limits:** through the bridge, Gemini may read this repo but not change files, message people or buy. The bridge's own rules do not mention Fusion, so Fusion drafts are started by the owner in Antigravity for now, with a brief written by Claude.
 
 ## Purchase order review (16 Dec 2026)
-Owner's choices: D-466 to D-470. Waves now: 1 on 15 Jan £3,367.83 (52 lines), 2 on 15 Feb £781.99 (13), 3 on 1 Mar £345.35 (10), 4 on 29 Mar £608.98 (7, with the micrometer `X22` and probe `X23`). Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
+Owner's choices: D-466 to D-470. Waves: see the just-in-time line below. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
 
-**Next (owner, 16 Dec): just-in-time ordering.** The owner has about £400 now, must keep at least £500 for living, and gets the money in lumps on set dates (dates and amounts not given yet). The spindle set moves to late June. Draft order points, by first use: 15 Jan bench, steel, tools, Mesa £965.05; late Jan cabinet electrics £517.27; motors and drivers £403.10 (late Jan or June); 1 Mar mould and casting £428.70; 26 Apr LiMo and JLCCNC £813.53 + `M17`/`M18`; late June spindle, VFD, cooling, fasteners £1,515.19; July sensors, chain, cable £81.64; September fixture plate, holders, micrometer, probe £379.67. **The wave table above still has the four waves; it changes when the lump dates are in.**
+**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £965.05, 25 Jan £920.37, 1 Mar £428.70, 26 Apr £813.53 + `M17`/`M18`, 28 Jun £1,596.83, 6 Sep £379.67 + tooling. The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
 
 **Not to be ordered as they stand, and what each needs:**
 | Line | Wave | Needs |
 |---|---|---|
-| `E32` DIN duct | 1 | A live RS price (RS blocks curl; owner's basket or Antigravity), by 14 Jan |
-| `E33` 3 mm alu sub-plate | 1 | Phil's Express Metals quote (asked; it replaces the £18 estimate), by 14 Jan |
-| `E10` M8 sensors | 1 | Priced and chosen (D-463); its 1.2 m leads must be lengthened: add the joint or longer lead to the cable plan |
-| `S04` spindle cable | 1 | Buy only with the cable chain (D-462); the chain (25 × 77) waits for the owner's choice and the hose |
-| `E14` chain | 1 | The 25 × 38 chain priced is too small; replace with the 25 × 77 once chosen, with its length |
-| `E04`, `M09`, `M14` | 1 | The £10 DE shipping on `E04` is an estimate; check in the basket |
-| `M13` motor mounts, `M08` couplings | 2 | How the NEMA 24 bolts to the 49.5 holes (LiMo at 50, M4 with nuts, or open the motor holes to 6: `v6-part-a-checks.md`); then the HM10-60 for Z |
-| `M01` to `M03` rails | 2 | Class H price from LiMo (D-459; priced as class C) |
-| `M05` screws | 2 | LiMo's DDP sea shipping for the four V6 screws (the $129 is an old figure) |
+| `E32` DIN duct | 2 | A live RS price (RS blocks curl; owner's basket or Antigravity), by 24 Jan |
+| `E33` 3 mm alu sub-plate | 2 | Phil's Express Metals quote (asked; it replaces the £18 estimate), by 24 Jan |
+| `E10` M8 sensors | 5 | Priced and chosen (D-463); its 1.2 m leads must be lengthened: add the joint or longer lead to the cable plan |
+| `S04` spindle cable | 5 | Buy only with the cable chain (D-462); the chain (25 × 77) waits for the owner's choice and the hose |
+| `E14` chain | 5 | The 25 × 38 chain priced is too small; replace with the 25 × 77 once chosen, with its length |
+| `E04`, `M09`, `M14` | 2 | The £10 DE shipping on `E04` is an estimate; check in the basket |
+| `M13` motor mounts, `M08` couplings | 4 | How the NEMA 24 bolts to the 49.5 holes (LiMo at 50, M4 with nuts, or open the motor holes to 6: `v6-part-a-checks.md`); then the HM10-60 for Z |
+| `M01` to `M03` rails | 4 | Class H price from LiMo (D-459; priced as class C) |
+| `M05` screws | 4 | LiMo's DDP sea shipping for the four V6 screws (the $129 is an old figure) |

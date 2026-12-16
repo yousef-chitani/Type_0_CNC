@@ -25,19 +25,23 @@ Castings are planned for April–May: the epoxy needs about **20 °C** to cure, 
 | 27–28 | 05 Jul – 18 Jul | LinuxCNC on the machine (config already written, D-92): directions, steps, homing, soft limits, spindle. Jog all axes. **Done 22 July** | 10 |
 | | | **Total** | **134** |
 
-## Order waves (spread across Phase 1, D-94)
+## Order waves (just in time, D-471, D-472; replaces the four waves of D-94)
+
+Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves 1 to 3, £2,314.12) and all of the 12 Apr 2027 payment, £3,100.12 (Waves 4 to 6, £2,790.03 + `M17`, `M18` and tooling). The owner's balance stays above £500.
 
 | Wave | Order in week | Date | What | £ |
 |---|---|---|---|---|
-| 1 | 1 | **15 Jan 2027** (D-465) | Electrical, motors, **Jianken ATC spindle, VFD, clamp and cooling loop** (bench-test indoors): E01, E04, E05, E06, E07, E08, E09, E10, E12, E13, E14, E17, E18, E21, **E23, E24, E25, E28, E29, E30, E31, E32, E33, E34**, S04, **S01, S02, S03, S05**, M09, M10, M14, **M15, M16**; **frame steel G16 and the tools to measure it X01, X02, X05, X06, X10** (D-466: tubes measured in January, rail-seat method chosen by mid-February); **bench T02, T03, T04, T05, T06, T07, T09, T10, T11, T12, T13, T18** (D-469: the bench is built first, B&Q Swansea, Screwfix, Amazon UK) | £3,367.83 (16 Dec 2026, D-466/D-467/D-469: + G16 £263.13 + measuring tools £121.77 + bench £322.41, − LiMo £584.22 to Wave 2; 52 lines, `E32` to price, `E33` an estimate. Before: £3,244.74 on 14 Dec, 40 lines) |
-| 2 | 7 | 15 Feb 2027 | Moulds, fasteners: F10, F17, F18, X03, **X18, X20, X21** (Westfield Fasteners, Screwfix, Amazon UK; the bench moved to Wave 1, D-469); **LiMo motion parts M01, M02, M03, M05, M08, M13** (C5 1605 + HGW20CC, DDP sea, D-136/D-414), ordered after LiMo reopens on 15 Feb (D-467) | £781.99 (16 Dec 2026: − G16 £263.13 and − bench £322.41 to Wave 1, + LiMo £584.22 from Wave 1, D-466/D-467/D-469; 13 lines. 12 Dec 2026: live prices X18 £27.81, X20 £5.68 (now £4.96), X21 £50.32, T18 £82.58) |
-| 3 | 9 | 01 Mar 2027 | Casting materials, test kit, curing tent: F01, F02, F12, F03, F04, F06, **X09** (PPE), **F22, F23, F24** (foil tape, owner heater, thermostat). The measuring tools moved to Wave 1 (D-466) | £345.35 (16 Dec 2026: − X01, X02, X05, X06, X10 £121.77 to Wave 1, D-466; 10 lines. 11 Dec 2026: F01 +1 × 1.26 kg Ampreg = £177.02) |
-| 4 | 13 | 29 Mar 2027 | Aluminium fixture plate, JLCCNC CNC/sheet metal, ISO20-ER16 holders & ER16 collets (D-414, D-418..D-420, D-423, D-425): M11, M12, **M17**, S06, S07, **X22, X23** (micrometer and touch probe, D-470) | £608.98 (16 Dec 2026: + X22 £29.99 + X23 £67.59, D-470; 11 Dec 2026: M12 £229.31 after the shim was dropped, D-431; 10 Dec 2026: 5 lines, M17 Mod Y-Roller plates not priced (owner JLCCNC quote); 9 Dec: M11 £183.71 + M12 £241.74 incl. £108.10 combined DHL Express DDP + S06 £82.32 + S07 £16.06; 0 unpriced) |
-| | | | **Total** | **£5,104.15** Phase 1 in `docs/bom.csv` (16 Dec 2026: Waves 1–4 = **£5,104.15** with the micrometer and probe, E32, M17 and M18 to price; Phase 2 = £776.01 after `N02` rose; combined Phase 1+2 = **£5,880.16**, £380.16 over the £5,500 target; the target stays and the cost pass comes after the CAD is final, D-468) |
+| 1 | 1 | **Fri 15 Jan 2027** (D-465) | Bench first, frame steel and the tools to measure it, Mesa (D-466, D-469): T02, T03, T04, T05, T06, T07, T09, T10, T11, T12, T13, T18, G16, X01, X02, X05, X06, X10, E01 | £965.05 (16 Dec 2026, just in time, D-472; 19 lines) |
+| 2 | 3 | Mon 25 Jan 2027 | Cabinet electrics, motors and drivers (one StepperOnline order: shipping shared), belts and pulleys: E04, E05, E06, E07, E08, E09, E12, E13, E17, E18, E21, E23, E24, E25, E28, E29, E30, E31, E32, E33, E34, M09, M10, M14, M15, M16 | £920.37 (16 Dec 2026, just in time, D-472; 26 lines; to price: E32) |
+| 3 | 9 | Mon 01 Mar 2027 | Mould stock, casting materials, curing tent, PPE: F10, F17, F18, F01, F02, F12, F03, F04, F06, F22, F23, F24, X09 | £428.70 (16 Dec 2026, just in time, D-472; 13 lines) |
+| 4 | 17 | Mon 26 Apr 2027 | LiMo motion parts (DDP sea) and JLCCNC plates; ask LiMo first about M13, class H and shipping: M01, M02, M03, M05, M08, M13, M12, M17, M18 | £813.53 (16 Dec 2026, just in time, D-472; 9 lines; to price: M17, M18) |
+| 5 | 26 | Mon 28 Jun 2027 | Spindle, VFD, clamp, cooling loop (D-471); machine fasteners; home sensors, cable chain, spindle cable: S01, S02, S03, S05, X03, X18, X20, X21, E10, E14, S04 | £1,596.83 (16 Dec 2026, just in time, D-472; 11 lines) |
+| 6 | 36 | Mon 06 Sep 2027 | Fixture plate, tool holders, collets, micrometer, touch probe (D-470); workholding and cutting tools (`tooling-list.md`, not priced): M11, S06, S07, X22, X23 | £379.67 (16 Dec 2026, just in time, D-472; 5 lines) |
+| | | | **Total** | **£5,104.15** Phase 1 in `docs/bom.csv` (16 Dec 2026: Waves 1–6 = **£5,104.15** with the micrometer and probe, E32, M17 and M18 to price; Phase 2 = £776.01 after `N02` rose; combined Phase 1+2 = **£5,880.16**, £380.16 over the £5,500 target; the target stays and the cost pass comes after the CAD is final, D-468) |
 
 3D-printed parts (D-100, docs/printed-parts.md): fan grills, cable grommet and e-stop box can be printed any time before the bench is fitted out (week 8).
 
-Wave 5 is gone (D-94): the spindle kit and cooling loop moved to wave 1 so the VFD can be bench-tested early, and the collets (S09) joined wave 4. E22 (5 V PSU) is shelved (D-91) and no longer ordered.
+Until 16 Dec 2026 there were four waves (D-94: spindle in Wave 1 for an early bench test). D-471 moved the spindle set to late June and D-472 cut the order into six waves to fit the Student Finance payments. E22 (5 V PSU) is shelved (D-91) and not ordered.
 
 Owner-built or DIY (no cost apart from materials): timber bench (materials T03–T15), vibration table, temperature logging, PC, monitor.
 
