@@ -4,7 +4,7 @@ This is one dated page from now to a commissioned machine. It is built from `run
 - **V6 has no portal casting.** The gantry is steel tube on one EG base (`tasks/README.md`, state lines). The weeks set aside for the portal pour are now gantry frame work and buffer.
 - **The spindle lead time is Jianken's quote:** 6 working days to make, then about 15 working days to ship (`supplier-messages.md:132`). The "8 to 9 weeks" in the schedule was for the dropped G-Penny kit.
 
-Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 Jan 09:30; EG-2013 Thermofluids 2, Thu 14 Jan 09:30.** Owner work on the CNC stops from 1 Jan to 14 Jan, apart from paying for Wave 1.
+Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 Jan; EG-2013 Thermofluids 2, Thu 14 Jan** (confirm the start times on the exam timetable). The calendar has revision blocks every day from 16 Dec (10:00 to 13:00 and 14:00 to 17:00), so **until 14 Jan the owner only gives short decisions and pays for Wave 1**; Claude and Gemini do the rest.
 
 **Who:** **O** = owner (orders, payments, logins, pours, hands-on work, approvals). **C** = Claude (decisions put to the owner, CAD, BOM, checks). **G** = Gemini in Antigravity (prices, stock, datasheets, first drafts). *Est.* = estimate, with what it rests on.
 
@@ -12,22 +12,22 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 
 | Dates (Mon to Sun) | Work | Who | Duration and source |
 |---|---|---|---|
-| **16 to 27 Dec** | **Before ordering.** Wave 1 lines that must not be ordered as they stand (`NEXT_PROMPT.md`): `M13` and `M08` (Z motor bolt 49.5 against 50; HM10 mount, 8 × 10 coupling, D-456), `S04`, `E10`. Still open: `E32` unpriced, `E33` an estimate, rack stop, A12 warehouse, hose and 25 × 77 chain, £268.74 over £5,500. | O decides; C models and edits the BOM; G finds prices | Steps 1 to 5 of `run-up-to-order.md` |
+| **16 to 27 Dec** | **Before ordering.** Wave 1 lines that must not be ordered as they stand (`NEXT_PROMPT.md`): `M13` and `M08` (Z motor bolt 49.5 against 50; HM10 mount, 8 × 10 coupling, D-456), `S04`, `E10`. Still open: `E32` unpriced, `E33` an estimate, rack stop, A12 warehouse, hose and 25 × 77 chain, £268.74 over £5,500. | O decides (short answers, evenings); C models and edits the BOM; G finds prices | Steps 1 to 5 of `run-up-to-order.md` |
 | 28 Dec to 3 Jan | Baskets: fill them and check each line against the BOM (part number, quantity, shipping, VAT). | O logs in; G compares; C does the final check | `run-up-to-order.md` step 6 |
-| **1 to 14 Jan** | **EXAMS (revision every day; exams on 7 and 14 Jan). No CNC work for the owner** apart from the order below. | O | Owner's calendar |
+| **16 Dec to 14 Jan** | **REVISION AND EXAMS (exams on 7 and 14 Jan). No hands-on CNC work for the owner.** | O | Owner's calendar |
 | **Mon 4 Jan** | **Order Wave 1** (£3,244.74 on 14 Dec, 40 lines). LiMo must ship before it closes from 28 Jan to 14 Feb. | **O pays** | `run-up-to-order.md` |
 | 4 to 14 Jan | Without the owner: base mould drawing pack (`F10`, D-397), part B of `v6-improvements.md`, assembly rehearsal (plan Task 6), cable routing (Task 5), printed parts. Answers wait in the repo until 15 Jan. | C, G | Est.: these queues are already in `NEXT_PROMPT.md` |
 | 15 to 24 Jan | LinuxCNC on the mini-PC, latency test, link to the Mesa (`linuxcnc.md` §5). Expected arrivals: StepperOnline CN parcel (`E05` pre-order, about 17 days, so about 21 Jan); DE parcel and Mesa (**no lead time in the docs**). | O | 10 h (`phase1-schedule.md` weeks 1 and 2, moved past the exams) |
 | 25 Jan to 21 Feb | Electrical cabinet: DIN layout, PSUs, MCBs, e-stop chain, contactors, drives. Bench tests A to D (`linuxcnc.md` §6). **Spindle due about 2 Feb** (21 working days from 4 Jan): test the VFD and cooling loop, part E, about 2 h. | O; C reads the results into the config (Task 19) | 20 h (schedule weeks 3 to 6) |
 | **Mon 15 Feb** | **Order Wave 2:** frame steel, bench, mould, fasteners (£784.03). | **O pays** | `phase1-schedule.md` |
 | 15 Feb to 8 Mar | **LiMo parts arrive** (rails, screws, mounts): 30 to 45 working days by sea from 4 Jan, so 15 Feb to 8 Mar, later if they did not ship before 28 Jan. | (wait) | `phase1-schedule.md` watch points |
-| 15 to 28 Feb | Build the timber bench. When the tubes arrive, **measure them (A1)**: this decides the rail-seat method (D-455: epoxy levelling, or ground tubes from a quote). | O builds and measures; C does the sums | 6 to 8 h (`bench_cutlist.md`) |
+| 15 to 28 Feb | Build the timber bench. When the steel arrives (Wave 2 lead time **not in the docs**), **measure the tubes (A1)**: this decides the rail-seat method (D-455: epoxy levelling, or ground tubes from a quote). | O builds and measures; C does the sums | 6 to 8 h (`bench_cutlist.md`) |
 | **Mon 1 Mar** | **Order Wave 3:** epoxy, sand, tent, measuring tools (£467.12). | **O pays** | `phase1-schedule.md` |
-| 1 to 21 Mar | Measure the LiMo parts against the CAD and correct the mould drawing. Build the base mould and the vibration table. Gantry steel: cut, drill, clean. | O builds; C corrects the drawing | 15 h (schedule weeks 9 to 11); gantry steel est. |
-| 22 Mar to 4 Apr | Mix bricks A1 to A4 at 10 to 13 % epoxy. Cure **48 h at 18 °C or more**, demould, saw in half, pick the epoxy level. | O pours and judges; C reads the photos | 5.5 h over 3 sessions (`eg-mix-test-plan.md` §5) |
+| 1 to 21 Mar | Measure the LiMo parts against the CAD and correct the drawings. Build the base mould and the vibration table. Y frame and bottom plate ready for the pour; gantry steel cut, drilled, cleaned. **Part B of `v6-improvements.md` settled by 21 Mar:** missing fixings in the BOM (C), a plate-bow test piece and a coolant-seam test on a brick (O), the tent tested empty (O). | O builds and decides; C drawings and BOM | 15 h (schedule weeks 9 to 11); steel and part B est. |
+| 22 Mar to 4 Apr | Mix bricks A1 to A4 at 10 to 13 % epoxy, with the materials actually bought (`F03` is 1 to 3 mm, part B). Cure **48 h at 18 °C or more**, demould, saw in half, pick the epoxy level. | O pours and judges; C reads the photos | 5.5 h over 3 sessions (`eg-mix-test-plan.md` §5) |
 | **Mon 29 Mar** | **Order Wave 4:** JLCCNC plates, fixture plate, holders (£511.40). `M12` risers wait for the rail-seat height (A1). | **O pays** | JLCCNC lead time **not in the docs** (est. 2 to 3 weeks, from no source: ask) |
 | 5 to 11 Apr | Final mould preparation, release as tested (D-120). | O | 5 h |
-| **12 to 25 Apr** | **Cast the BASE.** Materials indoors for 48 h first. Cure **48 h at 18 °C or more** (thermostat 20 °C), then raise 10 °C an hour to 50 °C, **hold 16 h**, cool overnight in the closed tent, then demould. At least about 4 days from pour to demould. | **O pours** (with a helper: about 3 h, 7 to 8 batches) | `curing-heat.md`, `eg-mix-test-plan.md` §4 |
+| **12 to 25 Apr** | **Cast the BASE.** Materials indoors for 48 h first. Cure **48 h at 18 °C or more** (thermostat 20 °C), then raise 10 °C an hour to 50 °C, **hold 16 h**, cool overnight in the closed tent, then demould. At least about 4 days from pour to demould. | **O pours** (with a helper; about 44 kg of EG, so about 4 batches of 10 to 12 kg, est. 2 h) | `curing-heat.md`; batch size from `eg-mix-test-plan.md` §4, mass from the V6 base (19.66 L) |
 | 26 Apr to 9 May | Was the portal pour. Now: gantry frame assembly, then buffer. | O | Est.: freed weeks 17 and 18 |
 | 10 to 23 May | **Rail seats** by the method chosen in February. Epoxy: each pour 48 h at 18 °C or more, then 16 h at 50 °C. Measure, then shim or scrape. | O | 8 h (schedule weeks 19 and 20) |
 | 24 May to 6 Jun | Y axis: rails, screws, motors, belts. Gantry on the base, squared to Y. | O | 10 h |
@@ -37,22 +37,34 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | 26 Jul to 1 Aug | **Commissioning 1.** Tram and squareness with the dial indicator (`X01`) and square (`X10`). Find where each drive alarms, then set `MAX_VELOCITY` and `MAX_ACCELERATION` to **80 %** of that. | O; C edits `type0.ini` | Est. 5 h; `cnc-books-review.md` note 3 |
 | 2 to 8 Aug | **Commissioning 2.** Circle test with the dial indicator (backlash, quadrant spikes, squareness). Fix the mechanics first, then the D-10 screw mapping run and `COMP_FILE`, **warm up first and note the temperature** (5 °C uses up the ±0.02). | O; C | Est. 5 h; `linuxcnc.md` §7, `cnc-course-review.md` item 7 |
 | 9 to 15 Aug | **First cuts.** Air cut, then aluminium facing and a pocket, with a spindle warm-up. Do not leave an ISO20 holder in a hot spindle. | O | Est. 5 h; `cnc-books-review.md` note 2 |
-| **16 to 22 Aug** | **Accuracy check against ±0.02 mm (D-03).** Cut a test part and measure it at the same temperature. Probe before the finish pass if a probe is bought. **Fully commissioned: about 22 Aug 2027 (estimate).** | O measures; C judges against the error budget | Est. 5 h; the instrument is an open question |
+| **16 to 22 Aug** | **Accuracy check against ±0.02 mm (D-03).** Cut a test part and measure it at the same temperature. Probe before the finish pass if a probe is bought. **Fully commissioned: about 22 Aug 2027 (estimate).** | O measures; C judges against the error budget | Est. 5 h. `v6-improvements.md` E: ±0.02 is **not shown** for V6 yet (class C rails alone about 0.02; finest tool reads 0.01); a V6 error budget is still to do |
 
 ## Critical path
 
-**Mould drawing (C, now) → LiMo parts measured (by 8 Mar) → base mould → bricks → base cast (12 Apr) → rail seats → axes → wiring → LinuxCNC → commissioning.** Everything that is cast or assembled waits on the base pour. The base pour waits on the mould. The mould waits on the measured LiMo parts and the tubes, which decide the rail seats.
+**Wave 2 steel (15 Feb) → tubes measured, rail-seat method chosen → Y frame, bottom plate and base mould (by 21 Mar) → bricks → base cast (12 Apr) → rail seats → axes → wiring → LinuxCNC → commissioning.** Everything that is cast or assembled waits on the base pour, and the pour waits on the steel and the mould. The LiMo parts (due 15 Feb to 8 Mar) are needed for the axes in late May, so they have weeks of float unless they slip past March.
 
 Off the critical path, with weeks of float: the electrics and LinuxCNC bench work (January and February; needed on the machine only in June) and Waves 3 and 4.
 
 **The biggest risks to the dates:**
+- Steel arriving late, or a grinding turnaround if the tubes are not flat enough (A1). This would squeeze the 12 Apr pour.
 - LiMo not shipping before its 28 Jan closure, which would push arrival towards mid-March.
-- A shed colder than 18 °C in April (the tent and heater are bought in Wave 3).
+- A shed colder than 18 °C in April. The tent and heater are bought in Wave 3; part B asks for an empty test first.
 - No length standard for the ±0.02 check (see question 3).
+
+## Owner only (nobody else can do these)
+- **16 Dec to 3 Jan:** short decisions: rack stop, A12 warehouse, hose, chain, Z motor mount; log in to refresh the baskets.
+- **Payments:** Wave 1 on **4 Jan**, Wave 2 on **15 Feb**, Wave 3 on **1 Mar**, Wave 4 on **29 Mar**.
+- **15 Jan to 21 Feb:** PC set-up, cabinet build, bench tests, spindle test.
+- **February:** build the bench; measure the tubes; choose the rail-seat method (D-455).
+- **March:** build the mould; part B tests; **pour the bricks** (22 Mar to 4 Apr) and pick the epoxy level.
+- **12 to 25 Apr:** **pour the base.**
+- **May:** **pour the rail seats.** Then assembly, wiring and commissioning (all hands-on).
+- **Approvals:** every design change Claude sketches; every message to a seller.
 
 ## Open questions for the owner
 1. **Wave 1 on 4 Jan, three days before the first exam:** keep that date (Claude and Gemini prepare the baskets, you only check and pay), or order on 15 Jan? LiMo would still have about 9 working days to ship before 28 Jan.
 2. **Semester 2:** any exams, deadlines or a placement between April and August? The base pour (12 to 25 Apr) and assembly (May to July) assume about 5 h a week.
-3. **Accuracy check:** the BOM has a 0.01 mm dial indicator, a level, a 500 mm straightedge and a square, but **no length standard or micrometer** for the D-10 mapping run and the ±0.02 check. What will you measure with, and what counts as a pass?
+3. **Accuracy check:** the BOM has a 0.01 mm dial indicator, a level, a 500 mm straightedge and a square, but **no length standard or micrometer** (and class C rails alone run to about 0.02: ask LiMo for class H?) for the D-10 mapping run and the ±0.02 check. What will you measure with, and what counts as a pass?
 4. **Touch probe:** buy one for probe-before-finish (none in the BOM), or leave it for later?
-5. **Lead times not in the docs:** Mesa (USA), StepperOnline DE, JLCCNC, and whether Jianken also closes for Chinese New Year. Should Gemini ask these when it checks the baskets?
+5. **Tube steel first?** A1 says to get the tubes before the order and measure them, but they are in Wave 2 (15 Feb). Should the tube steel be ordered in January, so the rail-seat choice (and any grinding) is not squeezed against the 12 Apr pour?
+6. **Lead times not in the docs:** Mesa (USA), StepperOnline DE, JLCCNC, the Wave 2 steel, and whether Jianken also closes for Chinese New Year. Should Gemini ask these when it checks the baskets?
