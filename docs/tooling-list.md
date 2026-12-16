@@ -32,7 +32,19 @@ Not priced, nothing decided: a first list for the owner to cut down before prici
 - Cutting fluid for aluminium (mist or brush) until the flood coolant of Phase 2; check whether coolant concentrate is in the BOM.
 - Deburring tool (hand), digital calipers (owned?), edge finder (the probe `X23` does this).
 
-## Questions for the owner before pricing
-1. What will you make first (part sizes and materials)? That decides vise size and which tools are needed at all.
-2. What do you already own: calipers, taps, drills, deburring tool?
-3. A budget for this list? It is not in the £5,500.
+## Owner's answers (16 Dec 2026) and the cut-down list to price
+- **First parts:** small aluminium parts, then steel. **Owned:** digital calipers, taps M3 to M8, a drill set. **Budget:** about £300.
+- So dropped: C5 ball nose (no 3D work named), C8 drills (owned), C9 taps and thread mill (owned), C10 face cutter (a 6 mm end mill faces small parts), calipers. Kept: spot drill, so the owned drills start true.
+
+| # | To price | Qty |
+|---|---|---|
+| W1 | Precision vise, 75 to 100 mm jaws, low profile, stated parallelism | 1 |
+| W2 | Hardened parallels set | 1 |
+| W3 | M8 clamp kit for a tapped plate (studs, step blocks, straps) | 1 |
+| W4 | Ø8 dowel pins (h6 or m6) | about 8 |
+| C1 | 6 mm 3 flute carbide end mill for aluminium | 2 |
+| C3 | 3 mm 2 flute carbide end mill | 3 |
+| C4 | 6 mm 4 flute AlTiN carbide end mill for steel | 2 |
+| C6 | 90° chamfer mill, 6 mm shank | 1 |
+| C7 | 90° spot drill, 6 mm | 1 |
+| D1 | Hand deburring tool | 1 |
