@@ -6,18 +6,18 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 16 Dec 2026 (106th session): purchase order reassessed
+- **Done (owner's choices, D-466 to D-471):** frame steel `G16` and the measuring tools (`X01`, `X02`, `X05`, `X06`, `X10`) moved to Wave 1 so the tubes are measured by early February (D-466); LiMo (`M01` to `M03`, `M05`, `M08`, `M13`) moved to Wave 2, ordered after LiMo reopens on 15 Feb (D-467); the £5,500 target stays, cost pass after the CAD is final (D-468); **the bench is built first, 15 to 24 Jan,** its lines moved to Wave 1 (D-469); micrometer `X22` (KATSU, £29.99) and touch probe `X23` (AliExpress V6 NPN-NC, £67.59) added to the BOM, bought in September (D-470); **orders go just in time, balance never below £500, spindle set in late June** (D-471). Wave table, order sheet, timeline and `run-up-to-order.md` (new section "Purchase order review": what each blocked line still needs) updated. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over.
+- **Found:** the GX20-12 has **no** spare pin for the probe (cable schedule line 151); the brief said it had. The probe's wiring waits for the tool setter (owner: decide later).
+- **Left:** the owner's money lumps (dates and amounts). Then re-cut the waves into just-in-time orders (draft order points in `run-up-to-order.md`, last section), put them in the wave table (`gen_wave1_sheet.py` reads only the Wave 1 row; write IDs out, no ranges), and in the timeline. Until then the wave table still shows four waves, with the spindle in Wave 1.
+- **Exact next step:** ask the owner for the dates and amounts of the money coming in, then re-cut the waves (this is the session's open question).
+
 ## 16 Dec 2026 (105th session): commissioning timeline
 - **Done:** new `docs/commissioning-timeline.md`: dated table from 16 Dec 2026 to commissioning (about 22 Aug 2027, estimate), with who does what (owner, Claude, Gemini), the critical path and 6 open questions. Exams from the owner's calendar: Machines and Control on Thu 7 Jan, Thermofluids 2 on Thu 14 Jan; daily revision from 16 Dec. Built from the existing plans; it overrides `phase1-schedule.md` where they differ (V6 has no portal casting; spindle lead time from Jianken's quote, about 2 Feb). Linked from `run-up-to-order.md` and `NEXT_PROMPT.md`; task 38 in `tasks/README.md`.
 - **Left:** the owner's answers to the 6 questions (order date 4 or 15 Jan, semester 2 dates, length standard for the ±0.02 check, touch probe, tube steel in January, missing lead times). `phase1-schedule.md` itself is still stale (portal pour, spindle 8 to 9 weeks): bring it in line or point it here.
 - **Then:** owner moved Wave 1 to Fri 15 Jan (D-465); timeline, `run-up-to-order.md` and `NEXT_PROMPT.md` updated (spindle about 15 Feb, LiMo 26 Feb to 19 Mar).
 - **Owner's answers (16 Dec):** May and June are assessment periods (blocked out; commissioning now about 10 Oct 2027); buy a micrometer and a touch probe; reassess the purchase order in a new session; lead times not tracked.
 - **Exact next step:** the purchase-order review session (waves, tube steel early, micrometer, probe; that session is the one writer of `bom.csv`); then `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
-
-## 16 Dec 2026 (104th session): chat-log review with Gemini (not CNC work)
-- **Done:** at the owner's request, Claude and Gemini each reviewed the owner's chat history for prompting patterns and AI weaknesses, then agreed a joint report. It was given in chat; working files are local only in `.private/chat-analysis/` (git-ignored via `.git/info/exclude`, never commit). No repo files changed apart from this entry.
-- **Then:** owner adopted all five recommendations: in global `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, memory `joint-review-rules`, and here the CLAUDE.md rule "One writer for the model and BOM".
-- **Left:** nothing.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

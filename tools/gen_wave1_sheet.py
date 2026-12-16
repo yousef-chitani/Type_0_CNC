@@ -41,6 +41,7 @@ CHECKS = {
     "M08": "3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389)",
     "M13": "Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a)",
     "M01": "Rail accuracy class (6a)",
+    "G16": "Express Metals plate: collect only, quote valid 24 h; K I Metals tubes: collect SA2. Measure the tubes on arrival (A1)",
 }
 
 
@@ -75,7 +76,7 @@ def main():
         groups.setdefault(vendor(rows[i]["link"]), []).append(rows[i])
 
     out = [
-        "# Wave 1 order sheet (order 4 Jan 2027)",
+        "# Wave 1 order sheet (order 15 Jan 2027, D-465)",
         "",
         "Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not this file. "
         "Tick each line when ordered. Prices are the last ones seen (date per line): check them on the day. "

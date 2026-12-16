@@ -6,7 +6,7 @@ Saved in Fusion as version 68 (15 mm Z plate). Never close or reload the documen
 Waiting for the owner: fitting STEP (January, D-443), hose diameter and bend radius.
 Phase 1 £5,006.57, Phase 1+2 £5,768.74, £268.74 over £5,500 (`M17`, `M18`, `E32` unpriced, `E33` still an estimate until Phil replies).
 
-**102nd (16 Dec): the Antigravity bridge is two-way (D-464, README in `C:/Users/FQN/claude-antigravity/`).** Live-tested and working.
+**106th (16 Dec): purchase order reassessed (D-466 to D-471): bench first, steel early, LiMo 15 Feb, just-in-time orders with a £500 floor; waves to be re-cut when the owner gives the money dates (`docs/run-up-to-order.md`, last section).** **102nd (16 Dec): the Antigravity bridge is two-way (D-464, README in `C:/Users/FQN/claude-antigravity/`).** Live-tested and working.
 
 **Dated plan to commissioning (exams 7 and 14 Jan blocked out): `docs/commissioning-timeline.md`; Wave 1 moves to Fri 15 Jan (D-465); owner answered 16 Dec (May and June blocked; micrometer and probe to buy; purchase order to be reassessed in its own session).** **Order of work until 4 January: `docs/run-up-to-order.md`. Follow its steps 1 to 7; the items below are the detail.** The owner also wants a cheaper water tube (end of that page).
 

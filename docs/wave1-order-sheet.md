@@ -1,4 +1,4 @@
-# Wave 1 order sheet (order 4 Jan 2027)
+# Wave 1 order sheet (order 15 Jan 2027, D-465)
 
 Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not this file. Tick each line when ordered. Prices are the last ones seen (date per line): check them on the day. Resolve the **Check** column before paying.
 
@@ -8,13 +8,14 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E01 | Mesa 7i76EU | 1 pcs | €309.31 = £257.74 incl. import VAT (owner-confirmed price, not yet bought) | 257.74 | 2026-11-05 | [page](https://store.mesanet.com/index.php?route=product/product&product_id=399) |  |
 
-## RS Components (free delivery over £60): £46.87
+## RS Components (free delivery over £60): £59.06
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E25 | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.14 ex / £2.57 inc VAT per pack of 10 (RS 486-4656, ST P6KE33CA) | 2.57 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/tvs-diodes/4864656) |  |
 | ☐ | E28 | D-413 bulkhead power & EMC gland (Neutrik PowerCON True1 + Lapp M20 EMC gland) | 1 lot | RS UK inc VAT (note: RS Wave 1 total £46.87 is under £60 free-delivery threshold after E04 moved to StepperOnline): PowerCON True1 £32.89 + Lapp M20 EMC gland/locknut £11.41 = £44.30 (2 Dec 2026) | 44.30 | 2026-12-02 | [page](https://uk.rs-online.com/web/p/industrial-power-connectors/2843430) | RS Wave 1 total (£46.87) is under £60 free-delivery threshold after E04 moved to StepperOnline |
 | ☐ | E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m |  | to price | 2026-12-12 | [page](https://uk.rs-online.com/web/p/cable-trunking/3011924) | Unconfirmed estimate — confirm live UK price and link |
+| ☐ | T02 | Anti-vibration feet | 4 pcs | £10.16 ex / £12.19 inc VAT (RS 028-5757) | 12.19 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/adjustable-feet/0285757) |  |
 
 ## StepperOnline: £456.47
 
@@ -26,7 +27,7 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (CN warehouse, 2 in stock) + £37.89 shared CN FedEx Express IEN shipping (w/ E05) + £30.81 prepaid CN DDP estimated tax (StepperOnline live cart, 2 Dec 2026) | 127.92 | 2026-12-02 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | CN warehouse low stock (2 left); ships with E05 via FedEx DDP |
 | ☐ | M14 | CL57T V4.1 closed-loop driver | 1 pcs | £34.21 (DE warehouse, 12 in stock; ships with M09 in £28.22 DE DHL Paket; CN £28.75, 487 in stock) (StepperOnline live cart, 2 Dec 2026) | 34.21 | 2026-12-02 | [page](https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41) | DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP) |
 
-## AliExpress (log in, UK delivery): £252.83
+## AliExpress (log in, UK delivery): £309.86
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -42,19 +43,10 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | E29 | D-413 bulkhead aviation connectors: 4× GX20-4, 6× GX16-6, 1× GX16-8, 1× GX20-12 (replaces Deutsch DT, D-415) | 12 pairs | AliExpress logged in, Choice free shipping (8 Dec 2026): 4× GX20-4 £13.88 + 1× GX20-12 £4.12 + 6× GX16-6 £8.64 + 1× GX16-8 £1.48 = £28.12 inc VAT | 28.12 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005013559009860.html) |  |
 | ☐ | M15 | HTD-5M timing pulleys 20T, 15 mm belt, 10 mm bore (Type_0_v6 Y1/Y2 belt drives) | 4 pcs | 4 × £4.29 inc VAT = £17.16, free Choice shipping (AliExpress logged in, Bore 10mm / Width 15mm, 8 Dec 2026) | 17.16 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005001814162235.html) |  |
 | ☐ | M16 | HTD 300-5M-15 timing belts, 15 mm wide, 60T (Type_0_v6 Y1/Y2 belt drives) | 2 pcs | 2 × £4.70 + £1.73 shipping = £11.13 inc VAT (AliExpress logged in, 15mm / 5M-300mm, 8 Dec 2026) | 11.13 | 2026-12-08 | [page](https://www.aliexpress.com/item/1005008251503633.html) |  |
+| ☐ | X01 | Dial test indicator + magnetic base | 1 set | £21.09 inc VAT, free shipping (AliExpress logged in, 2in 1set lever DTI 0.01 mm + flex mag base, 8 Dec 2026) | 21.09 | 2026-12-08 | [page](https://www.aliexpress.com/item/32873269605.html) |  |
+| ☐ | X02 | Precision level 200 mm (AliExpress) | 1 pcs | £18.09 + £17.85 shipping = £35.94 inc VAT (AliExpress logged in, 0-200mm, 8 Dec 2026) | 35.94 | 2026-12-08 | [page](https://www.aliexpress.com/item/32814850915.html) |  |
 
-## LiMo (DDP sea, code 10OFF): £584.22
-
-| ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
-|---|---|---|---|---|---|---|---|---|
-| ☐ | M01 | HGR20 rail set Y: 2 × 625 mm (order 650 mm) + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | $44.84 less 10 % = $40.36 (LiMo HGW20CC 650 mm set, live page 2 Dec 2026) | 30.53 | 2026-12-02 | [page](https://limobearing.com/linear-guide-set-hgw15-20-25-30) | Rail accuracy class (6a) |
-| ☐ | M02 | HGR20 rail set X: 2 × 625 mm (order 650 mm) + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | $44.84 less 10 % = $40.36 (LiMo HGW20CC 650 mm set, live page 2 Dec 2026) | 30.53 | 2026-12-02 | [page](https://limobearing.com/linear-guide-set-hgw15-20-25-30) |  |
-| ☐ | M03 | HGR15 rail set Z: 2 × 350 mm + 4 HGH15CA blocks (Type_0_v6) | 2 pcs | $32.43 less 10 % = $29.19 (LiMo HGH15CA 350 mm set, live page 2 Dec 2026) | 22.08 | 2026-12-02 | [page](https://limobearing.com/linear-guide-set-hgh15-20-25-30) |  |
-| ☐ | M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 725 (DFU1605 double nut) / Z 300 (1204) | 4 pcs | 3 × $159.57 (DFU1605 C5 750 mm + steel house + BKBF12) + $66.39 (SFU1204 C5 300 mm + alu house + BKBF10) = $545.10 less 10 % ($490.59) + DDP sea $129 (Checkout7 shipping, NOT re-checked) (live pages 2 Dec 2026) | 468.65 | 2026-12-02 | [page](https://limobearing.com/dfu1605-2005-2505-2510-double-nut-ball-screw-set-c5-gound) | Re-check LiMo 4-screw V6 DDP sea shipping (currently old $129 V4 Checkout7 figure); LiMo 6a answers; steel housing size; code 10OFF |
-| ☐ | M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 3 pcs | $3.21 each less 10 % (LiMo, owner basket) | 6.56 | 2026-11-24 | [page](https://limobearing.com/) | 3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389) |
-| ☐ | M13 | Motor mounts with fixed bearing: X HM12-60-V, Z HM10-60 (replace the Z and X BK) | 2 pcs | $19.14 (HM12-60 C7) + $18.86 (HM10-60 C7), LiMo page 14 Dec 2026, less 10 % (discount not re-checked) | 25.87 | 2026-12-14 | [page](https://limobearing.com/motor-integrated-mounts-bracket) | Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a) |
-
-## Other: £1,646.61
+## Other: £2,284.70
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
@@ -71,5 +63,20 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | S02 | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 inc VAT, free UK delivery (Amazon UK, Huanyang GT-2R2G-2, live curl 8 Dec 2026; was £171.91) | 171.29 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B077KS9LRY) |  |
 | ☐ | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 inc VAT, free UK delivery (£35+ / Prime) (Amazon UK, RATTMMOTOR 80 mm cast-alu clamp, 8 Dec 2026; 8 left) | 21.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B09S5WDSCK) |  |
 | ☐ | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | 20 L bucket £10.70 (Amazon UK) + barbs £2.38 + 12× 304SS clamps £5.95 (eBay UK) + flow switch £12.51 + 8 mm hose £8.99 + 60 W UK-plug pump £12.60 (eBay UK) = £53.13 inc VAT (9 Dec 2026) | 53.13 | 2026-12-09 | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) | Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes) |
+| ☐ | G16 | Type_0_v6 frame hollow sections & 20×6 flat bar (K I Metals) + 6 mm base plate (Express Metals Swansea) | 1 lot | K I Metals live Store API (curl 11 Dec 2026, per metre ex VAT): RHS 1.42 m × £45.28 = £64.30 + SHS 0.81 m × £67.05 = £54.31 + flat 0.72 m × £2.31 = £1.66 + 3 extra cuts £3.00 (2 free, £1 each) = £123.27 ex / £147.93 inc VAT. Express Metals quote 0000748600 (11 Dec 2026): 6 mm plate £96.00 ex / £115.20 inc VAT (quoted at 810×709; 810×710 re-quote asked). Total £263.13 inc VAT | 263.13 | 2026-12-11 | [page](https://kimetals.co.uk/materials/mild-steel/mild-steel-box-section/kim144709) | Express Metals plate: collect only, quote valid 24 h; K I Metals tubes: collect SA2. Measure the tubes on arrival (A1) |
+| ☐ | X05 | Steel straightedge 500 mm | 1 pcs | £49.97 inc VAT, free UK delivery (Amazon UK, Kinex 1039-30 500 mm DIN 874 0.033 mm/m, 2 Dec 2026) | 49.97 | 2026-12-02 | [page](https://www.amazon.co.uk/dp/B00LHX5XHO) |  |
+| ☐ | X06 | Feeler gauge set | 1 pcs | £5.19 inc VAT (Screwfix 4406R) | 5.19 | 2026-11-15 | [page](https://www.screwfix.com/p/hilka-pro-craft-12700132-32-blade-feeler-gauge/4406r) |  |
+| ☐ | X10 | Engineer's square 300 mm | 1 pcs | £9.58 inc VAT (Amazon, owner 15 Nov 2026; page says free delivery on a first order, otherwise Amazon's usual delivery) | 9.58 | 2026-11-15 | [page](https://www.amazon.co.uk/dp/B000LFTX1G) |  |
+| ☐ | T03 | CLS timber 38 x 89 x 2.4 m (bench frame) | 6 lengths | £6.65 each inc VAT (B&Q Swansea, 238 in store, aisle 109) | 39.90 | 2026-11-08 | [page](https://www.diy.com/departments/planed-c16-whitewood-spruce-cls-timber-l-2-4m-w-89mm-t-38mm/1798297_BQ.prd) |  |
+| ☐ | T04 | CLS timber 38 x 63 x 2.4 m (bench rails) | 2 lengths | £3.75 each inc VAT (B&Q live curl 8 Dec 2026; was £3.97) | 7.50 | 2026-12-08 | [page](https://www.diy.com/departments/essentials-smooth-planed-c16-whitewood-spruce-cls-timber-l-2-4m-w-63mm-t-38mm/1798294_BQ.prd) |  |
+| ☐ | T05 | Hardwood plywood 18 mm 2440 x 1220 (bench top 1220x1000, shelf) | 2 sheets | £35.80 each inc VAT (B&Q Swansea, 96 in store, aisle 54); free in-store cutting, 11 cuts = 5 free + 6 x 50p | 74.60 | 2026-11-08 | [page](https://www.diy.com/departments/hardwood-plywood-l-2440mm-w-1220mm-t-18mm/1696280_BQ.prd) |  |
+| ☐ | T06 | Hardwood plywood 12 mm 2440 x 1220 (bench panels + watertight sump partition) | 1 sheet | £27.65 inc VAT (B&Q Swansea, 63 in store, aisle 54); cut in store | 27.65 | 2026-11-08 | [page](https://www.diy.com/departments/hardwood-plywood-l-2440mm-w-1220mm-t-12mm/1696275_BQ.prd) |  |
+| ☐ | T07 | M8 x 120 bolts + nuts, washers, M8 barrel nuts | 20 sets | Bolts £7.54×2 + washers £4.96 (B&Q) + barrel nuts M8x15 2×£3.69 + £1.65 ship = £9.03 (AliExpress logged in, 8 Dec 2026) | 29.07 | 2026-12-08 | [page](https://www.diy.com/departments/diall-m8-hex-carbon-steel-grade-5-8-bolt-nut-l-120mm-pack-of-10/3663602739456_BQ.prd) |  |
+| ☐ | T09 | M10 × 25 hex-drive threaded wood inserts, zinc-plated carbon steel (20-pack) | 20 pcs (1 pack) | £6.99 inc VAT for 20-pack, free UK delivery (£35+ / Prime) (Amazon UK, 8 Dec 2026) | 6.99 | 2026-12-08 | [page](https://www.amazon.co.uk/dp/B0CZJM4J53) |  |
+| ☐ | T10 | Steel corner braces + angle brackets | 10 pcs | Braces £2.48 per 10 (Screwfix, Parc Tawe 33 in stock) + HD9090 £2.50 x 2 (B&Q Swansea, aisle 101), inc VAT | 7.48 | 2026-11-08 | [page](https://www.screwfix.com/p/essentials-corner-braces-zinc-plated-52mm-x-52mm-x-16-35mm-10-pack/11013) |  |
+| ☐ | T11 | Wood screws 5 x 70, 4 x 30, 4 x 40 | 3 boxes | Goldscrew 5 x 70 (100) £4.29 + 4 x 30 (200) £2.89 + Silverscrew 4 x 40 (200) £3.29 inc VAT (Screwfix; Swansea stock 2026-11-08: all 3 stores, 4 x 40 only 2-3 per store) | 10.47 | 2026-11-08 | [page](https://www.screwfix.com/p/goldscrew-pz-double-countersunk-thread-cutting-multipurpose-screws-5mm-x-70mm-100-pack/16221) |  |
+| ☐ | T12 | PVA wood glue D3/D4, 1 L | 1 pcs | £11.99 inc VAT, free delivery (B&Q marketplace, Bond It D4 1 L) | 11.99 | 2026-11-08 | [page](https://www.diy.com/departments/bond-it-premium-water-resistant-d4-wood-adhesive-glue-internal-external-fast-drying-white-1l/5056437400864_BQ.prd) |  |
+| ☐ | T13 | Yacht varnish 750 ml | 1 pcs | £11.99 inc VAT, sale (Screwfix, Fortress Trade yacht varnish 750 ml; Swansea stock 2026-11-08: 1 at Parc Tawe, 1 at Cwmdu Parc) | 11.99 | 2026-11-08 | [page](https://www.screwfix.com/p/fortress-trade-750ml-clear-gloss-solvent-based-exterior-yacht-varnish/326pc) |  |
+| ☐ | T18 | Bench drawers, pull-out keyboard tray & wet-bay door hardware (V6 Bench D-408) | 1 lot | Curl 12 Dec 2026, inc VAT: B&Q 12 mm hardwood ply 2440 × 1220 £27.65 + Amazon UK: 7 × 250 mm full-extension runner pair, 35 mm high, at £5.85 = £40.95 (B00OEX9CBC) + Qrity 128 mm pulls ×10 £8.99 (B07TMKKDNJ) + zinc hinge pair 38 mm £4.99 (B00N4QBE4I) = £82.58 | 82.58 | 2026-12-12 | [page](https://www.amazon.co.uk/dp/B00OEX9CBC) |  |
 
-**Wave 1 total: £3,244.74** (40 lines, 1 not priced; phase1-schedule.md says £3,244.74)
+**Wave 1 total: £3,367.83** (52 lines, 1 not priced; phase1-schedule.md says £3,367.83)

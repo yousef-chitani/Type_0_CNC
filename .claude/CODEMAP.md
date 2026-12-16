@@ -217,7 +217,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/gen_phase1_xlsx.py` (60) Regenerate docs/phase1-bom.xlsx from docs/bom.csv. Run from the repo root: python tools/gen_phase1_xlsx.py (th  
   label(u), put(r, c, v, bold, fmt, col)
 - `tools/gen_tube_grinding_drawing.py` (41) Drawing for a grinding quote: the three V6 tubes that carry rails. Sizes from docs/bom.csv G16 and
-- `tools/gen_wave1_sheet.py` (113) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
+- `tools/gen_wave1_sheet.py` (114) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
   wave1_ids(), vendor(link), cell(s), main()
 - `tools/open_links.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
   firefox_cmd(), open_tabs(ff, urls, batch), main()
