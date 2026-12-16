@@ -8,7 +8,8 @@
 
 ## 16 Dec 2026 (104th session): chat-log review with Gemini (not CNC work)
 - **Done:** at the owner's request, Claude and Gemini each reviewed the owner's chat history for prompting patterns and AI weaknesses, then agreed a joint report. It was given in chat; working files are local only in `.private/chat-analysis/` (git-ignored via `.git/info/exclude`, never commit). No repo files changed apart from this entry.
-- **Left:** owner's call on which recommendations to adopt as rules (CLAUDE.md, GEMINI.md, memory).
+- **Then:** owner adopted all five recommendations: in global `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, memory `joint-review-rules`, and here the CLAUDE.md rule "One writer for the model and BOM".
+- **Left:** nothing.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
 
 ## 16 Dec 2026 (103rd session): two CNC books reviewed with Gemini

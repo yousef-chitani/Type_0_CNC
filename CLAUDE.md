@@ -8,6 +8,8 @@
 
 **Price checks: ask Antigravity.** From the owner's PC, Claude can prompt the Antigravity desktop app and gets woken by its answer (D-445). Read `C:/Users/FQN/claude-antigravity/README.md`, then run in the background `node C:/Users/FQN/claude-antigravity/ask.mjs --title "..." --file <prompt.md>`. It may use its own browser; the curl rule above is for Claude. Check its answers, and only Claude edits or commits files. Not available in cloud sessions. **Two-way since D-464:** it may ask you a question mid-task (`ask.mjs` exits 4; answer with `--answer <id> --file`), and it or the owner (`@claude` in Antigravity) may message you while you run `listen.mjs` in the background: see the README.
 
+**One writer for the model and BOM.** Only one agent (Claude, or Gemini when Claude hands it over) changes the Fusion document `Type_0_v6` or `docs/bom.csv` at a time; the other proposes changes by message. Read a file fresh before changing it.
+
 **No stand-ins for real parts.** Never use a stand-in (a box, a guessed shape, rough sizes) when an accurate STEP or drawing of the part is available: use it. If none is in the repo's folders (e.g. `cad/vendor/`), stop and ask the owner to fetch it.
 
 Start here: `.claude/NEXT_PROMPT.md` and `.claude/CODEMAP.md`; then the rules in `docs/tasks/README.md` (lines 5 to 11) and only the table row you need.
