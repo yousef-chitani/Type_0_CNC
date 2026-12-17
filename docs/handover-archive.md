@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 16 Dec 2026 (105th session): commissioning timeline
+- **Done:** new `docs/commissioning-timeline.md`: dated table from 16 Dec 2026 to commissioning (about 22 Aug 2027, estimate), with who does what (owner, Claude, Gemini), the critical path and 6 open questions. Exams from the owner's calendar: Machines and Control on Thu 7 Jan, Thermofluids 2 on Thu 14 Jan; daily revision from 16 Dec. Built from the existing plans; it overrides `phase1-schedule.md` where they differ (V6 has no portal casting; spindle lead time from Jianken's quote, about 2 Feb). Linked from `run-up-to-order.md` and `NEXT_PROMPT.md`; task 38 in `tasks/README.md`.
+- **Left:** the owner's answers to the 6 questions (order date 4 or 15 Jan, semester 2 dates, length standard for the ±0.02 check, touch probe, tube steel in January, missing lead times). `phase1-schedule.md` itself is still stale (portal pour, spindle 8 to 9 weeks): bring it in line or point it here.
+- **Then:** owner moved Wave 1 to Fri 15 Jan (D-465); timeline, `run-up-to-order.md` and `NEXT_PROMPT.md` updated (spindle about 15 Feb, LiMo 26 Feb to 19 Mar).
+- **Owner's answers (16 Dec):** May and June are assessment periods (blocked out; commissioning now about 10 Oct 2027); buy a micrometer and a touch probe; reassess the purchase order in a new session; lead times not tracked.
+- **Exact next step:** the purchase-order review session (waves, tube steel early, micrometer, probe; that session is the one writer of `bom.csv`); then `.claude/NEXT_PROMPT.md`, item 0a0 b0 and b1 (CNC work unchanged).
+
 ## 16 Dec 2026 (104th session): chat-log review with Gemini (not CNC work)
 - **Done:** at the owner's request, Claude and Gemini each reviewed the owner's chat history for prompting patterns and AI weaknesses, then agreed a joint report. It was given in chat; working files are local only in `.private/chat-analysis/` (git-ignored via `.git/info/exclude`, never commit). No repo files changed apart from this entry.
 - **Then:** owner adopted all five recommendations: in global `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, memory `joint-review-rules`, and here the CLAUDE.md rule "One writer for the model and BOM".
