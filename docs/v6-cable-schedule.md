@@ -134,6 +134,8 @@ Sketch: `docs/sketches/v6-chain-too-small.png`.
 
 **Startnow A25*77L (AliExpress 4001065765773, page saved by the owner 18 Dec 2026):** £32.61 a metre inc VAT (2 m £65.22), free delivery 25 Dec to 3 Jan, end connectors included. The seller's size chart gives **40 x 96 outside**, radius R55, R75, R100 or R125, but the page offers only "TypeA (Bridge)", so which radius ships is not stated. **96 is 2 wider than the 94 the X axis allows: it does not fit as modelled.** No STEP.
 
+**MHTNC 25x77 (AliExpress 1005007038364074, page saved by the owner 18 Dec 2026):** £29.59 a metre inc VAT (2 m £59.18), free delivery 29 Dec to 5 Jan; radius 75 can be chosen. **Non-opening (enclosed): every cable and its plug must be threaded through the 25 x 77 links, and a cable cannot be added or swapped without pulling the others.** Outside size not stated on the page; a "user manual" PDF is linked but not read. No STEP.
+
 Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 outside: no clearance on the X axis, and 4 taller than igus. AliExpress 1005011994630695 is said to offer radius 75; its price could not be opened. Only igus gives real sizes and a STEP, so only igus can be proved in the model before buying.
 
 **Owner, 12 Dec (D-452):** proposal 3 approved, seal open. Proposal 2 changes to the right side seen from the front: version 65 has no fixed panel there, only the two doors (lower door Y 296 to 808 as modelled open, Z 96 to 518), their 2020 frame and the hinges at Y 771 to 809. So an entry needs a fixed strip beside the door, or the right-hand end of the rear panel. Proposal 1, the bench hole: not confirmed.
