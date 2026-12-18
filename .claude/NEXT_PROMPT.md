@@ -12,6 +12,8 @@ Phase 1 £5,006.57, Phase 1+2 £5,768.74, £268.74 over £5,500 (`M17`, `M18`, `
 
 **Every CAD change: run `docs/cad-check-list.md` before showing or exporting it** (owner, 14 Dec).
 
+**107th (17 to 18 Dec): Task 6 clash check and Task 5 cable data from Antigravity (unchecked; see HANDOVER); bridge id fix; chain D-475. `Type_0_v6` has unsaved changes (backplate parts in a component "(Unsaved)"): ask the owner before any save.** Cable sizes and end points: `docs/v6-cable-runs.csv` (17 of 53 with a size; StepperOnline sizes to ask, owner's OK).
+
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 15 Jan 2027, D-465)
 - [ ] **0a0. Part A of `docs/v6-improvements.md`, before any Wave 1 order.** Read `docs/v6-night-check-2026-12-14.md` first: A1 and A2 are measured, do not measure them again.
   - a. **Done, all in `docs/v6-part-a-checks.md` (last section is the newest):** Z plate support, error budget, A10 to A12, LiMo's mount STEPs and 1204 screw ends (in `cad/vendor/`, measured), VFD manual (RS-485 built in). Do not redo these.
@@ -23,7 +25,7 @@ Phase 1 £5,006.57, Phase 1+2 £5,768.74, £268.74 over £5,500 (`M17`, `M18`, `
   - Do not order `M12`, `M18`, `M13`, `M08`, `X20`, `S04`, `E10` as they stand.
 - [ ] **0. Fluid runs, first (D-451).** Read "Fluid runs first" in `docs/v6-cable-schedule.md` and show `docs/sketches/v6-fluid-runs.png`. In this order:
   - a. Antigravity: the older answers are read; results in `docs/v6-part-a-checks.md`. Cable and chain sizes are in the schedule (open the makers' PDFs to check them).
-  - b. **The 25 x 38 chain is too small:** a bigger one fits (about 77 inside, at most 94 outside, radius 75; see "Does a bigger chain fit?" in the schedule). Prices are in the schedule (igus 2400.07.075.0 £179.30, Amazon £114.08); get the owner's choice, then its STEP. The X loop also hits the left rear bellows: move its moving bracket right by 75 to 90, and raise both moving ends about 42. Sketch: `docs/sketches/v6-chain-too-small.png`.
+  - b. **Chain chosen (D-475): MHTNC 25 x 77 R75, 40 x 96 outside, both axes (`E14`, not ordered; Wave 5).** No STEP: model it from the seller's table in `docs/v6-cable-schedule.md`. X room measured 101 (Y 689 to 790, 18 Dec): redraw the X chain supports and zip-tie plates for Y 692 to 788 (owner's OK before saving), then sweep the loop over full X travel. Older notes: the 25 x 38 chain was too small: a bigger one fits (about 77 inside, at most 94 outside, radius 75; see "Does a bigger chain fit?" in the schedule). Prices are in the schedule (igus 2400.07.075.0 £179.30, Amazon £114.08); get the owner's choice, then its STEP. The X loop also hits the left rear bellows: move its moving bracket right by 75 to 90, and raise both moving ends about 42. Sketch: `docs/sketches/v6-chain-too-small.png`.
   - b2. **Before buying the chain (92nd session):** 25 x 77 only fits water hoses of 13 outside or less (12 is safer). Festo hose refused by the owner (price): see b0 above. Then get the outside sizes of the motor and encoder cables. Sums: `docs/cnc-course-review.md`.
   - c. Owner: confirm the bench hole (545, 690); pick the shop air spot on the right side (D-452; only doors there now); pick the wall seal from 2 or 3 real parts. Never email Jianken about the ports.
   - d. When the chain STEP is in `cad/vendor/`: move the X chain's fixed-end support at least 15 inwards, out of the right rear bellows; then route A02 to A05 and H01 to H03, then A01, A06, A07. Check moving runs at both ends of travel (X -225 to 225).
