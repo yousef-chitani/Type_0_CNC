@@ -4,6 +4,8 @@
 
 **Missing before routing:** outside diameters and bend radii (asked of Antigravity 12 Dec) and a STEP of the cable chain (none in `cad/vendor/`). No stand-ins.
 
+**18 Dec 2026: `docs/v6-cable-runs.csv`** holds each run's cable outside diameter, bend radius (with source) and both end points on the real bodies in `Type_0_v6`, from Antigravity (chat `83d1d076`), **not yet checked by Claude**. Gaps: StepperOnline, AliExpress, eBay and Alibaba pages were blocked (motor, encoder, sensor, pump cables); several ends are not modelled (13 A plugs, pump, Z brake leads, safety relay `E06`, bench e-stop, PE block); VFD, PSUs, PC and others are boxes without terminals. The backplate parts sit in a component named "(Unsaved)".
+
 ## Route points in the model (mm)
 | Point | X, Y, Z |
 |---|---|
