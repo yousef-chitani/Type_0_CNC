@@ -11,7 +11,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 | Wave 2: cabinet electrics, motors, drivers, belts (£920.37) | Mon 25 Jan | `E32` priced, `E33` quoted; cabinet parts final |
 | Wave 3: mould, epoxy, sand, tent (£428.70) | Mon 1 Mar | Mould drawing, casting final |
 | Wave 4: LiMo and JLCCNC plates (£813.53 + `M17`, `M18`) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
-| Wave 5: spindle set, fasteners, sensors, chain, cable (£1,596.83) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
+| Wave 5: spindle set, fasteners, sensors, chain, cable (£1,639.92) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
 | Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£577.79) | Mon 6 Sep | Prices re-checked on the day |
 
 **So only Waves 1 and 2 need settling before mid-January;** the rest have weeks to months.

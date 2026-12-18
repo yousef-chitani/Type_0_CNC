@@ -30,7 +30,7 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | 26 Apr to 2 May | Was the portal pour. Now: gantry frame assembly (steel only). | O | Est.: freed week 17 |
 | **3 May to 4 Jul** | **ASSESSMENT PERIODS (owner, 16 Dec). No hands-on CNC work for the owner** (assumed: none at all). The cast base waits. | O | Owner |
 | 3 May to 4 Jul | Without the owner: the V6 error budget (`v6-improvements.md` E) and the pass rule for the ±0.02 check; LinuxCNC config fixes from part C; assembly notes. | C, G | Est. |
-| **Mon 28 Jun** | **Order Wave 5** (£1,596.83): **spindle** (about 21 working days, so late July), VFD, clamp, cooling loop; machine fasteners; home sensors, cable chain, spindle cable. Ordered online at the end of the assessments. | **O pays** | D-471, D-472 |
+| **Mon 28 Jun** | **Order Wave 5** (£1,639.92): **spindle** (about 21 working days, so late July), VFD, clamp, cooling loop; machine fasteners; home sensors, cable chain, spindle cable. Ordered online at the end of the assessments. | **O pays** | D-471, D-472 |
 | 5 to 18 Jul | **Rail seats** by the method chosen in February. Epoxy: each pour 48 h at 18 °C or more, then 16 h at 50 °C. Measure, then shim or scrape. Measure the LiMo parts against the CAD. **Spindle due about late July:** test it with the VFD and cooling loop (part E, about 2 h) when it comes. | O | 8 h (schedule weeks 19 and 20) |
 | 19 Jul to 1 Aug | Y axis: rails, screws, motors, belts. Gantry on the base, squared to Y. | O | 10 h |
 | 2 to 15 Aug | X and Z axes, Z plate, brake motor, spindle clamp and spindle. | O | 10 h |
@@ -57,7 +57,7 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 
 ## Owner only (nobody else can do these)
 - **16 Dec to 14 Jan:** short decisions: rack stop, A12 warehouse, hose, chain, Z motor mount; log in once so the baskets can be refreshed.
-- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £965.05 (then collect the steel), Wave 2 **25 Jan** £920.37, Wave 3 **1 Mar** £428.70, Wave 4 **26 Apr** £813.53 (LiMo, JLCCNC), Wave 5 **28 Jun** £1,596.83 (spindle), Wave 6 **6 Sep** £577.79 (with tooling).
+- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £965.05 (then collect the steel), Wave 2 **25 Jan** £920.37, Wave 3 **1 Mar** £428.70, Wave 4 **26 Apr** £813.53 (LiMo, JLCCNC), Wave 5 **28 Jun** £1,639.92 (spindle), Wave 6 **6 Sep** £577.79 (with tooling).
 - **15 to 24 Jan:** build the bench first (D-469).
 - **25 Jan to 7 Feb:** PC set-up; collect the steel, measure the tubes; choose the rail-seat method (D-455) by mid-February.
 - **8 Feb to 7 Mar:** cabinet build, bench tests.

@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,302.27** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,345.36** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,400.34 |
 | Spindle | £1,543.25 |
-| Electronics | £812.55 |
+| Electronics | £855.64 |
 | Stand | £322.41 |
 | Metrology | £442.87 |
 | Fixings | £114.42 |
-| **Total** | **£5,302.27** |
+| **Total** | **£5,345.36** |
 
 ## Frame
 
@@ -96,7 +96,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E10 | Inductive proximity switches M8, PNP normally closed, 24 V | 5 pcs | £21.45 |
 | E12 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | £83.20 |
 | E13 | DIN rail, terminals, end stops, ferrules + crimper, wire | 1 lot | £47.86 |
-| E14 | Cable chain and shielded motor cables | 1 lot | £16.09 |
+| E14 | Cable chains X and Y: MHTNC 25x77 R75, bridges open (D-475) | 2 m | £59.18 |
 | E17 | MCBs (C16 + 2× C6; main rotary isolator in E34) | 1 set | £12.17 |
 | E18 | Cabinet filter fan 120 mm (9803 series; exhaust grille dropped D-412/D-416) | 1 set | £17.97 |
 | E21 | Reset button 22 mm green (in your basket) | 1 pcs | £4.51 |

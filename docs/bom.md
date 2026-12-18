@@ -11,19 +11,19 @@ Full list: [bom.csv](bom.csv). **115 line items, 112 priced.** Prices were read 
 | Spindle | 9 | 9 | £1,654.65 |
 | Tool changer | 3 | 3 | £192.54 |
 | Pneumatics | 5 | 5 | £92.60 |
-| Electronics | 30 | 29 | £821.04 |
+| Electronics | 30 | 29 | £864.13 |
 | Enclosure | 4 | 4 | £370.98 |
 | Stand | 16 | 16 | £322.41 |
 | Metrology | 9 | 9 | £442.87 |
 | Fixings | 4 | 4 | £114.42 |
-| **All** | **115** | **112** | **£6,078.28** |
+| **All** | **115** | **112** | **£6,121.37** |
 
-**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£6,078.28**. Not priced yet: M17, M18, E32.
+**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£6,121.37**. Not priced yet: M17, M18, E32.
 
 ## Phase totals (D-66, D-86)
 | Phase | What | GBP priced |
 |---|---|---|
-| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £5,302.27 |
+| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £5,345.36 |
 | 2 | ATC spindle + holders, air, mist, enclosure, tool wheel (D-86) | £776.01 |
 
 Lines still TO PRICE: see the list above.
@@ -123,7 +123,7 @@ Lines still TO PRICE: see the list above.
 | E10 | 1 | Inductive proximity switches M8, PNP normally closed, 24 V | 5 pcs | LJ8A3-2-Z/AY, M8 x 50, PNP NC, 6-36 V DC, 2 mm (set at 0 to 1.6), non-shielded, 1.2 m cable (4 home sensors and a spare) | [product](https://www.aliexpress.com/item/32697192127.html) | 5 × £4.29 = £21.45 inc VAT, free shipping over £8 (AliExpress, Finglai Electric, option "AY PNP NC", read in the browser by Antigravity 14 Dec 2026) | 21.45 | D-448, D-463: pick the option "AY PNP NC"; 9 left on 14 Dec 2026. The page does not say "3-wire" (it lists only other models as two-wire): check on arrival. The 1.2 m cable needs lengthening to reach the control box. Replaces 6 × M12 PNP-NO LJ12A3-4-Z/BY, £13.86. |
 | E12 | 1 | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | 820 × 330 × 2 mm galvanized steel backplate + 150 × 300 × 2 mm PE EMC divider fin (cut from 1000 × 1000 × 2 mm DX51 galv sheet, free cutting) + 8× 16×16×20 mm standoffs (P1S PETG printed spacers; PE via M5 bolts/strap) bolted to 2040 Top Rail Right & Bellows Top Track Right (D-411..D-413) | [product](https://www.metals4u.co.uk/materials/mild-steel/mild-steel-sheet/sheet-galvanised/2942-p) | metals4U 2 mm galv steel sheet 1000×1000 mm (free custom cutting): £57.33 ex VAT / £68.80 inc VAT (live curl 8 Dec 2026) + £12.00 ex / £14.40 inc delivery (the G16 plate moved to Express Metals, so no free delivery) = £83.20 inc VAT | 83.20 | 8 Dec 2026 (live curl): metals4U 2942-p 2 mm galvanised mild steel sheet 1000×1000 mm £57.33 ex / £68.80 inc VAT with free custom cutting (covers 820×330 backplate + 150×300 EMC divider). Free delivery over £150 ex VAT when combined with G16 6 mm plate (else +£14.40 inc VAT). 8× 16×16×20 mm standoffs (D-413) printed in PETG on P1S (or ~£8 for M5×20 Al spacers). Replaces £109.04 RS PRO box. 11 Dec 2026: +£14.40 delivery: the G16 6 mm plate moved to Express Metals, so the >£150 ex free-delivery bundle at metals4U is gone. Express asked to quote the 2 mm galv pieces (draft to Phil). |
 | E13 | 1 | DIN rail, terminals, end stops, ferrules + crimper, wire | 1 lot | 2 × 500 mm DIN rail, HSC8 6-4 crimper + 300 ferrules, BVR 1.5 mm² 10 m (mains), UL1007 18 AWG 10 m (24 V only); RS 30 × 2.5 mm² terminals + 5 end stops | [product](https://www.aliexpress.com/item/4000151397971.html) | AliExpress: DIN rail 2×£5.55 (£11.10, only 3 left), crimper £7.83, 18 AWG £3.65 (£22.58). Amazon UK: Kalitec 10 m H07V-K 1.5 mm² £15.29 (£10.80+£4.49) + Riisoyu 20× UK2.5B + 2 end clamps £9.99 (£25.28) = £47.86 (8 Dec 2026) | 47.86 | 8 Dec 2026 (live Amazon UK): swapped 10 m 1.5 mm² mains wire from AliExpress (£16.69) to Amazon UK Kalitec H07V-K 1.5 mm² 10 m (https://www.amazon.co.uk/dp/B0CKLL45P3, £10.80 + £4.49 ship = £15.29, saves £1.40). Riisoyu 20× UK2.5B DIN blocks + 2 clamps (B0C3VP161M, £9.99). AliExpress portion: DIN rails £11.10 (only 3 left) + crimper £7.83 + 18 AWG £3.65 = £22.58. |
-| E14 | 1 | Cable chain and shielded motor cables | 1 lot |  | [product](https://www.aliexpress.com/item/1005012723966521.html) | £16.09 inc VAT, free shipping (AliExpress logged in, QB-25x38mm R55 1 m, 8 Dec 2026) | 16.09 | D-305 (24 Nov 2026): the Y chain along a wall belonged to the moving gantry. In V4 the table (Y) and the carriage (X, Z) move: re-plan the chain runs in Task 5. Not changed. Old: D-137: the gantry needs a Y chain along one wall. 1 m only: length TBD. Shielded motor cable NOT priced |
+| E14 | 1 | Cable chains X and Y: MHTNC 25x77 R75, bridges open (D-475) | 2 m | 25 high x 77 wide inside, 40 x 96 outside, R75 (seller's size table) | [product](https://www.aliexpress.com/item/1005007038364074.html) | £29.59 a metre inc VAT, free delivery 29 Dec to 5 Jan (owner's saved page, 18 Dec 2026) | 59.18 | D-475 (18 Dec 2026): one 1 m length per axis; was QB-25x38 R55 (£16.09, too small, D-451 work). X room measured 101 (Y 689 to 790): supports and zip-tie plates to be redrawn. Shielded motor cable not in this line and NOT priced. No STEP: model from the seller's table. |
 | E15 | 2 | Enclosure door switch | 1 pcs |  | [product](https://www.aliexpress.com/item/1005006072968001.html) | £8.49 inc VAT, Choice free ship (AliExpress logged in, CZ-93B With K1 standard, 8 Dec 2026) | 8.49 | CZ-93B key interlock, 2 NC. No safety standard stated |
 | E17 | 1 | MCBs (C16 + 2× C6; main rotary isolator in E34) | 1 set | CHINT NXB-63 1P C16 + 2 × C6 (internal 40 A DIN isolator dropped; external 63 A rotary isolator is in E34) | [product](https://www.aliexpress.com/item/1005002971655457.html) | C16 £3.99 + 2 × C6 £4.09 = £12.17 inc VAT, Choice free ship >£8 (AliExpress logged in, 8 Dec 2026) | 12.17 | 9 Dec 2026: dropped redundant EARU 2P 40 A DIN isolator (£4.83) — external 63 A panel-mount rotary isolator on HMI console (E34) is the main disconnect. |
 | E18 | 1 | Cabinet filter fan 120 mm (9803 series; exhaust grille dropped D-412/D-416) | 1 set | 9803-230 120 mm 230 V filter fan + 9803-300 exhaust grille | [product](https://www.aliexpress.com/item/1005003027013500.html) | Fan 9803-230 £7.69 + £10.28 shipping = £17.97 inc VAT (AliExpress logged in, 8 Dec 2026; grille dropped D-412) | 17.97 | 2 Dec 2026 (D-416): dropped £4.99 AliExpress exhaust grille (replaced by P1S-printed PETG louvre in D-412/D-413). |
