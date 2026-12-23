@@ -1,13 +1,13 @@
 """Concept sketch: low sloped HMI console (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure_sketch.py,
 with that unsaved sketch document active. One flat control panel (e-stop, reset, stop, isolator), a custom 12 x 6 key board with
-two encoders on it, and the owner's 27in monitor above; a touchscreen can replace the monitor later. The isolator, the two 22 mm
+two encoders on it, and the owner's 27in monitor on an arm (ROUGH arm); a touchscreen can replace the monitor later. The isolator, the two 22 mm
 buttons and the monitor are the bodies from Type_0_v6; e-stop, keys and encoders are ROUGH. Re-runnable."""
 import adsk.core, adsk.fusion, math
 # mm. p = distance out from the bay front (Y = -100)
 X0,X1=345.5,599.5                      # 254 wide: fits the 256 bed of the P1S
 A=(212.,110.); E=(95.,178.); TOP=(85.4,300.); ZB=74.; W=3.
 PITCH,NX,NY=19.05,12,6                 # key grid
-MON=35.                                # the 27in monitor goes up by this
+MC=(531.,-227.,662.)                   # 27in monitor: centre x, back plane y, centre z, in the drawn arm position
 def tidy(enc,doors,T):
     """Take out extrusion nothing needs now (owner, 23 Dec 2026): the monitor spine and its top bar, the bay's bottom rails
     (posts and panels fix to the worktop) and front mid rail (behind the console); the two right 2040 rails become 2020."""
@@ -117,12 +117,15 @@ def run(_c):
             jog=i>=NX-3 and j<3
             add(box(shelf,cx-9,cx+9,cu-9,cu+9,3,11),'ROUGH key',col.get((i,j)) or (alu if jog else white))
     add(shell,'Console shell, printed, 254 wide, 3 mm wall',white)
-    # monitor for now: the owner's 27in on its 2020 post
-    m=adsk.core.Matrix3D.create(); m.translation=V(0,0,MON/10)
+    # monitor for now: the owner's 27in on an arm, bolted to a 12 mm ply plate that closes the bay front above the console
+    m=adsk.core.Matrix3D.create(); m.translation=V((MC[0]-531)/10,(MC[1]+104)/10,(MC[2]-584)/10)
     for b in ob:
         if b.name.startswith(('VESA 100','27in','Bezel')): t=T.copy(b); T.transform(t,m); add(t,b.name,b.appearance)
-    s=next(b for b in eb if b.isValid and b.name=='2020 Vendor L820:3'); t=T.copy(s); m.translation=V(19.6,0,0); T.transform(t,m)
-    T.booleanOperation(t,abox(515,547,-105,-75,540,874),BT.IntersectionBooleanType); add(t,'Monitor post 2020 L334',s.appearance)
-    s=next(b for b in enc.component.bRepBodies if b.name.startswith('2020 bay rail') and b.boundingBox.minPoint.z>51 and b.boundingBox.maxPoint.y<0); t=T.copy(s); m.translation=V(0,0,35.4); T.transform(t,m)
-    T.booleanOperation(t,abox(345,541,-105,-75,870,900),BT.IntersectionBooleanType); add(t,'Monitor top bar 2020 L196',s.appearance)
+    add(abox(345,590,-100,-88,297,520),'Arm mounting plate, 12 mm ply 245x223',white)
+    J1,J2,J3=(467.,-140.),(634.,-178.),(MC[0],MC[1]+30)
+    def bar(p,q,d): return T.createCylinderOrCone(P(*[k/10 for k in p]),d/20,P(*[k/10 for k in q]),d/20)
+    add(abox(437,497,-110,-100,400,510),'ROUGH arm wall plate',alu); add(abox(455,479,-140,-110,425,455),'ROUGH arm wall bracket',alu)
+    add(bar((*J1,420),(*J1,460),40),'ROUGH arm joint 1',black); add(bar((*J1,470),(*J2,470),28),'ROUGH arm link 1',alu)
+    add(bar((*J2,455),(*J2,515),40),'ROUGH arm joint 2',black); add(bar((*J2,500),(*J3,MC[2]),30),'ROUGH arm link 2',alu)
+    add(bar((*J3,MC[2]-25),(*J3,MC[2]+25),36),'ROUGH arm joint 3',black); add(bar((*J3,MC[2]),(MC[0],MC[1]+4,MC[2]),30),'ROUGH arm head',black)
     print('bodies: isolator',ni,'green',ng,'red',nr,'| shell depth behind the panel at its middle %.0f'%(-100-pt(face,U,0)[0]))
