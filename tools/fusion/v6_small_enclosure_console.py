@@ -1,13 +1,13 @@
 """Concept sketch: low sloped HMI console (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure_sketch.py,
-with that unsaved sketch document active. One flat control panel (e-stop, reset, stop, isolator), a custom 12 x 6 key board with
-two encoders on it, and the owner's 27in monitor on an arm (ROUGH arm); a touchscreen can replace the monitor later. The isolator, the two 22 mm
-buttons and the monitor are the bodies from Type_0_v6; e-stop, keys and encoders are ROUGH. Re-runnable."""
+with that unsaved sketch document active. One flat control panel (e-stop, reset, stop, isolator), a custom 12 x 5 key board (three
+identical 4 x 5 boards, each under 100 x 100 for JLCPCB's cheap size) with two encoders on it, and the owner's 27in monitor on a monTEK wall arm (Amazon B0F83KS32C, shape scaled off the seller's side view: 21.8 in reach); a touchscreen can replace the monitor later. The isolator, the two 22 mm
+buttons and the monitor are the bodies from Type_0_v6; e-stop, keys and encoders are ROUGH. Arm sizes are +/- a few mm. Re-runnable."""
 import adsk.core, adsk.fusion, math
 # mm. p = distance out from the bay front (Y = -100)
 X0,X1=345.5,599.5                      # 254 wide: fits the 256 bed of the P1S
 A=(212.,110.); E=(95.,178.); TOP=(85.4,300.); ZB=74.; W=3.
-PITCH,NX,NY=19.05,12,6                 # key grid
-MC=(531.,-227.,662.)                   # 27in monitor: centre x, back plane y, centre z, in the drawn arm position
+PITCH,NX,NY=19.05,12,5                 # key grid
+MC=(472.,-227.,662.)                   # 27in monitor: centre x, back plane y, centre z, in the drawn arm position
 def tidy(enc,doors,T):
     """Take out extrusion nothing needs now (owner, 23 Dec 2026): the monitor spine and its top bar, the bay's bottom rails
     (posts and panels fix to the worktop) and front mid rail (behind the console); the two right 2040 rails become 2020."""
@@ -108,24 +108,75 @@ def run(_c):
     # custom keyboard, let into the shelf
     kw,kd=NX*PITCH,NY*PITCH; u0=(shelf[3]-kd)/2+3; x0=xc-kw/2
     T.booleanOperation(shell,box(shelf,x0-1.5,x0+kw+1.5,u0-1.5,u0+kd+1.5,-W-4,2),BT.DifferenceBooleanType)
-    add(box(shelf,x0-1,x0+kw+1,u0-1,u0+kd+1,-1.5,0),'Key plate 231x116x1.5',black); add(box(shelf,x0,x0+kw,u0,u0+kd,-8.1,-6.5),'Keyboard PCB 229x114x1.6',green)
-    col={(0,5):green,(1,5):yellow,(2,5):red}
+    add(box(shelf,x0-1,x0+kw+1,u0-1,u0+kd+1,-1.5,0),'Key plate 231x97x1.5',black); [add(box(shelf,x0+q*4*PITCH+.25,x0+(q+1)*4*PITCH-.25,u0,u0+kd,-8.1,-6.5),'Keyboard PCB %d of 3, 75.7x95.2x1.6'%(q+1),green) for q in range(3)]
+    col={(0,4):green,(1,4):yellow,(2,4):red}
     for i in range(NX):
         for j in range(NY):
             cx,cu=x0+(i+.5)*PITCH,u0+(j+.5)*PITCH
-            if j==5 and i>=NX-2: add(cyl(shelf,cx,cu,0,14,15),'ROUGH encoder knob 15 (%s)'%('feed' if i==NX-2 else 'spindle'),alu); continue
+            if j==4 and i>=NX-2: add(cyl(shelf,cx,cu,0,14,15),'ROUGH encoder knob 15 (%s)'%('feed' if i==NX-2 else 'spindle'),alu); continue
             jog=i>=NX-3 and j<3
             add(box(shelf,cx-9,cx+9,cu-9,cu+9,3,11),'ROUGH key',col.get((i,j)) or (alu if jog else white))
     add(shell,'Console shell, printed, 254 wide, 3 mm wall',white)
     # monitor for now: the owner's 27in on an arm, bolted to a 12 mm ply plate that closes the bay front above the console
     m=adsk.core.Matrix3D.create(); m.translation=V((MC[0]-531)/10,(MC[1]+104)/10,(MC[2]-584)/10)
     for b in ob:
-        if b.name.startswith(('VESA 100','27in','Bezel')): t=T.copy(b); T.transform(t,m); add(t,b.name,b.appearance)
+        if b.name.startswith(('27in','Bezel')): t=T.copy(b); T.transform(t,m); add(t,b.name,b.appearance)
     add(abox(345,590,-100,-88,297,520),'Arm mounting plate, 12 mm ply 245x223',white)
-    J1,J2,J3=(467.,-140.),(634.,-178.),(MC[0],MC[1]+30)
-    def bar(p,q,d): return T.createCylinderOrCone(P(*[k/10 for k in p]),d/20,P(*[k/10 for k in q]),d/20)
-    add(abox(437,497,-110,-100,400,510),'ROUGH arm wall plate',alu); add(abox(455,479,-140,-110,425,455),'ROUGH arm wall bracket',alu)
-    add(bar((*J1,420),(*J1,460),40),'ROUGH arm joint 1',black); add(bar((*J1,470),(*J2,470),28),'ROUGH arm link 1',alu)
-    add(bar((*J2,455),(*J2,515),40),'ROUGH arm joint 2',black); add(bar((*J2,500),(*J3,MC[2]),30),'ROUGH arm link 2',alu)
-    add(bar((*J3,MC[2]-25),(*J3,MC[2]+25),36),'ROUGH arm joint 3',black); add(bar((*J3,MC[2]),(MC[0],MC[1]+4,MC[2]),30),'ROUGH arm head',black)
+    # monTEK arm. px,py are pixels of the seller's side view; K mm per pixel (21.8 in = 1185 px)
+    K=554./1185
+    def paint(n,rgb,src=black):
+        a=des.appearances.itemByName(n) or des.appearances.addByCopy(src,n)
+        for q in a.appearanceProperties:
+            if q.objectType==adsk.core.ColorProperty.classType() and q.name in('Color','Image','Glossy Color','Base Color') and not q.isReadOnly:
+                try: q.value=adsk.core.Color.create(*rgb,255)
+                except Exception: pass
+        return a
+    satin=paint('Arm satin black',(84,84,87)); cover=paint('Arm cover charcoal',(112,113,116)); pin=white
+    def side(px,ox,oy,w,rad):           # side profile, extruded w wide, edges rounded; local X along the link, Z up
+        sk=c.sketches.add(c.xZConstructionPlane); L=sk.sketchCurves.sketchLines
+        q=[sk.modelToSketchSpace(P((x-ox)*K/10,0,(oy-y)*K/10)) for x,y in px]
+        for i in range(len(q)): L.addByTwoPoints(q[i],q[(i+1)%len(q)])
+        e=c.features.extrudeFeatures; i=e.createInput(sk.profiles.item(0),adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+        i.setSymmetricExtent(adsk.core.ValueInput.createByReal(w/10),True); bd=e.add(i).bodies.item(0)
+        for rr in (rad,rad*.6,rad*.3):
+            try:
+                ec=adsk.core.ObjectCollection.create(); [ec.add(z) for z in bd.edges]
+                fi=c.features.filletFeatures.createInput(); fi.addConstantRadiusEdgeSet(ec,adsk.core.ValueInput.createByReal(rr/10),False); c.features.filletFeatures.add(fi); break
+            except Exception: rr=0
+        print('  profile width',w,'edge radius',rr)
+        t=T.copy(bd); bd.deleteMe(); sk.deleteMe(); return t
+    def put(t,x,y,z,ang,tilt,n,ap_):
+        ca,sa,ct,st=math.cos(ang),math.sin(ang),math.cos(tilt),math.sin(tilt)
+        M=adsk.core.Matrix3D.create(); M.setWithCoordinateSystem(P(x/10,y/10,z/10),V(ca*ct,sa*ct,st),V(-sa,ca,0),V(-ca*st,-sa*st,ct)); T.transform(t,M); return add(t,n,ap_)
+    def rod(p,q,d): return T.createCylinderOrCone(P(*[k/10 for k in p]),d/20,P(*[k/10 for k in q]),d/20)
+    XW,ZP=580.,335.                     # wall plate centre and bottom: right edge flush with the bay corner post
+    zb=ZP+142*K; L1=317*K; zv=zb+363*K+41*K; La=497*K; st=(MC[2]-31*K-zv)/La; tilt=math.asin(st); L2=16*K+La*math.cos(tilt)+53*K; off=105*K
+    J1=(XW,-100-94*K); J3=(MC[0],MC[1]+off); dx,dy=J3[0]-J1[0],J3[1]-J1[1]; d=math.hypot(dx,dy)
+    cs=(d*d+L1*L1-L2*L2)/(2*d*L1); assert abs(cs)<=1,'monitor position out of the arm\'s reach'
+    base=math.atan2(dy,dx); J2=min(((J1[0]+L1*math.cos(base+q*math.acos(cs)),J1[1]+L1*math.sin(base+q*math.acos(cs))) for q in(1,-1)),key=lambda j:j[1])
+    a1=math.atan2(J2[1]-J1[1],J2[0]-J1[0]); a2=math.atan2(J3[1]-J2[1],J3[0]-J2[0]); y0=-100-27*K; H=335*K
+    wp=abox(XW-30,XW+30,y0,-100,ZP+30,ZP+H-30); T.booleanOperation(wp,abox(XW-12,XW+12,y0,-100,ZP,ZP+H),BT.UnionBooleanType)
+    for sx in(-1,1):
+        for zc in(ZP+18,ZP+H-18): T.booleanOperation(wp,rod((XW+sx*12,y0,zc),(XW+sx*12,-100,zc),36),BT.UnionBooleanType); T.booleanOperation(wp,abox(XW-30,XW+30,y0,-100,ZP+18,ZP+H-18),BT.UnionBooleanType)
+    for zc in(ZP+16.5,ZP+H-16.5): T.booleanOperation(wp,rod((XW,y0-1,zc),(XW,-99,zc),6.5),BT.DifferenceBooleanType); T.booleanOperation(wp,rod((XW,y0-1,zc),(XW,y0+5,zc),14),BT.DifferenceBooleanType)
+    T.booleanOperation(wp,abox(XW-19,XW+19,J1[1],y0+1,zb-70*K,zb),BT.UnionBooleanType); T.booleanOperation(wp,rod((*J1,zb-70*K),(*J1,zb),39),BT.UnionBooleanType)
+    add(wp,'monTEK arm wall plate 60x157',satin)
+    put(side([(133,896),(133,820),(152,780),(450,590),(450,537),(528,537),(528,600),(505,640),(235,835),(212,860),(212,896)],172,898,36,7),*J1,zb,a1,0,'monTEK arm lower link',satin)
+    z2=zb+363*K
+    put(side([(450,534),(455,490),(480,440),(520,425),(548,440),(572,528),(528,534)],489,535,36,5),*J2,z2,a2,0,'monTEK arm elbow head',satin)
+    u=(math.cos(a2),math.sin(a2)); p1=(J2[0]+16*K*u[0],J2[1]+16*K*u[1]); p2=(p1[0]+La*math.cos(tilt)*u[0],p1[1]+La*math.cos(tilt)*u[1]); zq=zv+La*st
+    put(side([(515,425),(1000,415),(975,505),(955,523),(560,525),(530,500)],505,494,44,5),*p1,zv,a2,tilt,'monTEK arm spring cover',cover)
+    put(side([(585,528),(990,524),(960,545),(885,570),(715,570),(690,545),(610,550)],505,494,34,4),*p1,zv,a2,tilt,'monTEK arm lower cover',satin)
+    put(side([(985,432),(1078,430),(1078,497),(1020,505),(985,510)],1002,494,30,3),*p2,zq,a2,0,'monTEK arm end block',satin)
+    n=(-u[1],u[0]); add(rod((p2[0]-22.6*n[0],p2[1]-22.6*n[1],zq),(p2[0]+22.6*n[0],p2[1]+22.6*n[1],zq),12),'monTEK arm pivot pin',pin)
+    add(rod((*J3,zq+0*K),(*J3,zq+70*K),16),'monTEK arm swivel pin',satin)
+    yt=J3[1]-57*K; X,Z=MC[0],MC[2]
+    add(abox(X-9,X+9,yt,J3[1],Z-10,Z+10),'monTEK arm swivel block',satin); add(rod((X-15,yt,Z),(X+15,yt,Z),27),'monTEK arm tilt joint',satin); add(abox(X-14,X+14,MC[1]+3,yt,Z-13,Z+13),'monTEK arm tilt bracket',satin)
+    vp=abox(X-59,X+59,MC[1],MC[1]+3,Z-59,Z+59)
+    for q in(-1,1):
+        T.booleanOperation(vp,rod((X+q*78,MC[1]-1,Z),(X+q*78,MC[1]+4,Z),82),BT.DifferenceBooleanType); T.booleanOperation(vp,rod((X,MC[1]-1,Z+q*88),(X,MC[1]+4,Z+q*88),76),BT.DifferenceBooleanType)
+        for q2 in(-1,1):
+            for g in(37.5,50): T.booleanOperation(vp,rod((X+q*g,MC[1]-1,Z+q2*g),(X+q*g,MC[1]+4,Z+q2*g),5),BT.DifferenceBooleanType)
+    add(vp,'monTEK arm VESA plate 75/100',cover); add(rod((X,MC[1]+8,Z+42),(X,MC[1]+8,Z+52),13),'monTEK arm plate thumbscrew',satin)
+    print('arm: tilt %.0f deg, elbow at X %.0f Y %.0f, links %.0f and %.0f'%(math.degrees(tilt),*J2,L1,L2))
     print('bodies: isolator',ni,'green',ng,'red',nr,'| shell depth behind the panel at its middle %.0f'%(-100-pt(face,U,0)[0]))
