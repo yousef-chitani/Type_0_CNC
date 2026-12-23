@@ -8,7 +8,7 @@ timing or captions here without a new render. The checks always run first and st
 
 Cue file (tools/blender/cues/<clip>.json), picture 1080 x 1350 (4:5):
   keep_clear  pattern of the parts no box may cover
-  cues        id; title, sub (the words); part (pattern of the part's name, then its parents' names joined by
+  cues        id; title (the words, one plain line), sub (optional second line); part (pattern of the part's name, then its parents' names joined by
               " | "); at (mm in the modelled pose: the nearest surface point of the part is followed);
               box (top left corner, px); in, out (s); source (BOM row or decision the words come from)
   intro       optional split screen: until, expand (s), title, sub, main (label), cams: [{dir, label}] with the
@@ -31,7 +31,7 @@ CAPTION_TOP = 1180  # px: from here down is for captions only
 FACE, WELL, LIGHT, DARK = (190, 112, 62), (102, 58, 36), (232, 170, 124), (66, 37, 22)  # face, sunken field, bevels
 ACCENT, INK, SOFT, DESK = (250, 214, 160), (255, 255, 255), (244, 228, 214), (26, 20, 16)
 PLAIN, BOLD = "C:/Windows/Fonts/tahoma.ttf", "C:/Windows/Fonts/tahomabd.ttf"
-TAB, TITLE, SUB, CAPTION = 24, 46, 34, 42  # px
+TAB, TITLE, SUB, CAPTION = 24, 54, 34, 42  # px
 PAD_X, PAD_Y, GAP, BAR, EDGE = 22, 16, 8, 44, 10
 
 
@@ -45,8 +45,8 @@ def ease(u):
 
 
 def box_size(c):
-    w = max(font(TITLE, True).getlength(c["title"]), font(SUB).getlength(c["sub"]))
-    return round(w + 2 * (PAD_X + EDGE)), BAR + TITLE + GAP + SUB + 2 * PAD_Y + EDGE
+    w = max(font(TITLE, True).getlength(c["title"]), font(SUB).getlength(c.get("sub", "")))
+    return round(w + 2 * (PAD_X + EDGE)), BAR + TITLE + (GAP + SUB if c.get("sub") else 0) + 2 * PAD_Y + EDGE
 
 
 def rect(c):
@@ -196,7 +196,7 @@ def draw_callout(img, c, tip, t):
         path = [(x * SS, y * SS) for x, y in leader(c, tip)]
         d.line(path, fill=DARK, width=8 * SS, joint="curve")
         d.line(path, fill=ACCENT, width=4 * SS, joint="curve")
-        dialog(d, box, c.get("name", "Type 0"), c["title"], c["sub"])
+        dialog(d, box, c.get("name", "Type 0"), c["title"], c.get("sub", ""))
     elif t >= 0.12:
         zoom(d, here, box, min((t - 0.12) / 0.26, left / 0.2))
     x, y, r = tip[0] * SS, tip[1] * SS, 11 * SS
@@ -257,7 +257,7 @@ def draw_intro(img, it, k, t, frames_dir, f):
     (w, h), end = box_size(it), it["until"]
     x, y = (k[0] - w) // 2, (k[1] - h) // 2
     if 0.65 <= t < end - 0.95:
-        dialog(d, (x, y, x + w, y + h), "Type 0", it["title"], it["sub"])
+        dialog(d, (x, y, x + w, y + h), "Type 0", it["title"], it.get("sub", ""))
     elif 0.5 <= t < 0.65:
         zoom(d, (k[0] / 2, k[1] / 2) * 2, (x, y, x + w, y + h), (t - 0.5) / 0.15)
     if end - 1.1 < t < end + 0.15:  # in from the right, click, gone

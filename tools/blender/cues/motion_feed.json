@@ -3,10 +3,9 @@
   "keep_clear": "jianken|XGantry|Fixture Plate|EG Base|Zaxis Dual",
   "intro": {"until": 3.2, "expand": 0.5, "title": "Type 0", "sub": "CNC mill, design render", "main": "Machine", "cams": [{"dir": "spindle", "label": "Spindle"}, {"dir": "side", "label": "Gantry"}, {"dir": "top", "label": "Top"}]},
   "cues": [
-    {"id": "base", "title": "Epoxy-granite base", "sub": "cast in one piece", "part": "^EG Base", "at": [0, 0, 110], "box": [516, 1002], "in": 4.2, "out": 7.2, "source": "D-383, D-397", "name": "Base"},
-    {"id": "gantry", "title": "Steel gantry", "sub": "120 mm box section, 8 mm wall", "part": "^SOLID \\| XGantry", "at": [-230, 557, 372], "box": [60, 90], "in": 7.5, "out": 10.5, "source": "G16", "name": "Gantry"},
-    {"id": "screws", "title": "Ground ballscrews", "sub": "5 mm lead on X and Y", "part": "^X 1610 Ballscrew", "at": [-240, 609, 488], "box": [60, 90], "in": 10.8, "out": 13.8, "source": "M05, D-414", "name": "X and Y axes"},
-    {"id": "spindle", "title": "2.2 kW spindle", "sub": "24,000 rpm, water-cooled", "part": "jianken", "at": [-262, 412, 640], "box": [572, 90], "in": 14.1, "out": 17.1, "source": "S01", "name": "Spindle"},
-    {"id": "plate", "title": "Fixture plate", "sub": "M8 threads and dowel holes", "part": "^Fixture Plate", "at": [60, 80, 165], "box": [539, 1002], "in": 17.4, "out": 20.4, "source": "M11, D-385", "name": "Table"}
+    {"id": "base", "title": "Cast base", "part": "^EG Base", "at": [0, 0, 110], "box": [702, 1002], "in": 4.2, "out": 7.2, "source": "D-383, D-397", "name": "Type 0"},
+    {"id": "gantry", "title": "Steel gantry", "part": "^SOLID \\| XGantry", "at": [-230, 557, 372], "box": [60, 90], "in": 7.8, "out": 10.8, "source": "G16", "name": "Type 0"},
+    {"id": "spindle", "title": "Cuts metal", "part": "jianken", "at": [-262, 412, 640], "box": [671, 90], "in": 11.4, "out": 14.4, "source": "S01, docs/linkedin-post.md", "name": "Type 0"},
+    {"id": "plate", "title": "Bolt-down table", "part": "^Fixture Plate", "at": [60, 80, 165], "box": [529, 1002], "in": 15.0, "out": 18.0, "source": "M11, D-385", "name": "Type 0"}
   ]
 }
