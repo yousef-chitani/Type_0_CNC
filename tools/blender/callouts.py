@@ -29,9 +29,12 @@ SS = 2  # the overlay is drawn at twice the size, then scaled down: smooth edges
 MARGIN = 54  # px, nothing closer to the edge
 CAPTION_TOP = 1180  # px: from here down is for captions only
 FACE, WELL, LIGHT, DARK = (190, 112, 62), (102, 58, 36), (232, 170, 124), (66, 37, 22)  # face, sunken field, bevels
+ACTIVE = (226, 132, 66)  # title bar of the window that has the focus
 ACCENT, INK, SOFT, DESK = (250, 214, 160), (255, 255, 255), (244, 228, 214), (26, 20, 16)
 PLAIN, BOLD = "C:/Windows/Fonts/tahoma.ttf", "C:/Windows/Fonts/tahomabd.ttf"
 TAB, TITLE, SUB, CAPTION = 24, 54, 34, 42  # px
+TABS, TAB_STEP = 1.3, 0.26  # s: the focus starts to move this long before the first camera opens
+PX = 3  # px: one hard pixel of the lines
 PAD_X, PAD_Y, GAP, BAR, EDGE = 22, 16, 8, 44, 10
 
 
@@ -108,29 +111,42 @@ def check(cues, tr) -> list:
 
 
 def leader(c, tip):
-    """From the box edge nearest to the part: straight out of the box, then to the part."""
+    """From the box edge nearest to the part to the part, level and upright runs only."""
     x0, y0, x1, y1 = rect(c)
-    cx = min(max(tip[0], x0 + 40), x1 - 40)
-    if tip[1] > y1 or tip[1] < y0:  # box above or below
-        y = y1 if tip[1] > y1 else y0
-        cx = x0 + 60 if tip[0] < x0 + 60 else x1 - 60 if tip[0] > x1 - 60 else cx
-        return [(cx, y), (cx, y + (28 if y == y1 else -28)), tip]
-    x = x1 if tip[0] > x1 else x0
-    return [(x, (y0 + y1) / 2), (x + (28 if x == x1 else -28), (y0 + y1) / 2), tip]
+    if y0 <= tip[1] <= y1:  # box beside the part
+        return [(x1 if tip[0] > x1 else x0, tip[1]), tip]
+    cx = min(max(tip[0], x0 + 60), x1 - 60)
+    return [(cx, y1 if tip[1] > y1 else y0), (cx, tip[1]), tip]
 
 
-def along(pts, u):
-    """The first part (0..1 of the length) of a polyline."""
-    seg = [((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 for a, b in zip(pts, pts[1:])]
-    left, out = u * sum(seg), [pts[0]]
-    for a, b, s in zip(pts, pts[1:], seg):
-        if left >= s:
-            out.append(b)
-            left -= s
-            continue
-        out.append((a[0] + (b[0] - a[0]) * left / s, a[1] + (b[1] - a[1]) * left / s))
-        break
-    return out
+class Pixels:
+    """Lines as an early-2000s program drew them: hard pixels (PX screen px each), no smoothing."""
+
+    def __init__(self, size):
+        self.size = size
+        self.lay = Image.new("RGBA", (-(-size[0] // PX), -(-size[1] // PX)), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.lay)
+
+    def line(self, pts):
+        q = [(int(x // PX), int(y // PX)) for x, y in pts]
+        self.d.line([(x + 1, y + 1) for x, y in q], fill=DARK)  # one pixel of shadow
+        self.d.line(q, fill=ACCENT)
+
+    def handle(self, x, y):
+        """The square handle of a selected object."""
+        x, y = int(x // PX), int(y // PX)
+        self.d.rectangle((x - 3, y - 3, x + 3, y + 3), fill=INK, outline=DARK)
+
+    def dotted(self, box):
+        """The dotted rectangle of whatever has the focus; every other pixel dark, so it shows on any picture."""
+        x0, y0, x1, y1 = (int(v // PX) for v in box)
+        edge = [(x, y) for x in range(x0, x1 + 1) for y in (y0, y1)] + [(x, y) for y in range(y0, y1 + 1) for x in (x0, x1)]
+        for x, y in edge:
+            self.d.point((x, y), fill=INK if (x + y) % 2 else DARK)
+
+    def onto(self, img):
+        big = self.lay.resize((self.lay.width * PX, self.lay.height * PX), Image.NEAREST)
+        img.alpha_composite(big.crop((0, 0, *self.size)))
 
 
 def bevel(d, box, fill, sunk=False, width=2):
@@ -142,11 +158,13 @@ def bevel(d, box, fill, sunk=False, width=2):
     d.rectangle((x0, y1 - w + 1, x1, y1), fill=b), d.rectangle((x1 - w + 1, y0, x1, y1), fill=b)
 
 
-def window(d, box, name, pressed=False):
+def window(d, box, name, pressed=False, active=False):
     """Frame and title bar, in overlay pixels (box times SS). Buttons: minimise, maximise, close."""
     x0, y0, x1, y1 = (v * SS for v in box)
     bevel(d, (x0, y0, x1, y1), FACE)
     cy = y0 + BAR * SS / 2
+    if active:
+        d.rectangle((x0 + 4 * SS, y0 + 4 * SS, x1 - 4 * SS, y0 + (BAR - 3) * SS), fill=ACTIVE)
     d.rectangle((x0 + 14 * SS, cy - 9 * SS, x0 + 32 * SS, cy + 9 * SS), outline=ACCENT, width=3 * SS)  # own little icon:
     d.rectangle((x0 + 21 * SS, cy - 2 * SS, x0 + 25 * SS, cy + 2 * SS), fill=ACCENT)  # a plate with a hole
     d.text((x0 + 44 * SS, cy), name, font=font(TAB * SS), fill=SOFT, anchor="lm")
@@ -163,10 +181,6 @@ def window(d, box, name, pressed=False):
             d.line((bx - r, cy + r, bx + r, cy + r), fill=SOFT, width=2 * SS)
 
 
-def maximise_at(box):
-    return box[2] - 58, box[1] + BAR / 2
-
-
 def dialog(d, box, name, title, sub):
     """A window with the two lines of text in a sunken field."""
     window(d, box, name)
@@ -177,33 +191,26 @@ def dialog(d, box, name, title, sub):
     d.text((x, y + (TITLE + GAP + SUB * 0.5) * SS), sub, font=font(SUB * SS), fill=SOFT, anchor="lm")
 
 
-def zoom(d, a, b, u):
-    """The old opening effect: outlines that jump from a to b."""
-    for k in range(3):
-        v = u - 0.16 * k
-        if 0 <= v <= 1:
-            d.rectangle([(p + (q - p) * v) * SS for p, q in zip(a, b)], outline=LIGHT if k else SOFT, width=2 * SS)
+def zoom(px, a, b, u):
+    """The outline of a window on its way from a to b, in a few steps."""
+    v = min(int(u * 5) + 1, 5) / 5
+    px.dotted([p + (q - p) * v for p, q in zip(a, b)])
 
 
 def draw_callout(img, c, tip, t):
-    """t: s since the cue began. Marker on the part, outlines jump out to the box, the window is there; at the end
+    """t: s since the cue began. Handle on the part, an outline goes out to the box, the window is there; at the end
     it goes back the same way."""
-    left, box = c["out"] - c["in"] - t, rect(c)
-    lay = Image.new("RGBA", (img.width * SS, img.height * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    here = (tip[0] - 9, tip[1] - 9, tip[0] + 9, tip[1] + 9)
+    left, box, px = c["out"] - c["in"] - t, rect(c), Pixels(img.size)
     if t >= 0.38 and left > 0.2:
-        path = [(x * SS, y * SS) for x, y in leader(c, tip)]
-        d.line(path, fill=DARK, width=8 * SS, joint="curve")
-        d.line(path, fill=ACCENT, width=4 * SS, joint="curve")
-        dialog(d, box, "", c["title"], c.get("sub", ""))
+        px.line(leader(c, tip))
     elif t >= 0.12:
-        zoom(d, here, box, min((t - 0.12) / 0.26, left / 0.2))
-    x, y, r = tip[0] * SS, tip[1] * SS, 11 * SS
-    d.rectangle((x - r - 2 * SS, y - r - 2 * SS, x + r + 2 * SS, y + r + 2 * SS), fill=DARK)
-    d.rectangle((x - r, y - r, x + r, y + r), fill=ACCENT)
-    d.rectangle((x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS), fill=DARK)
-    img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
+        zoom(px, (tip[0] - 9, tip[1] - 9, tip[0] + 9, tip[1] + 9), box, min((t - 0.12) / 0.26, left / 0.2))
+    px.handle(*tip)
+    px.onto(img)
+    if t >= 0.38 and left > 0.2:
+        lay = Image.new("RGBA", (img.width * SS, img.height * SS), (0, 0, 0, 0))
+        dialog(ImageDraw.Draw(lay), box, "", c["title"], c.get("sub", ""))
+        img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
 
 
 def panels(k):
@@ -212,15 +219,14 @@ def panels(k):
     return [(x * w + g, y * h + g, (x + 1) * w - g, (y + 1) * h - g) for y in (0, 1) for x in (0, 1)]
 
 
-def cursor(d, x, y):
-    shape = [(0, 0), (0, 17), (4, 13.4), (6.8, 19.6), (9.2, 18.5), (6.5, 12.5), (12, 12.5)]
-    pts = [((x + a * 2.6) * SS, (y + b * 2.6) * SS) for a, b in shape]
-    d.polygon(pts, fill=INK)
-    d.line(pts + pts[:2], fill=(0, 0, 0), width=3 * SS, joint="curve")
+def focus(it, t):
+    """Which camera window has the focus: Tab steps through 2, 3, 4 and back to 1, which then opens. None before."""
+    n = int((t - (it["until"] - TABS)) // TAB_STEP)
+    return None if n < 0 else (1, 2, 3, 0)[min(n, 3)]
 
 
 def draw_intro(img, it, k, t, frames_dir, f):
-    """The same moment in four camera windows; a cursor then maximises the first one."""
+    """The same moment in four camera windows; the focus steps through them and the first one opens."""
     u = min(max((t - it["until"]) / it["expand"], 0), 1)
     grow = u * u * (3 - 2 * u)
     out = Image.new("RGBA", tuple(k), (*DESK, 255))
@@ -237,34 +243,35 @@ def draw_intro(img, it, k, t, frames_dir, f):
             pic = Image.open(os.path.join(frames_dir, cams[i]["dir"], "f%04d.png" % f)).convert("RGBA")
         box = tuple(round(b) for b in box)
         if on < 0.12:
-            lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
+            px = Pixels(out.size)
             m = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2) * 2
-            zoom(ImageDraw.Draw(lay), m, box, on / 0.12)
-            out.alpha_composite(lay.resize(out.size, Image.LANCZOS))
+            zoom(px, m, box, on / 0.12)
+            px.onto(out)
             continue
         lay = Image.new("RGBA", ((box[2] - box[0]) * SS, (box[3] - box[1]) * SS), (0, 0, 0, 0))
         w, h = box[2] - box[0], box[3] - box[1]
         window(ImageDraw.Draw(lay), (0, 0, w - 0.5, h - 0.5), "Cam %d" % (i + 1),
-               pressed=i == 0 and t > it["until"] - 0.12)
+               pressed=i == 0 and t > it["until"] - 0.12, active=i == focus(it, t))
         out.paste(lay.resize((w, h), Image.LANCZOS), box[:2])
         iw, ih = w - 2 * EDGE, h - BAR - EDGE  # picture area: fill it, cut what is over
         s = max(iw / pic.width, ih / pic.height)
         cw, ch = iw / s, ih / s
         x, y = (pic.width - cw) / 2, (pic.height - ch) / 2
         out.paste(pic.resize((iw, ih), Image.LANCZOS, box=(x, y, x + cw, y + ch)), (box[0] + EDGE, box[1] + BAR))
-    lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    (w, h), end = box_size(it), it["until"]
+        if i == focus(it, t) and not grow:
+            px = Pixels(out.size)
+            px.dotted((box[0] + EDGE + 9, box[1] + BAR + 9, box[2] - EDGE - 10, box[3] - EDGE - 10))
+            px.onto(out)
+    (w, h), end = box_size(it), it["until"] - TABS - 0.1
     x, y = (k[0] - w) // 2, (k[1] - h) // 2
-    if 0.65 <= t < end - 0.95:
-        dialog(d, (x, y, x + w, y + h), "", it["title"], it.get("sub", ""))
+    if 0.65 <= t < end:
+        lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
+        dialog(ImageDraw.Draw(lay), (x, y, x + w, y + h), "", it["title"], it.get("sub", ""))
+        out.alpha_composite(lay.resize(out.size, Image.LANCZOS))
     elif 0.5 <= t < 0.65:
-        zoom(d, (k[0] / 2, k[1] / 2) * 2, (x, y, x + w, y + h), (t - 0.5) / 0.15)
-    if end - 1.1 < t < end + 0.15:  # in from the right, click, gone
-        m, v = maximise_at(panels(k)[0]), min((t - end + 1.1) / 0.8, 1)
-        v = v * v * (3 - 2 * v)
-        cursor(d, 860 + (m[0] - 860) * v, 900 + (m[1] - 900) * v)
-    out.alpha_composite(lay.resize(out.size, Image.LANCZOS))
+        px = Pixels(out.size)
+        zoom(px, (k[0] / 2, k[1] / 2) * 2, (x, y, x + w, y + h), (t - 0.5) / 0.15)
+        px.onto(out)
     return out
 
 
