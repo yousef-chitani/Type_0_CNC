@@ -14,6 +14,7 @@ Cue file (tools/blender/cues/<clip>.json), picture 1080 x 1350 (4:5):
   cues        id; title (the words, one plain line), sub (optional second line); part (pattern of the part's name, then its parents' names joined by
               " | "); at (mm in the modelled pose: the nearest surface point of the part is followed);
               box (top left corner, px); in, out (s); source (BOM row or decision the words come from)
+  type        optional [[character, s], ...]: the intro title appears as it is typed, with a key sound each
   intro       optional split screen: until, expand (s), title, sub (optional), cams: [{dir}] with the
               same frames from other cameras in FRAMES_DIR/<dir>/ (render_clip.py motion_feed:feed_top ...)
 Look: early-2000s desktop windows (muted orange, bevelled, cream accent; no real program's name or logo).
@@ -231,6 +232,20 @@ def focus(it, t):
     return None if n < 0 else (1, 2, 3, 0)[min(n, 3)]
 
 
+def typed(it, t):
+    """The title as far as it is typed, with a blinking text cursor; the whole title if nothing types it."""
+    if "type" not in it:
+        return it["title"]
+    left, n = [s for _, s in it["type"]], 0
+    for ch in it["title"]:  # a space comes with the character after it
+        if not left or left[0] > t:
+            break
+        n += 1
+        if ch != " ":
+            left.pop(0)
+    return it["title"][:n].rstrip() + ("|" if n < len(it["title"]) or t % 0.5 < 0.25 else "")
+
+
 def draw_intro(img, it, k, t, frames_dir, f):
     """The same moment in four camera windows; the focus steps through them and the first one opens."""
     u = min(max((t - it["until"]) / it["expand"], 0), 1)
@@ -272,7 +287,7 @@ def draw_intro(img, it, k, t, frames_dir, f):
     x, y = (k[0] - w) // 2, (k[1] - h) // 2
     if 0.65 <= t < end:
         lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
-        dialog(ImageDraw.Draw(lay), (x, y, x + w, y + h), "", it["title"], it.get("sub", ""))
+        dialog(ImageDraw.Draw(lay), (x, y, x + w, y + h), "", typed(it, t), it.get("sub", ""))
         out.alpha_composite(lay.resize(out.size, Image.LANCZOS))
     elif 0.5 <= t < 0.65:
         px = Pixels(out.size)
@@ -352,6 +367,8 @@ def main():
     ap.add_argument("--voice"), ap.add_argument("--captions")
     a = ap.parse_args()
     cues = json.load(open(a.cues, encoding="utf-8"))
+    if "type" in cues:
+        cues["intro"]["type"] = cues["type"]
     tr = json.load(open(os.path.join(a.frames, "tracks.json"), encoding="utf-8"))
     bad = check(cues, tr)
     print("\n".join(bad) or "checks passed: %d callouts" % len(cues["cues"]))

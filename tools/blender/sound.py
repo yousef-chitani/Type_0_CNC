@@ -31,9 +31,13 @@ def events(cues, tabs, step) -> list:
     out, it = [], cues.get("intro")
     if it:
         out += [(0.12 * i + 0.1, MENU, 0.4) for i in range(4)]
-        out += [(0.65, it.get("sound", "chimes"), 0.55)]
+        out += [(0.65, it.get("sound", "chimes"), 0.55 if "type" not in cues else 0.3)]
         out += [(it["until"] - tabs + step * i, CLICK, 0.5) for i in range(4)]
         out += [(it["until"], OPEN, 0.55)]
+    out += [(t, CLICK, 0.6) for _, t in cues.get("type", ())]
+    w = cues.get("wave")
+    if w:  # the ripple over the keys: a run of soft clicks
+        out += [(w["at"] + w["for"] * i / 12, CLICK, 0.25) for i in range(13)]
     for c in cues["cues"]:
         out += [(c["in"], CLICK, 0.4), (c["in"] + 0.38, c.get("sound", "ding"), 0.55), (c["out"] - 0.2, CLOSE, 0.4)]
     return out

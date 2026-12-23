@@ -5,6 +5,7 @@ a .glb in metres (glTF is Y-up; Blender's importer turns it back to Z-up).
 
     python tools/step_to_gltf.py cad/v6/render/Type_0_v6.step cad/v6/render/Type_0_v6.glb
     python tools/step_to_gltf.py <step> <glb> --check     # only check an existing .glb
+    python tools/step_to_gltf.py <step> <glb> --bodies    # one part with many bodies: a node per body name
 
 --check asserts: > 100 mesh nodes, > 90 % of them named (not Part.001-style), and every
 side of the overall bounding box between 500 and 2000 mm (catches a x10 unit slip).
@@ -62,6 +63,81 @@ def convert(step: Path, out: Path, tol_mm: float = 0.05, ang_tol: float = 0.2) -
     facts = check(out)
     facts["seconds"] = {"read": round(t_read), "mesh": round(t_mesh), "total": round(time.time() - t0)}
     return facts
+
+
+def convert_bodies(step: Path, out: Path, tol_mm: float = 0.03, ang_tol: float = 0.15) -> dict:
+    """For a STEP that is one part with many named bodies (convert() would give one lump). Bodies with the same
+    name become one node; colours are the bodies' own, read from the file's text."""
+    from OCP.BRep import BRep_Builder
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.IFSelect import IFSelect_RetDone
+    from OCP.Message import Message_ProgressRange
+    from OCP.Quantity import Quantity_Color, Quantity_TOC_sRGB
+    from OCP.RWGltf import RWGltf_CafWriter
+    from OCP.RWMesh import RWMesh_CoordinateSystem_Zup, RWMesh_NameFormat_ProductOrInstance
+    from OCP.STEPControl import STEPControl_Reader
+    from OCP.TCollection import TCollection_AsciiString, TCollection_ExtendedString
+    from OCP.TColStd import TColStd_IndexedDataMapOfStringString
+    from OCP.TDataStd import TDataStd_Name
+    from OCP.TDocStd import TDocStd_Document
+    from OCP.TopAbs import TopAbs_SOLID
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopoDS import TopoDS_Compound
+    from OCP.XCAFDoc import XCAFDoc_ColorSurf, XCAFDoc_DocumentTool
+
+    ent = dict(re.findall(r"^#(\d+)=(.*?);\s*$", step.read_text(encoding="utf-8", errors="replace"), re.M | re.S))
+    style = {}
+    for v in ent.values():
+        m = re.match(r"STYLED_ITEM\('[^']*',\(#(\d+)[^)]*\),#(\d+)\)", v)
+        if m and ent[m[2]].startswith("MANIFOLD_SOLID_BREP"):
+            todo, seen = [m[1]], set()
+            while todo:
+                i = todo.pop()
+                if i in seen:
+                    continue
+                seen.add(i)
+                c = re.match(r"COLOUR_RGB\('[^']*',([^,]+),([^,]+),([^)]+)\)", ent[i])
+                if c:
+                    style[m[2]] = tuple(float(x) for x in c.groups())
+                    break
+                todo += re.findall(r"#(\d+)", ent[i])
+    rd = STEPControl_Reader()
+    if rd.ReadFile(str(step)) != IFSelect_RetDone or not rd.TransferRoots():
+        raise SystemExit("cannot read %s" % step)
+    solids, x = [], TopExp_Explorer(rd.OneShape(), TopAbs_SOLID)
+    while x.More():
+        solids.append(x.Current())
+        x.Next()
+    # the reader drops the names but keeps the order of the representation's list
+    lists = [v for v in ent.values() if v.startswith("ADVANCED_BREP_SHAPE_REPRESENTATION")]
+    bodies = [i for v in lists for i in re.findall(r"#(\d+)", v) if ent[i].startswith("MANIFOLD_SOLID_BREP")]
+    if len(lists) != 1 or len(bodies) != len(solids):
+        raise SystemExit("not one part with named bodies: %d lists, %d names, %d solids" % (len(lists), len(bodies), len(solids)))
+    groups, colour, b = {}, {}, BRep_Builder()
+    for i, shape in zip(bodies, solids):
+        name = re.match(r"MANIFOLD_SOLID_BREP\(\s*'((?:[^']|'')*)'", ent[i])[1]
+        if name not in groups:
+            groups[name] = TopoDS_Compound()
+            b.MakeCompound(groups[name])
+            colour[name] = style.get(i)
+        b.Add(groups[name], shape)
+    doc = TDocStd_Document(TCollection_ExtendedString("XmlOcaf"))
+    st, ct = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main()), XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
+    for name, shp in groups.items():
+        BRepMesh_IncrementalMesh(shp, tol_mm, False, ang_tol, True)
+        lab = st.AddShape(shp, False)
+        TDataStd_Name.Set_s(lab, TCollection_ExtendedString(name))
+        if colour[name]:
+            ct.SetColor(lab, Quantity_Color(*colour[name], Quantity_TOC_sRGB), XCAFDoc_ColorSurf)
+    w = RWGltf_CafWriter(TCollection_AsciiString(str(out)), True)
+    cs = w.ChangeCoordinateSystemConverter()
+    cs.SetInputLengthUnit(0.001)
+    cs.SetInputCoordinateSystem(RWMesh_CoordinateSystem_Zup)
+    w.SetNodeNameFormat(RWMesh_NameFormat_ProductOrInstance)
+    w.SetMeshNameFormat(RWMesh_NameFormat_ProductOrInstance)
+    if not w.Perform(doc, TColStd_IndexedDataMapOfStringString(), Message_ProgressRange()):
+        raise SystemExit("glTF write failed")
+    return check(out) | {"no_colour": [n for n, c in colour.items() if not c]}
 
 
 def _load_glb(path: Path) -> dict:
@@ -144,7 +220,9 @@ def _assert(f: dict) -> None:
 
 if __name__ == "__main__":
     step, glb = Path(sys.argv[1]), Path(sys.argv[2])
-    if "--check" in sys.argv and glb.exists() and "--convert" not in sys.argv:
+    if "--bodies" in sys.argv:
+        print(json.dumps(convert_bodies(step, glb)))
+    elif "--check" in sys.argv and glb.exists() and "--convert" not in sys.argv:
         _assert(check(glb))
     else:
         if not glb.exists() and "--check" in sys.argv and "--convert" not in sys.argv:

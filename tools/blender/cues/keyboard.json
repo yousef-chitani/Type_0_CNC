@@ -1,0 +1,10 @@
+{
+  "seconds": 9.0,
+  "type": [["T", 0.95], ["Y", 1.1], ["P", 1.25], ["E", 1.4], ["0", 1.75]],
+  "wave": {"at": 4.4, "for": 1.0},
+  "keep_clear": "housing \\((keys|touch)",
+  "intro": {"until": 3.6, "expand": 0.5, "title": "Type 0", "cams": [{"dir": "close"}, {"dir": "side"}, {"dir": "top"}]},
+  "cues": [
+    {"id": "knobs", "title": "Feed and speed", "part": "ROUGH knob", "at": [104, 27, 34], "box": [500, 200], "in": 5.9, "out": 8.4, "source": "D-479, docs/HANDOVER.md"}
+  ]
+}

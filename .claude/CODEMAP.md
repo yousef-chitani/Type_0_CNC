@@ -41,8 +41,8 @@ docs/  (254 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (90 files)  # calc scripts, BOM generators, hook
-  blender/  (8 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (92 files)  # calc scripts, BOM generators, hook
+  blender/  (10 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -135,14 +135,16 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
-- `tools/blender/callouts.py` (388) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
+- `tools/blender/callouts.py` (405) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
   font(size, bold), ease(u), box_size(c), rect(c), hull(pts), check(cues, tr), leader(c, tip), class Pixels, bevel(d, box, fill, sunk, width), window(d, box, name, press...
+- `tools/blender/keyboard_clip.py` (213) The keyboard clip (task 36), in a headless Blender with an empty scene:  
+  span(o), press(cap, t, hold)
 - `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
 - `tools/blender/render_setup.py` (779) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...
 - `tools/blender/render_views.py` (103) F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).  
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
-- `tools/blender/sound.py` (54) Sound for the callout clips: the PC's own Windows sounds (C:/Windows/Media), placed on what moves on screen.  
+- `tools/blender/sound.py` (58) Sound for the callout clips: the PC's own Windows sounds (C:/Windows/Media), placed on what moves on screen.  
   load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
@@ -244,8 +246,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/pcb/keyboard_board.py` (58) Key board for the HMI console: one 4 x 5 MX switch board; three side by side make the 12 x 5 keyboard (23 Dec   
   net(n), tr(l, n, *q), part(lib, name, ref, x, y), wire(ref, x, y, n, d), text(s, x, y, h), cli(*a)
 - `tools/portal_overhang.py` (48) Portal beam overhang check (open question 11). Hand calculation, no FEA.
-- `tools/step_to_gltf.py` (152) STEP assembly -> binary glTF (.glb) for Blender, keeping part names and colours (task 36).  
-  convert(step, out, tol_mm, ang_tol), check(glb)
+- `tools/step_to_gltf.py` (230) STEP assembly -> binary glTF (.glb) for Blender, keeping part names and colours (task 36).  
+  convert(step, out, tol_mm, ang_tol), convert_bodies(step, out, tol_mm, ang_tol), check(glb)
 - `tools/step_to_mm.py` (40) Rewrite STEP files in millimetres (in place) and check them, for JLCCNC uploads.  
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
