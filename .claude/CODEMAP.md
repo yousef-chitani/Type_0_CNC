@@ -31,11 +31,11 @@ cad/  (317 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (83 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (66 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (259 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (57 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (56 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
@@ -213,7 +213,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   mm(v), run(_context)
 - `tools/fusion/v6_small_enclosure_console.py` (197) Monitor, arm, keycaps and the control panel. The keyboard's housing, base and mount are in v6_keyboard_parts.p  
   tidy(enc, doors, T), run(_c)
-- `tools/fusion/v6_small_enclosure_locker.py` (55) Concept sketch: tool locker with a sloped lid over the low right bay (23 Dec 2026, not approved). Run inside F  
+- `tools/fusion/v6_small_enclosure_locker.py` (71) Concept sketch: tool locker with a sloped lid over the low right bay (23 Dec 2026, not approved). Run inside F  
   run(_c)
 - `tools/fusion/v6_small_enclosure_sketch.py` (125) Concept sketch of a smaller enclosure (23 Dec 2026, not approved; bench flush with the enclosure). Run inside   
   run(_c)
