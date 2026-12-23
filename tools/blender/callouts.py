@@ -11,7 +11,7 @@ Cue file (tools/blender/cues/<clip>.json), picture 1080 x 1350 (4:5):
   cues        id; title (the words, one plain line), sub (optional second line); part (pattern of the part's name, then its parents' names joined by
               " | "); at (mm in the modelled pose: the nearest surface point of the part is followed);
               box (top left corner, px); in, out (s); source (BOM row or decision the words come from)
-  intro       optional split screen: until, expand (s), title, sub, main (label), cams: [{dir, label}] with the
+  intro       optional split screen: until, expand (s), title, sub (optional), cams: [{dir}] with the
               same frames from other cameras in FRAMES_DIR/<dir>/ (render_clip.py motion_feed:feed_top ...)
 Look: early-2000s desktop windows (muted orange, bevelled, cream accent; no real program's name or logo).
 The box stands still and only the leader follows the part, so the text is steady to read.
@@ -196,7 +196,7 @@ def draw_callout(img, c, tip, t):
         path = [(x * SS, y * SS) for x, y in leader(c, tip)]
         d.line(path, fill=DARK, width=8 * SS, joint="curve")
         d.line(path, fill=ACCENT, width=4 * SS, joint="curve")
-        dialog(d, box, c.get("name", "Type 0"), c["title"], c.get("sub", ""))
+        dialog(d, box, "", c["title"], c.get("sub", ""))
     elif t >= 0.12:
         zoom(d, here, box, min((t - 0.12) / 0.26, left / 0.2))
     x, y, r = tip[0] * SS, tip[1] * SS, 11 * SS
@@ -224,7 +224,7 @@ def draw_intro(img, it, k, t, frames_dir, f):
     u = min(max((t - it["until"]) / it["expand"], 0), 1)
     grow = u * u * (3 - 2 * u)
     out = Image.new("RGBA", tuple(k), (*DESK, 255))
-    cams = [{"label": it["main"]}] + it["cams"]
+    cams = [None] + it["cams"]
     for i in (3, 2, 1, 0):  # the main camera last: it grows over the others
         on = t - 0.12 * i
         if on < 0:
@@ -244,7 +244,7 @@ def draw_intro(img, it, k, t, frames_dir, f):
             continue
         lay = Image.new("RGBA", ((box[2] - box[0]) * SS, (box[3] - box[1]) * SS), (0, 0, 0, 0))
         w, h = box[2] - box[0], box[3] - box[1]
-        window(ImageDraw.Draw(lay), (0, 0, w - 0.5, h - 0.5), "Cam %d - %s" % (i + 1, cams[i]["label"]),
+        window(ImageDraw.Draw(lay), (0, 0, w - 0.5, h - 0.5), "Cam %d" % (i + 1),
                pressed=i == 0 and t > it["until"] - 0.12)
         out.paste(lay.resize((w, h), Image.LANCZOS), box[:2])
         iw, ih = w - 2 * EDGE, h - BAR - EDGE  # picture area: fill it, cut what is over
@@ -257,7 +257,7 @@ def draw_intro(img, it, k, t, frames_dir, f):
     (w, h), end = box_size(it), it["until"]
     x, y = (k[0] - w) // 2, (k[1] - h) // 2
     if 0.65 <= t < end - 0.95:
-        dialog(d, (x, y, x + w, y + h), "Type 0", it["title"], it.get("sub", ""))
+        dialog(d, (x, y, x + w, y + h), "", it["title"], it.get("sub", ""))
     elif 0.5 <= t < 0.65:
         zoom(d, (k[0] / 2, k[1] / 2) * 2, (x, y, x + w, y + h), (t - 0.5) / 0.15)
     if end - 1.1 < t < end + 0.15:  # in from the right, click, gone

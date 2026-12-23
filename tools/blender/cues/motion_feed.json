@@ -1,11 +1,9 @@
 {
   "speeds": {"rapid": 170, "plunge": 45, "feed": 48, "orbit": [-16, 4]},
   "keep_clear": "jianken|XGantry|Fixture Plate|EG Base|Zaxis Dual",
-  "intro": {"until": 3.2, "expand": 0.5, "title": "Type 0", "sub": "CNC mill, design render", "main": "Machine", "cams": [{"dir": "spindle", "label": "Spindle"}, {"dir": "side", "label": "Gantry"}, {"dir": "top", "label": "Top"}]},
+  "intro": {"until": 3.2, "expand": 0.5, "title": "Type 0", "cams": [{"dir": "spindle"}, {"dir": "side"}, {"dir": "top"}]},
   "cues": [
-    {"id": "base", "title": "Cast base", "part": "^EG Base", "at": [0, 0, 110], "box": [702, 1002], "in": 4.2, "out": 7.2, "source": "D-383, D-397", "name": "Type 0"},
-    {"id": "gantry", "title": "Steel gantry", "part": "^SOLID \\| XGantry", "at": [-230, 557, 372], "box": [60, 90], "in": 7.8, "out": 10.8, "source": "G16", "name": "Type 0"},
-    {"id": "spindle", "title": "Cuts metal", "part": "jianken", "at": [-262, 412, 640], "box": [671, 90], "in": 11.4, "out": 14.4, "source": "S01, docs/linkedin-post.md", "name": "Type 0"},
-    {"id": "plate", "title": "Bolt-down table", "part": "^Fixture Plate", "at": [60, 80, 165], "box": [529, 1002], "in": 15.0, "out": 18.0, "source": "M11, D-385", "name": "Type 0"}
+    {"id": "base", "title": "Epoxy granite", "part": "^EG Base", "at": [0, 0, 110], "box": [588, 1002], "in": 4.4, "out": 7.0, "source": "D-383, D-397"},
+    {"id": "spindle", "title": "Designed for steel", "part": "jianken", "at": [-262, 412, 640], "box": [471, 90], "in": 7.8, "out": 10.3, "source": "S01, docs/linkedin-post.md"}
   ]
 }
