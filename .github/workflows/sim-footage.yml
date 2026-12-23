@@ -1,0 +1,29 @@
+# Films the LinuxCNC simulator (AXIS) cutting a test part, for the build-update videos. Runs only when these files change.
+name: Simulator footage
+on:
+  push:
+    branches: ["claude/inspiring-antonelli-0687c3"]
+    paths: [".github/workflows/sim-footage.yml", "linuxcnc/type0/sim/film.sh", "linuxcnc/type0/sim/make_test_part.py"]
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 15
+    steps:
+      - run: apt-get update -q && apt-get install -yq --no-install-recommends git ca-certificates linuxcnc-uspace xvfb ffmpeg libgl1-mesa-dri procps sudo x11-utils fonts-dejavu
+      - uses: actions/checkout@v4
+      - run: |
+          useradd -m sim && cp -r linuxcnc /home/sim/ && chown -R sim /home/sim
+          sudo -u sim -H bash /home/sim/linuxcnc/type0/sim/film.sh /home/sim/axis.mp4 170
+      - if: always()
+        run: cp /home/sim/axis.mp4 /tmp/*.log . || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axis
+          path: |
+            axis.mp4
+            *.log
+          retention-days: 5
