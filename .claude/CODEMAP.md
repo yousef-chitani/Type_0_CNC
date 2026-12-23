@@ -139,9 +139,9 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/arm_swing.py` (47) The monitor arm's joints, from tools/fusion/v6_small_enclosure_console.py (D-477): where each part goes when t  
   elbow(p), pose(u)
-- `tools/blender/cad_look.py` (288) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
-  shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, grain), flat(name, rgb, alpha...
-- `tools/blender/cad_update_clip.py` (151) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
+- `tools/blender/cad_look.py` (300) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
+  shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
+- `tools/blender/cad_update_clip.py` (153) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
@@ -158,10 +158,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
 - `tools/blender/split_arm.py` (129) Split the monitor arm of the new layout at its joints, so it can swing: split_arm.py <in.step> <in.glb> <out.g  
   bodies(step), main(step, src, dst)
-- `tools/blender/subtitles.py` (59) Subtitles for the update clips: no box, light sans words that arrive as they are spoken, one phrase in an ital  
-  fonts(), scrim(w, h), draw(img, words, t, until)
-- `tools/blender/voice_recorder.py` (276) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.  
-  mics(), levels(path), band(x, lo, hi), level(x, ms), declick(x), dewhistle(x), deess(x, most), run(src, chain, x), clean(src, dst), class Mic, window(test_input)
+- `tools/blender/subtitles.py` (58) Subtitles for the update clips: no box, one plain sans font, words that arrive as they are spoken.  
+  font(), scrim(w, h), draw(img, words, t, until)
+- `tools/blender/voice_recorder.py` (315) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.  
+  mics(), levels(path), band(x, lo, hi), level(x, ms), declick(x), dewhistle(x), deess(x, most), ride(x, ms, strength, most), voiced(x), room(x, wet), run(src, chain, x)...
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  

@@ -30,14 +30,14 @@ SWING = "e", 0.1, 2.1  # the arm swings in during this shot, from and to (second
 VOICE_FROM = 0.74  # seconds of the take to skip; the shots are timed to take 1 from there
 # take 1, word by word (seconds in the take); see subtitles.py for the marks
 WORDS = [
-    [(0.86, "This"), (1.34, "is"), (1.46, "the"), (1.58, "/*CNC"), (1.92, "*mill"), (2.30, "I\u2019m"), (2.46, "designing.")],
-    [(3.28, "This"), (3.76, "week,"), (4.20, "I"), (4.34, "made"), (4.48, "/everything"), (4.72, "around"), (4.98, "it"), (5.14, "*smaller.")],
-    [(6.16, "That\u2019s"), (6.64, "the"), (6.72, "*old"), (6.86, "one.")],
-    [(7.72, "And"), (8.06, "that\u2019s"), (8.20, "the"), (8.30, "*new"), (8.44, "one.")],
-    [(10.22, "The"), (10.64, "screen\u2019s"), (10.94, "on"), (11.02, "an"), (11.16, "*arm"), (11.34, "now,")],
-    [(11.72, "and"), (11.92, "it\u2019s"), (12.04, "getting"), (12.18, "/its"), (12.36, "own"), (12.52, "*keyboard.")],
-    [(13.74, "Still"), (14.22, "all"), (14.40, "*CAD.")],
-    [(15.94, "I\u2019ll"), (16.42, "start"), (16.54, "building"), (16.84, "in"), (17.02, "*January.")],
+    [(0.86, "This"), (1.34, "is"), (1.46, "the"), (1.58, "/CNC"), (1.92, "mill"), (2.30, "I\u2019m"), (2.46, "designing.")],
+    [(3.28, "This"), (3.76, "week,"), (4.20, "I"), (4.34, "made"), (4.48, "/everything"), (4.72, "around"), (4.98, "it"), (5.14, "smaller.")],
+    [(6.16, "That\u2019s"), (6.64, "the"), (6.72, "old"), (6.86, "one.")],
+    [(7.72, "And"), (8.06, "that\u2019s"), (8.20, "the"), (8.30, "new"), (8.44, "one.")],
+    [(10.22, "The"), (10.64, "screen\u2019s"), (10.94, "on"), (11.02, "an"), (11.16, "arm"), (11.34, "now,")],
+    [(11.72, "and"), (11.92, "it\u2019s"), (12.04, "getting"), (12.18, "/its"), (12.36, "own"), (12.52, "keyboard.")],
+    [(13.74, "Still"), (14.22, "all"), (14.40, "CAD.")],
+    [(15.94, "I\u2019ll"), (16.42, "start"), (16.54, "building"), (16.84, "in"), (17.02, "January.")],
 ]
 HOLD = 1.0  # seconds a line stays after its last word, unless the next line or a cut comes first
 
@@ -107,6 +107,8 @@ def render(folder, scene, step, shots="", screen=None):
     import bpy
     import cad_look
     sc = bpy.context.scene
+    if scene == "new":  # hidden in Fusion when the STEP was exported; size and place from v6_small_enclosure_sketch.py and _console.py
+        cad_look.panel("ACP bay side door 854x442", (606, -66, 76), (610, 788, 518), cad_look.WHITE)
     image = monitor("%s/s0000.png" % screen) if screen else None
     for s in [s for s in SHOTS if s[1] == scene and (not shots or s[0] in shots)]:
         n = round(s[2] * FPS)

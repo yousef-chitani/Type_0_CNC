@@ -109,6 +109,18 @@ def tubes(e):
     return o
 
 
+def panel(name, lo, hi, rgb):
+    """A flat panel from its corners in mm, with CAD edges: for a body that was switched off when the STEP was exported."""
+    a, b = np.array(lo) / 1000, np.array(hi) / 1000
+    v = [(x, y, z) for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    me.materials.append(flat(name, rgb))
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
+    e = [(i, j) for i in range(8) for j in range(i + 1, 8) if bin(i ^ j).count("1") == 1]
+    tubes(np.array([[v[i], v[j]] for i, j in e], "f4"))
+
+
 def view(az, el, at_mm, width_mm):
     """Flat (orthographic) view, like Fusion's: azimuth 0 looks at the front, positive from the right."""
     sc = bpy.context.scene

@@ -1,21 +1,20 @@
-"""Subtitles for the update clips: no box, light sans words that arrive as they are spoken, one phrase in an italic serif.
+"""Subtitles for the update clips: no box, one plain sans font, words that arrive as they are spoken.
 
-A line is a list of (seconds, word); a word in *stars* is the italic one, "/" starts a new row.
-Fonts: Helvetica Neue LT Pro (installed for this user) and Georgia Italic."""
+A line is a list of (seconds, word); "/" starts a new row.
+Font: Helvetica Neue LT Pro (installed for this user)."""
 import os
 from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 SANS = os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Windows\Fonts\Helvetica Neue LT Pro 55 Roman.otf")
-SERIF = "C:/Windows/Fonts/georgiai.ttf"
 SIZE, ROW, SPACE, BOTTOM = 62, 80, 17, 1270  # px on a 1080 x 1350 frame; BOTTOM = baseline of the last row
 INK, RISE, FADE = (250, 249, 246), 14, 0.22
 
 
 @lru_cache
-def fonts():
-    return ImageFont.truetype(SANS, SIZE), ImageFont.truetype(SERIF, SIZE + 4)
+def font():
+    return ImageFont.truetype(SANS, SIZE)
 
 
 @lru_cache
@@ -33,21 +32,21 @@ def scrim(w, h):
 def draw(img, words, t, until):
     """Draws the line at t seconds; it fades out just before `until`."""
     img.alpha_composite(scrim(*img.size))
-    rows = [[]]
+    rows, f = [[]], font()
     for start, w in words:
         if w.startswith("/"):
             rows.append([])
             w = w[1:]
-        rows[-1].append((start, w.strip("*"), fonts()[w.startswith("*")]))
+        rows[-1].append((start, w))
     layer = Image.new("RGBA", img.size, (*INK, 0))
     d = ImageDraw.Draw(layer)
     out = min(1, max(0, (until - t) / 0.12))
     for r, row in enumerate(rows):
-        x = (img.width - sum(f.getlength(w) for _, w, f in row) - SPACE * (len(row) - 1)) / 2
+        x = (img.width - sum(f.getlength(w) for _, w in row) - SPACE * (len(row) - 1)) / 2
         if x < 50:
-            raise SystemExit("subtitle too wide: %s" % " ".join(w for _, w, _ in row))
+            raise SystemExit("subtitle too wide: %s" % " ".join(w for _, w in row))
         y = BOTTOM - ROW * (len(rows) - 1 - r)
-        for start, w, f in row:
+        for start, w in row:
             k = min(1, max(0, (t - start + 0.06) / FADE))
             k = 1 - (1 - k) ** 3
             if k:
