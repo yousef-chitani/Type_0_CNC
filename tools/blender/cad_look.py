@@ -91,7 +91,10 @@ def tubes(e):
     em.inputs[0].default_value = (0.002, 0.002, 0.003, 1)
     m.node_tree.links.new(em.outputs[0], out.inputs[0])
     me.materials.append(m)
-    # radius on the graphics side: position + off * radius
+    # radius on the graphics side: position + off * radius (one node group for every set of lines)
+    if "line width" in bpy.data.node_groups:
+        o.modifiers.new("line width", "NODES").node_group = bpy.data.node_groups["line width"]
+        return o
     g = bpy.data.node_groups.new("line width", "GeometryNodeTree")
     g.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
     g.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
@@ -206,15 +209,16 @@ def dress_new():
     for n in ("Bench (1035 wide)", "Doors (hide to see inside)"):
         paint(ob[n], slot(ob[n], "mat_0"), grey)
     paint(ob["Bench (1035 wide)"], slot(ob["Bench (1035 wide)"], "mat_24"), wood_material(), grain=True)
-    c = ob["Console A (sloped)"]
-    paint(c, slot(c, "mat_25"), screen)
+    for n in ("Console A (sloped)", "Arm 3"):
+        if n in ob and slot(ob[n], "mat_25") >= 0:
+            paint(ob[n], slot(ob[n], "mat_25"), screen)
     soften()
 
 
 def dress_old():
     glass, grey, dark, screen, wood = flat("glass", (0.5, 0.52, 0.52), GLASS), flat("grey", GREY), flat("extrusion", EXTRUSION), flat("screen", SCREEN), wood_material()
     done = set()
-    for o in [o for o in bpy.data.objects if o.type == "MESH" and o.name != "CAD edges"]:
+    for o in [o for o in bpy.data.objects if o.type == "MESH" and not o.name.startswith("CAD edges")]:
         if o.data.name in done:
             continue
         done.add(o.data.name)
@@ -245,7 +249,8 @@ def build(glb, out, skip=()):
     for o in [o for o in sc.objects if o.type == "MESH" and any(s in o.name for s in skip)]:
         bpy.data.objects.remove(o)
     obs = [o for o in sc.objects if o.type == "MESH"]
-    e = np.concatenate([cad_edges(o) for o in obs])
+    moving = [o for o in obs if o.name.startswith("Arm ")]  # split_arm.py: these keep their own lines, to move with them
+    e = np.concatenate([cad_edges(o) for o in obs if o not in moving])
     print("edges", len(e))
     for m in bpy.data.materials:
         b = m.node_tree.nodes.get("Principled BSDF") if m.node_tree else None
@@ -253,6 +258,10 @@ def build(glb, out, skip=()):
             m["cad"] = list(b.inputs["Base Color"].default_value)[:3]
             shade(m, m["cad"])
     tubes(e)
+    for o in moving:
+        t = tubes(cad_edges(o))
+        t.name = "CAD edges " + o.name
+        t.parent, t.matrix_parent_inverse = o, o.matrix_world.inverted()
     cam = bpy.data.cameras.new("cam")
     cam.type, cam.clip_end, cam.sensor_fit = "ORTHO", 20, "AUTO"
     sc.camera = bpy.data.objects.new("cam", cam)

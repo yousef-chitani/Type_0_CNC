@@ -1,9 +1,6 @@
-# Films the LinuxCNC simulator (AXIS) cutting a test part, for the build-update videos. Runs only when these files change.
+# Films the LinuxCNC simulator (AXIS) cutting a test part, for the build-update videos. Started by hand only.
 name: Simulator footage
-on:
-  push:
-    branches: ["claude/inspiring-antonelli-0687c3"]
-    paths: [".github/workflows/sim-footage.yml", "linuxcnc/type0/sim/film.sh", "linuxcnc/type0/sim/make_test_part.py"]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:

@@ -21,6 +21,8 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
+.github/  (1 files)
+  workflows/  (1 files)
 cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
@@ -38,11 +40,11 @@ docs/  (256 files)  # the project: decisions, BOM, design notes, price checks (s
   sketches/  (50 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-linuxcnc/  (14 files)
-  type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
-    sim/  (5 files)  # simulator ini builder + checks
-tools/  (95 files)  # calc scripts, BOM generators, hook
-  blender/  (13 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+linuxcnc/  (17 files)
+  type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
+    sim/  (8 files)  # simulator ini builder + checks
+tools/  (98 files)  # calc scripts, BOM generators, hook
+  blender/  (16 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -125,6 +127,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
+- `linuxcnc/type0/sim/make_test_part.py` (67) Write test_part.ngc: a circle-diamond-square test piece (110 mm square, 6 mm end mill) for the simulator.  
+  polygon(pts, z, first), ring(r, z, first), diamond(a), square(a)
 - `linuxcnc/type0/sim/test_sim.py` (137) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
   hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
@@ -133,10 +137,12 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   draw(ax, tall, zoom)
 - `tools/blender/animate.py` (449) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
-- `tools/blender/cad_look.py` (279) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
+- `tools/blender/arm_swing.py` (47) The monitor arm's joints, from tools/fusion/v6_small_enclosure_console.py (D-477): where each part goes when t  
+  elbow(p), pose(u)
+- `tools/blender/cad_look.py` (288) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, grain), flat(name, rgb, alpha...
-- `tools/blender/cad_update_clip.py` (109) The CAD-look update clip: old layout, new layout, keyboard, G-code typed on the machine's screen.  
-  at(shot, u), typed(t), render(folder, scene, step), cut(folder, out, voice)
+- `tools/blender/cad_update_clip.py` (151) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
+  ease(u), at(shot, u), starts(), swing(u), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
 - `tools/blender/callouts.py` (405) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
@@ -150,8 +156,12 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
 - `tools/blender/sound.py` (58) Sound for the callout clips: the PC's own Windows sounds (C:/Windows/Media), placed on what moves on screen.  
   load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
-- `tools/blender/voice_recorder.py` (260) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.  
-  mics(), levels(path), band(x, lo, hi), level(x, ms), declick(x), deess(x, most), run(src, chain, x), clean(src, dst), class Mic, window(test_input)
+- `tools/blender/split_arm.py` (129) Split the monitor arm of the new layout at its joints, so it can swing: split_arm.py <in.step> <in.glb> <out.g  
+  bodies(step), main(step, src, dst)
+- `tools/blender/subtitles.py` (59) Subtitles for the update clips: no box, light sans words that arrive as they are spoken, one phrase in an ital  
+  fonts(), scrim(w, h), draw(img, words, t, until)
+- `tools/blender/voice_recorder.py` (276) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.  
+  mics(), levels(path), band(x, lo, hi), level(x, ms), declick(x), dewhistle(x), deess(x, most), run(src, chain, x), clean(src, dst), class Mic, window(test_input)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  

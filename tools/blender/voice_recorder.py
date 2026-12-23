@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import maximum_filter1d, median_filter, uniform_filter1d
-from scipy.signal import butter, sosfiltfilt
+from scipy.signal import butter, istft, sosfiltfilt, stft
 
 RATE, HIDE = 48000, getattr(subprocess, "CREATE_NO_WINDOW", 0)
 OUT = Path(__file__).resolve().parents[2] / "cad/v6/render/voice"
@@ -79,9 +79,23 @@ def declick(x):
     return x - hi * (1 - 10 ** (-g / 20)), n
 
 
+def dewhistle(x):
+    """Whistled S sounds: a pitched tone from the teeth, riding on the hiss of an S (about 4.6 kHz in take 1). While an S
+    sounds, any narrow peak between 3 and 11 kHz is brought down to just above the hiss around it; vowels are untouched."""
+    f, _, z = stft(x, RATE, nperseg=1024, noverlap=768)
+    d = 20 * np.log10(np.abs(z) + 1e-9)
+    high, low = (f >= 3000) & (f <= 11000), (f >= 150) & (f <= 1500)
+    power = lambda b: 10 * np.log10((np.abs(z[b]) ** 2).sum(0) + 1e-12)
+    ess = uniform_filter1d(((power(high) > power(low) - 3) & (power(high) > np.percentile(power(low), 88) - 30)).astype(float), 3)
+    cut = np.clip(d - median_filter(d, (31, 1)) - 4, 0, 18) * high[:, None] * ess
+    cut = np.maximum(maximum_filter1d(cut, 3, axis=0), maximum_filter1d(cut, 3, axis=1))
+    y = istft(z * 10 ** (-cut / 20), RATE, nperseg=1024, noverlap=768)[1]
+    return np.pad(y, (0, max(0, len(x) - len(y))))[: len(x)], float(cut.max())
+
+
 def deess(x, most=9.0):
-    """Turns down only the 4.5-12 kHz part, and only while it is loud beside the voice's own body."""
-    s = band(x, 4500, 12000)
+    """Turns down only the 3.6-12 kHz part, and only while it is loud beside the voice's own body."""
+    s = band(x, 3600, 12000)
     body = np.percentile(level(band(x, 150, 3000), 20)[::480], 88)
     over = level(s, 6) - (body - 14)
     cut = np.clip(over * 0.75, 0, most)
@@ -104,13 +118,15 @@ def clean(src, dst):
     x = run(src, ",".join([
         "highpass=f=80", "highpass=f=80",                 # mains hum, desk bumps and rumble
         "volume=%.1fdB" % gain,
-        "afftdn=nr=14:nf=%.1f:tn=1" % room]))             # steady hiss and fans
+        "afftdn=nr=6:nf=%.1f:tn=1" % room]))             # steady hiss and fans; more than this leaves chirps
     x, clicks = declick(x)
     x = run(None, ",".join([
         "agate=threshold=%.1fdB:ratio=2:range=-16dB:attack=6:release=220:knee=6:detection=rms" % min(room + 9, -32.0),  # dips the room between phrases
         "equalizer=f=280:t=q:w=1.0:g=-2.5",               # boxiness of a small room
-        "equalizer=f=3200:t=q:w=0.9:g=1.5",               # clearer consonants, below the S sounds
+        "equalizer=f=2600:t=q:w=1.0:g=1.5",               # clearer consonants, below the S sounds
+        "highshelf=f=9000:g=-2.5",                        # a softer top end
         "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:knee=6"]), x)  # evens out loud and quiet words
+    x, tone = dewhistle(x)
     x, cut = deess(x)                                     # last, because the compressor brings S sounds up
     norm, pipe = "loudnorm=I=-16:TP=-1.5:LRA=11", ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
     raw = x.astype("f4").tobytes()
@@ -118,7 +134,7 @@ def clean(src, dst):
     m = json.loads(re.findall(r"\{[^{}]+\}", r.stderr.decode("utf-8", "replace"))[-1])
     norm += ":linear=true:measured_I=%(input_i)s:measured_TP=%(input_tp)s:measured_LRA=%(input_lra)s:measured_thresh=%(input_thresh)s:offset=%(target_offset)s" % m
     subprocess.run(["ffmpeg", "-y", "-v", "error", *pipe, "-af", norm, "-ar", str(RATE), "-c:a", "pcm_s16le", str(dst)], input=raw, check=True, creationflags=HIDE)
-    return "room %.0f dB, %d mouth clicks softened, S sounds down by up to %.0f dB" % (room - gain, clicks, cut)
+    return "room %.0f dB, %d mouth clicks softened, S whistle down by up to %.0f dB, S sounds by up to %.0f dB" % (room - gain, clicks, tone, cut)
 
 
 class Mic:

@@ -1,6 +1,6 @@
 # LinkedIn post: everything around it, smaller (draft, 23 Dec 2026)
 
-For the owner to edit and post. Video: `docs/img/linkedin/2026-12-23-smaller/smaller.mp4` (the owner's own voice, captions burnt in).
+For the owner to edit and post. Video: `docs/img/linkedin/2026-12-23-smaller/smaller.mp4` (the owner's own voice, subtitles burnt in). The monitor shows real footage of the LinuxCNC simulator with this machine's config (`linuxcnc/type0/sim/film.sh`), sped up 8 times.
 Facts: D-476 to D-484 (smaller layout, monitor on an arm, keyboard), D-465 (first order 15 Jan 2027).
 
 ## Post
@@ -15,7 +15,7 @@ It's still all CAD. I order the first parts in January, then I can start buildin
 
 ## Alt text
 
-CAD animation of a CNC mill in a white enclosure on a timber bench: the old wide layout, the new narrower one, then a close-up of the monitor and keyboard as G-code is typed on the screen.
+CAD animation of a CNC mill in a white enclosure on a timber bench: the old wide layout, then the new narrower one. The monitor swings round on its arm to face the front, with LinuxCNC simulating a test part on its screen above a keyboard.
 
 ## Voiceover, as spoken
 
