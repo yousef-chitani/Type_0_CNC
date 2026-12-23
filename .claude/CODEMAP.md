@@ -135,7 +135,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
-- `tools/blender/callouts.py` (363) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
+- `tools/blender/callouts.py` (399) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
   font(size, bold), ease(u), box_size(c), rect(c), hull(pts), check(cues, tr), leader(c, tip), class Pixels, bevel(d, box, fill, sunk, width), window(d, box, name, press...
 - `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
 - `tools/blender/render_setup.py` (779) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
