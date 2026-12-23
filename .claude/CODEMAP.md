@@ -31,9 +31,9 @@ cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (85 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (66 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (252 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (253 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
-  img/  (34 files)
+  img/  (35 files)
   knowledge/  (9 files)
   sketches/  (50 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
@@ -41,8 +41,8 @@ docs/  (252 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (86 files)  # calc scripts, BOM generators, hook
-  blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (89 files)  # calc scripts, BOM generators, hook
+  blender/  (7 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -133,8 +133,12 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   draw(ax, tall, zoom)
 - `tools/blender/animate.py` (449) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
-- `tools/blender/render_clip.py` (66) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
-- `tools/blender/render_setup.py` (772) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
+- `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
+  bind_anchors(cues), track(anchors, cues)
+- `tools/blender/callouts.py` (339) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
+  font(size, bold), ease(u), box_size(c), rect(c), hull(pts), check(cues, tr), leader(c, tip), along(pts, u), glow(img, lay, size, strength), brackets(d, box, arm, width...
+- `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
+- `tools/blender/render_setup.py` (779) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...
 - `tools/blender/render_views.py` (103) F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).  
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()

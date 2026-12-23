@@ -1,7 +1,7 @@
 """Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpeg.
 
     python tools/blender/callouts.py CUES.json FRAMES_DIR OUT.mp4 [--check] [--frame N out.png]
-                                     [--voice voice.m4a] [--captions captions.srt]
+                                     [--voice voice.m4a] [--captions captions.srt] [--end SECONDS]
 
 FRAMES_DIR holds f####.png and tracks.json, both from render_clip.py. The frames stay clean: change words,
 timing or captions here without a new render. The checks always run first and stop the job if they fail.
@@ -11,30 +11,31 @@ Cue file (tools/blender/cues/<clip>.json), picture 1080 x 1350 (4:5):
   cues        id; title, sub (the words); part (pattern of the part's name, then its parents' names joined by
               " | "); at (mm in the modelled pose: the nearest surface point of the part is followed);
               box (top left corner, px); in, out (s); source (BOM row or decision the words come from)
+  intro       optional split screen: until, expand (s), title, sub, main (label), cams: [{dir, label}] with the
+              same frames from other cameras in FRAMES_DIR/<dir>/ (render_clip.py motion_feed:feed_top ...)
+Look: a small terminal window that switches on, types its words and blinks; brackets lock on to the part.
 The box stands still and only the leader follows the part, so the text is steady to read.
 """
 import argparse
-import glob
 import json
 import os
 import re
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 SS = 2  # the overlay is drawn at twice the size, then scaled down: smooth edges
 MARGIN = 54  # px, nothing closer to the edge
 CAPTION_TOP = 1180  # px: from here down is for captions only
-ACCENT, INK, SOFT, PANEL = (255, 86, 48), (255, 255, 255), (201, 208, 214), (14, 17, 20)
-FONT = "C:/Windows/Fonts/bahnschrift.ttf"
-TITLE, SUB, CAPTION = 50, 36, 44  # px
-PAD_X, PAD_Y, GAP, BAR = 30, 22, 8, 7
+GREEN, INK, SOFT, PANEL = (94, 255, 176), (236, 255, 245), (150, 214, 184), (4, 12, 10)
+MONO, MONO_B, UI = "C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/consolab.ttf", "C:/Windows/Fonts/bahnschrift.ttf"
+TAB, TITLE, SUB, CAPTION = 24, 48, 34, 44  # px
+PAD_X, PAD_Y, GAP, BAR = 24, 18, 12, 42
 
 
-def font(size, weight):
-    f = ImageFont.truetype(FONT, size)
-    f.set_variation_by_name(weight)
-    return f
+def font(size, bold=False):
+    return ImageFont.truetype(MONO_B if bold else MONO, size)
 
 
 def ease(u):
@@ -43,8 +44,8 @@ def ease(u):
 
 
 def box_size(c):
-    t, s = font(TITLE, "SemiBold").getbbox(c["title"]), font(SUB, "Regular").getbbox(c["sub"])
-    return round(max(t[2], s[2]) + 2 * PAD_X + BAR), TITLE + GAP + SUB + 2 * PAD_Y
+    w = max(font(TITLE, True).getlength("> " + c["title"]), font(SUB).getlength(c["sub"] + "_"))
+    return round(w + 2 * PAD_X), BAR + TITLE + GAP + SUB + 2 * PAD_Y
 
 
 def rect(c):
@@ -68,6 +69,8 @@ def hull(pts):
 def check(cues, tr) -> list:
     """Everything that would make a callout wrong or unreadable; empty when fine."""
     bad, (w, h), fps = [], tr["size"], tr["fps"]
+    if "intro" in cues and cues["cues"][0]["in"] < cues["intro"]["until"] + cues["intro"]["expand"]:
+        bad.append("the first callout starts during the split screen")
     for c in cues["cues"]:
         x0, y0, x1, y1 = rect(c)
         if x0 < MARGIN or y0 < MARGIN or x1 > w - MARGIN or y1 > CAPTION_TOP:
@@ -129,34 +132,122 @@ def along(pts, u):
     return out
 
 
+def glow(img, lay, size=7, strength=0.8):
+    """Put a drawn layer on the picture with a soft shine round its bright lines."""
+    small = lay.resize((img.width // 2, img.height // 2), Image.BILINEAR)
+    halo = Image.new("RGB", small.size)
+    halo.paste(small.convert("RGB"), mask=small.getchannel("A"))
+    halo = ImageEnhance.Brightness(halo.filter(ImageFilter.GaussianBlur(size / 2))).enhance(strength)
+    img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
+    img.paste(ImageChops.add(img.convert("RGB"), halo.resize(img.size, Image.BILINEAR)))
+
+
+def brackets(d, box, arm, width, fill):
+    """The four corners of a frame."""
+    x0, y0, x1, y1 = box
+    for x, y, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        d.line([(x + sx * arm, y), (x, y), (x, y + sy * arm)], fill=fill, width=width)
+
+
+def terminal(d, box, tab, title, sub, t, left, prompt="> "):
+    """Window in overlay pixels (times SS): opens like an old screen, then types at a steady pace."""
+    x0, y0, x1, y1 = (v * SS for v in box)
+    open_ = ease(t / 0.22) * ease(left / 0.16)
+    if open_ <= 0:
+        return
+    mid = (y0 + y1) / 2
+    y0o, y1o = mid - (mid - y0) * open_, mid + (y1 - mid) * open_
+    d.rectangle((x0, y0o, x1, y1o), fill=(*PANEL, 232), outline=(*GREEN, 190), width=2 * SS)
+    if open_ < 0.97:
+        return
+    d.rectangle((x0, y0, x1, y0 + BAR * SS), fill=(12, 48, 36, 236), outline=(*GREEN, 190), width=2 * SS)
+    for yy in range(int(y0 + (BAR + 4) * SS), int(y1), 4 * SS):  # scan lines
+        d.line((x0 + 2 * SS, yy, x1 - 2 * SS, yy), fill=(0, 0, 0, 232), width=SS)
+    d.text((x0 + PAD_X * SS, y0 + BAR * SS / 2), tab, font=font(TAB * SS), fill=(*GREEN, 255), anchor="lm")
+    for i in range(3):  # window buttons
+        bx, by = x1 - (22 + 22 * i) * SS, y0 + BAR * SS / 2
+        d.rectangle((bx - 5 * SS, by - 5 * SS, bx + 5 * SS, by + 5 * SS), outline=(*GREEN, 200), width=SS)
+    n = int(max(t - 0.25, 0) * 42)  # letters so far
+    a, b = title[:n], sub[:max(n - len(title), 0)]
+    x, y, y2 = x0 + PAD_X * SS, y0 + (BAR + PAD_Y - 2) * SS, y0 + (BAR + PAD_Y + TITLE + GAP) * SS
+    f1, f2 = font(TITLE * SS, True), font(SUB * SS)
+    d.text((x, y), prompt, font=f1, fill=(*GREEN, 255))
+    d.text((x + f1.getlength(prompt), y), a, font=f1, fill=(*INK, 255))
+    d.text((x, y2), b, font=f2, fill=(*SOFT, 255))
+    typing = n < len(title) + len(sub)
+    if typing or t % 0.8 < 0.45:
+        f, cx, cy, h = (f1, x + f1.getlength(prompt + a), y, TITLE) if n <= len(title) else (f2, x + f2.getlength(b), y2, SUB)
+        d.rectangle((cx + 4 * SS, cy + 3 * SS, cx + 4 * SS + f.getlength("0") * 0.8, cy + h * SS * 0.95), fill=(*GREEN, 255))
+
+
 def draw_callout(img, c, tip, t):
-    """t: s since the cue began. Dot on the part, line up to the box, box opens, words fade in; the reverse, faster."""
+    """t: s since the cue began. Brackets lock on, line up to the box, window opens and types; then all off."""
     left = c["out"] - c["in"] - t
-    dot = ease(t / 0.25) * ease(left / 0.15)
-    line = ease((t - 0.12) / 0.4) * ease((left - 0.05) / 0.25)
-    wipe = ease((t - 0.4) / 0.35) * ease((left - 0.15) / 0.25)
-    words = ease((t - 0.6) / 0.35) * ease((left - 0.25) / 0.2)
+    lock, line = ease(t / 0.35), ease((t - 0.2) / 0.3) * ease((left - 0.08) / 0.2)
     lay = Image.new("RGBA", (img.width * SS, img.height * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    def s(p):
-        return [(x * SS, y * SS) for x, y in p]
+    x, y = (v * SS for v in tip)
+    r = (26 + 70 * (1 - lock)) * SS
+    if left > 0.12 or int(left * 24) % 2:
+        for w, col in ((7, (0, 0, 0, 150)), (3, (*GREEN, round(255 * lock)))):  # dark edge: readable on bright metal
+            brackets(d, (x - r, y - r, x + r, y + r), 12 * SS, w * SS, col)
+            q = (6 if w == 7 else 4) * SS
+            d.rectangle((x - q, y - q, x + q, y + q), fill=col)
     if line > 0:
-        path = s(along(leader(c, tip)[::-1], line))
-        d.line(path, fill=(0, 0, 0, 120), width=8 * SS, joint="curve")
-        d.line(path, fill=(*INK, 255), width=3 * SS, joint="curve")
-    if dot > 0:
-        for r, col in ((15 * dot, (0, 0, 0, 120)), (12 * dot, (*INK, 255)), (7 * dot, (*ACCENT, 255))):
-            d.ellipse(s([(tip[0] - r, tip[1] - r), (tip[0] + r, tip[1] + r)]), fill=col)
-    if wipe > 0:
-        x0, y0, x1, y1 = rect(c)
-        x1 = x0 + max(BAR, (x1 - x0) * wipe)
-        d.rounded_rectangle(s([(x0, y0), (x1, y1)]), 6 * SS, fill=(*PANEL, 232), outline=(255, 255, 255, 60), width=SS)
-        d.rectangle(s([(x0, y0), (x0 + BAR, y1)]), fill=(*ACCENT, 255))
-        if words > 0:
-            a, x = round(255 * words), x0 + BAR + PAD_X
-            d.text((x * SS, (y0 + PAD_Y - 4) * SS), c["title"], font=font(TITLE * SS, "SemiBold"), fill=(*INK, a))
-            d.text((x * SS, (y0 + PAD_Y + TITLE + GAP - 2) * SS), c["sub"], font=font(SUB * SS, "Regular"), fill=(*SOFT, a))
-    img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
+        pts = leader(c, tip)
+        a, b = pts[-2], pts[-1]  # stop at the brackets
+        n = max(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5, 1)
+        pts[-1] = (b[0] + (a[0] - b[0]) * 28 / n, b[1] + (a[1] - b[1]) * 28 / n)
+        path = [(px * SS, py * SS) for px, py in along(pts[::-1], line)]
+        d.line(path, fill=(0, 0, 0, 150), width=7 * SS, joint="curve")
+        d.line(path, fill=(*GREEN, 255), width=3 * SS, joint="curve")
+    terminal(d, rect(c), "type0:/" + c["id"], c["title"], c["sub"], t - 0.4, left)
+    glow(img, lay)
+
+
+def panels(k):
+    """Split screen: the four panels, main camera first (top left)."""
+    w, h, g = k[0] // 2, k[1] // 2, 4
+    return [(x * w + g * x, y * h + g * y, (x + 1) * w - g * (1 - x), (y + 1) * h - g * (1 - y)) for y in (0, 1) for x in (0, 1)]
+
+
+def draw_intro(img, it, k, t, frames_dir, f):
+    """The same moment from four cameras; then the first one grows to the full picture."""
+    grow = min(max((t - it["until"]) / it["expand"], 0), 1)
+    grow = grow * grow * (3 - 2 * grow)
+    out = Image.new("RGBA", tuple(k), (2, 5, 4, 255))
+    lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    cams = [{"label": it["main"]}] + it["cams"]
+    for i in (3, 2, 1, 0):  # the main camera last: it grows over the others
+        on = t - 0.1 * i
+        if on < 0:
+            continue
+        box = panels(k)[i]
+        if i == 0:
+            box = tuple(round(b + (e - b) * grow) for b, e in zip(box, (0, 0, *k)))
+            pic = img
+        else:
+            pic = Image.open(os.path.join(frames_dir, cams[i]["dir"], "f%04d.png" % f)).convert("RGBA")
+        w, h = box[2] - box[0], box[3] - box[1]
+        pic = pic.resize((w, h), Image.LANCZOS)
+        if on < 0.17:  # switches on: two bright flickers
+            pic = ImageEnhance.Brightness(pic).enhance((2.2, 0.4, 1.8, 0.7)[min(int(on * 24), 3)])
+        out.paste(pic, box[:2])
+        if i and grow > 0:
+            continue
+        a = round(255 * (1 - grow))
+        x0, y0, x1, y1 = (v * SS for v in box)
+        brackets(d, (x0 + 16 * SS, y0 + 16 * SS, x1 - 16 * SS, y1 - 16 * SS), 26 * SS, 3 * SS, (*GREEN, a))
+        tag, tx, ty = "CAM %02d %s" % (i + 1, cams[i]["label"]), x0 + 34 * SS, y0 + 32 * SS if i < 2 else y1 - 62 * SS
+        tf = font(28 * SS, True)
+        d.rectangle((tx - 8 * SS, ty - 5 * SS, tx + tf.getlength(tag) + 8 * SS, ty + 33 * SS), fill=(*PANEL, a * 200 // 255))
+        d.text((tx, ty), tag, font=tf, fill=(*GREEN, a))
+    w, h = box_size(it)
+    x, y = (k[0] - w) // 2, (k[1] - h) // 2
+    terminal(d, (x, y, x + w, y + h), "type0:/", it["title"], it["sub"], t - 0.35, it["until"] - t)
+    glow(out, lay)
+    return out
 
 
 def read_srt(path) -> list:
@@ -173,7 +264,8 @@ def read_srt(path) -> list:
 
 
 def draw_caption(img, text):
-    f, d = font(CAPTION, "SemiBold"), ImageDraw.Draw(img, "RGBA")
+    f, d = ImageFont.truetype(UI, CAPTION), ImageDraw.Draw(img, "RGBA")
+    f.set_variation_by_name("SemiBold")
     x0, y0, x1, y1 = d.multiline_textbbox((img.width / 2, 0), text, font=f, anchor="ma", align="center", spacing=10)
     if x1 - x0 > img.width - 2 * MARGIN - 40 or y1 > img.height - MARGIN - CAPTION_TOP:
         raise SystemExit("caption too long, break or split it: %r" % text)
@@ -187,6 +279,9 @@ def frame(cues, tr, frames_dir, f, captions=()):
     k = tr["size"]
     if list(img.size) != k:  # low-resolution preview frames
         img = img.resize(k, Image.LANCZOS)
+    it = cues.get("intro")
+    if it and t < it["until"] + it["expand"]:
+        img = draw_intro(img, it, k, t, frames_dir, f)
     for c in cues["cues"]:
         if c["in"] <= t < c["out"]:
             x, y = tr["cues"][c["id"]][f - 1][:2]
@@ -202,6 +297,7 @@ def main():
     ap.add_argument("cues"), ap.add_argument("frames"), ap.add_argument("out")
     ap.add_argument("--check", action="store_true", help="checks only")
     ap.add_argument("--frame", type=int, help="one still instead of the clip")
+    ap.add_argument("--end", type=float, help="stop after this many seconds (previews)")
     ap.add_argument("--voice"), ap.add_argument("--captions")
     a = ap.parse_args()
     cues = json.load(open(a.cues, encoding="utf-8"))
@@ -216,7 +312,9 @@ def main():
     if a.frame:
         frame(cues, tr, a.frames, a.frame, caps).save(a.out)
         return
-    have = len(glob.glob(os.path.join(a.frames, "f[0-9]*.png")))
+    if a.end:
+        tr["frames"] = min(tr["frames"], round(a.end * tr["fps"]))
+    have = sum(os.path.exists(os.path.join(a.frames, "f%04d.png" % f)) for f in range(1, tr["frames"] + 1))
     if have != tr["frames"]:
         raise SystemExit("%d of %d frames rendered" % (have, tr["frames"]))
     w, h = tr["size"]
@@ -227,8 +325,10 @@ def main():
                 "-ar", "48000", "-t", "%.3f" % (tr["frames"] / tr["fps"])]
     cmd += ["-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", a.out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for f in range(1, tr["frames"] + 1):
-        p.stdin.write(frame(cues, tr, a.frames, f, caps).tobytes())
+    with ThreadPoolExecutor(6) as pool:  # Pillow lets go of the lock while it scales and blurs
+        for lo in range(1, tr["frames"] + 1, 24):
+            for img in pool.map(lambda f: frame(cues, tr, a.frames, f, caps), range(lo, min(lo + 24, tr["frames"] + 1))):
+                p.stdin.write(img.tobytes())
     p.stdin.close()
     if p.wait():
         raise SystemExit("ffmpeg failed")

@@ -59,6 +59,13 @@ EXTRA_VIEWS = {  # cameras that are not among the 10 final stills
     # the same in 4:5 for LinkedIn, with room above and below for callouts and captions
     "clip_motion_feed": dict(dir=(-0.85, -1.2, 0.42), fit="machine", margin=1.20, lens=75, res=FEED, frame=1,
                              fstop=5.6, focus=(0.0, 0.33, 0.35), bare=True, blur=True, no_own_tool=True),
+    # its other cameras, for the split-screen opening (callouts.py); follow: rides with that clip empty
+    "feed_spindle": dict(dir=(0.62, -1.0, 0.10), fit=(-0.31, 0.39, 0.36, -0.16, 0.50, 0.58), margin=1.0, lens=85, res=FEED,
+                         frame=1, fstop=8.0, focus=(-0.235, 0.41, 0.42), bare=True, blur=True, no_own_tool=True, follow="Z"),
+    "feed_side":    dict(dir=(-1.0, -0.22, 0.12), fit="machine", margin=1.05, lens=85, res=FEED, frame=1, fstop=5.6,
+                         focus=(-0.4, 0.35, 0.3), bare=True, blur=True, no_own_tool=True),
+    "feed_top":     dict(dir=(0.0, -0.001, 1.0), fit="machine", margin=1.05, lens=85, res=FEED, frame=1, fstop=8.0,
+                         focus=(0.0, 0.3, 0.3), bare=True, blur=True, no_own_tool=True),
     # one-shot film (animate.py film_clip()): clip_film moves through its own framing and the three film_* ones
     "clip_film":   dict(dir=(0.95, -1.25, 0.22), fit="all", margin=1.04, lens=75, res=WIDE, frame=1, fstop=2.8,
                         focus=(0.5, -0.1, 0.4), blur=True, no_curtain=True, no_own_tool=True),

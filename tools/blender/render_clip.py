@@ -4,6 +4,9 @@
         cad/v6/render/Type_0_v6_render.blend --python-exit-code 1 --python tools/blender/render_clip.py -- \
         motion|tool|film|motion_feed OUT_DIR SAMPLES PERCENT [FRAME ...]
 
+motion_feed:feed_spindle (or another view) renders the same moves from that camera, e.g. for the split screen;
+frames can be given as a range, 1-84.
+
 With a cue file tools/blender/cues/<clip>.json it also writes OUT_DIR/tracks.json for callouts.py, before the
 first frame. SAMPLES 0 writes the tracks only.
 
@@ -25,6 +28,8 @@ for _f in ("render_setup.py", "animate.py", "callout_tracks.py"):
     exec(open(os.path.join(HERE, _f), encoding="utf-8").read())
 
 clip, out_dir, samples, percent, *frames = sys.argv[sys.argv.index("--") + 1:]
+clip, _, view = clip.partition(":")
+frames = [str(f) for x in frames for f in range(int(x.split("-")[0]), int(x.split("-")[-1]) + 1)]
 out_dir = os.path.abspath(out_dir)
 os.makedirs(out_dir, exist_ok=True)
 sc = bpy.context.scene
@@ -40,8 +45,10 @@ anchors = bind_anchors(cues) if cues else None  # in the modelled pose, before t
 info = {"motion": motion_clip, "tool": tool_change_clip, "film": film_clip,
         "motion_feed": lambda: motion_clip(view="clip_motion_feed", **cues["speeds"])}[clip]()
 print("CLIP", clip, info)
-set_view("clip_" + clip)
-if cues:
+set_view(view or "clip_" + clip)
+if view and EXTRA_VIEWS[view].get("follow"):
+    _ride(sc.camera, bpy.data.objects["CLIP_" + EXTRA_VIEWS[view]["follow"]])
+if cues and not view:
     with open(os.path.join(out_dir, "tracks.json"), "w", encoding="utf-8") as fh:
         json.dump(track(anchors, cues), fh)
     print("CLIP tracks written", flush=True)
