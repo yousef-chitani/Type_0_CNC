@@ -17,6 +17,13 @@ linuxcnc film.ini >/tmp/lcnc.log 2>&1 &
 python3 - "$OUT" "$SECS" <<'P'
 import subprocess, sys, time
 import linuxcnc
+for _ in range(60):  # the status channel only works once the task controller runs
+    if subprocess.run(["pgrep", "milltask"], capture_output=True).returncode == 0:
+        break
+    time.sleep(1)
+else:
+    sys.exit("LinuxCNC did not start")
+time.sleep(4)
 for _ in range(60):
     try:
         s, c = linuxcnc.stat(), linuxcnc.command(); s.poll(); break
@@ -46,5 +53,8 @@ c.auto(linuxcnc.AUTO_RUN, 0); t = time.time()
 time.sleep(2); wait(lambda: s.interp_state == linuxcnc.INTERP_IDLE, float(sys.argv[2]))
 print("program took %.0f s" % (time.time() - t)); f.wait()
 P
-R=$?; tail -40 /tmp/lcnc.log
+R=$?; ffmpeg -y -v error -f x11grab -video_size ${W}x${H} -i :7 -frames:v 1 /tmp/screen.png
+ps axo pid,args | tail -30 > /tmp/ps.log
+# without a terminal LinuxCNC writes its messages here
+for f in ~/linuxcnc_print.txt ~/linuxcnc_debug.txt; do echo "== $f"; tail -60 $f; done | tee /tmp/messages.log
 exit $R
