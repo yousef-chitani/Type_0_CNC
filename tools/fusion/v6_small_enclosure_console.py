@@ -1,12 +1,12 @@
 """Concept sketch: sloped HMI console A (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure_sketch.py,
-with that unsaved sketch document active. Screen, keyboard, knobs and hold button are ROUGH sizes until real parts are picked;
+with that unsaved sketch document active. Screen and keyboard are the makers' sizes (screen depth unknown); knobs, e-stop and hold button are ROUGH;
 the isolator and the switch plate (e-stop, buttons, VFD keypad) are the real bodies from Type_0_v6. Re-runnable."""
 import adsk.core, adsk.fusion, math
 # mm. p = distance out from the bay front (Y = -100)
 X0,X1=345.5,599.5                      # 254 wide: fits the 256 bed of the P1S
-A=(212.,110.); E=(95.,178.); TOP=(40.,880.); ZB=80.; W=3.
-SCREEN=dict(w=225.,h=375.,d=15.,aw=194.,ah=345.,u=275.)   # rough 15.6 in portrait
-KB=dict(w=245.,d=120.,h=8.)                               # rough
+A=(212.,110.); E=(95.,178.); TOP=(40.,880.); ZB=74.; W=3.
+SCREEN=dict(w=225.4,h=379.1,d=15.,aw=194.,ah=345.1,u=268.,off=5.)   # Waveshare 15.6inch HDMI LCD drawing; DEPTH not published (rough), active offset scaled off the drawing
+KB=dict(w=220.,d=118.,h=16.)                              # Adafruit 857, seller's size
 def tidy(enc,doors,T):
     """Take out extrusion nothing needs now (owner, 23 Dec 2026): the monitor spine and its top bar, the bay's bottom rails
     (posts and panels fix to the worktop) and front mid rail (behind the console); the two right 2040 rails become 2020."""
@@ -86,19 +86,19 @@ def run(_c):
     xc=(X0+X1)/2; s=SCREEN
     cuts=[box(face,xc-s['w']/2-.5,xc+s['w']/2+.5,s['u']-.5,s['u']+s['h']+.5,-W-3,1)]
     # screen
-    glass=box(face,xc-s['w']/2,xc+s['w']/2,s['u'],s['u']+s['h'],-s['d'],0); add(glass,'ROUGH 15.6in touch monitor 225x375x15',black)
-    b=(s['h']-s['ah'])/2; add(box(face,xc-s['aw']/2,xc+s['aw']/2,s['u']+b,s['u']+b+s['ah'],0,.6),'ROUGH active area 194x345',blue)
+    glass=box(face,xc-s['w']/2,xc+s['w']/2,s['u'],s['u']+s['h'],-s['d'],0); add(glass,'Waveshare 15.6in open frame 225.4x379.1 (depth ROUGH 15)',black)
+    b=(s['h']-s['ah'])/2; add(box(face,xc-s['aw']/2+s['off'],xc+s['aw']/2+s['off'],s['u']+b,s['u']+b+s['ah'],0,.6),'Active area 194x345.1',blue)
     # control plate, 3 thick, on the face
     plate=box(face,xc-122,xc+122,10,255,0,3)
-    U1,U2=185.,65.
-    holes=[box(face,422,578,U1-43,U1+43,-9,9),box(face,359.5,414.5,U1-39,U1+39,-9,9)]
-    kn=[xc-20,xc+60]; hx=xc-90
-    holes+=[cyl(face,x,U2,-9,9,10) for x in kn]+[cyl(face,hx,U2,-9,9,22.5)]
+    U1,U2,UE=198.,72.,200.   # switch plate row, isolator and knob row, e-stop
+    holes=[box(face,422,578,U1-43,U1+43,-9,9),box(face,359.5,414.5,U2-39,U2+39,-9,9)]
+    kn=[462.,546.]; ex=382.
+    holes+=[cyl(face,x,U2,-9,9,7.2) for x in kn]+[cyl(face,ex,UE,-9,9,22.5)]
     for h in holes+cuts: T.booleanOperation(shell,h,BT.DifferenceBooleanType)
     for h in holes: T.booleanOperation(plate,h,BT.DifferenceBooleanType)
     add(shell,'Console shell, printed, 254 wide, 3 mm wall',white); add(plate,'Control plate 244x245x3',black)
     # real parts: old mounting plane y=-104, centre height zc -> plate surface at U1
-    def place(sel,zc,dx,yref):
+    def place(sel,zc,dx,yref,U1):
         f=face; Yv=(-f[2][0],-f[2][1]); Zv=f[1]; q=pt(f,U1,3)
         org=(q[0]-yref*Yv[0]-zc*Zv[0],q[1]-yref*Yv[1]-zc*Zv[1])
         M=adsk.core.Matrix3D.create(); M.setWithCoordinateSystem(P(dx/10,org[0]/10,org[1]/10),V(1,0,0),V(0,*Yv),V(0,*Zv)); n=0
@@ -107,14 +107,16 @@ def run(_c):
             if b.name.startswith(('Body',)) and sel(x):
                 t=T.copy(b); T.transform(t,M); add(t,b.name,b.appearance); n+=1
         return n
-    print('real bodies: isolator',place(lambda x:x<414,172,6,-103),'switch plate',place(lambda x:x>=414,172,0,-98))
+    print('real bodies: isolator',place(lambda x:x<414,172,6,-103,U2),'switch plate',place(lambda x:x>=414,172,0,-98,U1))
     for x,n in zip(kn,('feed','spindle')):
         add(cyl(face,x,U2,3,6,44),'ROUGH %s override dial'%n,alu); add(cyl(face,x,U2,6,24,32,28),'ROUGH %s override knob'%n,black)
-        add(cyl(face,x,U2,-30,3,9.5),'ROUGH encoder body',alu)
-    add(cyl(face,hx,U2,3,6,29),'ROUGH hold button ring',alu); add(cyl(face,hx,U2,6,11,23),'ROUGH hold button',ye or alu); add(cyl(face,hx,U2,-45,3,22),'ROUGH hold button body',black)
+        add(box(face,x-6.75,x+6.75,U2-6.5,U2+6.5,-9.5,-3),'Encoder body 13.5x13x6.5 (Bourns PEC11R)',alu); add(cyl(face,x,U2,-3,3,7),'Encoder bush M7',alu)
+    red=next(b.appearance for b in old.component.bRepBodies if b.name=='Body1 (8)')
+    add(cyl(face,ex,UE,3,4.5,60),'ROUGH e-stop collar 60 (should be yellow)',alu); add(cyl(face,ex,UE,4.5,22,28),'ROUGH e-stop neck',black)
+    add(cyl(face,ex,UE,22,36,40),'ROUGH e-stop mushroom 40 (E08)',red); add(cyl(face,ex,UE,-55,3,22),'ROUGH e-stop body',black)
     for zc in (650,840): add(T.createBox(adsk.core.OrientedBoundingBox3D.create(P(33.6,-10.15,zc/10),V(1,0,0),V(0,1,0),2.0,.3,3)),'Console strap to front post',white)
     # keyboard
-    k=KB; u0=(shelf[3]-k['d'])/2; add(box(shelf,xc-k['w']/2,xc+k['w']/2,u0,u0+k['d'],0,k['h']),'ROUGH keyboard 245x120x8',black)
+    k=KB; u0=(shelf[3]-k['d'])/2; add(box(shelf,xc-k['w']/2,xc+k['w']/2,u0,u0+k['d'],0,k['h']),'Keyboard 220x118x16 (Adafruit 857)',black)
     nx,ny=12,5; px=(k['w']-9)/nx; py=(k['d']-9)/ny
     for i in range(nx):
         for j in range(ny): add(box(shelf,xc-k['w']/2+6+i*px,xc-k['w']/2+3+(i+1)*px,u0+6+j*py,u0+3+(j+1)*py,k['h'],k['h']+2.5),'key',white)
