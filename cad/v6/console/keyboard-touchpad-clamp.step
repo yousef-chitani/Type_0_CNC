@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'keyboard-touchpad-clamp.step',
-/* time_stamp */ '2026-12-23T15:44:28Z',
+/* time_stamp */ '2026-12-23T16:47:38Z',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -774,7 +774,7 @@ SOLID_ANGLE_UNIT()
 #721=PRODUCT_DEFINITION_SHAPE('',$,#724);
 #722=SHAPE_REPRESENTATION('',(#460),#714);
 #723=PRODUCT_DEFINITION_CONTEXT('part definition',#728,'design');
-#724=PRODUCT_DEFINITION('2026-12-23-15-44-28-805',
+#724=PRODUCT_DEFINITION('2026-12-23-16-47-38-732',
 'keyboard-touchpad-clamp',#725,#723);
 #725=PRODUCT_DEFINITION_FORMATION('',$,#730);
 #726=PRODUCT_RELATED_PRODUCT_CATEGORY('keyboard-touchpad-clamp',
@@ -784,7 +784,7 @@ SOLID_ANGLE_UNIT()
 #728=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #729=PRODUCT_CONTEXT('part definition',#728,'mechanical');
-#730=PRODUCT('2026-12-23-15-44-28-805','keyboard-touchpad-clamp',$,(#729));
+#730=PRODUCT('2026-12-23-16-47-38-732','keyboard-touchpad-clamp',$,(#729));
 #731=PRESENTATION_STYLE_ASSIGNMENT((#732));
 #732=SURFACE_STYLE_USAGE(.BOTH.,#733);
 #733=SURFACE_SIDE_STYLE('',(#734));

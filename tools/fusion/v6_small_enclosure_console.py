@@ -73,8 +73,8 @@ def run(_c):
     U=48.; PT=5.
     # one flat control panel: 5 mm black acrylic, laser cut, M5 into the back slots of both posts
     plate=box(face,326,610,1,223,0,PT)
-    XE,XG,XR,XI=408.3,465.3,465.3,524.3; UG,UR=71.,25.     # e-stop, green reset over red stop, isolator: group centred between the posts (X 467.5) and on U
-    holes=[cyl(face,XE,U,-9,9,22.3),cyl(face,XG,UG,-9,9,22.3),cyl(face,XR,UR,-9,9,22.3),cyl(face,XI,U,-9,9,22)]+[cyl(face,XI+i*18,U+j*18,-9,9,3.5) for i in(-1,1) for j in(-1,1)]+[cyl(face,x,z-74,-9,9,5.5) for x in(335,600) for z in(90,185,280)]
+    XG,XR,XI=429.,429.,488.5; UG,UR=71.,25.; XE,ZE=-375.,380.     # green reset over red stop, isolator: centred between the posts (X 467.5). E-stop: front left cheek, 1091 above the floor (owner, 23 Dec 2026)
+    holes=[cyl(face,XG,UG,-9,9,22.3),cyl(face,XR,UR,-9,9,22.3),cyl(face,XI,U,-9,9,22)]+[cyl(face,XI+i*18,U+j*18,-9,9,3.5) for i in(-1,1) for j in(-1,1)]+[cyl(face,x,z-74,-9,9,5.5) for x in(335,600) for z in(90,185,280)]
     for h in holes: T.booleanOperation(plate,h,BT.DifferenceBooleanType)
     # real parts: panel rear face <- plane yr (rear group), panel front face <- plane yf (front group)
     def place(sel,xo,zo,X,yf,yr,rear,U=U):
@@ -91,8 +91,12 @@ def run(_c):
     ng=place(lambda v:small(v) and v[0]>=460 and v[1]<=508 and v[5]<=168.5 and v[4]>=137,486.5,153.,XG,-103.9,-99.5,lambda v:v[2]>=-99.8,UG)
     nr=place(lambda v:small(v) and v[0]>=470 and v[1]<=503 and v[4]>=170,486.5,191.,XR,-103.9,-99.5,lambda v:v[2]>=-99.8,UR)
     add(plate,'Control panel 284x222x5, one piece',black)
-    add(cyl(face,XE,U,PT,PT+1.5,60),'ROUGH e-stop collar 60',yellow); add(cyl(face,XE,U,PT+1.5,PT+19,28),'ROUGH e-stop neck',black)
-    add(cyl(face,XE,U,PT+19,PT+33,40),'ROUGH e-stop mushroom 40 (E08)',red); b_=cyl(face,XE,U,-5,PT,22); T.booleanOperation(b_,box(face,XE-20,XE+20,U-20,U+20,-31,-5),BT.UnionBooleanType); add(b_,'ROUGH e-stop body, 40 square contact blocks',black)
+    # e-stop flush in the 4 mm cheek left of the doors (front face Y -100); sizes behind it from the real 22 mm buttons
+    ey=lambda y0,y1,d: T.createCylinderOrCone(P(XE/10,y0/10,ZE/10),d/20,P(XE/10,y1/10,ZE/10),d/20)
+    ec=next(o for o in root.occurrences if o.component.name.startswith('Enclosure')).component; ch=next(b for b in ec.bRepBodies if b.name.startswith('ACP Left Bay Front Cheek'))
+    if ch.faces.count==6: t=T.copy(ch); T.booleanOperation(t,ey(-110,-90,22.3),BT.DifferenceBooleanType); n_,a_=ch.name,ch.appearance; ch.deleteMe(); nb=ec.bRepBodies.add(t); nb.name=n_; nb.appearance=a_
+    b_=ey(-100,-91,22); T.booleanOperation(b_,abox(XE-20,XE+20,-91,-65,ZE-20,ZE+20),BT.UnionBooleanType)
+    for t,n_,a_ in((ey(-101.5,-100,60),'collar 60',yellow),(ey(-119,-101.5,28),'neck',black),(ey(-133,-119,40),'mushroom 40 (E08)',red),(b_,'body, 40 square contact blocks',black)): add(t,'ROUGH e-stop '+n_,a_)
     # custom keyboard, let into the shelf
     kw,kd=NX*PITCH,NY*PITCH; u0=8.4; x0=MC[0]-TW/2+8.4
     def paint(n,rgb,src=black):
