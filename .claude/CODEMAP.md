@@ -211,7 +211,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
-- `tools/fusion/v6_small_enclosure_console.py` (201) Monitor, arm, keycaps and the control panel. The keyboard's housing, base and mount are in v6_keyboard_parts.p  
+- `tools/fusion/v6_small_enclosure_console.py` (197) Monitor, arm, keycaps and the control panel. The keyboard's housing, base and mount are in v6_keyboard_parts.p  
   tidy(enc, doors, T), run(_c)
 - `tools/fusion/v6_small_enclosure_locker.py` (28) Concept sketch: tool locker with a sloped lid over the low right bay (23 Dec 2026, not approved). Run inside F  
   run(_c)
