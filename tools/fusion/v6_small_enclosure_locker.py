@@ -17,11 +17,12 @@ def run(_c):
     def slab(s0,s1,y0,y1,h0,h1):
         s,h=(s0+s1)/2,(h0+h1)/2
         return T.createBox(adsk.core.OrientedBoundingBox3D.create(P((a[0]+u[0]*s+n[0]*h)/10,(y0+y1)/20,(a[1]+u[1]*s+n[1]*h)/10),V(u[0],0,u[1]),V(0,1,0),(s1-s0)/10,(y1-y0)/10,(h1-h0)/10))
-    lid=[(slab(0,L,-100,810,0,3),'Locker lid, 3 mm ACM, 910x%.0f'%L,white),(slab(L-70,L-55,285,425,3,28),'Locker lid pull',black)]
+    lid=[(slab(0,L,-80,810,0,3),'Locker lid, 3 mm ACM, 890x%.0f'%L,white),(slab(L-70,L-55,285,425,3,28),'Locker lid pull',black)]
     M=adsk.core.Matrix3D.create(); M.setToRotation(math.radians(-OPEN),V(0,1,0),P(a[0]/10,0,a[1]/10))
     for t,nm,ap in lid:
         if OPEN: T.transform(t,M)
         add(t,nm,ap)
-    end=T.createBox(adsk.core.OrientedBoundingBox3D.create(P(47.75,80.0,71.7),V(1,0,0),V(0,1,0),26.5,.4,35.4))
-    T.booleanOperation(end,slab(-300,L+300,700,900,0,600),adsk.fusion.BooleanTypes.DifferenceBooleanType); add(end,'Locker back, 3 mm ACM triangle',white)
-    print('lid 910 x %.0f, slope %.0f deg from level, area %.2f m2 with the end'%(L,math.degrees(math.atan2(-u[1],u[0])),(910*L+265*354/2)/1e6))
+    for y,nm in ((80.0,'back'),(-7.8,'front')):          # the front one sits behind the monitor post
+        end=T.createBox(adsk.core.OrientedBoundingBox3D.create(P(47.75,y,71.7),V(1,0,0),V(0,1,0),26.5,.4,35.4))
+        T.booleanOperation(end,slab(-300,L+300,-200,900,0,600),adsk.fusion.BooleanTypes.DifferenceBooleanType); add(end,'Locker %s, 3 mm ACM triangle'%nm,white)
+    print('lid 890 x %.0f, slope %.0f deg from level, area %.2f m2 with both ends'%(L,math.degrees(math.atan2(-u[1],u[0])),(890*L+265*354)/1e6))
