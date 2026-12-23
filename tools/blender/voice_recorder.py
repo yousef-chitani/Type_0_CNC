@@ -125,16 +125,13 @@ def voiced(x):
     return float(np.percentile(level(x, 50)[::480], 86))
 
 
-def room(x, wet=-13.0):
-    """Puts the voice about a metre away in a small furnished room: a few early reflections, then a short soft tail.
-    `wet` is the room's level beside the voice, in dB."""
+def room(x, wet=-19.0):
+    """A hint of a soft, dark room, so the voice is not right in the ear. Only a dense tail: single echoes this close
+    to the voice colour it and sound harsh. `wet` is the room's level beside the voice, in dB."""
     rng = np.random.default_rng(4)
-    n = int(RATE * 0.32)
-    t = np.arange(n) / RATE
-    h = rng.standard_normal(n) * 10 ** (-3 * t / 0.28) * np.clip((t - 0.012) / 0.02, 0, 1) * 0.10
-    for ms, a in ((6.1, 0.62), (9.7, -0.50), (13.9, 0.44), (19.3, 0.34), (24.1, -0.28), (31.7, 0.22), (38.9, 0.16)):
-        h[int(ms * RATE / 1000)] += a
-    h = sosfiltfilt(butter(2, [220, 4500], "band", fs=RATE, output="sos"), np.pad(h, 2000))[2000:]
+    t = np.arange(int(RATE * 0.25)) / RATE
+    h = rng.standard_normal(len(t)) * 10 ** (-3 * t / 0.2) * np.clip((t - 0.004) / 0.012, 0, 1)
+    h = sosfiltfilt(butter(1, [200, 1800], "band", fs=RATE, output="sos"), np.pad(h, 2000))[2000:]
     y = fftconvolve(x, h)[: len(x)]
     return x + y * np.sqrt(np.mean(x ** 2) / (np.mean(y ** 2) + 1e-15)) * 10 ** (wet / 20)
 
@@ -158,13 +155,13 @@ def clean(src, dst):
     x, clicks = declick(x)
     x = run(None, ",".join([
         "agate=threshold=%.1fdB:ratio=2:range=-16dB:attack=6:release=220:knee=6:detection=rms" % min(quiet + 9, -32.0),  # dips the room between phrases
-        "lowshelf=f=230:t=q:w=0.6:g=-7.5",                # the boom of a mouth close to the mic
-        "equalizer=f=330:t=q:w=0.9:g=-4.5",
-        "equalizer=f=2700:t=q:w=0.9:g=2.5",               # clearer consonants, below the S sounds
-        "highshelf=f=9000:g=-2.5"]), x)                   # a softer top end
-    x = ride(ride(x, 600, 0.9), 90, 0.75)                 # even words; gentler on mouth detail than a compressor
+        "lowshelf=f=180:t=q:w=0.6:g=-4",                  # the boom of a mouth close to the mic; more than this sounds thin
+        "equalizer=f=320:t=q:w=0.9:g=-2",
+        "equalizer=f=3600:t=q:w=0.7:g=-2",                # harshness: never boost 2 to 5 kHz here
+        "highshelf=f=6000:t=q:w=0.5:g=-5"]), x)           # air takes the top off a voice further away
+    x = ride(ride(x, 600, 0.9), 260, 0.55)               # even words; gentler on mouth detail than a compressor
     x, tone = dewhistle(x)
-    x = run(None, "acompressor=threshold=-21dB:ratio=3.5:attack=12:release=110:knee=4:detection=rms,alimiter=limit=-9dB:attack=4:release=80:level=false", x * 10 ** ((-20 - voiced(x)) / 20))  # the loudest syllables, then stray peaks
+    x = run(None, "acompressor=threshold=-21dB:ratio=2:attack=25:release=220:knee=8:detection=rms,alimiter=limit=-9dB:attack=4:release=80:level=false", x * 10 ** ((-20 - voiced(x)) / 20))  # the loudest syllables, then stray peaks
     x, cut = deess(x)                                     # after the levelling, which brings S sounds up
     x = room(x)
     norm, pipe = "loudnorm=I=-16:TP=-1.5:LRA=11", ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
