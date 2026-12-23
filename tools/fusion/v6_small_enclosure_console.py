@@ -3,10 +3,39 @@ with that unsaved sketch document active. Screen, keyboard, knobs and hold butto
 the isolator and the switch plate (e-stop, buttons, VFD keypad) are the real bodies from Type_0_v6. Re-runnable."""
 import adsk.core, adsk.fusion, math
 # mm. p = distance out from the bay front (Y = -100)
-X0,X1=350.5,604.5                      # 254 wide: fits the 256 bed of the P1S
+X0,X1=345.5,599.5                      # 254 wide: fits the 256 bed of the P1S
 A=(212.,110.); E=(95.,178.); TOP=(40.,880.); ZB=80.; W=3.
 SCREEN=dict(w=225.,h=375.,d=15.,aw=194.,ah=345.,u=275.)   # rough 15.6 in portrait
 KB=dict(w=245.,d=120.,h=8.)                               # rough
+def tidy(enc,doors,T):
+    """Take out extrusion nothing needs now (owner, 23 Dec 2026): the monitor spine and its top bar, the bay's bottom rails
+    (posts and panels fix to the worktop) and front mid rail (behind the console); the two right 2040 rails become 2020."""
+    c=enc.component; bb=lambda b:[v*10 for v in (b.boundingBox.minPoint.z,b.boundingBox.maxPoint.z)]; cut=0
+    for b in list(c.bRepBodies):
+        z0,z1=bb(b); n=b.name
+        if n.startswith('2020 monitor') or n=='2020 Vendor L870:8' or (n.startswith('2020 bay rail') and z1<300):
+            cut+=round(max(b.boundingBox.maxPoint.x-b.boundingBox.minPoint.x,b.boundingBox.maxPoint.y-b.boundingBox.minPoint.y,b.boundingBox.maxPoint.z-b.boundingBox.minPoint.z)*10); print('removed',n,round(z0),round(z1)); b.deleteMe()
+    old=[b for b in c.bRepBodies if b.name.startswith('2040 Vendor')]
+    if old:
+        for n in ('2020 Vendor L870:2','2020 Vendor L870:4'):      # left top rail and left bellows track, mirrored in place
+            s=next(b for b in c.bRepBodies if b.name==n); t=T.copy(s); m=adsk.core.Matrix3D.create(); m.translation=adsk.core.Vector3D.create(67,0,0)
+            T.transform(t,m); nb=c.bRepBodies.add(t); nb.name=n+' right'; nb.appearance=s.appearance
+        for b in old: b.deleteMe()
+        w=next(b for b in c.bRepBodies if b.name.startswith('ACP Upper Side Right')); a=w.appearance; w.deleteMe()
+        nb=c.bRepBodies.add(T.createBox(adsk.core.OrientedBoundingBox3D.create(adsk.core.Point3D.create(33.5,35.5,70.7),adsk.core.Vector3D.create(1,0,0),adsk.core.Vector3D.create(0,1,0),.4,87,33.4)))
+        nb.name='ACP Upper Side Right (4mm) 870x334'; nb.appearance=a
+    # bay back and side panels run down to the worktop (Z 74) now the bottom rails are gone
+    for comp,pre,new in ((c,'ACP bay rear','ACP bay rear 245x446'),(doors.component,'ACP bay side door','ACP bay side door 866x442')):
+        b=next(b for b in comp.bRepBodies if b.name.startswith(pre)); q=b.boundingBox
+        if q.minPoint.z>7.7:
+            lo,hi,ap=q.minPoint,q.maxPoint,b.appearance; z0=7.4 if 'rear' in pre else 7.6; b.deleteMe()
+            nb=comp.bRepBodies.add(T.createBox(adsk.core.OrientedBoundingBox3D.create(adsk.core.Point3D.create((lo.x+hi.x)/2,(lo.y+hi.y)/2,(z0+hi.z)/2),adsk.core.Vector3D.create(1,0,0),adsk.core.Vector3D.create(0,1,0),hi.x-lo.x,hi.y-lo.y,hi.z-z0)))
+            nb.name=new; nb.appearance=ap
+    tot=0
+    for b in c.bRepBodies:
+        if b.name.startswith('2020'):
+            q=b.boundingBox; tot+=max(q.maxPoint.x-q.minPoint.x,q.maxPoint.y-q.minPoint.y,q.maxPoint.z-q.minPoint.z)*10
+    print('cut',cut,'2020 left',round(tot),'pieces',sum(b.name.startswith('2020') for b in c.bRepBodies))
 def run(_c):
     app=adsk.core.Application.get(); des=adsk.fusion.Design.cast(app.activeProduct); root=des.rootComponent
     occ={o.component.name:o for o in root.occurrences}
@@ -19,6 +48,7 @@ def run(_c):
     for b in enc.component.bRepBodies:
         if b.name.startswith('ACP bay front'): b.isLightBulbOn=False
     def app_of(o,n): return next(b.appearance for b in o.component.bRepBodies if b.name.startswith(n))
+    tidy(enc,occ['Doors (hide to see inside)'],T)
     white=app_of(enc,'ACP bay roof'); black=app_of(old,'27in Portrait'); blue=app_of(old,'27in Active'); alu=app_of(old,'VESA')
     ye=next((a for a in des.appearances if 'yellow' in a.name.lower()),None)
     o=root.occurrences.addNewComponent(adsk.core.Matrix3D.create()); c=o.component; c.name='Console A (sloped)'
@@ -61,7 +91,7 @@ def run(_c):
     # control plate, 3 thick, on the face
     plate=box(face,xc-122,xc+122,10,255,0,3)
     U1,U2=185.,65.
-    holes=[box(face,427,583,U1-43,U1+43,-9,9),box(face,364.5,419.5,U1-39,U1+39,-9,9)]
+    holes=[box(face,422,578,U1-43,U1+43,-9,9),box(face,359.5,414.5,U1-39,U1+39,-9,9)]
     kn=[xc-20,xc+60]; hx=xc-90
     holes+=[cyl(face,x,U2,-9,9,10) for x in kn]+[cyl(face,hx,U2,-9,9,22.5)]
     for h in holes+cuts: T.booleanOperation(shell,h,BT.DifferenceBooleanType)
@@ -77,11 +107,12 @@ def run(_c):
             if b.name.startswith(('Body',)) and sel(x):
                 t=T.copy(b); T.transform(t,M); add(t,b.name,b.appearance); n+=1
         return n
-    print('real bodies: isolator',place(lambda x:x<414,172,11,-103),'switch plate',place(lambda x:x>=414,172,5,-98))
+    print('real bodies: isolator',place(lambda x:x<414,172,6,-103),'switch plate',place(lambda x:x>=414,172,0,-98))
     for x,n in zip(kn,('feed','spindle')):
         add(cyl(face,x,U2,3,6,44),'ROUGH %s override dial'%n,alu); add(cyl(face,x,U2,6,24,32,28),'ROUGH %s override knob'%n,black)
         add(cyl(face,x,U2,-30,3,9.5),'ROUGH encoder body',alu)
     add(cyl(face,hx,U2,3,6,29),'ROUGH hold button ring',alu); add(cyl(face,hx,U2,6,11,23),'ROUGH hold button',ye or alu); add(cyl(face,hx,U2,-45,3,22),'ROUGH hold button body',black)
+    for zc in (650,840): add(T.createBox(adsk.core.OrientedBoundingBox3D.create(P(33.6,-10.15,zc/10),V(1,0,0),V(0,1,0),2.0,.3,3)),'Console strap to front post',white)
     # keyboard
     k=KB; u0=(shelf[3]-k['d'])/2; add(box(shelf,xc-k['w']/2,xc+k['w']/2,u0,u0+k['d'],0,k['h']),'ROUGH keyboard 245x120x8',black)
     nx,ny=12,5; px=(k['w']-9)/nx; py=(k['d']-9)/ny
