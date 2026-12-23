@@ -205,7 +205,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
-- `tools/fusion/v6_small_enclosure_sketch.py` (112) Concept sketch of a smaller enclosure (23 Dec 2026, not approved). Run inside Fusion with Type_0_v6 active:  
+- `tools/fusion/v6_small_enclosure_sketch.py` (125) Concept sketch of a smaller enclosure (23 Dec 2026, not approved; bench flush with the enclosure). Run inside   
   run(_c)
 - `tools/fusion/v6_tub_spacers.py` (173) Splash tub spaced off the Y frame, top-cover side bolts lowered, splash extensions dropped (high-priority fixe  
   tb(), box(x0, x1, y0, y1, z0, z1), op(a, b, kind), keep(a, *lims), add(a, b), drill(a, axis, u, v, d, lo, hi), moved(b, dx, dy, dz), occ(root, text), swap(o, new, feat...

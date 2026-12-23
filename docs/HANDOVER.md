@@ -9,9 +9,9 @@
 ## 23 Dec 2026 (108th session): smaller enclosure sketched (owner's idea, not approved)
 - **Idea:** electronics where the bench drawers go, pneumatics at the back of the bench by the plumbing, so a narrower bench and a low right bay. **No decision, BOM line or `Type_0_v6` change.**
 - **Done:** sketch from copies of the real `Type_0_v6` bodies in a new, unsaved Fusion document. Re-make it with `tools/fusion/v6_small_enclosure_sketch.py`. Pictures: `docs/sketches/v6-small-enclosure-open.png`, `-back.png`, `-closed.png`.
-- **Result:** worktop 1035 wide (was 1220); right wall X 610 (was 795), right bay top Z 540 (was 894); 2020 extrusion 15,547 mm (was 18,124); no drawers or keyboard tray. The 27" monitor stays on the front, 104 past the right wall.
+- **Result:** worktop 1035 x 910 (was 1220 x 1000), **flush with the enclosure on all four sides (owner, 23 Dec: the enclosure should be flush with the table)**; bench frame 2 in from X -425, 60 back at the front, 22 forward at the back; right wall X 610 (was 795), right bay top Z 540 (was 894); 2020 extrusion 15,547 mm (was 18,124); no drawers or keyboard tray. The 27" monitor stays on the front, 104 past the right wall.
 - **Checked (body intersections):** nothing new clashes, and the X motor clears the bay over 400 of Y travel. One overlap is already in `Type_0_v6`: two `Body1` bodies in the right rear bellows (about 1,050 and 770 mm3). **Not checked:** cables, hoses, cabinet cooling, door swings, the joints of the new bars, the new prices.
-- **Open if approved:** reopens D-405 to D-407, D-410, D-412, D-413; the cabinet needs sealing and a vent; the valves would sit in the wet bay and need a splash guard; the hose hole planned at (545, 690) would hit the moved right apron (X 562 to 600).
+- **Open if approved:** reopens D-405 to D-407, D-410, D-412, D-413; the cabinet needs sealing and a vent; the valves would sit in the wet bay and need a splash guard; the hose hole planned at (545, 690) would hit the moved right apron (X 560 to 598).
 - **Fusion MCP port:** if the `Autodesk_Fusion` tools are missing, MathWorksServiceHost (MATLAB) may hold port 27182; Fusion then uses another port (56219 this time).
 - **Exact next step:** the owner says yes or no to this layout before the 15 January bench order. Otherwise as the entry below.
 

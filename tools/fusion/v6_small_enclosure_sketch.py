@@ -1,8 +1,10 @@
-"""Concept sketch of a smaller enclosure (23 Dec 2026, not approved). Run inside Fusion with Type_0_v6 active:
+"""Concept sketch of a smaller enclosure (23 Dec 2026, not approved; bench flush with the enclosure). Run inside Fusion with Type_0_v6 active:
 copies the real bodies into a new unsaved document; Type_0_v6 is not changed."""
 import adsk.core, adsk.fusion, math
 def run(_c):
     app=adsk.core.Application.get()
+    for x in app.documents:
+        if x.name.startswith('Type_0_v6'): x.activate()
     src=app.activeDocument
     assert src.name.startswith('Type_0_v6'), src.name
     root=adsk.fusion.Design.cast(app.activeProduct).rootComponent
@@ -59,7 +61,7 @@ def run(_c):
     put(G,bx(345,590,-80,790,528,532),'ACP bay roof 245x870',acp)
     put(G,bx(345,590,798,802,94,520),'ACP bay rear 245x426',acp)
     put(G,bx(345,590,-100,-96,270,520),'ACP bay front 245x250',acp)
-    put('Doors (hide to see inside)',bx(610,614,-78,788,96,518),'ACP bay side door 866x422',acp)
+    put('Doors (hide to see inside)',bx(606,610,-78,788,96,518),'ACP bay side door 866x422',acp)
     M='Monitor and controls'
     for b in H.bRepBodies:
         if b.isLightBulbOn and any(s in b.name for s in ('VESA 100','Monitor','Bezel','Display')): cp(M,b,mv(-67))
@@ -67,33 +69,44 @@ def run(_c):
     for b in allb(kid(H,'RS PRO')): cp(M,b,mv(-93))
     put(M,bx(345,590,-104,-100,94,250),'Control face 245x156',acp)
     pc=body(H,'E02 Mini-PC'); m=adsk.core.Matrix3D.create()
-    m.setWithCoordinateSystem(P(-80,68,-51.1),V(1,0,0),V(0,0,1),V(0,-1,0)); EL='Electronics (820x330, under the bench front)'
+    m.setWithCoordinateSystem(P(-80,69,-51.1),V(1,0,0),V(0,0,1),V(0,-1,0)); EL='Electronics (820x330, under the bench front)'
     cp(EL,pc,m)
     m=adsk.core.Matrix3D.create(); m.setWithCoordinateSystem(P(-26.75,49.3,-93.2),V(0,-1,0),V(1,0,0),V(0,0,1))
     for b in allb(top('V6 Open Backplate')): cp(EL,b,m)
-    for b in allb(top('V6 Pneumatic')): cp('Pneumatics (320x320, under the bench back)',b,mv(-240,22,-580))
+    for b in allb(top('V6 Pneumatic')): cp('Pneumatics (320x320, under the bench back)',b,mv(-240,0,-580))
     B=top('V6 Bench'); K='Bench (1035 wide)'
-    put(K,bx(-425,610,-170,830,38,56),'Top layer 1, 1035x1000',body(B,'Bench Top Layer 1').appearance)
-    put(K,bx(-425,610,-170,830,56,74),'Top layer 2, 1035x1000',body(B,'Bench Top Layer 2').appearance)
+    put(K,bx(-425,610,-100,810,38,56),'Top layer 1, 1035x910',body(B,'Bench Top Layer 1').appearance)
+    put(K,bx(-425,610,-100,810,56,74),'Top layer 2, 1035x910',body(B,'Bench Top Layer 2').appearance)
     t=bx(420,520,0,130,30,80)
     drain=T.createCylinderOrCone(P(0,66,3),3.25,P(0,66,8),3.25)  # existing 65 mm drain hole
     for q in out[K][-2:]:
         for c0 in (t,drain): T.booleanOperation(q[0],c0,adsk.fusion.BooleanTypes.DifferenceBooleanType)
-    cl=(-339,524,-200,900,-700,60)
+    # Bench flush with the enclosure frame: X -425..610, Y -100..810 (2 mm in at the sides, 60 at the front, 22 at the back)
+    xl,xr,FR,RE=2,D-2,60,-22; W1=(-337,522)
     for b in B.bRepBodies:
         n=b.name
         if n.startswith('Bench Top') or 'Batten' in n or 'Mini-PC' in n: continue
-        if n.startswith(('Lower Shelf','Watertight','Front Apron','Front Rail','Rear Apron','Rear Rail')): cp(K,b,None,cl)
-        elif n.startswith('Bench Back'): cp(K,b,None,(-425,600,800,840,-700,60))
-        elif n.startswith(('Bench Side Panel R','Leg R','Side Apron R','Side Rail R','T02 Foot R')): cp(K,b,mv(D))
+        if n.startswith('Lower Shelf'): cp(K,b,None,(*W1,-100,798,-700,60))
+        elif n.startswith('Watertight'): cp(K,b,None,(*W1,0,300,-700,60))
+        elif n.startswith(('Front Apron','Front Rail')): cp(K,b,mv(0,FR),(*W1,-200,900,-700,60))
+        elif n.startswith(('Rear Apron','Rear Rail')): cp(K,b,mv(0,RE),(*W1,-200,900,-700,60))
+        elif n.startswith('Bench Back'): cp(K,b,mv(0,RE),(-413,598,700,900,-700,60))
+        elif n.startswith('Joist'): cp(K,b,mv(xl if 'Left' in n else 0),(-500,500,-62,760,-700,60))
+        elif n.startswith(('Leg','T02 Foot','Side Apron','Side Rail','Bench Side Panel')):
+            right=n.startswith(('Leg R','T02 Foot R','Side Apron R','Side Rail R','Bench Side Panel R'))
+            dx=xr if right else xl
+            if n.startswith(('Leg','T02 Foot')):
+                front=n.startswith('Leg') and 'Front' in n or n.endswith('F'); cp(K,b,mv(dx,FR if front else RE))
+            elif n.startswith('Bench Side'): cp(K,b,mv(dx),(-900,900,-100,148 if right else 810,-700,60))
+            else: cp(K,b,mv(dx),(-900,900,-11,709,-700,60))
         elif n.startswith('S05'): cp('Coolant and sump',b,mv(-200,-100))
         elif n.startswith(('Euro','Sump','Stage 3')): cp('Coolant and sump',b,mv(-230))
         elif n.startswith(('Stage 1','Straight')): cp('Coolant and sump',b)
         else: cp(K,b)
-    for b in allb(kid(B,'Door - Bench')): cp('Doors (hide to see inside)',b,mv(D))
+    for b in allb(kid(B,'Door - Bench')): cp('Doors (hide to see inside)',b,mv(D-2,-12))
     ply=body(B,'Lower Shelf').appearance
-    put('Doors (hide to see inside)',bx(-337,91,-150,-138,-589,-53),'Electronics door L',ply)
-    put('Doors (hide to see inside)',bx(94,522,-150,-138,-589,-53),'Electronics door R',ply)
+    put('Doors (hide to see inside)',bx(-335,91,-100,-88,-589,-53),'Electronics door L',ply)
+    put('Doors (hide to see inside)',bx(94,520,-100,-88,-589,-53),'Electronics door R',ply)
     # new doc
     doc=app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
     d=adsk.fusion.Design.cast(app.activeProduct); d.designType=adsk.fusion.DesignTypes.DirectDesignType
