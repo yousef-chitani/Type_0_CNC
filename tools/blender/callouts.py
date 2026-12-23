@@ -13,7 +13,7 @@ Cue file (tools/blender/cues/<clip>.json), picture 1080 x 1350 (4:5):
               box (top left corner, px); in, out (s); source (BOM row or decision the words come from)
   intro       optional split screen: until, expand (s), title, sub, main (label), cams: [{dir, label}] with the
               same frames from other cameras in FRAMES_DIR/<dir>/ (render_clip.py motion_feed:feed_top ...)
-Look: early-2000s desktop windows (olive, bevelled, yellow accent; no real program's name or logo).
+Look: early-2000s desktop windows (muted orange, bevelled, cream accent; no real program's name or logo).
 The box stands still and only the leader follows the part, so the text is steady to read.
 """
 import argparse
@@ -28,8 +28,8 @@ from PIL import Image, ImageDraw, ImageFont
 SS = 2  # the overlay is drawn at twice the size, then scaled down: smooth edges
 MARGIN = 54  # px, nothing closer to the edge
 CAPTION_TOP = 1180  # px: from here down is for captions only
-OLIVE, WELL, LIGHT, DARK = (76, 88, 68), (62, 70, 55), (136, 145, 128), (40, 46, 34)  # face, sunken field, bevels
-YELLOW, INK, SOFT, DESK = (214, 196, 82), (255, 255, 255), (216, 222, 211), (24, 28, 21)
+FACE, WELL, LIGHT, DARK = (190, 112, 62), (102, 58, 36), (232, 170, 124), (66, 37, 22)  # face, sunken field, bevels
+ACCENT, INK, SOFT, DESK = (250, 214, 160), (255, 255, 255), (244, 228, 214), (26, 20, 16)
 PLAIN, BOLD = "C:/Windows/Fonts/tahoma.ttf", "C:/Windows/Fonts/tahomabd.ttf"
 TAB, TITLE, SUB, CAPTION = 24, 46, 34, 42  # px
 PAD_X, PAD_Y, GAP, BAR, EDGE = 22, 16, 8, 44, 10
@@ -145,14 +145,14 @@ def bevel(d, box, fill, sunk=False, width=2):
 def window(d, box, name, pressed=False):
     """Frame and title bar, in overlay pixels (box times SS). Buttons: minimise, maximise, close."""
     x0, y0, x1, y1 = (v * SS for v in box)
-    bevel(d, (x0, y0, x1, y1), OLIVE)
+    bevel(d, (x0, y0, x1, y1), FACE)
     cy = y0 + BAR * SS / 2
-    d.rectangle((x0 + 14 * SS, cy - 9 * SS, x0 + 32 * SS, cy + 9 * SS), outline=YELLOW, width=3 * SS)  # own little icon:
-    d.rectangle((x0 + 21 * SS, cy - 2 * SS, x0 + 25 * SS, cy + 2 * SS), fill=YELLOW)  # a plate with a hole
+    d.rectangle((x0 + 14 * SS, cy - 9 * SS, x0 + 32 * SS, cy + 9 * SS), outline=ACCENT, width=3 * SS)  # own little icon:
+    d.rectangle((x0 + 21 * SS, cy - 2 * SS, x0 + 25 * SS, cy + 2 * SS), fill=ACCENT)  # a plate with a hole
     d.text((x0 + 44 * SS, cy), name, font=font(TAB * SS), fill=SOFT, anchor="lm")
     for i, kind in enumerate("x+-"):
         bx = x1 - (26 + 32 * i) * SS
-        bevel(d, (bx - 13 * SS, cy - 13 * SS, bx + 13 * SS, cy + 13 * SS), OLIVE, sunk=pressed and kind == "+", width=1)
+        bevel(d, (bx - 13 * SS, cy - 13 * SS, bx + 13 * SS, cy + 13 * SS), FACE, sunk=pressed and kind == "+", width=1)
         r = 5 * SS
         if kind == "x":
             d.line((bx - r, cy - r, bx + r, cy + r), fill=SOFT, width=2 * SS)
@@ -195,13 +195,13 @@ def draw_callout(img, c, tip, t):
     if t >= 0.38 and left > 0.2:
         path = [(x * SS, y * SS) for x, y in leader(c, tip)]
         d.line(path, fill=DARK, width=8 * SS, joint="curve")
-        d.line(path, fill=YELLOW, width=4 * SS, joint="curve")
+        d.line(path, fill=ACCENT, width=4 * SS, joint="curve")
         dialog(d, box, c.get("name", "Type 0"), c["title"], c["sub"])
     elif t >= 0.12:
         zoom(d, here, box, min((t - 0.12) / 0.26, left / 0.2))
     x, y, r = tip[0] * SS, tip[1] * SS, 11 * SS
     d.rectangle((x - r - 2 * SS, y - r - 2 * SS, x + r + 2 * SS, y + r + 2 * SS), fill=DARK)
-    d.rectangle((x - r, y - r, x + r, y + r), fill=YELLOW)
+    d.rectangle((x - r, y - r, x + r, y + r), fill=ACCENT)
     d.rectangle((x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS), fill=DARK)
     img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
 
@@ -287,7 +287,7 @@ def draw_caption(img, text):
     if x1 - x0 > img.width - 2 * MARGIN - 40 or y1 > img.height - MARGIN - CAPTION_TOP:
         raise SystemExit("caption too long, break or split it: %r" % text)
     y = CAPTION_TOP + 14
-    d.rectangle((x0 - 20, y + y0 - 12, x1 + 20, y + y1 + 14), fill=OLIVE, outline=DARK, width=2)
+    d.rectangle((x0 - 20, y + y0 - 12, x1 + 20, y + y1 + 14), fill=FACE, outline=DARK, width=2)
     d.multiline_text((img.width / 2, y), text, font=f, anchor="ma", align="center", spacing=10, fill=INK)
 
 
