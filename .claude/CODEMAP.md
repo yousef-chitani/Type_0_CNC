@@ -21,9 +21,9 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (301 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (307 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
-  pcb/  (10 files)
+  pcb/  (16 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
@@ -231,8 +231,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   firefox_cmd(), open_tabs(ff, urls, batch), main()
 - `tools/open_links_template.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
   firefox_cmd(), open_tabs(ff, urls, batch), main()
-- `tools/pcb/keyboard_board.py` (120) Key board for the HMI console: one 4 x 5 MX switch board; three side by side make the 12 x 5 keyboard (23 Dec   
-  pad(x, y, d, h, n), tr(l, n, *q), text(s, x, y, h), gerber(name, fn, draws, flashes, neg), drill(name, holes, kind), rg(e), rd(e), pd(p, s), cross(a, b), gap(a, b), fi...
+- `tools/pcb/keyboard_board.py` (58) Key board for the HMI console: one 4 x 5 MX switch board; three side by side make the 12 x 5 keyboard (23 Dec   
+  net(n), tr(l, n, *q), part(lib, name, ref, x, y), wire(ref, x, y, n, d), text(s, x, y, h), cli(*a)
 - `tools/portal_overhang.py` (48) Portal beam overhang check (open question 11). Hand calculation, no FEA.
 - `tools/step_to_gltf.py` (152) STEP assembly -> binary glTF (.glb) for Blender, keeping part names and colours (task 36).  
   convert(step, out, tol_mm, ang_tol), check(glb)
