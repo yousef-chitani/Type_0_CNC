@@ -36,3 +36,5 @@ Not available as CAD: HGR20R rail alone (use the rail stub or the values above),
 `dfu_din69051_form_b_catalogue.webp`: catalogue page for DFU nuts, given by the owner on 18 Nov 2026. It names no maker. DFU01605-4: D 28, A 48, B 10, L 100, W 38, X 5.5, H 40 across flats, Q M6 oil hole.
 
 `drawings/`: supplier drawings given by the owner on 18 Nov 2026 (spindle, clamp, nut, HM12-60-V, coupling, sensor). Values and open flags are in `drawings/README.md`.
+
+`raspberry_pi_pico_r3.step`: official Raspberry Pi Pico model from Raspberry Pi (23 Dec 2026), used by `tools/fusion/v6_keyboard_parts.py`.

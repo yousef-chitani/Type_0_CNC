@@ -21,29 +21,29 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (307 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
-  pcb/  (16 files)
+  pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  v6/  (75 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
-  vendor/  (65 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
+  v6/  (85 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
+  vendor/  (66 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (246 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (249 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (44 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (47 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (84 files)  # calc scripts, BOM generators, hook
+tools/  (85 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (35 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (36 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
 <!-- /AUTO:tree -->
@@ -183,6 +183,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   make_low_shcs(tb, origin_mm, dir_vec, size, length_mm), pt(x, y, z), cyl(tb, p1, p2, r_mm), cone(tb, p1, r1_mm, p2, r2_mm), make_shcs(tb, origin_mm, dir_vec, size, len...
 - `tools/fusion/v6_inboard_enclosure.py` (206) Remodel V6 Enclosure as compact Datron-style 690 x 910 x 820 mm inboard wet-zone box  
   run(_context)
+- `tools/fusion/v6_keyboard_parts.py` (120) Keyboard assembly for the HMI, makeable parts (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_en  
+  run(_c)
 - `tools/fusion/v6_mod_x_roller_build.py` (173) Build the V6 Mod X-Roller plates and fasteners in Type_0_v6_Mod_X_Roller (task 35; D-429, D-430).  
   build_plate(tb, data, name), build_screw(tb, data, f), run(_context)
 - `tools/fusion/v6_mod_x_roller_check.py` (208) Read-only checks of the V6 Mod X-Roller in Type_0_v6_Mod_X_Roller (task 35, plan Task 3).  
@@ -207,7 +209,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
-- `tools/fusion/v6_small_enclosure_console.py` (196) The keyboard hangs from the monitor on a hinged tray (FOLD=True: hanging flat); the controls are one flat pane  
+- `tools/fusion/v6_small_enclosure_console.py` (197) Monitor, arm, keycaps and the control panel. The keyboard's housing, base and mount are in v6_keyboard_parts.p  
   tidy(enc, doors, T), run(_c)
 - `tools/fusion/v6_small_enclosure_locker.py` (28) Concept sketch: tool locker with a sloped lid over the low right bay (23 Dec 2026, not approved). Run inside F  
   run(_c)

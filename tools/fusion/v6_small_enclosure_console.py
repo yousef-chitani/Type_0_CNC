@@ -1,4 +1,5 @@
-"""The keyboard hangs from the monitor on a hinged tray (FOLD=True: hanging flat); the controls are one flat panel in the bay front.
+"""Monitor, arm, keycaps and the control panel. The keyboard's housing, base and mount are in v6_keyboard_parts.py: run that next.
+The control panel and the arm's ply plate screw to the BACK of the two bay posts (door hinges are on the front).
 Concept sketch: HMI console (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure_sketch.py,
 with that unsaved sketch document active. One flat control panel (e-stop, reset, stop, isolator), a custom 12 x 5 key board (three
 identical 4 x 5 boards, each under 100 x 100 for JLCPCB's cheap size) (tools/pcb/keyboard_board.py)
@@ -8,10 +9,10 @@ Keys: XDA caps 18.1 x 9.3 (seller's size; 14 mm top is an estimate) in the colou
 import adsk.core, adsk.fusion, math
 # mm. p = distance out from the bay front (Y = -100)
 X0,X1=345.5,599.5                      # 254 wide: fits the 256 bed of the P1S
-E=(-3.,74.); TOP=(-3.,297.)               # flat control panel: rear face Y -97, front face flush with the frame at Y -100
-FOLD=False; HINGE=(174.,338.); TILT=20.; TL=112.; TW=300.   # keyboard tray: hinge line under the screen, typing slope, depth, width
+E=(-25.,74.); TOP=(-25.,297.)             # control panel: rear face Y -75, front Y -80 (back of the 2020 posts)
+BACK=(-252.,338.); TILT=30.; TL=112.; TW=342.4   # keyboard: top rear edge (Y, Z), slope, depth, width. Same numbers in v6_keyboard_parts.py
 PITCH,NX,NY=19.05,12,5                 # key grid
-MC=(472.,-227.,662.)                   # 27in monitor: centre x, back plane y, centre z, in the drawn arm position
+MC=(451.,-207.,662.)                   # 27in monitor: centre x, back plane y, centre z, in the drawn arm position
 def tidy(enc,doors,T):
     """Take out extrusion nothing needs now (owner, 23 Dec 2026): the monitor spine and its top bar, the bay's bottom rails
     (posts and panels fix to the worktop) and front mid rail (behind the console); the two right 2040 rails become 2020."""
@@ -61,7 +62,7 @@ def run(_c):
         return b
     def frame(a,b):
         dy,dz=-(b[0]-a[0]),b[1]-a[1]; L=math.hypot(dy,dz); u=(dy/L,dz/L); return (-100-a[0],a[1]),u,(-u[1],u[0]),L
-    face=frame(E,TOP); ta=math.radians(90 if FOLD else TILT); shelf=frame((HINGE[0]+TL*math.cos(ta),HINGE[1]-TL*math.sin(ta)),HINGE)
+    face=frame(E,TOP); ta=math.radians(TILT); shelf=frame((-100-BACK[0]+TL*math.cos(ta),BACK[1]-TL*math.sin(ta)),(-100-BACK[0],BACK[1]))
     def pt(f,u,n): o0,uu,nn,_=f; return (o0[0]+uu[0]*u+nn[0]*n,o0[1]+uu[1]*u+nn[1]*n)
     def abox(x0,x1,y0,y1,z0,z1): return T.createBox(adsk.core.OrientedBoundingBox3D.create(P((x0+x1)/20,(y0+y1)/20,(z0+z1)/20),V(1,0,0),V(0,1,0),(x1-x0)/10,(y1-y0)/10,(z1-z0)/10))
     def box(f,x0,x1,u0,u1,n0,n1):
@@ -69,14 +70,14 @@ def run(_c):
         return T.createBox(adsk.core.OrientedBoundingBox3D.create(P((x0+x1)/20,y/10,z/10),V(1,0,0),V(0,f[1][0],f[1][1]),(x1-x0)/10,(u1-u0)/10,(n1-n0)/10))
     def cyl(f,x,u,n0,n1,d,d2=None):
         a,b=pt(f,u,n0),pt(f,u,n1); return T.createCylinderOrCone(P(x/10,a[0]/10,a[1]/10),d/20,P(x/10,b[0]/10,b[1]/10),(d2 or d)/20)
-    U=48.; PT=3.
-    # one flat control panel: 3 mm black acrylic, laser cut, closing the bay front below the arm plate
-    plate=box(face,345,590,0,223,0,PT)
-    XE,XG,XR,XI=388.,441.,482.,552.     # e-stop, green reset, red stop, isolator
-    holes=[cyl(face,XE,U,-9,9,22.3),cyl(face,XG,U,-9,9,22.3),cyl(face,XR,U,-9,9,22.3),cyl(face,XI,U,-9,9,22)]+[cyl(face,XI+i*18,U+j*18,-9,9,3.5) for i in(-1,1) for j in(-1,1)]
+    U=48.; PT=5.
+    # one flat control panel: 5 mm black acrylic, laser cut, M5 into the back slots of both posts
+    plate=box(face,326,610,1,223,0,PT)
+    XE,XG,XR,XI=432.,489.,489.,548.; UG,UR=76.,30.     # e-stop, green reset over red stop, isolator; all right of the Y belt cover (ends X 405)
+    holes=[cyl(face,XE,U,-9,9,22.3),cyl(face,XG,UG,-9,9,22.3),cyl(face,XR,UR,-9,9,22.3),cyl(face,XI,U,-9,9,22)]+[cyl(face,XI+i*18,U+j*18,-9,9,3.5) for i in(-1,1) for j in(-1,1)]+[cyl(face,x,z-74,-9,9,5.5) for x in(335,600) for z in(90,185,280)]
     for h in holes: T.booleanOperation(plate,h,BT.DifferenceBooleanType)
     # real parts: panel rear face <- plane yr (rear group), panel front face <- plane yf (front group)
-    def place(sel,xo,zo,X,yf,yr,rear):
+    def place(sel,xo,zo,X,yf,yr,rear,U=U):
         Yv=(-face[2][0],-face[2][1]); Zv=face[1]; n=0
         for b in ob:
             q=b.boundingBox; v=[k*10 for k in (q.minPoint.x,q.maxPoint.x,q.minPoint.y,q.maxPoint.y,q.minPoint.z,q.maxPoint.z)]
@@ -87,17 +88,13 @@ def run(_c):
         return n
     ni=place(lambda v:v[1]<414,380.9,172.,XI,-103.,-102.,lambda v:v[2]>-102.5)
     small=lambda v:v[1]-v[0]<60
-    ng=place(lambda v:small(v) and v[0]>=460 and v[1]<=508 and v[5]<=168.5 and v[4]>=137,486.5,153.,XG,-103.9,-99.5,lambda v:v[2]>=-99.8)
-    nr=place(lambda v:small(v) and v[0]>=470 and v[1]<=503 and v[4]>=170,486.5,191.,XR,-103.9,-99.5,lambda v:v[2]>=-99.8)
-    add(plate,'Control panel 245x223x3, one piece',black)
-    add(cyl(face,XE,U,PT,PT+1.5,60),'ROUGH e-stop collar 60',yellow); add(cyl(face,XE,U,PT+1.5,22,28),'ROUGH e-stop neck',black)
-    add(cyl(face,XE,U,22,36,40),'ROUGH e-stop mushroom 40 (E08)',red); add(cyl(face,XE,U,-52,PT,22),'ROUGH e-stop body',black)
+    ng=place(lambda v:small(v) and v[0]>=460 and v[1]<=508 and v[5]<=168.5 and v[4]>=137,486.5,153.,XG,-103.9,-99.5,lambda v:v[2]>=-99.8,UG)
+    nr=place(lambda v:small(v) and v[0]>=470 and v[1]<=503 and v[4]>=170,486.5,191.,XR,-103.9,-99.5,lambda v:v[2]>=-99.8,UR)
+    add(plate,'Control panel 284x222x5, one piece',black)
+    add(cyl(face,XE,U,PT,PT+1.5,60),'ROUGH e-stop collar 60',yellow); add(cyl(face,XE,U,PT+1.5,PT+19,28),'ROUGH e-stop neck',black)
+    add(cyl(face,XE,U,PT+19,PT+33,40),'ROUGH e-stop mushroom 40 (E08)',red); b_=cyl(face,XE,U,-5,PT,22); T.booleanOperation(b_,box(face,XE-20,XE+20,U-20,U+20,-45,-5),BT.UnionBooleanType); add(b_,'ROUGH e-stop body, 40 square contact blocks',black)
     # custom keyboard, let into the shelf
-    kw,kd=NX*PITCH,NY*PITCH; u0=8.; TX=MC[0]-TW/2; x0=TX+12
-    tray=box(shelf,TX,TX+TW,0,TL,-16,0); T.booleanOperation(tray,box(shelf,TX+2.5,TX+TW-2.5,2.5,TL-2.5,-13.5,-2.5),BT.DifferenceBooleanType)
-    T.booleanOperation(tray,box(shelf,x0-1.5,x0+kw+1.5,u0-1.5,u0+kd+1.5,-4,2),BT.DifferenceBooleanType)
-    add(box(shelf,x0-1,x0+kw+1,u0-1,u0+kd+1,-1.5,0),'Key plate 231x97x1.5',black)
-    [add(box(shelf,x0+q*4*PITCH+.25,x0+(q+1)*4*PITCH-.25,u0+.25,u0+kd-.25,-6.6,-5),'Keyboard PCB %d of 3, 75.7x94.75x1.6'%(q+1),green) for q in range(3)]
+    kw,kd=NX*PITCH,NY*PITCH; u0=8.4; x0=MC[0]-TW/2+8.4
     def paint(n,rgb,src=black):
         a=des.appearances.itemByName(n) or des.appearances.addByCopy(src,n)
         for q in a.appearanceProperties:
@@ -116,6 +113,9 @@ def run(_c):
     for test,rad in ((lambda e:abs(e.startVertex.geometry.z-e.endVertex.geometry.z)>.5,.28),(lambda e:min(e.boundingBox.minPoint.z,e.boundingBox.maxPoint.z)>.9,.08)):
         ec=adsk.core.ObjectCollection.create(); [ec.add(e) for e in cap.edges if test(e)]; fi=fl.createInput(); fi.addConstantRadiusEdgeSet(ec,VI.createByReal(rad),True); fl.add(fi)
     q=cap.boundingBox; print('cap %.1f wide %.1f high'%((q.maxPoint.x-q.minPoint.x)*10,(q.maxPoint.z-q.minPoint.z)*10)); cap0=T.copy(cap); cap.deleteMe(); sk.deleteMe()
+    sk=c.sketches.add(c.xYConstructionPlane); sk.sketchCurves.sketchLines.addTwoPointRectangle(P(-.765,-.765,0),P(.765,.765,0))      # hollow, 1.4 wall, with the stem socket
+    i_=ex_.createInput(sk.profiles.item(0),NB); i_.setOneSideExtent(adsk.fusion.DistanceExtentDefinition.create(VI.createByReal(.76)),adsk.fusion.ExtentDirections.PositiveExtentDirection,VI.createByString('-12.4 deg'))
+    b_=ex_.add(i_).bodies.item(0); inn=T.copy(b_); b_.deleteMe(); sk.deleteMe(); T.booleanOperation(cap0,inn,BT.DifferenceBooleanType)
     sk=c.sketches.add(c.xYConstructionPlane); sk.isComputeDeferred=True
     for j,row in enumerate(ROWS):
         for i,leg in enumerate(row):
@@ -131,18 +131,17 @@ def run(_c):
         t=T.copy(b); T.transform(t,m); T.transform(t,ON); one=t if one is None else (T.booleanOperation(one,t,BT.UnionBooleanType) and one)
     for b in bs: b.deleteMe()
     sk.deleteMe(); add(one,'Key legends',black)
-    for q,uk,nm_ in ((x0+kw+29,u0+kd*.72,'feed'),(x0+kw+29,u0+kd*.28,'spindle')):
-        T.booleanOperation(tray,cyl(shelf,q,uk,-9,9,7.2),BT.DifferenceBooleanType)
-        add(cyl(shelf,q,uk,1,15,15),'ROUGH encoder knob 15 (%s)'%nm_,alu); add(box(shelf,q-6.75,q+6.75,uk-6.5,uk+6.5,-9,-2.5),'ROUGH encoder body (%s)'%nm_,alu)
-    add(tray,'Keyboard tray, printed, 300x112x16',white)
-    add(abox(MC[0]-50,MC[0]+50,MC[1]+3,MC[1]+6,HINGE[1]+2,MC[2]-43),'Keyboard strap 100x3, on the lower VESA bolts',black)
-    add(abox(MC[0]-50,MC[0]+50,-100-HINGE[0]+2,MC[1]+6,HINGE[1]+2,HINGE[1]+5),'Keyboard strap foot',black)
-    T_=T.createCylinderOrCone(P((MC[0]-60)/10,(-100-HINGE[0])/10,HINGE[1]/10),.35,P((MC[0]+60)/10,(-100-HINGE[0])/10,HINGE[1]/10),.35); add(T_,'ROUGH tray hinge (friction)',alu)
-    # monitor for now: the owner's 27in on an arm, bolted to a 12 mm ply plate that closes the bay front above the console
+    # monitor for now: the owner's 27in on an arm, bolted to a 12 mm ply plate on the back of the bay posts
     m=adsk.core.Matrix3D.create(); m.translation=V((MC[0]-531)/10,(MC[1]+104)/10,(MC[2]-584)/10)
     for b in ob:
         if b.name.startswith(('27in','Bezel')): t=T.copy(b); T.transform(t,m); add(t,b.name,b.appearance)
-    add(abox(345,590,-100,-88,297,520),'Arm mounting plate, 12 mm ply 245x223',white)
+    for b in list(next(o for o in root.occurrences if o.component.name.startswith('Doors')).component.bRepBodies):      # side door 12 shorter: the plates run to the post's outer face
+        if b.name.startswith('ACP bay side door') and b.boundingBox.minPoint.y<-6.7:
+            t=T.copy(b); T.booleanOperation(t,abox(600,615,-90,-66,0,600),BT.DifferenceBooleanType); on=b.isLightBulbOn; ap_=b.appearance; dc=b.parentComponent; b.deleteMe(); nb=dc.bRepBodies.add(t); nb.name='ACP bay side door 854x442'; nb.appearance=ap_; nb.isLightBulbOn=on
+    ply=abox(326,610,-80,-68,298,519)
+    rody=lambda x,z,d,y0=-101,y1=-50: T.createCylinderOrCone(P(x/10,y0/10,z/10),d/20,P(x/10,y1/10,z/10),d/20)
+    for x in(335,600):
+        for z in(312,408,505): T.booleanOperation(ply,rody(x,z,5.5),BT.DifferenceBooleanType)
     # monTEK arm. px,py are pixels of the seller's side view; K mm per pixel (21.8 in = 1185 px)
     K=554./1185
     satin=paint('Arm satin black',(84,84,87)); cover=paint('Arm cover charcoal',(112,113,116)); pin=white
@@ -163,18 +162,20 @@ def run(_c):
         ca,sa,ct,st=math.cos(ang),math.sin(ang),math.cos(tilt),math.sin(tilt)
         M=adsk.core.Matrix3D.create(); M.setWithCoordinateSystem(P(x/10,y/10,z/10),V(ca*ct,sa*ct,st),V(-sa,ca,0),V(-ca*st,-sa*st,ct)); T.transform(t,M); return add(t,n,ap_)
     def rod(p,q,d): return T.createCylinderOrCone(P(*[k/10 for k in p]),d/20,P(*[k/10 for k in q]),d/20)
-    XW,ZP=580.,335.                     # wall plate centre and bottom: right edge flush with the bay corner post
+    XW,ZP=559.,335.; WY=-80.            # wall plate centre, bottom and wall face: between the posts, on the ply
     zb=ZP+142*K; L1=317*K; zv=zb+363*K+41*K; La=497*K; st=(MC[2]-31*K-zv)/La; tilt=math.asin(st); L2=16*K+La*math.cos(tilt)+53*K; off=105*K
-    J1=(XW,-100-94*K); J3=(MC[0],MC[1]+off); dx,dy=J3[0]-J1[0],J3[1]-J1[1]; d=math.hypot(dx,dy)
+    J1=(XW,WY-94*K); J3=(MC[0],MC[1]+off); dx,dy=J3[0]-J1[0],J3[1]-J1[1]; d=math.hypot(dx,dy)
     cs=(d*d+L1*L1-L2*L2)/(2*d*L1); assert abs(cs)<=1,'monitor position out of the arm\'s reach'
     base=math.atan2(dy,dx); J2=min(((J1[0]+L1*math.cos(base+q*math.acos(cs)),J1[1]+L1*math.sin(base+q*math.acos(cs))) for q in(1,-1)),key=lambda j:j[1])
-    a1=math.atan2(J2[1]-J1[1],J2[0]-J1[0]); a2=math.atan2(J3[1]-J2[1],J3[0]-J2[0]); y0=-100-27*K; H=335*K
-    wp=abox(XW-30,XW+30,y0,-100,ZP+30,ZP+H-30); T.booleanOperation(wp,abox(XW-12,XW+12,y0,-100,ZP,ZP+H),BT.UnionBooleanType)
+    a1=math.atan2(J2[1]-J1[1],J2[0]-J1[0]); a2=math.atan2(J3[1]-J2[1],J3[0]-J2[0]); y0=WY-27*K; H=335*K
+    wp=abox(XW-30,XW+30,y0,WY,ZP+30,ZP+H-30); T.booleanOperation(wp,abox(XW-12,XW+12,y0,WY,ZP,ZP+H),BT.UnionBooleanType)
     for sx in(-1,1):
-        for zc in(ZP+18,ZP+H-18): T.booleanOperation(wp,rod((XW+sx*12,y0,zc),(XW+sx*12,-100,zc),36),BT.UnionBooleanType); T.booleanOperation(wp,abox(XW-30,XW+30,y0,-100,ZP+18,ZP+H-18),BT.UnionBooleanType)
-    for zc in(ZP+16.5,ZP+H-16.5): T.booleanOperation(wp,rod((XW,y0-1,zc),(XW,-99,zc),6.5),BT.DifferenceBooleanType); T.booleanOperation(wp,rod((XW,y0-1,zc),(XW,y0+5,zc),14),BT.DifferenceBooleanType)
+        for zc in(ZP+18,ZP+H-18): T.booleanOperation(wp,rod((XW+sx*12,y0,zc),(XW+sx*12,WY,zc),36),BT.UnionBooleanType); T.booleanOperation(wp,abox(XW-30,XW+30,y0,WY,ZP+18,ZP+H-18),BT.UnionBooleanType)
+    for zc in(ZP+16.5,ZP+H-16.5): T.booleanOperation(wp,rod((XW,y0-1,zc),(XW,WY+1,zc),6.5),BT.DifferenceBooleanType); T.booleanOperation(wp,rod((XW,y0-1,zc),(XW,y0+5,zc),14),BT.DifferenceBooleanType)
     T.booleanOperation(wp,abox(XW-19,XW+19,J1[1],y0+1,zb-70*K,zb),BT.UnionBooleanType); T.booleanOperation(wp,rod((*J1,zb-70*K),(*J1,zb),39),BT.UnionBooleanType)
     add(wp,'monTEK arm wall plate 60x157',satin)
+    for zc in(ZP+16.5,ZP+H-16.5): T.booleanOperation(ply,rody(XW,zc,6.5),BT.DifferenceBooleanType)
+    add(ply,'Arm mounting plate, 12 mm ply 284x221',white)
     put(side([(133,896),(133,820),(152,780),(450,590),(450,537),(528,537),(528,600),(505,640),(235,835),(212,860),(212,896)],172,898,36,7),*J1,zb,a1,0,'monTEK arm lower link',satin)
     z2=zb+363*K
     put(side([(450,534),(455,490),(480,440),(520,425),(548,440),(572,528),(528,534)],489,535,36,5),*J2,z2,a2,0,'monTEK arm elbow head',satin)
