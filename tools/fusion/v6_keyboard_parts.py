@@ -60,11 +60,13 @@ def run(_c):
         b=c.bRepBodies.add(t); b.name=nm
         if a: b.appearance=a
         return b
-    # ---- bracket (world): solid web under the monitor, slot hugs the 2020, 4 x M4 through the base
+    # ---- bracket (world): web under the keyboard, 12 mm seat for the top bolt, slot hugs the 2020, 4 x M4 through the base
     YU=MC[1]+9; X=MC[0]; sk=c.sketches.add(c.yZConstructionPlane); ln=sk.sketchCurves.sketchLines
-    poly=[(YU+9,292),(YU+9,344),W(D+.6,6.5),W(D+.6,-H-BASE),W(58,-H-BASE),W(58,-H-BASE-8),(YU,292)]; q=[sk.modelToSketchSpace(P(0,*p)) for p in poly]
+    ZS=W(D+.6,-H-BASE)[1]; poly=[(YU+9,292),(YU+9,344),(YU-12,344),(YU-12,ZS),W(D+.6,-H-BASE),W(58,-H-BASE),W(58,-H-BASE-8),(YU,292)]; q=[sk.modelToSketchSpace(P(0,*p)) for p in poly]
     for i in range(len(q)): ln.addByTwoPoints(q[i],q[(i+1)%len(q)])
-    e=c.features.extrudeFeatures; i=e.createInput(sk.profiles.item(0),NB); i.startExtent=adsk.fusion.OffsetStartDefinition.create(VI.createByReal((X-18)/10)); i.setDistanceExtent(False,VI.createByReal(3.6)); bb=e.add(i).bodies.item(0); G=T.copy(bb); bb.deleteMe(); sk.deleteMe()
+    e=c.features.extrudeFeatures; i=e.createInput(sk.profiles.item(0),NB); i.startExtent=adsk.fusion.OffsetStartDefinition.create(VI.createByReal((X-18)/10)); i.setDistanceExtent(False,VI.createByReal(3.6)); bb=e.add(i).bodies.item(0); G=T.copy(bb); bb.deleteMe(); sk.deleteMe(); bb=c.bRepBodies.add(G)
+    ec=adsk.core.ObjectCollection.create(); [ec.add(k) for k in bb.edges if all(abs(q_.y*10-YU+12)<.01 and abs(q_.z*10-ZS)<.01 for q_ in(k.boundingBox.minPoint,k.boundingBox.maxPoint))]; assert ec.count==1
+    fi=c.features.filletFeatures.createInput(); fi.addConstantRadiusEdgeSet(ec,VI.createByReal(1.),True); c.features.filletFeatures.add(fi); G=T.copy(bb); bb.deleteMe()       # R10 under the top bolt's 12 mm seat
     pad=rbox(KX-42,KX+42,58,D,-H-BASE-8,-H-BASE,True,True,6,0); T.transform(pad,M); uni(G,pad)
     sub(G,box(X-10.15,X+10.15,YU,YU+20,280,350))
     for z in(304,332): sub(G,rod((X,YU-90,z),(X,YU+1,z),5.5),rod((X,YU-90,z),(X,YU-12,z),10.5))
