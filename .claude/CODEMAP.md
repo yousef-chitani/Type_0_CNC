@@ -31,9 +31,9 @@ cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (85 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (66 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (254 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (256 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
-  img/  (36 files)
+  img/  (37 files)
   knowledge/  (9 files)
   sketches/  (50 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
@@ -135,7 +135,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/cad_look.py` (279) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, grain), flat(name, rgb, alpha...
-- `tools/blender/cad_update_clip.py` (106) The CAD-look update clip: old layout, new layout, keyboard, G-code typed on the machine's screen.  
+- `tools/blender/cad_update_clip.py` (109) The CAD-look update clip: old layout, new layout, keyboard, G-code typed on the machine's screen.  
   at(shot, u), typed(t), render(folder, scene, step), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
@@ -150,8 +150,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
 - `tools/blender/sound.py` (58) Sound for the callout clips: the PC's own Windows sounds (C:/Windows/Media), placed on what moves on screen.  
   load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
-- `tools/blender/voice_recorder.py` (205) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs only Python and ffmpe  
-  mics(), levels(path), clean(src, dst), class Mic, window(test_input)
+- `tools/blender/voice_recorder.py` (260) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.  
+  mics(), levels(path), band(x, lo, hi), level(x, ms), declick(x), deess(x, most), run(src, chain, x), clean(src, dst), class Mic, window(test_input)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  

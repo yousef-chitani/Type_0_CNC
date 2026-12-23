@@ -1,4 +1,4 @@
-"""Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs only Python and ffmpeg.
+"""Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.
 
     python tools/blender/voice_recorder.py                          the window (the mic is open only while it is)
     python tools/blender/voice_recorder.py --clean <in> <out.wav>   only the filter, on any recording
@@ -14,6 +14,8 @@ import wave
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import maximum_filter1d, median_filter, uniform_filter1d
+from scipy.signal import butter, sosfiltfilt
 
 RATE, HIDE = 48000, getattr(subprocess, "CREATE_NO_WINDOW", 0)
 OUT = Path(__file__).resolve().parents[2] / "cad/v6/render/voice"
@@ -41,29 +43,82 @@ def levels(path):
     return [float(20 * np.log10(np.percentile(rms, q))) for q in (10, 86)]
 
 
+def band(x, lo, hi):
+    return sosfiltfilt(butter(4, [lo, hi], "band", fs=RATE, output="sos"), x)
+
+
+def level(x, ms):
+    """Smoothed level in dB, one value per sample."""
+    return 10 * np.log10(uniform_filter1d(x * x, max(1, int(RATE * ms / 1000))) + 1e-12)
+
+
+def declick(x):
+    """Mouth clicks: ticks under about 10 ms, either alone in a gap or on top of a steady vowel. Only the part of the
+    sound above 1.8 kHz is turned down, and only for the tick. The start of a T, K or P is left alone: it has speech
+    on one side only."""
+    hi, step = band(x, 1800, 14000), RATE // 1000
+    h = level(hi, 1.5)[::step]
+    body = level(band(x, 120, 1000), 12)[::step]
+    speech = np.percentile(body, 88)
+    around = np.maximum(median_filter(h, 61), -75)
+    before, after = np.roll(body, 14), np.roll(body, -14)
+    vowel = (np.minimum(before, after) > speech - 14) & (np.abs(before - after) < 7)
+    near = maximum_filter1d(body, 161)
+    gap = near < speech - 20
+    side = maximum_filter1d(h, 23)  # the loudest moment 5 to 27 ms away on either side: the voice's own pulses
+    alone = h - np.maximum(np.roll(side, 16), np.roll(side, -16))
+    hit = ((alone > 5) & vowel) | ((alone > 4) & (h > around + 7) & gap)
+    edge = np.flatnonzero(np.diff(np.r_[0, hit.astype("i1"), 0]))
+    cut, n = np.zeros(len(h)), 0
+    for a, b in zip(edge[::2], edge[1::2]):
+        if b - a <= 12:
+            a, b = max(0, a - 2), min(len(h), b + 2)
+            cut[a:b] = np.maximum(cut[a:b], np.minimum(h[a:b].max() - around[a:b], 30))
+            n += 1
+    g = np.interp(np.arange(len(x)), np.arange(len(h)) * step, uniform_filter1d(cut, 3))
+    return x - hi * (1 - 10 ** (-g / 20)), n
+
+
+def deess(x, most=9.0):
+    """Turns down only the 4.5-12 kHz part, and only while it is loud beside the voice's own body."""
+    s = band(x, 4500, 12000)
+    body = np.percentile(level(band(x, 150, 3000), 20)[::480], 88)
+    over = level(s, 6) - (body - 14)
+    cut = np.clip(over * 0.75, 0, most)
+    cut = uniform_filter1d(maximum_filter1d(cut, RATE // 200), RATE // 125)
+    return x - s * (1 - 10 ** (-cut / 20)), float(cut.max())
+
+
+def run(src, chain, x=None):
+    """Filter a file, or sound already in memory, and give it back as numbers."""
+    given = ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"] if x is not None else ["-i", str(src)]
+    r = subprocess.run(["ffmpeg", "-v", "error", *given, "-af", chain, "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"],
+                       input=None if x is None else x.astype("f4").tobytes(), capture_output=True, check=True, creationflags=HIDE)
+    return np.frombuffer(r.stdout, "f4").astype("f8")
+
+
 def clean(src, dst):
     room, voice = levels(src)
     gain = max(-20.0, min(40.0, -20 - voice))  # same working level however loud the take was
     room = max(-80.0, min(-25.0, room + gain))
-    gate = min(room + 9, -32.0)
-    chain = ",".join([
+    x = run(src, ",".join([
         "highpass=f=80", "highpass=f=80",                 # mains hum, desk bumps and rumble
         "volume=%.1fdB" % gain,
-        "afftdn=nr=14:nf=%.1f:tn=1" % room,               # steady hiss and fans
-        "agate=threshold=%.1fdB:ratio=2:range=-12dB:attack=6:release=220:knee=6:detection=rms" % gate,  # dips the room between phrases
+        "afftdn=nr=14:nf=%.1f:tn=1" % room]))             # steady hiss and fans
+    x, clicks = declick(x)
+    x = run(None, ",".join([
+        "agate=threshold=%.1fdB:ratio=2:range=-16dB:attack=6:release=220:knee=6:detection=rms" % min(room + 9, -32.0),  # dips the room between phrases
         "equalizer=f=280:t=q:w=1.0:g=-2.5",               # boxiness of a small room
-        "equalizer=f=4000:t=q:w=0.9:g=2.5",               # clearer consonants
-        "deesser=i=0.25",
-        "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:knee=6",  # evens out loud and quiet words
-    ])
-    norm = "loudnorm=I=-16:TP=-1.5:LRA=11"
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", chain + "," + norm + ":print_format=json", "-ac", "1", "-f", "null", "-"],
-                       capture_output=True, creationflags=HIDE)
+        "equalizer=f=3200:t=q:w=0.9:g=1.5",               # clearer consonants, below the S sounds
+        "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:knee=6"]), x)  # evens out loud and quiet words
+    x, cut = deess(x)                                     # last, because the compressor brings S sounds up
+    norm, pipe = "loudnorm=I=-16:TP=-1.5:LRA=11", ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
+    raw = x.astype("f4").tobytes()
+    r = subprocess.run(["ffmpeg", "-hide_banner", *pipe, "-af", norm + ":print_format=json", "-f", "null", "-"], input=raw, capture_output=True, creationflags=HIDE)
     m = json.loads(re.findall(r"\{[^{}]+\}", r.stderr.decode("utf-8", "replace"))[-1])
     norm += ":linear=true:measured_I=%(input_i)s:measured_TP=%(input_tp)s:measured_LRA=%(input_lra)s:measured_thresh=%(input_thresh)s:offset=%(target_offset)s" % m
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", chain + "," + norm, "-ac", "1", "-ar", str(RATE), "-c:a", "pcm_s16le", str(dst)],
-                   check=True, creationflags=HIDE)
-    return room - gain
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *pipe, "-af", norm, "-ar", str(RATE), "-c:a", "pcm_s16le", str(dst)], input=raw, check=True, creationflags=HIDE)
+    return "room %.0f dB, %d mouth clicks softened, S sounds down by up to %.0f dB" % (room - gain, clicks, cut)
 
 
 class Mic:
@@ -96,7 +151,7 @@ def window(test_input=None):
     from tkinter import ttk
     try:
         from cad_update_clip import SHOTS
-        lines = [s[5].replace("\n", " ") for s in SHOTS]
+        lines = [t.replace("\n", " ") for s in SHOTS for t in ([s[5]] if isinstance(s[5], str) else [x[1] for x in s[5]])]
     except ImportError:
         lines = []
     OUT.mkdir(parents=True, exist_ok=True)
@@ -198,7 +253,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent))
     if "--clean" in sys.argv:
         a = sys.argv[sys.argv.index("--clean") + 1:]
-        print("noise floor %.0f dB" % clean(a[0], a[1]))
+        print(clean(a[0], a[1]))
     elif "--test" in sys.argv:  # a sound file in place of the microphone
         window(["-re", "-stream_loop", "-1", "-i", sys.argv[sys.argv.index("--test") + 1]])
     else:
