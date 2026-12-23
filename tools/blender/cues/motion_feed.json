@@ -1,0 +1,11 @@
+{
+  "speeds": {"rapid": 170, "plunge": 45, "feed": 48, "orbit": [-16, 4]},
+  "keep_clear": "jianken|XGantry|Fixture Plate|EG Base|Zaxis Dual",
+  "cues": [
+    {"id": "base", "title": "Epoxy-granite base", "sub": "cast in one piece", "part": "^EG Base", "at": [0, 0, 110], "box": [516, 1030], "in": 1.0, "out": 4.4, "source": "D-383, D-397"},
+    {"id": "gantry", "title": "Steel gantry", "sub": "120 mm box section, 8 mm wall", "part": "^SOLID \\| XGantry", "at": [-230, 557, 372], "box": [60, 90], "in": 4.8, "out": 8.2, "source": "G16"},
+    {"id": "screws", "title": "Ground ballscrews", "sub": "5 mm lead on X and Y", "part": "^X 1610 Ballscrew", "at": [-240, 609, 488], "box": [60, 90], "in": 8.6, "out": 12.0, "source": "M05, D-414"},
+    {"id": "spindle", "title": "2.2 kW spindle", "sub": "24,000 rpm, water-cooled", "part": "jianken", "at": [-262, 412, 640], "box": [540, 90], "in": 12.4, "out": 15.8, "source": "S01"},
+    {"id": "plate", "title": "Fixture plate", "sub": "M8 threads and dowel holes", "part": "^Fixture Plate", "at": [60, 80, 165], "box": [500, 1030], "in": 16.2, "out": 19.4, "source": "M11, D-385"}
+  ]
+}

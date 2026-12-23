@@ -132,9 +132,9 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
   draw(ax, tall, zoom)
 - `tools/blender/animate.py` (449) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
-  axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed), tool_change_clip(drop, take), film_clip(drop, take)
-- `tools/blender/render_clip.py` (53) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
-- `tools/blender/render_setup.py` (768) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
+  axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
+- `tools/blender/render_clip.py` (66) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
+- `tools/blender/render_setup.py` (772) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...
 - `tools/blender/render_views.py` (103) F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).  
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()

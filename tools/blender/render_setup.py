@@ -21,6 +21,7 @@ COLL = "Type_0_v6"
 ROOT = "Type_0_v6"
 FLOOR_Z = -0.711  # bench feet (m)
 TALL, WIDE = (1440, 1800), (1920, 1080)
+FEED = (1080, 1350)  # 4:5, LinkedIn clips with callouts (callouts.py)
 # Gantry pose of the "working" views: frame 62 of tools/blender/animate.py (spindle over the plate).
 WORK = 62
 VIEWS = {
@@ -55,6 +56,9 @@ EXTRA_VIEWS = {  # cameras that are not among the 10 final stills
     "clip_tool":   dict(dir=(0.45, -1.0, 0.50), fit=(-0.27, 0.22, 0.14, 0.27, 0.50, 0.42), margin=1.0, lens=85, res=WIDE,
                         frame=1, fstop=8.0, focus=(0.0, 0.36, 0.23), bare=True, blur=True, no_curtain=True,
                         no_own_tool=True),
+    # the same in 4:5 for LinkedIn, with room above and below for callouts and captions
+    "clip_motion_feed": dict(dir=(-0.85, -1.2, 0.42), fit="machine", margin=1.20, lens=75, res=FEED, frame=1,
+                             fstop=5.6, focus=(0.0, 0.33, 0.35), bare=True, blur=True, no_own_tool=True),
     # one-shot film (animate.py film_clip()): clip_film moves through its own framing and the three film_* ones
     "clip_film":   dict(dir=(0.95, -1.25, 0.22), fit="all", margin=1.04, lens=75, res=WIDE, frame=1, fstop=2.8,
                         focus=(0.5, -0.1, 0.4), blur=True, no_curtain=True, no_own_tool=True),

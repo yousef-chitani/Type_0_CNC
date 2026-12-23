@@ -293,7 +293,7 @@ def _seat(e, holder):
     return mathutils.Vector(((c.x - s.x) * 1000, (c.y - s.y) * 1000 + RACK_OUT, Z_ENGAGED))
 
 
-def motion_clip(rapid=190.0, plunge=50.0, feed=80.0) -> dict:
+def motion_clip(rapid=190.0, plunge=50.0, feed=80.0, view="clip_motion", orbit=(-25.0, -9.0)) -> dict:
     """Rapid in, plunge, a rounded rectangle at constant feed, retract, home. Average rapid in mm/s.
     One holder of the rack sits in the spindle (its pocket is empty, under the top cover)."""
     e = _rig()
@@ -327,7 +327,7 @@ def motion_clip(rapid=190.0, plunge=50.0, feed=80.0) -> dict:
     pos += _move(top, (0.0, 0.0, 0.0), rapid, True)
     pos += [(0.0, 0.0, 0.0)] * 8
     _key_machine(e, pos, [i * SPIN_PER_FRAME for i in range(len(pos))])
-    _orbit("clip_motion", len(pos), -25.0, -9.0, [e["axis_at"] + mathutils.Vector(p) * 0.001 for p in pos])
+    _orbit(view, len(pos), *orbit, [e["axis_at"] + mathutils.Vector(p) * 0.001 for p in pos])
     return {"frames": len(pos), "cut": [len(pos) - len(cut), len(cut)]}
 
 
