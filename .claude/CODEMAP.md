@@ -41,8 +41,8 @@ docs/  (254 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (92 files)  # calc scripts, BOM generators, hook
-  blender/  (10 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (94 files)  # calc scripts, BOM generators, hook
+  blender/  (12 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -133,6 +133,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   draw(ax, tall, zoom)
 - `tools/blender/animate.py` (449) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
+- `tools/blender/cad_look.py` (279) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
+  shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, grain), flat(name, rgb, alpha...
+- `tools/blender/cad_update_clip.py` (105) The CAD-look update clip: old layout, new layout, keyboard, G-code typed on the machine's screen.  
+  at(shot, u), typed(t), render(folder, scene, step), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
 - `tools/blender/callouts.py` (405) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
