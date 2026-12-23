@@ -46,9 +46,9 @@ def run(_c):
     redo('Watertight',box(-337,572,148,160,-591,-51),'Watertight Cross-Partition 909x540 (12mm Sealed Ply)')      # stops under the joists; 38x89 blocks fill between them
     for x0,x1 in((-261,327),(403,572)): add(K,box(x0,x1,135,173,-51,38),'Partition block 38x89 CLS, %d long'%(x1-x0),pine)
     for y in(-11,78): add(K,box(572,610,y,y+89,-609,-51),'Side infill 38x89 CLS, 558 long',pine)
-    # table top: the cable slot becomes three holes from the same 65 mm hole saw as the drain
+    # table top, all with one 65 mm hole saw: drain, one cable hole (dry side, about 28% full), one hose hole (wet side, about 18% full)
     for i,(z0,z1) in enumerate(((38,56),(56,74))):
-        t=box(-425,610,-100,810,z0,z1); [T.booleanOperation(t,rod((x,y,z0-1),(x,y,z1+1),65),BT.DifferenceBooleanType) for x,y in((0,660),(440,28),(440,110),(515,69))]; redo('Top layer %d'%(i+1),t)
+        t=box(-425,610,-100,810,z0,z1); [T.booleanOperation(t,rod((x,y,z0-1),(x,y,z1+1),65),BT.DifferenceBooleanType) for x,y in((0,660),(530,80),(535,600))]; redo('Top layer %d'%(i+1),t)
     # front pair, between the legs (X -337..534) and between the lower shelf and the front apron
     z0,z1=-589.,-53.
     for x0,x1,h,n in((-335.,97.,-1,'L'),(100.,532.,1,'R')):
