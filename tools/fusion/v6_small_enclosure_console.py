@@ -73,7 +73,7 @@ def run(_c):
     U=48.; PT=5.
     # one flat control panel: 5 mm black acrylic, laser cut, M5 into the back slots of both posts
     plate=box(face,326,610,1,223,0,PT)
-    XE,XG,XR,XI=432.,489.,489.,548.; UG,UR=76.,30.     # e-stop, green reset over red stop, isolator; all right of the Y belt cover (ends X 405)
+    XE,XG,XR,XI=408.3,465.3,465.3,524.3; UG,UR=71.,25.     # e-stop, green reset over red stop, isolator: group centred between the posts (X 467.5) and on U
     holes=[cyl(face,XE,U,-9,9,22.3),cyl(face,XG,UG,-9,9,22.3),cyl(face,XR,UR,-9,9,22.3),cyl(face,XI,U,-9,9,22)]+[cyl(face,XI+i*18,U+j*18,-9,9,3.5) for i in(-1,1) for j in(-1,1)]+[cyl(face,x,z-74,-9,9,5.5) for x in(335,600) for z in(90,185,280)]
     for h in holes: T.booleanOperation(plate,h,BT.DifferenceBooleanType)
     # real parts: panel rear face <- plane yr (rear group), panel front face <- plane yf (front group)
@@ -92,7 +92,7 @@ def run(_c):
     nr=place(lambda v:small(v) and v[0]>=470 and v[1]<=503 and v[4]>=170,486.5,191.,XR,-103.9,-99.5,lambda v:v[2]>=-99.8,UR)
     add(plate,'Control panel 284x222x5, one piece',black)
     add(cyl(face,XE,U,PT,PT+1.5,60),'ROUGH e-stop collar 60',yellow); add(cyl(face,XE,U,PT+1.5,PT+19,28),'ROUGH e-stop neck',black)
-    add(cyl(face,XE,U,PT+19,PT+33,40),'ROUGH e-stop mushroom 40 (E08)',red); b_=cyl(face,XE,U,-5,PT,22); T.booleanOperation(b_,box(face,XE-20,XE+20,U-20,U+20,-45,-5),BT.UnionBooleanType); add(b_,'ROUGH e-stop body, 40 square contact blocks',black)
+    add(cyl(face,XE,U,PT+19,PT+33,40),'ROUGH e-stop mushroom 40 (E08)',red); b_=cyl(face,XE,U,-5,PT,22); T.booleanOperation(b_,box(face,XE-20,XE+20,U-20,U+20,-31,-5),BT.UnionBooleanType); add(b_,'ROUGH e-stop body, 40 square contact blocks',black)
     # custom keyboard, let into the shelf
     kw,kd=NX*PITCH,NY*PITCH; u0=8.4; x0=MC[0]-TW/2+8.4
     def paint(n,rgb,src=black):

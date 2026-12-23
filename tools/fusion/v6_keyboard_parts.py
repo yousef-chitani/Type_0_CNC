@@ -119,4 +119,4 @@ def run(_c):
             if r: [g.extend(['0','ARC','8','CUT','10','%.3f'%x,'20','%.3f'%y,'40','%.3f'%r,'50',str(a),'51',str(a+90)]) for x,y,a in((w-r,h-r,0),(r,h-r,90),(r,r,180),(w-r,r,270))]
             [g.extend(['0','CIRCLE','8','CUT','10','%.3f'%x,'20','%.3f'%y,'40','%.3f'%(d/2)]) for x,y,d in holes]; open(OUT+f,'w').write('\n'.join(g+['0','ENDSEC','0','EOF',''])) 
         dxf('keyboard-base-6mm-ply.dxf',TW,D,5,csk)
-        XI,U_=548-326,47; dxf('control-panel-5mm-acrylic.dxf',284,222,0,[(x-326,u,22.3) for x,u in((432,47),(489,75),(489,29))]+[(XI,U_,22)]+[(XI+a*18,U_+b*18,3.5) for a in(-1,1) for b in(-1,1)]+[(x-326,z-75,5.5) for x in(335,600) for z in(90,185,280)])
+        XI,U_=524.3-326,47; dxf('control-panel-5mm-acrylic.dxf',284,222,0,[(x-326,u,22.3) for x,u in((408.3,47),(465.3,70),(465.3,24))]+[(XI,U_,22)]+[(XI+a*18,U_+b*18,3.5) for a in(-1,1) for b in(-1,1)]+[(x-326,z-75,5.5) for x in(335,600) for z in(90,185,280)])
