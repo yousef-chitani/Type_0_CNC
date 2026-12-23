@@ -13,7 +13,7 @@ Cue file (tools/blender/cues/<clip>.json), picture 1080 x 1350 (4:5):
               box (top left corner, px); in, out (s); source (BOM row or decision the words come from)
   intro       optional split screen: until, expand (s), title, sub, main (label), cams: [{dir, label}] with the
               same frames from other cameras in FRAMES_DIR/<dir>/ (render_clip.py motion_feed:feed_top ...)
-Look: a small terminal window that switches on, types its words and blinks; brackets lock on to the part.
+Look: early-2000s desktop windows (olive, bevelled, yellow accent; no real program's name or logo).
 The box stands still and only the leader follows the part, so the text is steady to read.
 """
 import argparse
@@ -23,19 +23,20 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 SS = 2  # the overlay is drawn at twice the size, then scaled down: smooth edges
 MARGIN = 54  # px, nothing closer to the edge
 CAPTION_TOP = 1180  # px: from here down is for captions only
-GREEN, INK, SOFT, PANEL = (94, 255, 176), (236, 255, 245), (150, 214, 184), (4, 12, 10)
-MONO, MONO_B, UI = "C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/consolab.ttf", "C:/Windows/Fonts/bahnschrift.ttf"
-TAB, TITLE, SUB, CAPTION = 24, 48, 34, 44  # px
-PAD_X, PAD_Y, GAP, BAR = 24, 18, 12, 42
+OLIVE, WELL, LIGHT, DARK = (76, 88, 68), (62, 70, 55), (136, 145, 128), (40, 46, 34)  # face, sunken field, bevels
+YELLOW, INK, SOFT, DESK = (214, 196, 82), (255, 255, 255), (216, 222, 211), (24, 28, 21)
+PLAIN, BOLD = "C:/Windows/Fonts/tahoma.ttf", "C:/Windows/Fonts/tahomabd.ttf"
+TAB, TITLE, SUB, CAPTION = 24, 46, 34, 42  # px
+PAD_X, PAD_Y, GAP, BAR, EDGE = 22, 16, 8, 44, 10
 
 
 def font(size, bold=False):
-    return ImageFont.truetype(MONO_B if bold else MONO, size)
+    return ImageFont.truetype(BOLD if bold else PLAIN, size)
 
 
 def ease(u):
@@ -44,8 +45,8 @@ def ease(u):
 
 
 def box_size(c):
-    w = max(font(TITLE, True).getlength("> " + c["title"]), font(SUB).getlength(c["sub"] + "_"))
-    return round(w + 2 * PAD_X), BAR + TITLE + GAP + SUB + 2 * PAD_Y
+    w = max(font(TITLE, True).getlength(c["title"]), font(SUB).getlength(c["sub"]))
+    return round(w + 2 * (PAD_X + EDGE)), BAR + TITLE + GAP + SUB + 2 * PAD_Y + EDGE
 
 
 def rect(c):
@@ -132,121 +133,138 @@ def along(pts, u):
     return out
 
 
-def glow(img, lay, size=7, strength=0.8):
-    """Put a drawn layer on the picture with a soft shine round its bright lines."""
-    small = lay.resize((img.width // 2, img.height // 2), Image.BILINEAR)
-    halo = Image.new("RGB", small.size)
-    halo.paste(small.convert("RGB"), mask=small.getchannel("A"))
-    halo = ImageEnhance.Brightness(halo.filter(ImageFilter.GaussianBlur(size / 2))).enhance(strength)
-    img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
-    img.paste(ImageChops.add(img.convert("RGB"), halo.resize(img.size, Image.BILINEAR)))
-
-
-def brackets(d, box, arm, width, fill):
-    """The four corners of a frame."""
+def bevel(d, box, fill, sunk=False, width=2):
     x0, y0, x1, y1 = box
-    for x, y, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
-        d.line([(x + sx * arm, y), (x, y), (x, y + sy * arm)], fill=fill, width=width)
+    d.rectangle(box, fill=fill)
+    a, b = (DARK, LIGHT) if sunk else (LIGHT, DARK)
+    w = width * SS
+    d.rectangle((x0, y0, x1, y0 + w - 1), fill=a), d.rectangle((x0, y0, x0 + w - 1, y1), fill=a)
+    d.rectangle((x0, y1 - w + 1, x1, y1), fill=b), d.rectangle((x1 - w + 1, y0, x1, y1), fill=b)
 
 
-def terminal(d, box, tab, title, sub, t, left, prompt="> "):
-    """Window in overlay pixels (times SS): opens like an old screen, then types at a steady pace."""
+def window(d, box, name, pressed=False):
+    """Frame and title bar, in overlay pixels (box times SS). Buttons: minimise, maximise, close."""
     x0, y0, x1, y1 = (v * SS for v in box)
-    open_ = ease(t / 0.22) * ease(left / 0.16)
-    if open_ <= 0:
-        return
-    mid = (y0 + y1) / 2
-    y0o, y1o = mid - (mid - y0) * open_, mid + (y1 - mid) * open_
-    d.rectangle((x0, y0o, x1, y1o), fill=(*PANEL, 232), outline=(*GREEN, 190), width=2 * SS)
-    if open_ < 0.97:
-        return
-    d.rectangle((x0, y0, x1, y0 + BAR * SS), fill=(12, 48, 36, 236), outline=(*GREEN, 190), width=2 * SS)
-    for yy in range(int(y0 + (BAR + 4) * SS), int(y1), 4 * SS):  # scan lines
-        d.line((x0 + 2 * SS, yy, x1 - 2 * SS, yy), fill=(0, 0, 0, 232), width=SS)
-    d.text((x0 + PAD_X * SS, y0 + BAR * SS / 2), tab, font=font(TAB * SS), fill=(*GREEN, 255), anchor="lm")
-    for i in range(3):  # window buttons
-        bx, by = x1 - (22 + 22 * i) * SS, y0 + BAR * SS / 2
-        d.rectangle((bx - 5 * SS, by - 5 * SS, bx + 5 * SS, by + 5 * SS), outline=(*GREEN, 200), width=SS)
-    n = int(max(t - 0.25, 0) * 42)  # letters so far
-    a, b = title[:n], sub[:max(n - len(title), 0)]
-    x, y, y2 = x0 + PAD_X * SS, y0 + (BAR + PAD_Y - 2) * SS, y0 + (BAR + PAD_Y + TITLE + GAP) * SS
-    f1, f2 = font(TITLE * SS, True), font(SUB * SS)
-    d.text((x, y), prompt, font=f1, fill=(*GREEN, 255))
-    d.text((x + f1.getlength(prompt), y), a, font=f1, fill=(*INK, 255))
-    d.text((x, y2), b, font=f2, fill=(*SOFT, 255))
-    typing = n < len(title) + len(sub)
-    if typing or t % 0.8 < 0.45:
-        f, cx, cy, h = (f1, x + f1.getlength(prompt + a), y, TITLE) if n <= len(title) else (f2, x + f2.getlength(b), y2, SUB)
-        d.rectangle((cx + 4 * SS, cy + 3 * SS, cx + 4 * SS + f.getlength("0") * 0.8, cy + h * SS * 0.95), fill=(*GREEN, 255))
+    bevel(d, (x0, y0, x1, y1), OLIVE)
+    cy = y0 + BAR * SS / 2
+    d.rectangle((x0 + 14 * SS, cy - 9 * SS, x0 + 32 * SS, cy + 9 * SS), outline=YELLOW, width=3 * SS)  # own little icon:
+    d.rectangle((x0 + 21 * SS, cy - 2 * SS, x0 + 25 * SS, cy + 2 * SS), fill=YELLOW)  # a plate with a hole
+    d.text((x0 + 44 * SS, cy), name, font=font(TAB * SS), fill=SOFT, anchor="lm")
+    for i, kind in enumerate("x+-"):
+        bx = x1 - (26 + 32 * i) * SS
+        bevel(d, (bx - 13 * SS, cy - 13 * SS, bx + 13 * SS, cy + 13 * SS), OLIVE, sunk=pressed and kind == "+", width=1)
+        r = 5 * SS
+        if kind == "x":
+            d.line((bx - r, cy - r, bx + r, cy + r), fill=SOFT, width=2 * SS)
+            d.line((bx - r, cy + r, bx + r, cy - r), fill=SOFT, width=2 * SS)
+        elif kind == "+":
+            d.rectangle((bx - r, cy - r, bx + r, cy + r), outline=SOFT, width=2 * SS)
+        else:
+            d.line((bx - r, cy + r, bx + r, cy + r), fill=SOFT, width=2 * SS)
+
+
+def maximise_at(box):
+    return box[2] - 58, box[1] + BAR / 2
+
+
+def dialog(d, box, name, title, sub):
+    """A window with the two lines of text in a sunken field."""
+    window(d, box, name)
+    x0, y0, x1, y1 = (v * SS for v in box)
+    bevel(d, (x0 + EDGE * SS, y0 + BAR * SS, x1 - EDGE * SS, y1 - EDGE * SS), WELL, sunk=True)
+    x, y = x0 + (EDGE + PAD_X) * SS, y0 + (BAR + PAD_Y) * SS
+    d.text((x, y + TITLE * SS * 0.5), title, font=font(TITLE * SS, True), fill=INK, anchor="lm")
+    d.text((x, y + (TITLE + GAP + SUB * 0.5) * SS), sub, font=font(SUB * SS), fill=SOFT, anchor="lm")
+
+
+def zoom(d, a, b, u):
+    """The old opening effect: outlines that jump from a to b."""
+    for k in range(3):
+        v = u - 0.16 * k
+        if 0 <= v <= 1:
+            d.rectangle([(p + (q - p) * v) * SS for p, q in zip(a, b)], outline=LIGHT if k else SOFT, width=2 * SS)
 
 
 def draw_callout(img, c, tip, t):
-    """t: s since the cue began. Brackets lock on, line up to the box, window opens and types; then all off."""
-    left = c["out"] - c["in"] - t
-    lock, line = ease(t / 0.35), ease((t - 0.2) / 0.3) * ease((left - 0.08) / 0.2)
+    """t: s since the cue began. Marker on the part, outlines jump out to the box, the window is there; at the end
+    it goes back the same way."""
+    left, box = c["out"] - c["in"] - t, rect(c)
     lay = Image.new("RGBA", (img.width * SS, img.height * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    x, y = (v * SS for v in tip)
-    r = (26 + 70 * (1 - lock)) * SS
-    if left > 0.12 or int(left * 24) % 2:
-        for w, col in ((7, (0, 0, 0, 150)), (3, (*GREEN, round(255 * lock)))):  # dark edge: readable on bright metal
-            brackets(d, (x - r, y - r, x + r, y + r), 12 * SS, w * SS, col)
-            q = (6 if w == 7 else 4) * SS
-            d.rectangle((x - q, y - q, x + q, y + q), fill=col)
-    if line > 0:
-        pts = leader(c, tip)
-        a, b = pts[-2], pts[-1]  # stop at the brackets
-        n = max(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5, 1)
-        pts[-1] = (b[0] + (a[0] - b[0]) * 28 / n, b[1] + (a[1] - b[1]) * 28 / n)
-        path = [(px * SS, py * SS) for px, py in along(pts[::-1], line)]
-        d.line(path, fill=(0, 0, 0, 150), width=7 * SS, joint="curve")
-        d.line(path, fill=(*GREEN, 255), width=3 * SS, joint="curve")
-    terminal(d, rect(c), "type0:/" + c["id"], c["title"], c["sub"], t - 0.4, left)
-    glow(img, lay)
+    here = (tip[0] - 9, tip[1] - 9, tip[0] + 9, tip[1] + 9)
+    if t >= 0.38 and left > 0.2:
+        path = [(x * SS, y * SS) for x, y in leader(c, tip)]
+        d.line(path, fill=DARK, width=8 * SS, joint="curve")
+        d.line(path, fill=YELLOW, width=4 * SS, joint="curve")
+        dialog(d, box, c.get("name", "Type 0"), c["title"], c["sub"])
+    elif t >= 0.12:
+        zoom(d, here, box, min((t - 0.12) / 0.26, left / 0.2))
+    x, y, r = tip[0] * SS, tip[1] * SS, 11 * SS
+    d.rectangle((x - r - 2 * SS, y - r - 2 * SS, x + r + 2 * SS, y + r + 2 * SS), fill=DARK)
+    d.rectangle((x - r, y - r, x + r, y + r), fill=YELLOW)
+    d.rectangle((x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS), fill=DARK)
+    img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
 
 
 def panels(k):
-    """Split screen: the four panels, main camera first (top left)."""
-    w, h, g = k[0] // 2, k[1] // 2, 4
-    return [(x * w + g * x, y * h + g * y, (x + 1) * w - g * (1 - x), (y + 1) * h - g * (1 - y)) for y in (0, 1) for x in (0, 1)]
+    """Split screen: four windows, main camera first (top left)."""
+    w, h, g = k[0] // 2, k[1] // 2, 8
+    return [(x * w + g, y * h + g, (x + 1) * w - g, (y + 1) * h - g) for y in (0, 1) for x in (0, 1)]
+
+
+def cursor(d, x, y):
+    shape = [(0, 0), (0, 17), (4, 13.4), (6.8, 19.6), (9.2, 18.5), (6.5, 12.5), (12, 12.5)]
+    pts = [((x + a * 2.6) * SS, (y + b * 2.6) * SS) for a, b in shape]
+    d.polygon(pts, fill=INK)
+    d.line(pts + pts[:2], fill=(0, 0, 0), width=3 * SS, joint="curve")
 
 
 def draw_intro(img, it, k, t, frames_dir, f):
-    """The same moment from four cameras; then the first one grows to the full picture."""
-    grow = min(max((t - it["until"]) / it["expand"], 0), 1)
-    grow = grow * grow * (3 - 2 * grow)
-    out = Image.new("RGBA", tuple(k), (2, 5, 4, 255))
-    lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
+    """The same moment in four camera windows; a cursor then maximises the first one."""
+    u = min(max((t - it["until"]) / it["expand"], 0), 1)
+    grow = u * u * (3 - 2 * u)
+    out = Image.new("RGBA", tuple(k), (*DESK, 255))
     cams = [{"label": it["main"]}] + it["cams"]
     for i in (3, 2, 1, 0):  # the main camera last: it grows over the others
-        on = t - 0.1 * i
+        on = t - 0.12 * i
         if on < 0:
             continue
         box = panels(k)[i]
-        if i == 0:
-            box = tuple(round(b + (e - b) * grow) for b, e in zip(box, (0, 0, *k)))
+        if i == 0:  # the frame of the window slides off the edges of the picture
+            box = tuple(b + (e - b) * grow for b, e in zip(box, (-EDGE, -BAR, k[0] + EDGE, k[1] + EDGE)))
             pic = img
         else:
             pic = Image.open(os.path.join(frames_dir, cams[i]["dir"], "f%04d.png" % f)).convert("RGBA")
-        w, h = box[2] - box[0], box[3] - box[1]
-        pic = pic.resize((w, h), Image.LANCZOS)
-        if on < 0.17:  # switches on: two bright flickers
-            pic = ImageEnhance.Brightness(pic).enhance((2.2, 0.4, 1.8, 0.7)[min(int(on * 24), 3)])
-        out.paste(pic, box[:2])
-        if i and grow > 0:
+        box = tuple(round(b) for b in box)
+        if on < 0.12:
+            lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
+            m = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2) * 2
+            zoom(ImageDraw.Draw(lay), m, box, on / 0.12)
+            out.alpha_composite(lay.resize(out.size, Image.LANCZOS))
             continue
-        a = round(255 * (1 - grow))
-        x0, y0, x1, y1 = (v * SS for v in box)
-        brackets(d, (x0 + 16 * SS, y0 + 16 * SS, x1 - 16 * SS, y1 - 16 * SS), 26 * SS, 3 * SS, (*GREEN, a))
-        tag, tx, ty = "CAM %02d %s" % (i + 1, cams[i]["label"]), x0 + 34 * SS, y0 + 32 * SS if i < 2 else y1 - 62 * SS
-        tf = font(28 * SS, True)
-        d.rectangle((tx - 8 * SS, ty - 5 * SS, tx + tf.getlength(tag) + 8 * SS, ty + 33 * SS), fill=(*PANEL, a * 200 // 255))
-        d.text((tx, ty), tag, font=tf, fill=(*GREEN, a))
-    w, h = box_size(it)
+        lay = Image.new("RGBA", ((box[2] - box[0]) * SS, (box[3] - box[1]) * SS), (0, 0, 0, 0))
+        w, h = box[2] - box[0], box[3] - box[1]
+        window(ImageDraw.Draw(lay), (0, 0, w - 0.5, h - 0.5), "Cam %d - %s" % (i + 1, cams[i]["label"]),
+               pressed=i == 0 and t > it["until"] - 0.12)
+        out.paste(lay.resize((w, h), Image.LANCZOS), box[:2])
+        iw, ih = w - 2 * EDGE, h - BAR - EDGE  # picture area: fill it, cut what is over
+        s = max(iw / pic.width, ih / pic.height)
+        cw, ch = iw / s, ih / s
+        x, y = (pic.width - cw) / 2, (pic.height - ch) / 2
+        out.paste(pic.resize((iw, ih), Image.LANCZOS, box=(x, y, x + cw, y + ch)), (box[0] + EDGE, box[1] + BAR))
+    lay = Image.new("RGBA", (k[0] * SS, k[1] * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    (w, h), end = box_size(it), it["until"]
     x, y = (k[0] - w) // 2, (k[1] - h) // 2
-    terminal(d, (x, y, x + w, y + h), "type0:/", it["title"], it["sub"], t - 0.35, it["until"] - t)
-    glow(out, lay)
+    if 0.65 <= t < end - 0.95:
+        dialog(d, (x, y, x + w, y + h), "Type 0", it["title"], it["sub"])
+    elif 0.5 <= t < 0.65:
+        zoom(d, (k[0] / 2, k[1] / 2) * 2, (x, y, x + w, y + h), (t - 0.5) / 0.15)
+    if end - 1.1 < t < end + 0.15:  # in from the right, click, gone
+        m, v = maximise_at(panels(k)[0]), min((t - end + 1.1) / 0.8, 1)
+        v = v * v * (3 - 2 * v)
+        cursor(d, 860 + (m[0] - 860) * v, 900 + (m[1] - 900) * v)
+    out.alpha_composite(lay.resize(out.size, Image.LANCZOS))
     return out
 
 
@@ -264,13 +282,12 @@ def read_srt(path) -> list:
 
 
 def draw_caption(img, text):
-    f, d = ImageFont.truetype(UI, CAPTION), ImageDraw.Draw(img, "RGBA")
-    f.set_variation_by_name("SemiBold")
+    f, d = font(CAPTION, True), ImageDraw.Draw(img)
     x0, y0, x1, y1 = d.multiline_textbbox((img.width / 2, 0), text, font=f, anchor="ma", align="center", spacing=10)
     if x1 - x0 > img.width - 2 * MARGIN - 40 or y1 > img.height - MARGIN - CAPTION_TOP:
         raise SystemExit("caption too long, break or split it: %r" % text)
     y = CAPTION_TOP + 14
-    d.rounded_rectangle((x0 - 20, y + y0 - 12, x1 + 20, y + y1 + 14), 8, fill=(*PANEL, 215))
+    d.rectangle((x0 - 20, y + y0 - 12, x1 + 20, y + y1 + 14), fill=OLIVE, outline=DARK, width=2)
     d.multiline_text((img.width / 2, y), text, font=f, anchor="ma", align="center", spacing=10, fill=INK)
 
 
