@@ -135,15 +135,15 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
-- `tools/blender/callouts.py` (399) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
+- `tools/blender/callouts.py` (388) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
   font(size, bold), ease(u), box_size(c), rect(c), hull(pts), check(cues, tr), leader(c, tip), class Pixels, bevel(d, box, fill, sunk, width), window(d, box, name, press...
 - `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
 - `tools/blender/render_setup.py` (779) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...
 - `tools/blender/render_views.py` (103) F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).  
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
-- `tools/blender/sound.py` (130) Sound for the callout clips: interface clicks and a soft ambient bed, all made here with numpy.  
-  hz(note), ramp(n, attack, release), band(x, lo, hi), crush(x), click(freq, length, seed), chime(notes, step, decay), sweep(f0, f1, length), events(cues, tabs, step), a...
+- `tools/blender/sound.py` (54) Sound for the callout clips: the PC's own Windows sounds (C:/Windows/Media), placed on what moves on screen.  
+  load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  

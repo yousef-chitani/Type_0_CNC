@@ -2,10 +2,9 @@
 
     python tools/blender/callouts.py CUES.json FRAMES_DIR OUT.mp4 [--check] [--frame N out.png]
                                      [--voice voice.m4a] [--captions captions.srt] [--end SECONDS]
-                                     [--sound] [--music track.mp3]
+                                     [--sound]
 
---sound adds the interface sounds and the ambient bed from sound.py; --music uses your own track as the bed instead.
-The voice always sits on top: the rest dips while it speaks.
+--sound adds Windows sounds on everything that moves (sound.py). They dip while the voice speaks.
 
 FRAMES_DIR holds f####.png and tracks.json, both from render_clip.py. The frames stay clean: change words,
 timing or captions here without a new render. The checks always run first and stop the job if they fail.
@@ -324,29 +323,19 @@ def frame(cues, tr, frames_dir, f, captions=()):
 
 
 def audio(a, cues, secs) -> list:
-    """ffmpeg arguments for the sound: effects, bed and voice, whichever are asked for."""
-    ins, chains, bed = [], [], []
+    """ffmpeg arguments for the sound: effects and voice, whichever are asked for."""
+    ins, chains = [], []
     if a.sound:
         wav = os.path.join(tempfile.mkdtemp(), "sound.wav")
-        sound.make(cues, secs, wav, TABS, TAB_STEP, music=not a.music)
-        ins.append(wav), chains.append("[1:a]anull[fx]"), bed.append("[fx]")
-    if a.music:
-        ins.append(a.music), bed.append("[mu]")
-        chains.append("[%d:a]aresample=48000,loudnorm=I=-24:TP=-3,afade=t=in:d=0.4,afade=t=out:st=%.2f:d=1.8[mu]"
-                      % (len(ins), secs - 1.8))
-    if bed:
-        chains.append("%samix=%d:normalize=0:duration=longest,apad[bed]" % ("".join(bed), len(bed)))
+        sound.make(cues, secs, wav, TABS, TAB_STEP)
+        ins.append(wav), chains.append("[1:a]aresample=48000,apad[%s]" % ("fx" if a.voice else "mix"))
     if a.voice:  # even loudness; padded with silence to the length of the clip
         ins.append(a.voice)
-        chains.append("[%d:a]highpass=f=80,loudnorm=I=-16:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo,apad[vo]"
-                      % len(ins))
-        if bed:
-            chains += ["[vo]asplit[v1][v2]", "[bed][v2]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[low]",
+        chains.append("[%d:a]highpass=f=80,loudnorm=I=-16:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo,apad[%s]"
+                      % (len(ins), "vo" if a.sound else "mix"))
+        if a.sound:
+            chains += ["[vo]asplit[v1][v2]", "[fx][v2]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[low]",
                        "[low][v1]amix=2:normalize=0,alimiter=limit=0.84:level=0[mix]"]
-        else:
-            chains.append("[vo]anull[mix]")
-    elif bed:
-        chains.append("[bed]alimiter=limit=0.84:level=0[mix]")
     if not ins:
         return []
     return [x for p in ins for x in ("-i", p)] + ["-filter_complex", ";".join(chains), "-map", "0:v", "-map", "[mix]",
@@ -359,7 +348,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="checks only")
     ap.add_argument("--frame", type=int, help="one still instead of the clip")
     ap.add_argument("--end", type=float, help="stop after this many seconds (previews)")
-    ap.add_argument("--sound", action="store_true"), ap.add_argument("--music")
+    ap.add_argument("--sound", action="store_true")
     ap.add_argument("--voice"), ap.add_argument("--captions")
     a = ap.parse_args()
     cues = json.load(open(a.cues, encoding="utf-8"))
