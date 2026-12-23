@@ -20,7 +20,7 @@ import linuxcnc
 for _ in range(60):
     try:
         s, c = linuxcnc.stat(), linuxcnc.command(); s.poll(); break
-    except linuxcnc.error:
+    except Exception:  # not started yet
         time.sleep(1)
 time.sleep(8)
 def wait(f, t):
