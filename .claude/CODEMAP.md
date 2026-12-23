@@ -41,8 +41,8 @@ docs/  (254 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (89 files)  # calc scripts, BOM generators, hook
-  blender/  (7 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (90 files)  # calc scripts, BOM generators, hook
+  blender/  (8 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -142,6 +142,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...
 - `tools/blender/render_views.py` (103) F12 Cycles renders of the task-36 cameras, one deferred job per MCP call (Blender 5.3 UI).  
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
+- `tools/blender/sound.py` (130) Sound for the callout clips: interface clicks and a soft ambient bed, all made here with numpy.  
+  hz(note), ramp(n, attack, release), band(x, lo, hi), crush(x), click(freq, length, seed), chime(notes, step, decay), sweep(f0, f1, length), events(cues, tabs, step), a...
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  
