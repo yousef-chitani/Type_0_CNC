@@ -9,7 +9,9 @@ permissions:
 jobs:
   film:
     runs-on: ubuntu-latest
-    container: debian:trixie
+    container:
+      image: debian:trixie
+      options: --privileged --shm-size=1g
     timeout-minutes: 15
     steps:
       - run: apt-get update -q && apt-get install -yq --no-install-recommends git ca-certificates linuxcnc-uspace xvfb ffmpeg libgl1-mesa-dri procps sudo x11-utils fonts-dejavu

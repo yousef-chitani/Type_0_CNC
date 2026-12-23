@@ -56,5 +56,5 @@ P
 R=$?; ffmpeg -y -v error -f x11grab -video_size ${W}x${H} -i :7 -frames:v 1 /tmp/screen.png
 ps axo pid,args | tail -30 > /tmp/ps.log
 # without a terminal LinuxCNC writes its messages here
-for f in ~/linuxcnc_print.txt ~/linuxcnc_debug.txt; do echo "== $f"; tail -60 $f; done | tee /tmp/messages.log
+for f in ~/linuxcnc_print.txt ~/linuxcnc_debug.txt /tmp/linuxcnc.debug.* /tmp/linuxcnc.print.*; do echo "== $f"; tail -60 $f; done | tee /tmp/messages.log
 exit $R
