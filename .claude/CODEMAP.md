@@ -21,8 +21,9 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (291 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (301 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
+  pcb/  (10 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
@@ -40,9 +41,10 @@ docs/  (246 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (83 files)  # calc scripts, BOM generators, hook
+tools/  (84 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (35 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  pcb/  (1 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -205,7 +207,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
-- `tools/fusion/v6_small_enclosure_console.py` (182) Concept sketch: low sloped HMI console (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure  
+- `tools/fusion/v6_small_enclosure_console.py` (207) Concept sketch: low sloped HMI console (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure  
   tidy(enc, doors, T), run(_c)
 - `tools/fusion/v6_small_enclosure_locker.py` (28) Concept sketch: tool locker with a sloped lid over the low right bay (23 Dec 2026, not approved). Run inside F  
   run(_c)
@@ -229,6 +231,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   firefox_cmd(), open_tabs(ff, urls, batch), main()
 - `tools/open_links_template.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
   firefox_cmd(), open_tabs(ff, urls, batch), main()
+- `tools/pcb/keyboard_board.py` (120) Key board for the HMI console: one 4 x 5 MX switch board; three side by side make the 12 x 5 keyboard (23 Dec   
+  pad(x, y, d, h, n), tr(l, n, *q), text(s, x, y, h), gerber(name, fn, draws, flashes, neg), drill(name, holes, kind), rg(e), rd(e), pd(p, s), cross(a, b), gap(a, b), fi...
 - `tools/portal_overhang.py` (48) Portal beam overhang check (open question 11). Hand calculation, no FEA.
 - `tools/step_to_gltf.py` (152) STEP assembly -> binary glTF (.glb) for Blender, keeping part names and colours (task 36).  
   convert(step, out, tol_mm, ang_tol), check(glb)

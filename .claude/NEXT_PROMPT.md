@@ -12,6 +12,8 @@ Phase 1 £5,006.57, Phase 1+2 £5,768.74, £268.74 over £5,500 (`M17`, `M18`, `
 
 **Every CAD change: run `docs/cad-check-list.md` before showing or exporting it** (owner, 14 Dec).
 
+**108th (23 Dec): smaller enclosure, console, monitor arm and keyboard sketched in an unsaved Fusion document, not approved; `Type_0_v6` and the BOM untouched.** All of it: the 108th entry in `docs/HANDOVER.md`. Rebuild with `tools/fusion/v6_small_enclosure_sketch.py`, then `..._console.py`, then `..._locker.py`. **Waiting for the owner:** the layout (before the 15 Jan bench order), the tool locker, which switches (Akko V5 Creamy Yellow £43.18 or Gateron Milky Yellow Pro £19.25 plus post), monitor weight and VESA holes. **Next for the keyboard:** upload `cad/pcb/keyboard-4x5/type0-keys.zip` to JLCPCB's viewer (owner), then key plate DXF for CREU and QMK firmware.
+
 **107th (17 to 18 Dec): Task 6 clash check and Task 5 cable data from Antigravity (unchecked; see HANDOVER); bridge id fix; chain D-475. `Type_0_v6` has unsaved changes (backplate parts in a component "(Unsaved)"): ask the owner before any save.** Cable sizes and end points: `docs/v6-cable-runs.csv` (17 of 53 with a size; StepperOnline sizes to ask, owner's OK).
 
 ## Do this bundle: high-priority fixes (Wave 1 orders go out 15 Jan 2027, D-465)

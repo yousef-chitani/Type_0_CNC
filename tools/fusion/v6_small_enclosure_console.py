@@ -1,7 +1,9 @@
 """Concept sketch: low sloped HMI console (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure_sketch.py,
 with that unsaved sketch document active. One flat control panel (e-stop, reset, stop, isolator), a custom 12 x 5 key board (three
-identical 4 x 5 boards, each under 100 x 100 for JLCPCB's cheap size) with two encoders on it, and the owner's 27in monitor on a monTEK wall arm (Amazon B0F83KS32C, shape scaled off the seller's side view: 21.8 in reach); a touchscreen can replace the monitor later. The isolator, the two 22 mm
-buttons and the monitor are the bodies from Type_0_v6; e-stop, keys and encoders are ROUGH. Arm sizes are +/- a few mm. Re-runnable."""
+identical 4 x 5 boards, each under 100 x 100 for JLCPCB's cheap size) (tools/pcb/keyboard_board.py)
+and two encoders above it, and the owner's 27in monitor on a monTEK wall arm (Amazon B0F83KS32C, shape scaled off the seller's side view: 21.8 in reach); a touchscreen can replace the monitor later. The isolator, the two 22 mm
+buttons and the monitor are the bodies from Type_0_v6; e-stop and encoders are ROUGH.
+Keys: XDA caps 18.1 x 9.3 (seller's size; 14 mm top is an estimate) in the colours of the 9009 set; legends are a first layout. Arm sizes are +/- a few mm. Re-runnable."""
 import adsk.core, adsk.fusion, math
 # mm. p = distance out from the bay front (Y = -100)
 X0,X1=345.5,599.5                      # 254 wide: fits the 256 bed of the P1S
@@ -106,16 +108,46 @@ def run(_c):
     add(cyl(face,XE,U,PT,PT+1.5,60),'ROUGH e-stop collar 60',yellow); add(cyl(face,XE,U,PT+1.5,22,28),'ROUGH e-stop neck',black)
     add(cyl(face,XE,U,22,36,40),'ROUGH e-stop mushroom 40 (E08)',red); add(cyl(face,XE,U,-52,PT,22),'ROUGH e-stop body',black)
     # custom keyboard, let into the shelf
-    kw,kd=NX*PITCH,NY*PITCH; u0=(shelf[3]-kd)/2+3; x0=xc-kw/2
+    kw,kd=NX*PITCH,NY*PITCH; u0=11.; x0=xc-kw/2
     T.booleanOperation(shell,box(shelf,x0-1.5,x0+kw+1.5,u0-1.5,u0+kd+1.5,-W-4,2),BT.DifferenceBooleanType)
-    add(box(shelf,x0-1,x0+kw+1,u0-1,u0+kd+1,-1.5,0),'Key plate 231x97x1.5',black); [add(box(shelf,x0+q*4*PITCH+.25,x0+(q+1)*4*PITCH-.25,u0,u0+kd,-8.1,-6.5),'Keyboard PCB %d of 3, 75.7x95.2x1.6'%(q+1),green) for q in range(3)]
-    col={(0,4):green,(1,4):yellow,(2,4):red}
-    for i in range(NX):
-        for j in range(NY):
-            cx,cu=x0+(i+.5)*PITCH,u0+(j+.5)*PITCH
-            if j==4 and i>=NX-2: add(cyl(shelf,cx,cu,0,14,15),'ROUGH encoder knob 15 (%s)'%('feed' if i==NX-2 else 'spindle'),alu); continue
-            jog=i>=NX-3 and j<3
-            add(box(shelf,cx-9,cx+9,cu-9,cu+9,3,11),'ROUGH key',col.get((i,j)) or (alu if jog else white))
+    add(box(shelf,x0-1,x0+kw+1,u0-1,u0+kd+1,-1.5,0),'Key plate 231x97x1.5',black)
+    [add(box(shelf,x0+q*4*PITCH+.25,x0+(q+1)*4*PITCH-.25,u0+.25,u0+kd-.25,-6.6,-5),'Keyboard PCB %d of 3, 75.7x94.75x1.6'%(q+1),green) for q in range(3)]
+    def paint(n,rgb,src=black):
+        a=des.appearances.itemByName(n) or des.appearances.addByCopy(src,n)
+        for q in a.appearanceProperties:
+            if q.objectType==adsk.core.ColorProperty.classType() and q.name in('Color','Image','Glossy Color','Base Color') and not q.isReadOnly:
+                try: q.value=adsk.core.Color.create(*rgb,255)
+                except Exception: pass
+        return a
+    CAP={k:paint('Keycap '+k,v) for k,v in dict(cream=(240,234,214),grey=(190,183,166),yellow=(246,178,62),green=(140,186,172),pink=(232,122,130)).items()}
+    ROWS=[['Z','X','C','V','B','N','M','P','.','PgDn','\u2193','Ctrl'],['A','S','D','F','G','H','J','K','L','\u2190','Fn','\u2192'],['Q','W','E','R','T','Y','U','I','O','PgUp','\u2191','Home'],
+          ['1','2','3','4','5','6','7','8','9','0','-','='],['Esc','Esc','Esc','F1','F2','F3','F4','F5','F6','F7','Delete','End']]
+    ON=adsk.core.Matrix3D.create(); o0=pt(shelf,0,0); ON.setWithCoordinateSystem(P(0,o0[0]/10,o0[1]/10),V(1,0,0),V(0,*shelf[1]),V(0,*shelf[2]))   # flat XY -> shelf surface
+    ex_=c.features.extrudeFeatures; NB=adsk.fusion.FeatureOperations.NewBodyFeatureOperation; VI=adsk.core.ValueInput
+    sk=c.sketches.add(c.xYConstructionPlane); sk.sketchCurves.sketchLines.addTwoPointRectangle(P(-.905,-.905,0),P(.905,.905,0))
+    i_=ex_.createInput(sk.profiles.item(0),NB); i_.setOneSideExtent(adsk.fusion.DistanceExtentDefinition.create(VI.createByReal(.93)),adsk.fusion.ExtentDirections.PositiveExtentDirection,VI.createByString('-12.4 deg'))
+    cap=ex_.add(i_).bodies.item(0); fl=c.features.filletFeatures
+    for test,rad in ((lambda e:abs(e.startVertex.geometry.z-e.endVertex.geometry.z)>.5,.28),(lambda e:min(e.boundingBox.minPoint.z,e.boundingBox.maxPoint.z)>.9,.08)):
+        ec=adsk.core.ObjectCollection.create(); [ec.add(e) for e in cap.edges if test(e)]; fi=fl.createInput(); fi.addConstantRadiusEdgeSet(ec,VI.createByReal(rad),True); fl.add(fi)
+    q=cap.boundingBox; print('cap %.1f wide %.1f high'%((q.maxPoint.x-q.minPoint.x)*10,(q.maxPoint.z-q.minPoint.z)*10)); cap0=T.copy(cap); cap.deleteMe(); sk.deleteMe()
+    sk=c.sketches.add(c.xYConstructionPlane); sk.isComputeDeferred=True
+    for j,row in enumerate(ROWS):
+        for i,leg in enumerate(row):
+            cx,cu=x0+(i+.5)*PITCH,u0+(j+.5)*PITCH; t=T.copy(cap0); m=adsk.core.Matrix3D.create(); m.translation=V(cx/10,cu/10,.3); T.transform(t,m); T.transform(t,ON)
+            kind={0:'green',1:'yellow',2:'pink'}[i] if j==4 and i<3 else 'grey' if (j<3 and i>8) or (j==4 and i>8) else 'cream'
+            add(t,'XDA key '+leg,CAP[kind])
+            h=.42 if len(leg)==1 else .26 if len(leg)<4 else .2
+            ti=sk.sketchTexts.createInput2(leg,h); ti.setAsMultiLine(P((cx-6.3)/10,(cu-6.3)/10,0),P((cx+6.3)/10,(cu+6.3)/10,0),adsk.core.HorizontalAlignments.CenterHorizontalAlignment,adsk.core.VerticalAlignments.MiddleVerticalAlignment,0); ti.fontName='Arial'; sk.sketchTexts.add(ti)
+    sk.isComputeDeferred=False
+    oc=adsk.core.ObjectCollection.create(); [oc.add(t) for t in sk.sketchTexts]
+    i_=ex_.createInput(oc,NB); i_.setDistanceExtent(False,VI.createByReal(.012)); bs=[b for b in ex_.add(i_).bodies]; m=adsk.core.Matrix3D.create(); m.translation=V(0,0,1.228); one=None
+    for b in bs:
+        t=T.copy(b); T.transform(t,m); T.transform(t,ON); one=t if one is None else (T.booleanOperation(one,t,BT.UnionBooleanType) and one)
+    for b in bs: b.deleteMe()
+    sk.deleteMe(); add(one,'Key legends',black)
+    for q,nm_ in ((x0+kw-3*PITCH+4,'feed'),(x0+kw-PITCH-4,'spindle')):
+        uk=u0+kd+13.5; T.booleanOperation(shell,cyl(shelf,q,uk,-9,9,7.2),BT.DifferenceBooleanType)
+        add(cyl(shelf,q,uk,1,15,15),'ROUGH encoder knob 15 (%s)'%nm_,alu); add(box(shelf,q-6.75,q+6.75,uk-6.5,uk+6.5,-W-6.5,-W),'ROUGH encoder body (%s)'%nm_,alu)
     add(shell,'Console shell, printed, 254 wide, 3 mm wall',white)
     # monitor for now: the owner's 27in on an arm, bolted to a 12 mm ply plate that closes the bay front above the console
     m=adsk.core.Matrix3D.create(); m.translation=V((MC[0]-531)/10,(MC[1]+104)/10,(MC[2]-584)/10)
@@ -124,13 +156,6 @@ def run(_c):
     add(abox(345,590,-100,-88,297,520),'Arm mounting plate, 12 mm ply 245x223',white)
     # monTEK arm. px,py are pixels of the seller's side view; K mm per pixel (21.8 in = 1185 px)
     K=554./1185
-    def paint(n,rgb,src=black):
-        a=des.appearances.itemByName(n) or des.appearances.addByCopy(src,n)
-        for q in a.appearanceProperties:
-            if q.objectType==adsk.core.ColorProperty.classType() and q.name in('Color','Image','Glossy Color','Base Color') and not q.isReadOnly:
-                try: q.value=adsk.core.Color.create(*rgb,255)
-                except Exception: pass
-        return a
     satin=paint('Arm satin black',(84,84,87)); cover=paint('Arm cover charcoal',(112,113,116)); pin=white
     def side(px,ox,oy,w,rad):           # side profile, extruded w wide, edges rounded; local X along the link, Z up
         sk=c.sketches.add(c.xZConstructionPlane); L=sk.sketchCurves.sketchLines
