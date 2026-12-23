@@ -41,8 +41,8 @@ docs/  (254 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (94 files)  # calc scripts, BOM generators, hook
-  blender/  (12 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (95 files)  # calc scripts, BOM generators, hook
+  blender/  (13 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -150,6 +150,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
 - `tools/blender/sound.py` (58) Sound for the callout clips: the PC's own Windows sounds (C:/Windows/Media), placed on what moves on screen.  
   load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
+- `tools/blender/voice_recorder.py` (205) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs only Python and ffmpe  
+  mics(), levels(path), clean(src, dst), class Mic, window(test_input)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  
