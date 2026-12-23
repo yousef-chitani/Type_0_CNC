@@ -207,7 +207,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
-- `tools/fusion/v6_small_enclosure_console.py` (207) Concept sketch: low sloped HMI console (23 Dec 2026, not approved). Run inside Fusion AFTER v6_small_enclosure  
+- `tools/fusion/v6_small_enclosure_console.py` (196) The keyboard hangs from the monitor on a hinged tray (FOLD=True: hanging flat); the controls are one flat pane  
   tidy(enc, doors, T), run(_c)
 - `tools/fusion/v6_small_enclosure_locker.py` (28) Concept sketch: tool locker with a sloped lid over the low right bay (23 Dec 2026, not approved). Run inside F  
   run(_c)
