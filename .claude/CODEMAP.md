@@ -30,19 +30,19 @@ cad/  (291 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (75 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (65 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (237 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (240 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (35 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (38 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (80 files)  # calc scripts, BOM generators, hook
+tools/  (81 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (32 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (33 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
 ```
 <!-- /AUTO:tree -->
 
@@ -205,6 +205,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_context)
 - `tools/fusion/v6_reposition_cab_and_pneumatics.py` (110) Shift V6 Electronics Assembly + E02 Mini-PC forward by -180 mm in Y, and mount  
   mm(v), run(_context)
+- `tools/fusion/v6_small_enclosure_sketch.py` (112) Concept sketch of a smaller enclosure (23 Dec 2026, not approved). Run inside Fusion with Type_0_v6 active:  
+  run(_c)
 - `tools/fusion/v6_tub_spacers.py` (173) Splash tub spaced off the Y frame, top-cover side bolts lowered, splash extensions dropped (high-priority fixe  
   tb(), box(x0, x1, y0, y1, z0, z1), op(a, b, kind), keep(a, *lims), add(a, b), drill(a, axis, u, v, d, lo, hi), moved(b, dx, dy, dz), occ(root, text), swap(o, new, feat...
 - `tools/fusion/v6_y1_sensor_screws.py` (51) Add `Y1 2x M6x12 SHCS (Sensor->Sideplate)` to `Mod Y-Roller Fasteners` in Type_0_v6 (D-427,  
