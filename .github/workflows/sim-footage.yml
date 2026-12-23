@@ -19,7 +19,7 @@ jobs:
       - continue-on-error: true  # a failed take must not send emails; the logs are in the artifact
         run: |
           useradd -m sim && cp -r linuxcnc /home/sim/ && chown -R sim /home/sim
-          sudo -u sim -H bash /home/sim/linuxcnc/type0/sim/film.sh /home/sim/axis.mp4 170
+          sudo -u sim -H bash /home/sim/linuxcnc/type0/sim/film.sh /home/sim/axis.mp4 250
       - if: always()
         run: cp /tmp/*.log /tmp/screen.png /home/sim/axis.mp4 . || true
       - if: always()
