@@ -10,7 +10,7 @@ import adsk.core, adsk.fusion, math
 # mm. p = distance out from the bay front (Y = -100)
 X0,X1=345.5,599.5                      # 254 wide: fits the 256 bed of the P1S
 E=(-25.,74.); TOP=(-25.,297.)             # control panel: rear face Y -75, front Y -80 (back of the 2020 posts)
-BACK=(-252.,338.); TILT=30.; TL=112.; TW=342.4   # keyboard: top rear edge (Y, Z), slope, depth, width. Same numbers in v6_keyboard_parts.py
+BACK=(-252.,338.); TILT=30.; TL=112.; TW=345.4   # keyboard: top rear edge (Y, Z), slope, depth, width. Same numbers in v6_keyboard_parts.py
 PITCH,NX,NY=19.05,12,5                 # key grid
 MC=(451.,-207.,662.)                   # 27in monitor: centre x, back plane y, centre z, in the drawn arm position
 def tidy(enc,doors,T):
