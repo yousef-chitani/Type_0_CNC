@@ -23,6 +23,7 @@ SHOTS = [
     ("f", "new", 4.6, KEYS, (0, 30, (452, -290, 425), 440), "It's all still CAD. I order\nthe first parts in January."),
 ]
 EASED = {"e"}
+CAPTION_BOX = (59, 68, 83), (104, 116, 134)  # the slate of Fusion's own panels
 GCODE, FIRST_KEY, KEY, LINE_PAUSE = ["G0 X0 Y0", "M30"], 0.5, 0.14, 0.35
 
 
@@ -89,7 +90,7 @@ def cut(folder, out, voice=None):
     for s in SHOTS:
         for i in range(round(s[2] * FPS)):
             im = Image.open("%s/%s%04d.png" % (folder, s[0], i)).convert("RGBA")
-            callouts.draw_caption(im, s[5])
+            callouts.draw_caption(im, s[5], *CAPTION_BOX)
             p.stdin.write(im.convert("RGB").tobytes())
     p.stdin.close()
     if p.wait():

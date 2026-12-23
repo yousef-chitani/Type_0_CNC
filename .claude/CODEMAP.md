@@ -135,7 +135,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/cad_look.py` (279) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, grain), flat(name, rgb, alpha...
-- `tools/blender/cad_update_clip.py` (105) The CAD-look update clip: old layout, new layout, keyboard, G-code typed on the machine's screen.  
+- `tools/blender/cad_update_clip.py` (106) The CAD-look update clip: old layout, new layout, keyboard, G-code typed on the machine's screen.  
   at(shot, u), typed(t), render(folder, scene, step), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)

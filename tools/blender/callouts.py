@@ -309,13 +309,13 @@ def read_srt(path) -> list:
     return out
 
 
-def draw_caption(img, text):
+def draw_caption(img, text, face=FACE, edge=DARK):
     f, d = font(CAPTION, True), ImageDraw.Draw(img)
     x0, y0, x1, y1 = d.multiline_textbbox((img.width / 2, 0), text, font=f, anchor="ma", align="center", spacing=10)
     if x1 - x0 > img.width - 2 * MARGIN - 40 or y1 > img.height - MARGIN - CAPTION_TOP:
         raise SystemExit("caption too long, break or split it: %r" % text)
     y = CAPTION_TOP + 14
-    d.rectangle((x0 - 20, y + y0 - 12, x1 + 20, y + y1 + 14), fill=FACE, outline=DARK, width=2)
+    d.rectangle((x0 - 20, y + y0 - 12, x1 + 20, y + y1 + 14), fill=face, outline=edge, width=2)
     d.multiline_text((img.width / 2, y), text, font=f, anchor="ma", align="center", spacing=10, fill=INK)
 
 
