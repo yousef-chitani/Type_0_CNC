@@ -21,6 +21,8 @@
 ## Runs
 Screens are joined at the cabinet end only. Every screened cable's screen goes to its connector's metal shell, not to a pin.
 
+**Motor plugs (maker's drawings, 24 Dec, D-490).** X, Y1, Y2 and Z all have 300 mm leads: motor on a 4-pin GX16 female plug (1 A+, 2 A-, 3 B+, 4 B-), encoder on a 15-pin DB male plug (1 EA+, 2 VCC, 3 GND, 11 EB+, 12 EB-, 13 EA-). The Z brake is two bare wires, 180 long (red +, black -). The GX20-4 and GX16-6 entries in C12 to C15 and C50 to C53 do not mate with these: to be changed with the cable entry.
+
 | ID | From | To | Bulkhead | Cable (cores used) | Zone | Colour | BOM |
 |---|---|---|---|---|---|---|---|
 | **Mains, 230 V** | | | | | | | |
