@@ -23,22 +23,32 @@ from cad_update_clip import FPS, HOLD, ease, monitor, turn_arm  # noqa: E402
 HOME = (45, 35.26, (185, 340, -10), 2130)  # Fusion's home view: front, right and top
 SIDE = (62, 16, (240, 300, 40), 2250)
 ABOVE = {"old": (0, 90, (900, 300, 300), 2860), "new": (0, 90, (-622, 300, 300), 2860)}  # each in the middle of its half
-ARM = 12.5  # when the arm part starts
+SECONDS = 30.5
+
+
+def beat(n):
+    """The clip is 48 beats of the music (add_music.py), beat 0 a downbeat, 4 to a bar. Every move starts and lands on one."""
+    return 0.02 + n * SECONDS / 48
+
+
+ARM = beat(20)  # when the arm part starts
 # the ending: out to the front, the decision log over the blurred machine, five decisions on the machine, back to the first frame
-FRONT, BLUR, LOG, SHARP, BACK, PARTS, EACH, WIPE, SECONDS = 20.8, 20.9, 21.4, 24.4, 25.5, 25.4, 0.8, 29.55, 30.5
+FRONT, BLUR, LOG, SHARP, BACK, WIPE = (beat(n) for n in (32, 32, 33, 37, 39, 46))
+PARTS = [beat(n) - 0.04 for n in (39, 41, 42, 43, 44, 45.5)]  # each decision lights up, then the last one goes out
 FACE = (0, 8, (93, 350, 110), 1900)
 DECISIONS = [  # number, words, part (pick_parts.py), its label's place from the part's middle (px)
     ("D-39", "The spindle", "spindle", (-345, -105)), ("D-383", "A cast base", "base", (-330, 170)), ("D-385", "The fixture plate", "plate", (-330, -190)),
     ("D-479", "A custom keyboard", "keyboard", (-380, -160)), ("D-484", "A hatchback tool locker", "locker", (60, -235))]
-FIRST_SCREEN = 5.6  # the monitor's pictures start when the new layout first shows
-LINE = [(5.6, (1,)), (6.4, (0,)), (6.95, (0,)), (7.5, (1,)), (8.0, (1,)), (8.75, (0,)), (9.9, (0,)), (10.8, (0.5,)), (11.6, (0.5,)), (12.3, (0,)), (WIPE, (0,)), (WIPE + 0.75, (1,))]
-MOVE = {"b": (4.8, 6.85), "c": (7.5, 9.35)}  # when each panel travels
+FIRST_SCREEN = beat(9)  # the monitor's pictures start when the new layout first shows
+LINE = [(beat(n), (x,)) for n, x in ((9, 1), (10, 0), (11, 0), (12, 1), (13, 1), (14, 0), (16, 0), (17, 0.5), (18, 0.5), (19, 0), (46, 0), (47, 1))]
+MOVE = {"b": (beat(8), beat(11)), "c": (beat(12), beat(15))}  # when each panel travels
 # how much of each picture: "full", "open" (no doors) and "bare" (no doors, no bench)
-LOOK = {"old": [(4.0, (1, 0, 0)), (4.6, (0, 1, 0)), (9.0, (0, 1, 0)), (9.1, (1, 0, 0))],
-        "new": [(7.7, (0, 1, 0)), (7.8, (0, 0.3, 0.7)), (9.5, (0, 0.3, 0.7)), (10.2, (1, 0, 0))]}
-CAMERA = [(2.2, HOME), (4.7, SIDE), (9.5, SIDE), (10.8, "above"), (11.6, "above")] + [(ARM + t, v) for t, v in [
-    (0.2, (80, 9, (560, -60, 560), 1500)), (2.0, (80, 8, (700, -200, 570), 1250)), (3.1, (79, 7, (870, -285, 590), 720)),
-    (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (6.4, (68, 10, (480, -280, 560), 1300))]] + [(FRONT, FACE), (SHARP, FACE), (BACK, HOME)]
+LOOK = {"old": [(beat(6), (1, 0, 0)), (beat(7), (0, 1, 0)), (9.0, (0, 1, 0)), (9.1, (1, 0, 0))],
+        "new": [(7.7, (0, 1, 0)), (7.8, (0, 0.3, 0.7)), (beat(15), (0, 0.3, 0.7)), (beat(16), (1, 0, 0))]}
+CAMERA = [(beat(n), v) for n, v in [
+    (3, HOME), (7, SIDE), (15, SIDE), (17, "above"), (18, "above"), (20, (80, 9, (560, -60, 560), 1500)), (23, (80, 8, (700, -200, 570), 1250)),
+    (24, (79, 7, (870, -285, 590), 720)), (25, (79, 7, (870, -285, 590), 720)), (27, (72, 10, (480, -260, 560), 1350)),
+    (29, (68, 10, (480, -280, 560), 1300)), (32, FACE), (37, FACE), (39, HOME)]]
 LOG_FILE = "cad/v6/render/decisions.md"  # a copy of the newest docs/decisions.md
 PAUSE = (9.6, 2.7)  # the voice waits here for the view from above
 # take 8 as edited (take-08-edit.wav), word by word and without PAUSE; see subtitles.py for the marks
@@ -111,10 +121,10 @@ def panel(k, scene, t):
 
 def arm(t):
     """The monitor arm, t seconds into its part: from the front out to the side, back in, then forward and aft while the screen turns."""
-    if t < 4.7:
-        return arm_swing.pose(keyed([(0.2, (1,)), (2.0, (0,)), (3.4, (0,)), (4.7, (1,))], t)[0])
-    return arm_swing.reach(*keyed([(4.6, (0, 0)), (5.5, (290, 26)), (6.4, (20, -10)), (7.7, (0, 0))], t))
-
+    b = lambda n: beat(n) - ARM
+    if t < b(27):
+        return arm_swing.pose(keyed([(b(20), (1,)), (b(23), (0,)), (b(25), (0,)), (b(27), (1,))], t)[0])
+    return arm_swing.reach(*keyed([(b(27), (0, 0)), (b(28), (290, 26)), (b(29), (20, -10)), (b(30), (0, 0))], t))
 
 def path(shot, u):
     """The panel's middle (mm) and turn (degrees) at u, 0 in the old layout and 1 in the new."""
@@ -309,14 +319,13 @@ def decisions(folder, im, t):
     import numpy as np
     from PIL import Image, ImageDraw
     import subtitles
-    u = (t - PARTS) / EACH
-    dim = min(ease((t - PARTS) / 0.3), 1 - ease((t - PARTS - EACH * len(DECISIONS)) / 0.3))
+    dim = min(ease((t - PARTS[0]) / 0.3), 1 - ease((t - PARTS[-1]) / 0.3))
     if dim <= 0:
         return im
     im = Image.blend(im.resize((1080, 1350)), Image.new("RGBA", (1080, 1350), (46, 51, 64, 255)), 0.72 * dim)
     data = np.load("cad/v6/render/type0-v6.1-parts.npz")
     for k, (number, words, name, (dx, dy)) in enumerate(DECISIONS):
-        a = min(ease((u - k) * EACH / 0.16), 1 - ease((u - k - 1) * EACH / 0.16))
+        a = min(ease((t - PARTS[k]) / 0.12), 1 - ease((t - PARTS[k + 1]) / 0.12))
         if a <= 0:
             continue
         part = Image.open("%s/part-%s.png" % (folder, name)).convert("RGBA").resize((1080, 1350))
