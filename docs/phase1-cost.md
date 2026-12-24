@@ -41,8 +41,8 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 
 | ID | Item | Qty | £ |
 |---|---|---|---|
-| M01 | HGR20 rail set Y: 2 × 625 mm cut to 625 + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
-| M02 | HGR20 rail set X: 2 × 625 mm cut to 625 + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
+| M01 | HGR20 rail set Y: 2 × 625 mm cut to length + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
+| M02 | HGR20 rail set X: 2 × 625 mm cut to length + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
 | M03 | HGR15 rail set Z: 2 × 350 mm + 4 HGH15CA blocks (Type_0_v6) | 2 pcs | £22.08 |
 | M04 | HGW20CC (X/Y) + HGH15CA (Z) carriages (in the rail kits) | 12 pcs | £0.00 |
 | M05 | Ballscrew sets Type_0_v6: Y1 and Y2 about 730 (length to settle) / X 742.5 (DFU1605 double nut) / Z 350 (1204) | 4 pcs | £472.06 |
