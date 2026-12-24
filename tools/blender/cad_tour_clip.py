@@ -2,7 +2,7 @@
 base light up, the axes run over the plate, one front-row tool change, and the line wipes the enclosure back on.
 
     python tools/blender/one_blender.py -b cad/v6/render/cad-tour.blend -P tools/blender/cad_tour_clip.py -- <frames dir> [every nth frame] [size %]
-    python tools/blender/cad_tour_clip.py <frames dir> <out.mp4> [voice file]
+    python tools/blender/cad_tour_clip.py <frames dir> <out.mp4> [voice file] [also|change]
 
 cad-tour.blend comes from cad_tour_scene.py. The monitor's pictures are <frames dir>/screen/s0000.png and on.
 The monitor stays swung out to the right: in front it would stop the right door. All times are seconds of the clip."""
@@ -39,17 +39,18 @@ RUN = [(beat(a), beat(b), k, to) for a, b, k, to in [  # the axes over the plate
     (13.5, 15, "X", 140), (13.5, 15, "Y", -330), (14, 15, "Z", -150), (15, 16, "X", 330), (16, 17, "Y", -210),
     (17, 18, "X", moves.READY["X"]), (17, 18, "Y", moves.READY["Y"]), (17, 18, "Z", 0)]]
 BACK = beat(29), beat(31)
-# take 7, word by word in seconds of the clip (faster-whisper on the joined take, voice_join.py)
+# take 10, word by word in seconds of the clip (faster-whisper on the joined take, voice_join.py)
 LINES = {
-    "shed": [(0.25, "This"), (0.40, "is"), (0.50, "the"), (0.60, "CNC"), (0.94, "mill"), (1.26, "/I\u2019m"), (1.42, "going"), (1.50, "to"), (1.56, "build"), (1.76, "in"), (1.88, "my"), (2.02, "shed.")],
-    "steel": [(4.99, "The"), (5.08, "gantry\u2019s"), (5.50, "steel"), (5.76, "hollow"), (6.00, "section,")],
-    "base": [(6.90, "the"), (6.96, "base"), (7.22, "is"), (7.34, "cast"), (7.56, "/from"), (7.72, "epoxy"), (8.06, "granite,")],
-    "parts": [(8.95, "and"), (9.06, "it\u2019s"), (9.20, "designed"), (9.50, "to"), (9.62, "make"), (9.78, "/small"), (10.02, "parts")],
-    "metals": [(10.36, "in"), (10.48, "aluminium,"), (11.00, "/brass"), (11.16, "and"), (11.30, "steel.")],
-    "tools": [(12.46, "And"), (12.66, "it"), (12.76, "has"), (12.90, "an"), (12.98, "/automatic"), (13.36, "tool"), (13.66, "changer.")],
-    "order": [(19.52, "I\u2019ll"), (19.68, "start"), (19.82, "ordering"), (20.10, "/the"), (20.26, "parts"), (20.50, "in"), (20.64, "January,")],
-    "plan": [(21.77, "and"), (21.86, "if"), (21.93, "it"), (21.98, "all"), (22.06, "goes"), (22.18, "to"), (22.30, "plan,")],
+    "shed": [(0.25, "This"), (0.40, "is"), (0.50, "the"), (0.62, "CNC"), (0.92, "mill"), (1.22, "/I\u2019m"), (1.36, "going"), (1.50, "to"), (1.64, "build"), (1.82, "in"), (1.94, "my"), (2.06, "shed.")],
+    "steel": [(4.99, "The"), (5.08, "gantry\u2019s"), (5.52, "steel"), (5.72, "hollow"), (5.96, "section,")],
+    "base": [(6.88, "the"), (6.96, "base"), (7.20, "is"), (7.34, "cast"), (7.56, "/from"), (7.68, "epoxy"), (8.00, "granite,")],
+    "parts": [(8.94, "and"), (9.04, "it\u2019s"), (9.14, "designed"), (9.36, "to"), (9.50, "make"), (9.64, "/small"), (9.86, "parts")],
+    "metals": [(10.18, "in"), (10.36, "aluminium,"), (10.72, "/brass"), (11.02, "and"), (11.20, "steel.")],
+    "tools": [(12.46, "It"), (12.56, "also"), (12.70, "has"), (12.88, "an"), (12.96, "/automatic"), (13.32, "tool"), (13.62, "changer.")],
+    "order": [(19.55, "I\u2019ll"), (19.72, "start"), (19.92, "ordering"), (20.24, "/the"), (20.40, "parts"), (20.62, "in"), (20.74, "January,")],
+    "plan": [(21.36, "and"), (21.46, "if"), (21.53, "it"), (21.58, "all"), (21.66, "goes"), (21.84, "to"), (21.96, "plan,")],
 }
+CHANGE_LINE = [(12.46, "And"), (12.60, "it"), (12.70, "can"), (12.82, "change"), (13.08, "tools"), (13.38, "/automatically.")]  # the other try
 
 
 def camera(t):
@@ -171,9 +172,9 @@ def picture(folder, i):
     return im
 
 
-def cut(folder, out, voice=None):
+def cut(folder, out, voice=None, line="also"):
     import subtitles
-    rows = list(LINES.values())
+    rows = list(dict(LINES, tools=CHANGE_LINE).values() if line == "change" else LINES.values())
     n = round(SECONDS * FPS)
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1350", "-r", str(FPS), "-i", "-"]
     if voice:
@@ -195,4 +196,4 @@ if __name__ == "__main__":
     if "--" in sys.argv:
         render(*sys.argv[sys.argv.index("--") + 1:])
     else:
-        cut(*sys.argv[1:4])
+        cut(*sys.argv[1:5])

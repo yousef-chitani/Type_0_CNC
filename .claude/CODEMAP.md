@@ -145,8 +145,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
 - `tools/blender/cad_moves_clip.py` (388) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
-- `tools/blender/cad_tour_clip.py` (198) The tour clip (Type_0_v6.1), one shot that loops: the doors open, a line wipes the enclosure away, the gantry   
-  beat(n), camera(t), pose(t), door(t), left(t), shows(t), frame(i), render(folder, step, size), picture(folder, i), cut(folder, out, voice)
+- `tools/blender/cad_tour_clip.py` (199) The tour clip (Type_0_v6.1), one shot that loops: the doors open, a line wipes the enclosure away, the gantry   
+  beat(n), camera(t), pose(t), door(t), left(t), shows(t), frame(i), render(folder, step, size), picture(folder, i), cut(folder, out, voice, line)
 - `tools/blender/cad_tour_moves.py` (65) Where every moving part of the tour clip is: the tool change, the doors and the machine's own poses (all mm, f  
   ease(u), seat(k), follow(moves, start, t), change(t)
 - `tools/blender/cad_tour_scene.py` (101) The scene for cad_tour_clip.py: the machine in parts that move, and the two enclosure doors on their hinges.  
@@ -182,7 +182,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   font(), scrim(w, h), draw(img, words, t, until)
 - `tools/blender/voice_join.py` (43) Lay pieces of raw takes on one timeline, with the room's own sound between them; clean the result afterwards i  
   read(path), main(table, out)
-- `tools/blender/voice_recorder.py` (216) Record a voiceover: level meter, record, play; cleaning only when asked. Needs ffmpeg, DeepFilterNet (NET belo  
+- `tools/blender/voice_recorder.py` (219) Record a voiceover: level meter, record, play; cleaning only when asked. Needs ffmpeg, DeepFilterNet (NET belo  
   mics(), levels(path), ff(src, dst, chain), clean(src, dst), class Mic, window(test_input)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()

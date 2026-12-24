@@ -3,6 +3,8 @@
     python tools/blender/voice_recorder.py                          the window (the mic is open only while it is)
     python tools/blender/voice_recorder.py --clean <in> <out.wav>   only the filter, on any recording
 
+--mic "IN 2" opens it on the first input whose name starts so.
+
 The words to read come from script.txt in cad/v6/render/voice/, and takes go there (not in git): take-01.wav as recorded, take-01-clean.wav filtered."""
 import re
 import subprocess
@@ -111,7 +113,8 @@ def window(test_input=None):
     if not names:
         raise SystemExit("No microphone found.")
     pick = ttk.Combobox(w, values=names, state="readonly", width=48)
-    pick.set(names[0])
+    want = sys.argv[sys.argv.index("--mic") + 1] if "--mic" in sys.argv else ""
+    pick.set(next((n for n in names if n.startswith(want)), names[0]))
     pick.pack(anchor="w")
     tk.Label(w, text="\n\n".join(lines).strip(), bg=SLATE, fg=INK, font=("Tahoma", 17), justify="left", wraplength=620).pack(anchor="w", pady=20)
     bar = tk.Canvas(w, width=620, height=16, bg=PANEL, highlightthickness=0)
