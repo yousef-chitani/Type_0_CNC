@@ -4,7 +4,7 @@ Uses the scenes and helpers of cad_update_clip.py.
 
     blender -b cad/v6/render/cad-old.blend -P tools/blender/cad_moves_clip.py -- <frames dir> old [every nth frame] [screen dir] [size %]
     blender -b cad/v6/render/cad-v6.1.blend -P tools/blender/cad_moves_clip.py -- <frames dir> new ... (the same)
-    python tools/blender/cad_moves_clip.py <frames dir> <out.mp4> [voice file]
+    python tools/blender/cad_moves_clip.py <frames dir> <out.mp4> [voice file] [voice file of the ending]
 
 Run one Blender at a time: three together filled the memory and froze the PC (24 Dec 2026).
 
@@ -25,7 +25,7 @@ SIDE = (62, 16, (240, 300, 40), 2250)
 ABOVE = {"old": (0, 90, (900, 300, 300), 2860), "new": (0, 90, (-622, 300, 300), 2860)}  # each in the middle of its half
 ARM = 12.5  # when the arm part starts
 # the ending: out to the front, the decision log over the blurred machine, five decisions on the machine, back to the first frame
-OUT, FRONT, BLUR, LOG, SHARP, BACK, PARTS, EACH, WIPE, SECONDS = 19.5, 21.3, 21.8, 22.3, 25.5, 26.7, 26.8, 0.85, 31.3, 32.3
+FRONT, BLUR, LOG, SHARP, BACK, PARTS, EACH, WIPE, SECONDS = 20.8, 20.9, 21.4, 24.4, 25.5, 25.4, 0.8, 29.55, 30.5
 FACE = (0, 8, (93, 350, 110), 1900)
 DECISIONS = [  # number, words, part (pick_parts.py), its label's place from the part's middle (px)
     ("D-39", "The spindle", "spindle", (-345, -105)), ("D-383", "A cast base", "base", (-330, 170)), ("D-385", "The fixture plate", "plate", (-330, -190)),
@@ -38,7 +38,7 @@ LOOK = {"old": [(4.0, (1, 0, 0)), (4.6, (0, 1, 0)), (9.0, (0, 1, 0)), (9.1, (1, 
         "new": [(7.7, (0, 1, 0)), (7.8, (0, 0.3, 0.7)), (9.5, (0, 0.3, 0.7)), (10.2, (1, 0, 0))]}
 CAMERA = [(2.2, HOME), (4.7, SIDE), (9.5, SIDE), (10.8, "above"), (11.6, "above")] + [(ARM + t, v) for t, v in [
     (0.2, (80, 9, (560, -60, 560), 1500)), (2.0, (80, 8, (700, -200, 570), 1250)), (3.1, (79, 7, (870, -285, 590), 720)),
-    (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (7.0, (68, 10, (480, -280, 560), 1300))]] + [(FRONT, FACE), (SHARP, FACE), (BACK, HOME)]
+    (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (6.4, (68, 10, (480, -280, 560), 1300))]] + [(FRONT, FACE), (SHARP, FACE), (BACK, HOME)]
 LOG_FILE = "cad/v6/render/decisions.md"  # a copy of the newest docs/decisions.md
 PAUSE = (9.6, 2.7)  # the voice waits here for the view from above
 # take 8 as edited (take-08-edit.wav), word by word and without PAUSE; see subtitles.py for the marks
@@ -50,6 +50,14 @@ WORDS = [
     [(10.10, "I\u2019ve"), (10.28, "also"), (10.46, "mounted"), (10.78, "/the"), (10.96, "monitor"), (11.22, "on"), (11.36, "an"), (11.50, "arm")],
     [(12.08, "and"), (12.22, "put"), (12.34, "the"), (12.44, "HMI"), (12.84, "under"), (13.08, "it,")],
     [(13.56, "giving"), (13.80, "me"), (13.92, "the"), (14.04, "freedom"), (14.26, "/to"), (14.42, "move"), (14.60, "it"), (14.70, "around.")],
+]
+VOICE_2 = 18.02  # when the second recording starts (take 16); its words are timed from its own start
+WORDS_2 = [
+    [(0.88, "These"), (1.02, "are"), (1.12, "just"), (1.26, "some"), (1.50, "of"), (1.58, "the"), (1.68, "/refinements"), (2.14, "I\u2019ve"), (2.30, "made"), (2.46, "recently.")],
+    [(3.54, "I"), (3.64, "have"), (3.76, "a"), (3.86, "log"), (3.98, "of"), (4.12, "over"), (4.30, "400"), (4.68, "/decisions"), (5.22, "I\u2019ve"), (5.42, "made.")],
+    [(6.52, "I"), (6.98, "record"), (7.28, "any"), (7.48, "small"), (7.78, "/improvements"), (8.30, "I"), (8.54, "make")],
+    [(9.14, "as"), (9.26, "I"), (9.34, "prepare"), (9.60, "to"), (9.76, "actually"), (10.04, "/assemble"), (10.44, "the"), (10.60, "machine,")],
+    [(11.60, "and"), (11.74, "that\u2019s"), (11.94, "why...")],
 ]
 # each panel: the middle of its old place, two handles for the curve, the middle of its new place (mm), and its turn
 PATHS = {
@@ -105,7 +113,7 @@ def arm(t):
     """The monitor arm, t seconds into its part: from the front out to the side, back in, then forward and aft while the screen turns."""
     if t < 4.7:
         return arm_swing.pose(keyed([(0.2, (1,)), (2.0, (0,)), (3.4, (0,)), (4.7, (1,))], t)[0])
-    return arm_swing.reach(*keyed([(4.6, (0, 0)), (5.5, (290, 26)), (6.4, (20, -10)), (7.0, (90, 4)), (8.6, (0, 0))], t))
+    return arm_swing.reach(*keyed([(4.6, (0, 0)), (5.5, (290, 26)), (6.4, (20, -10)), (7.7, (0, 0))], t))
 
 
 def path(shot, u):
@@ -353,16 +361,19 @@ def picture(folder, i):
     return im
 
 
-def cut(folder, out, voice=None):
+def cut(folder, out, voice=None, voice_2=None):
     import subtitles
     at, wait = PAUSE
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1350", "-r", str(FPS), "-i", "-"]
     if voice:
         sound = ("[1]asplit[a][b];[a]atrim=0:%.3f,afade=t=in:d=0.15,afade=t=out:st=%.3f:d=0.08,apad=pad_dur=%.3f[c];[b]atrim=%.3f,asetpts=PTS-STARTPTS,"
-                 "afade=t=in:d=0.08[d];[c][d]concat=n=2:v=0:a=1,afade=t=out:st=%.2f:d=0.4,apad[v]" % (at, at - 0.08, wait, at, SECONDS - 0.4))
-        cmd += ["-i", voice, "-filter_complex", sound, "-map", "0:v", "-map", "[v]", "-t", "%.3f" % SECONDS, "-c:a", "aac", "-b:a", "192k"]
+                 "afade=t=in:d=0.08[d];[c][d]concat=n=2:v=0:a=1,afade=t=out:st=%.2f:d=0.3,apad[one]" % (at, at - 0.08, wait, at, VOICE_2 + 0.2))
+        two = voice_2 or voice
+        sound += ";[2]afade=t=in:d=0.1,adelay=%d:all=1,volume=%d,afade=t=out:st=%.2f:d=0.2,apad[two];[one][two]amix=2:normalize=0[v]" % (VOICE_2 * 1000, bool(voice_2), SECONDS - 0.2)
+        cmd += ["-i", voice, "-i", two, "-filter_complex", sound, "-map", "0:v", "-map", "[v]", "-t", "%.3f" % SECONDS, "-c:a", "aac", "-b:a", "192k"]
     p = subprocess.Popen(cmd + ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     lines = [[(t + (wait if t > at else 0), w) for t, w in row] for row in WORDS]
+    lines += [[(t + VOICE_2, w) for t, w in row] for row in WORDS_2]
     ends = [min(row[-1][0] + HOLD, after) for row, after in zip(lines, [n[0][0] - 0.06 for n in lines[1:]] + [SECONDS + 1])]
     for i in range(round(SECONDS * FPS)):
         im, t = picture(folder, i), i / FPS
@@ -379,4 +390,4 @@ if __name__ == "__main__":
     if "--" in sys.argv:
         render(*sys.argv[sys.argv.index("--") + 1:])
     else:
-        cut(*sys.argv[1:4])
+        cut(*sys.argv[1:5])

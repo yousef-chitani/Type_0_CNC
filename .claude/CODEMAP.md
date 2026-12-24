@@ -141,7 +141,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   elbow(p), pose(u), place(p, turn), reach(out, turn)
 - `tools/blender/cad_look.py` (300) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
-- `tools/blender/cad_moves_clip.py` (382) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
+- `tools/blender/cad_moves_clip.py` (393) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o, z), show...
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)

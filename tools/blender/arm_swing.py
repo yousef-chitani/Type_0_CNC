@@ -47,7 +47,7 @@ if __name__ == "__main__":
     far = HOME[1] - (J1[1] - math.sqrt((L1 + L2) ** 2 - (HOME[0] - J1[0]) ** 2))
     print("it can come forward %.0f mm at most" % far)
     import cad_moves_clip
-    moves = {"swing": [pose(i / 100) for i in range(101)], "clip": [cad_moves_clip.arm(i / 24) for i in range(round(24 * 8.6))]}
+    moves = {"swing": [pose(i / 100) for i in range(101)], "clip": [cad_moves_clip.arm(i / 24) for i in range(round(24 * 8))]}
     for name, poses in moves.items():
         worst, slip = 1e9, []
         for q in poses:
