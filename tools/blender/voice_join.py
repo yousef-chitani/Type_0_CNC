@@ -2,7 +2,7 @@
 
     python tools/blender/voice_join.py <pieces.txt> <out.wav>
 
-pieces.txt: "length <s>", "room <take.wav> <from> <to>" (a silent stretch), then "<take.wav> <from> <to> <at>" per piece."""
+pieces.txt: "length <s>", "room <take.wav> <from> <to>" (a silent stretch), then "<take.wav> <from> <to> <at> [gain in dB]" per piece."""
 import sys
 import wave
 from pathlib import Path
@@ -28,8 +28,8 @@ def main(table, out):
     loop = room[:-k].copy()
     loop[:k] = room[:k] * np.sqrt(r) + room[-k:] * np.sqrt(1 - r)
     y, end = np.tile(loop, n // len(loop) + 1)[:n], 0
-    for name, a, b, at in rows[2:]:
-        x, i = read(here / name)[int(float(a) * RATE):int(float(b) * RATE)], round(float(at) * RATE)
+    for name, a, b, at, *gain in rows[2:]:
+        x, i = read(here / name)[int(float(a) * RATE):int(float(b) * RATE)] * 10 ** (float(*gain or [0]) / 20), round(float(at) * RATE)
         assert i >= end - k and i + len(x) <= n, "pieces overlap or run over at %s" % at
         g = np.ones(len(x))
         g[: k // 2], g[-(k // 2):] = np.linspace(0, 1, k // 2), np.linspace(1, 0, k // 2)

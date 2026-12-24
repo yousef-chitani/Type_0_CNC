@@ -46,7 +46,7 @@ LINES = {
     "base": [(6.90, "the"), (6.96, "base"), (7.20, "is"), (7.32, "cast"), (7.52, "/from"), (7.68, "epoxy"), (7.98, "granite,")],
     "parts": [(8.95, "and"), (9.02, "it\u2019s"), (9.14, "designed"), (9.42, "to"), (9.56, "make"), (9.72, "/small"), (9.96, "parts")],
     "metals": [(10.38, "in"), (10.50, "aluminium,"), (11.06, "/brass"), (11.20, "and"), (11.34, "steel.")],
-    "tools": [(12.46, "Changes"), (12.74, "its"), (12.88, "own"), (12.98, "tools.")],
+    "tools": [(12.46, "And"), (12.60, "it"), (12.70, "has"), (12.86, "an"), (12.96, "/automatic"), (13.40, "tool"), (13.72, "changer.")],  # take 4, the last try
     "order": [(19.60, "I\u2019ll"), (19.69, "start"), (19.83, "ordering"), (20.15, "/the"), (20.27, "parts"), (20.47, "in"), (20.59, "January,")],
     "plan": [(21.22, "and,"), (21.67, "if"), (21.85, "it"), (21.91, "all"), (22.01, "goes"), (22.19, "to"), (22.29, "plan,")],
 }

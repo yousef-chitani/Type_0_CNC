@@ -8,8 +8,8 @@
 
 ## 24 Dec 2026: LinkedIn tour clip (branch `claude/dazzling-goodall-0c7ecf`, based on `claude/inspiring-antonelli-0687c3`)
 - **Done:** the 12 Dec renders post as a 22.9 s clip, `docs/img/linkedin/2026-12-24-tour/tour.mp4`, with post text in `docs/linkedin-post-2026-12-24-tour.md`. No design, BOM or Fusion change.
-- **Left:** the owner chooses "steel extrusion" (take 3, committed) or "steel hollow section" (take 2's sentence, local), then posts it.
-- **Exact next step:** on "hollow", copy `tour-hollow.mp4` over `tour.mp4` and correct the voiceover text. The CNC work itself goes on from the newer handover on `claude/hopeful-sagan-28twty`; `.claude/NEXT_PROMPT.md` was left alone for that reason.
+- **Left:** the owner chooses "steel extrusion" (`tour-4-extrusion.mp4`: take 3 with the tool changer line from take 4, committed) or "steel hollow section" (take 2's sentence, local), then posts it.
+- **Exact next step:** on "hollow", copy `tour-4-hollow.mp4` over `tour.mp4` and correct the voiceover text. The CNC work itself goes on from the newer handover on `claude/hopeful-sagan-28twty`; `.claude/NEXT_PROMPT.md` was left alone for that reason.
 
 ## 23 Dec 2026 (108th session): smaller enclosure sketched (owner's idea, not approved)
 - **Idea:** electronics where the bench drawers go, pneumatics at the back of the bench by the plumbing, so a narrower bench and a low right bay. **No decision, BOM line or `Type_0_v6` change.**

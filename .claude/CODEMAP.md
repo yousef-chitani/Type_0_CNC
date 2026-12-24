@@ -33,9 +33,9 @@ cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (85 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (66 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (260 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
-  img/  (38 files)
+  img/  (39 files)
   knowledge/  (9 files)
   sketches/  (50 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
@@ -43,8 +43,8 @@ docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (17 files)
   type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (8 files)  # simulator ini builder + checks
-tools/  (108 files)  # calc scripts, BOM generators, hook
-  blender/  (26 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (109 files)  # calc scripts, BOM generators, hook
+  blender/  (27 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -145,6 +145,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
 - `tools/blender/cad_moves_clip.py` (388) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
+- `tools/blender/cad_tour_clip.py` (200) The tour clip (Type_0_v6.1), one shot that loops: the doors open, a line wipes the enclosure away, the gantry   
+  beat(n), camera(t), pose(t), door(t), left(t), shows(t), frame(i), render(folder, step, size), picture(folder, i), cut(folder, out, voice, words)
 - `tools/blender/cad_tour_moves.py` (65) Where every moving part of the tour clip is: the tool change, the doors and the machine's own poses (all mm, f  
   ease(u), seat(k), follow(moves, start, t), change(t)
 - `tools/blender/cad_tour_scene.py` (101) The scene for cad_tour_clip.py: the machine in parts that move, and the two enclosure doors on their hinges.  
