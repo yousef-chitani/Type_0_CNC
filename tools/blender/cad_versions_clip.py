@@ -130,6 +130,46 @@ def offsets(name, t):
     return {"": (0, 0, 0), "T": (0, -40 - y, 0), "Y": slide, "X": (x - x0, slide[1], 0), "Z": (x - x0, slide[1], z - z0)}
 
 
+BELLOWS = (-80, 547, 676, 790)  # Y of v6's side bellows as modelled: frame, front of the gantry, back of the gantry, frame
+
+
+def bellows():
+    """The four side bellows and their lines, taken out of the enclosure: (mesh, its points in m)."""
+    import bpy
+    import numpy as np
+    from mathutils import Matrix
+    from cad_moves_clip import lift
+    o = next(o for o in bpy.data.objects if o.name.startswith(("V6 Enclosure Panels & Bellows", "Enclosure (smaller)")))
+    v, face = points(o)
+    lo, hi = v[face].min(1), v[face].max(1)
+    a, b, c, d = BELLOWS
+    inner, outer = np.abs(v[face][..., 0]).min(1), np.abs(v[face][..., 0]).max(1)
+    ends = (lo[:, 1] > a - 0.5) & (hi[:, 1] < b + 0.5) | (lo[:, 1] > c - 0.5) & (hi[:, 1] < d + 0.5)
+    hit = (inner > 309.5) & (inner < 324.9) & (outer < 325.5) & (lo[:, 2] > 269.5) & (hi[:, 2] < 535.5) & ends
+    p, mw = take(o, "side bellows", hit), o.matrix_world.copy()
+    p.data.transform(mw)
+    p.parent, p.matrix_basis = None, Matrix()
+    bpy.context.view_layer.update()
+    hub = lift([p], "bellows")
+    out = []
+    for m in [q.data for q in hub.children]:
+        co = np.empty(len(m.vertices) * 3, "f4")
+        m.vertices.foreach_get("co", co)
+        out.append((m, co.reshape(-1, 3)))
+    return out
+
+
+def fold(parts, move):
+    """Squeezes the front bellows and stretches the rear ones to follow the gantry, moved by some mm in Y."""
+    import numpy as np
+    a, b, c, d = (y / 1000 for y in BELLOWS)
+    for m, home in parts:
+        co, y = home.copy(), home[:, 1]
+        co[:, 1] = np.where(y < (b + c) / 2, a + (y - a) * (b + move / 1000 - a) / (b - a), d - (d - y) * (d - c - move / 1000) / (d - c))
+        m.vertices.foreach_set("co", co.reshape(-1))
+        m.update()
+
+
 def tree(o):
     n = o.name
     while o.parent:
@@ -330,6 +370,7 @@ def main(folder, names, step="1", size="100"):
     Path(folder).mkdir(parents=True, exist_ok=True)
     for name in names.split(","):
         hubs = setup(name)
+        folds = bellows() if name not in MODELS else []
         sc = bpy.context.scene
         sc.render.resolution_percentage = int(size)
         k = [n for n, _ in CLIP].index(name)
@@ -339,6 +380,8 @@ def main(folder, names, step="1", size="100"):
                 continue
             t = i / FPS / BEAT
             cad_look.view(*camera(t))
+            if name not in MODELS:
+                fold(folds, offsets(name, t)["Y"][1])
             for a, off in offsets(name, t).items():
                 if a in hubs:
                     hubs[a].location = [v / 1000 for v in off]

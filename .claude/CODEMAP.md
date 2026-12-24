@@ -147,8 +147,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
-- `tools/blender/cad_versions_clip.py` (396) Every version of the machine, v1 to v6.1, in one camera move, with the spindle running through all of them.  
-  starts(), edges(), spline(keys, t), camera(t), nose(t), offsets(name, t), tree(o), greys(name), cut_off(o, name, inside), points(o), take(o, name, hit), split_v61(o), ...
+- `tools/blender/cad_versions_clip.py` (439) Every version of the machine, v1 to v6.1, in one camera move, with the spindle running through all of them.  
+  starts(), edges(), spline(keys, t), camera(t), nose(t), offsets(name, t), bellows(), fold(parts, move), tree(o), greys(name), cut_off(o, name, inside), points(o), take...
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
 - `tools/blender/callouts.py` (405) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
