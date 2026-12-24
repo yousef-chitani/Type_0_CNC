@@ -75,7 +75,7 @@ def main(commands, sound=None):
         p.wait(20)
 
 
-def clean(src, dst, ess=-32, mix=0.5):
+def clean(src, dst, ess=-28, mix=0.5):
     """Mouth clicks at the plug-in's own settings, then the S sounds. `ess` suits a voice whose loud vowels are near -23 dB.
     Only `mix` of the de-essed voice is used: at 1 the hardest S sounds drop by over 10 dB and it lisps (24 Dec 2026)."""
     path = lambda f: Path(f).resolve().as_posix()  # Audacity reads \\n in a path as a new line
