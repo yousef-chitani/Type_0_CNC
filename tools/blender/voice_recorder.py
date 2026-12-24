@@ -3,7 +3,7 @@
     python tools/blender/voice_recorder.py                          the window (the mic is open only while it is)
     python tools/blender/voice_recorder.py --clean <in> <out.wav>   only the filter, on any recording
 
-Takes go to cad/v6/render/voice/ (not in git): take-01.wav as recorded, take-01-clean.wav filtered."""
+The words to read come from script.txt in cad/v6/render/voice/, and takes go there (not in git): take-01.wav as recorded, take-01-clean.wav filtered."""
 import json
 import re
 import subprocess
@@ -201,11 +201,8 @@ def window(test_input=None):
     import tkinter as tk
     import winsound
     from tkinter import ttk
-    try:
-        from cad_update_clip import SHOTS
-        lines = [t.replace("\n", " ") for s in SHOTS for t in ([s[5]] if isinstance(s[5], str) else [x[1] for x in s[5]])]
-    except ImportError:
-        lines = []
+    script = OUT / "script.txt"  # what to read out, one phrase per line
+    lines = script.read_text("utf-8").split("\n") if script.exists() else []
     OUT.mkdir(parents=True, exist_ok=True)
     w = tk.Tk()
     w.title("Voiceover")
@@ -217,7 +214,7 @@ def window(test_input=None):
     pick = ttk.Combobox(w, values=names, state="readonly", width=48)
     pick.set(names[0])
     pick.pack(anchor="w")
-    tk.Label(w, text="\n\n".join(lines), bg=SLATE, fg=INK, font=("Tahoma", 17), justify="left", wraplength=620).pack(anchor="w", pady=20)
+    tk.Label(w, text="\n\n".join(lines).strip(), bg=SLATE, fg=INK, font=("Tahoma", 17), justify="left", wraplength=620).pack(anchor="w", pady=20)
     bar = tk.Canvas(w, width=620, height=16, bg=PANEL, highlightthickness=0)
     bar.pack()
     fill = bar.create_rectangle(0, 0, 0, 16, width=0)
