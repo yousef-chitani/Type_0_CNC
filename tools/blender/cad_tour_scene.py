@@ -86,9 +86,16 @@ def doors():
         lift([o], "hub " + o.name)
 
 
+def bench():
+    """The bench keeps its lines when the enclosure goes; everything else that is not the machine goes with it."""
+    cad_look.panel("ACP bay side door 854x442", (606, -66, 76), (610, 788, 518), cad_look.WHITE)  # hidden when the STEP was exported
+    lift([o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(("Bench (1035", "Doors (hide", "Coolant and sump"))], "hub bench")
+
+
 if __name__ == "__main__":
     npz, out = sys.argv[sys.argv.index("--") + 1:]
     bpy.context.view_layer.update()
     machine(npz)
     doors()
+    bench()
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(out).resolve()))

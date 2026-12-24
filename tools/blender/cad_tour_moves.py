@@ -8,7 +8,8 @@ AXIS = (-235.0, 438.0)  # the spindle's axis as modelled
 FRONT_Y, PITCH = 513.0, 56.0  # the front row's axis, rack parked; holders are 56 apart, the fourth at X 0
 Z_ENGAGED = 213.15 + 0.25 - 413.8  # nose face just clear of the forks
 DROP, TAKE = 2, 4  # pocket the tool goes back to, pocket of the next tool (0 to 6 from the left)
-LENGTH = 11.0  # seconds of the change at its natural speed
+BEAT = 30.5 / 48  # seconds: the music of the first clip, so both run at the same pace
+LENGTH = 11 * BEAT  # seconds of the change
 
 
 def ease(u):
@@ -31,10 +32,10 @@ def follow(moves, start, t):
 
 (X1, Y1, Z1), (X2, Y2, Z2) = seat(DROP), seat(TAKE)
 READY = {"X": X1, "Y": Y1 - 50, "Z": 0.0, "R": 0.0}  # over the plate in front of the first pocket, tool up
-CHANGE = [(0.0, 1.3, "R", RACK_OUT), (1.0, 2.0, "Z", Z1), (2.1, 3.1, "Y", Y1),
-          (3.6, 4.5, "Z", Z1 + 80), (4.5, 5.6, "X", X2), (5.6, 6.5, "Z", Z2),
-          (7.0, 8.0, "Y", Y2 - 50), (8.0, 9.2, "Z", 0.0), (9.4, 10.7, "R", 0.0)]
-RELEASED, GRIPPED = 3.4, 6.8
+CHANGE = [(a * BEAT, b * BEAT, k, to) for a, b, k, to in [  # in beats
+    (0, 1.5, "R", RACK_OUT), (1, 2, "Z", Z1), (2, 3, "Y", Y1), (3.5, 4.5, "Z", Z1 + 80), (4.5, 5.5, "X", X2), (5.5, 6.5, "Z", Z2),
+    (7, 8, "Y", Y2 - 50), (8, 9.5, "Z", 0.0), (9.5, 11, "R", 0.0)]]
+RELEASED, GRIPPED = 3.25 * BEAT, 6.75 * BEAT
 
 
 def change(t):
@@ -52,7 +53,7 @@ if __name__ == "__main__":
         if last:
             for n, a, b in zip(("spindle", "rack", "tool 1", "tool 2"), last, now):
                 jump = max(abs(p - q) for p, q in zip(a, b))
-                assert jump < 3, "%s jumps %.1f mm at %.2f s" % (n, jump, i / 240)
+                assert jump < 4, "%s jumps %.1f mm at %.2f s" % (n, jump, i / 240)
         last = now
         s, rack, one, two = now
         # a held tool may be in its pocket's height only with the rack out, and must leave or enter the fork along Y

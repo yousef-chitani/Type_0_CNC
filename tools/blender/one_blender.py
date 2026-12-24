@@ -32,7 +32,7 @@ if __name__ == "__main__":
         time.sleep(3)
     print("waited %.0f s, %.1f GB free" % (time.time() - t, free_gb()), flush=True)
     t = time.time()
-    p = subprocess.Popen([BLENDER, *sys.argv[1:]], creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+    p = subprocess.Popen([BLENDER, "--python-exit-code", "1", *sys.argv[1:]], creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS)
     while p.poll() is None:
         if free_gb() < 3:
             p.kill()

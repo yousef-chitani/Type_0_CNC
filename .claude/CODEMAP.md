@@ -43,8 +43,8 @@ docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (17 files)
   type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (8 files)  # simulator ini builder + checks
-tools/  (104 files)  # calc scripts, BOM generators, hook
-  blender/  (22 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (108 files)  # calc scripts, BOM generators, hook
+  blender/  (26 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -145,6 +145,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
 - `tools/blender/cad_moves_clip.py` (388) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
+- `tools/blender/cad_tour_moves.py` (65) Where every moving part of the tour clip is: the tool change, the doors and the machine's own poses (all mm, f  
+  ease(u), seat(k), follow(moves, start, t), change(t)
+- `tools/blender/cad_tour_scene.py` (101) The scene for cad_tour_clip.py: the machine in parts that move, and the two enclosure doors on their hinges.  
+  hub(name, o), machine(npz), doors(), bench()
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
@@ -157,6 +161,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   span(o), press(cap, t, hold)
 - `tools/blender/mouth_clean.py` (94) De-click and de-ess a voice recording with Paul Licameli's DeClicker and DeEsser, run in a separate portable A  
   settings(), talk(commands), main(commands, sound), clean(src, dst, ess, mix)
+- `tools/blender/one_blender.py` (42) Run Blender in the background without freezing the PC: one_blender.py <blender arguments...>  
+  class Memory, free_gb(), busy()
 - `tools/blender/pick_parts.py` (112) Single parts of a STEP for highlighting in a clip: pick_parts.py <in.step> <out.npz>  
   names(step), solids(step), mesh(s, V, T), main(step, out)
 - `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
@@ -168,6 +174,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
 - `tools/blender/split_arm.py` (129) Split the monitor arm of the new layout at its joints, so it can swing: split_arm.py <in.step> <in.glb> <out.g  
   bodies(step), main(step, src, dst)
+- `tools/blender/split_machine.py` (56) The machine of Type_0_v6.1 as one mesh per thing that moves: split_machine.py <in.step> <out.npz>  
+  span(*r), main(step, out)
 - `tools/blender/subtitles.py` (58) Subtitles for the update clips: no box, one plain sans font, words that arrive as they are spoken.  
   font(), scrim(w, h), draw(img, words, t, until)
 - `tools/blender/voice_join.py` (43) Lay pieces of raw takes on one timeline, with the room's own sound between them; clean the result afterwards i  
@@ -370,7 +378,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
-- LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`
+- LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`; `docs/linkedin-post-2026-12-24-tour.md` (tour clip, final cut waits for the owner)
 - Printed parts and settings → `docs/printed-parts.md`
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 
