@@ -1,24 +1,26 @@
-"""Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.
+"""Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg, DeepFilterNet (NET below) and mouth_clean.py.
 
     python tools/blender/voice_recorder.py                          the window (the mic is open only while it is)
     python tools/blender/voice_recorder.py --clean <in> <out.wav>   only the filter, on any recording
 
 The words to read come from script.txt in cad/v6/render/voice/, and takes go there (not in git): take-01.wav as recorded, take-01-clean.wav filtered."""
-import json
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import wave
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d, maximum_filter1d, median_filter, uniform_filter1d
-from scipy.signal import butter, fftconvolve, istft, sosfiltfilt, stft
+
+sys.path.insert(0, str(Path(__file__).parent))
+import mouth_clean  # noqa: E402
 
 RATE, HIDE = 48000, getattr(subprocess, "CREATE_NO_WINDOW", 0)
 OUT = Path(__file__).resolve().parents[2] / "cad/v6/render/voice"
+NET = Path(__file__).resolve().parents[2] / "cad/v6/render/tools/deepfilternet/deep-filter.exe"  # github.com/Rikorose/DeepFilterNet, release 0.5.6
 SLATE, PANEL, INK, SOFT = "#2e3340", "#3b4453", "#ffffff", "#aab4c3"
 
 
@@ -43,134 +45,30 @@ def levels(path):
     return [float(20 * np.log10(np.percentile(rms, q))) for q in (10, 86)]
 
 
-def band(x, lo, hi):
-    return sosfiltfilt(butter(4, [lo, hi], "band", fs=RATE, output="sos"), x)
-
-
-def level(x, ms):
-    """Smoothed level in dB, one value per sample."""
-    return 10 * np.log10(uniform_filter1d(x * x, max(1, int(RATE * ms / 1000))) + 1e-12)
-
-
-def declick(x):
-    """Mouth clicks: ticks under about 10 ms, either alone in a gap or on top of a steady vowel. Only the part of the
-    sound above 1.8 kHz is turned down, and only for the tick. The start of a T, K or P is left alone: it has speech
-    on one side only."""
-    hi, step = band(x, 1800, 14000), RATE // 1000
-    h = level(hi, 1.5)[::step]
-    body = level(band(x, 120, 1000), 12)[::step]
-    speech = np.percentile(body, 88)
-    around = np.maximum(median_filter(h, 61), -75)
-    before, after = np.roll(body, 14), np.roll(body, -14)
-    vowel = (np.minimum(before, after) > speech - 14) & (np.abs(before - after) < 7)
-    near = maximum_filter1d(body, 161)
-    gap = near < speech - 20
-    side = maximum_filter1d(h, 23)  # the loudest moment 5 to 27 ms away on either side: the voice's own pulses
-    alone = h - np.maximum(np.roll(side, 16), np.roll(side, -16))
-    hit = ((alone > 5) & vowel) | ((alone > 4) & (h > around + 7) & gap)
-    edge = np.flatnonzero(np.diff(np.r_[0, hit.astype("i1"), 0]))
-    cut, n = np.zeros(len(h)), 0
-    for a, b in zip(edge[::2], edge[1::2]):
-        if b - a <= 12:
-            a, b = max(0, a - 2), min(len(h), b + 2)
-            cut[a:b] = np.maximum(cut[a:b], np.minimum(h[a:b].max() - around[a:b], 30))
-            n += 1
-    g = np.interp(np.arange(len(x)), np.arange(len(h)) * step, uniform_filter1d(cut, 3))
-    return x - hi * (1 - 10 ** (-g / 20)), n
-
-
-def dewhistle(x):
-    """Whistled S sounds: a pitched tone from the teeth, riding on the hiss of an S (about 4.6 kHz in take 1). While an S
-    sounds, any narrow peak between 3 and 11 kHz is brought down to just above the hiss around it; vowels are untouched."""
-    f, _, z = stft(x, RATE, nperseg=1024, noverlap=768)
-    d = 20 * np.log10(np.abs(z) + 1e-9)
-    high, low = (f >= 3000) & (f <= 11000), (f >= 150) & (f <= 1500)
-    power = lambda b: 10 * np.log10((np.abs(z[b]) ** 2).sum(0) + 1e-12)
-    ess = uniform_filter1d(((power(high) > power(low) - 3) & (power(high) > np.percentile(power(low), 88) - 30)).astype(float), 3)
-    cut = np.clip(d - median_filter(d, (31, 1)) - 4, 0, 18) * high[:, None] * ess
-    cut = np.maximum(maximum_filter1d(cut, 3, axis=0), maximum_filter1d(cut, 3, axis=1))
-    y = istft(z * 10 ** (-cut / 20), RATE, nperseg=1024, noverlap=768)[1]
-    return np.pad(y, (0, max(0, len(x) - len(y))))[: len(x)], float(cut.max())
-
-
-def deess(x, most=9.0):
-    """Turns down only the 3.6-12 kHz part, and only while it is loud beside the voice's own body."""
-    s = band(x, 3600, 12000)
-    body = np.percentile(level(band(x, 150, 3000), 20)[::480], 88)
-    over = level(s, 6) - (body - 14)
-    cut = np.clip(over * 0.75, 0, most)
-    cut = uniform_filter1d(maximum_filter1d(cut, RATE // 200), RATE // 125)
-    return x - s * (1 - 10 ** (-cut / 20)), float(cut.max())
-
-
-def ride(x, ms, strength, most=9.0):
-    """A hand on the fader: brings every word towards the same loudness. Gaps are never
-    turned up, so breaths and the room stay down."""
-    step = RATE // 200
-    ear = band(x, 150, 9000) + 0.58 * band(x, 1500, 9000)  # roughly how loudness is heard: more weight above 1.5 kHz
-    e = uniform_filter1d(ear ** 2, RATE // 16)[::step]
-    d = 10 * np.log10(e + 1e-12)
-    talk = (d > np.percentile(d, 90) - 20).astype(float)
-    w = ms / 5 / 2.5
-    near = gaussian_filter1d(talk, w)
-    loud = gaussian_filter1d(d * talk, w) / np.maximum(near, 1e-9)
-    sure = near > 0.05
-    g = np.clip((np.median(loud[talk > 0]) - loud) * strength, -most, most)
-    g = np.interp(np.arange(len(g)), np.flatnonzero(sure), g[sure])
-    g = np.where(g > 0, g * np.clip(gaussian_filter1d(talk, 8) * 2.5, 0, 1), g)
-    return x * 10 ** (np.interp(np.arange(len(x)), np.arange(len(g)) * step, uniform_filter1d(g, 9)) / 20)
-
-
-def voiced(x):
-    return float(np.percentile(level(x, 50)[::480], 86))
-
-
-def room(x, wet=-19.0):
-    """A hint of a soft, dark room, so the voice is not right in the ear. Only a dense tail: single echoes this close
-    to the voice colour it and sound harsh. `wet` is the room's level beside the voice, in dB."""
-    rng = np.random.default_rng(4)
-    t = np.arange(int(RATE * 0.25)) / RATE
-    h = rng.standard_normal(len(t)) * 10 ** (-3 * t / 0.2) * np.clip((t - 0.004) / 0.012, 0, 1)
-    h = sosfiltfilt(butter(1, [200, 1800], "band", fs=RATE, output="sos"), np.pad(h, 2000))[2000:]
-    y = fftconvolve(x, h)[: len(x)]
-    return x + y * np.sqrt(np.mean(x ** 2) / (np.mean(y ** 2) + 1e-15)) * 10 ** (wet / 20)
-
-
-def run(src, chain, x=None):
-    """Filter a file, or sound already in memory, and give it back as numbers."""
-    given = ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"] if x is not None else ["-i", str(src)]
-    r = subprocess.run(["ffmpeg", "-v", "error", *given, "-af", chain, "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"],
-                       input=None if x is None else x.astype("f4").tobytes(), capture_output=True, check=True, creationflags=HIDE)
-    return np.frombuffer(r.stdout, "f4").astype("f8")
+def ff(src, dst, chain):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", chain, "-ac", "1", "-ar", str(RATE), "-c:a", "pcm_s16le", str(dst)], check=True, creationflags=HIDE)
 
 
 def clean(src, dst):
-    quiet, voice = levels(src)
-    gain = max(-20.0, min(40.0, -20 - voice))  # same working level however loud the take was
-    quiet = max(-80.0, min(-25.0, quiet + gain))
-    x = run(src, ",".join([
-        "highpass=f=80", "highpass=f=80",                 # mains hum, desk bumps and rumble
-        "volume=%.1fdB" % gain,
-        "afftdn=nr=6:nf=%.1f:tn=1" % quiet]))             # steady hiss and fans; more than this leaves chirps
-    x, clicks = declick(x)
-    x = run(None, ",".join([
-        "agate=threshold=%.1fdB:ratio=2:range=-16dB:attack=6:release=220:knee=6:detection=rms" % min(quiet + 9, -32.0),  # dips the room between phrases
-        "lowshelf=f=180:t=q:w=0.6:g=-4",                  # the boom of a mouth close to the mic; more than this sounds thin
-        "equalizer=f=320:t=q:w=0.9:g=-2",
-        "equalizer=f=3600:t=q:w=0.7:g=-2",                # harshness: never boost 2 to 5 kHz here
-        "highshelf=f=6000:t=q:w=0.5:g=-5"]), x)           # air takes the top off a voice further away
-    x = ride(ride(x, 600, 0.9), 260, 0.55)               # even words; gentler on mouth detail than a compressor
-    x, tone = dewhistle(x)
-    x = run(None, "acompressor=threshold=-21dB:ratio=2:attack=25:release=220:knee=8:detection=rms,alimiter=limit=-9dB:attack=4:release=80:level=false", x * 10 ** ((-20 - voiced(x)) / 20))  # the loudest syllables, then stray peaks
-    x, cut = deess(x)                                     # after the levelling, which brings S sounds up
-    x = room(x)
-    norm, pipe = "loudnorm=I=-16:TP=-1.5:LRA=11", ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
-    raw = x.astype("f4").tobytes()
-    r = subprocess.run(["ffmpeg", "-hide_banner", *pipe, "-af", norm + ":print_format=json", "-f", "null", "-"], input=raw, capture_output=True, creationflags=HIDE)
-    m = json.loads(re.findall(r"\{[^{}]+\}", r.stderr.decode("utf-8", "replace"))[-1])
-    norm += ":linear=true:measured_I=%(input_i)s:measured_TP=%(input_tp)s:measured_LRA=%(input_lra)s:measured_thresh=%(input_thresh)s:offset=%(target_offset)s" % m
-    subprocess.run(["ffmpeg", "-y", "-v", "error", *pipe, "-af", norm, "-ar", str(RATE), "-c:a", "pcm_s16le", str(dst)], input=raw, check=True, creationflags=HIDE)
-    return "room %.0f dB, %d mouth clicks softened, S whistle down by up to %.0f dB, S sounds by up to %.0f dB" % (quiet - gain, clicks, tone, cut)
+    """Proven tools only, each doing one job: DeepFilterNet for the room, DeClicker and DeEsser for the mouth, then one
+    slow compressor and one fixed gain. No levelling: a home-made leveller here made the volume jump (24 Dec 2026)."""
+    voice, note = levels(src)[1], ""
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        ff(src, t / "a.wav", "highpass=f=50,highpass=f=50,volume=%.1fdB" % (-21 - voice))
+        (t / "net").mkdir()
+        subprocess.run([str(NET), "-D", "-a", "24", "-o", str(t / "net"), str(t / "a.wav")], check=True, capture_output=True, creationflags=HIDE)
+        last = t / "net/a.wav"
+        try:
+            mouth_clean.clean(last, t / "b.wav")
+            last = t / "b.wav"
+        except (RuntimeError, OSError) as e:
+            note = "  No de-click or de-ess: %s" % e
+        squeeze = "acompressor=threshold=-26dB:ratio=2:attack=20:release=250:knee=8:detection=rms"
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(last), "-af", squeeze + ",ebur128", "-f", "null", "-"], capture_output=True, creationflags=HIDE)
+        loud = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr.decode("utf-8", "replace"))[-1])
+        ff(last, dst, squeeze + ",volume=%.1fdB,aresample=192000,alimiter=limit=-1.5dB:attack=5:release=80:level=false" % (-16.5 - loud))
+    return "Cleaned." + note
 
 
 class Mic:

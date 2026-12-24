@@ -43,8 +43,8 @@ docs/  (256 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (17 files)
   type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (8 files)  # simulator ini builder + checks
-tools/  (99 files)  # calc scripts, BOM generators, hook
-  blender/  (17 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (100 files)  # calc scripts, BOM generators, hook
+  blender/  (18 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -151,6 +151,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   font(size, bold), ease(u), box_size(c), rect(c), hull(pts), check(cues, tr), leader(c, tip), class Pixels, bevel(d, box, fill, sunk, width), window(d, box, name, press...
 - `tools/blender/keyboard_clip.py` (213) The keyboard clip (task 36), in a headless Blender with an empty scene:  
   span(o), press(cap, t, hold)
+- `tools/blender/mouth_clean.py` (88) De-click and de-ess a voice recording with Paul Licameli's DeClicker and DeEsser, run in a separate portable A  
+  settings(), talk(commands), main(commands, sound), clean(src, dst, ess)
 - `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
 - `tools/blender/render_setup.py` (779) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...
@@ -162,8 +164,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   bodies(step), main(step, src, dst)
 - `tools/blender/subtitles.py` (58) Subtitles for the update clips: no box, one plain sans font, words that arrive as they are spoken.  
   font(), scrim(w, h), draw(img, words, t, until)
-- `tools/blender/voice_recorder.py` (309) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg and scipy.  
-  mics(), levels(path), band(x, lo, hi), level(x, ms), declick(x), dewhistle(x), deess(x, most), ride(x, ms, strength, most), voiced(x), room(x, wet), run(src, chain, x)...
+- `tools/blender/voice_recorder.py` (207) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg, DeepFilterNet  
+  mics(), levels(path), ff(src, dst, chain), clean(src, dst), class Mic, window(test_input)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  
