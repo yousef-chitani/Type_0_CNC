@@ -3,7 +3,7 @@ right back, the pneumatics move and it wipes left again; both layouts side by si
 Uses the scenes and helpers of cad_update_clip.py.
 
     blender -b cad/v6/render/cad-old.blend -P tools/blender/cad_moves_clip.py -- <frames dir> old [every nth frame] [screen dir] [size %]
-    blender -b cad/v6/render/cad-new-arm.blend -P tools/blender/cad_moves_clip.py -- <frames dir> new ... (the same)
+    blender -b cad/v6/render/cad-v6.1.blend -P tools/blender/cad_moves_clip.py -- <frames dir> new ... (the same)
     python tools/blender/cad_moves_clip.py <frames dir> <out.mp4> [voice file]
 
 Run one Blender at a time: three together filled the memory and froze the PC (24 Dec 2026).
@@ -23,15 +23,23 @@ from cad_update_clip import FPS, HOLD, ease, monitor, turn_arm  # noqa: E402
 HOME = (45, 35.26, (185, 340, -10), 2130)  # Fusion's home view: front, right and top
 SIDE = (62, 16, (240, 300, 40), 2250)
 ABOVE = {"old": (0, 90, (900, 300, 300), 2860), "new": (0, 90, (-622, 300, 300), 2860)}  # each in the middle of its half
-SECONDS, ARM = 19.5, 12.5  # the length, and when the arm part starts
-LINE = [(5.6, (1,)), (6.4, (0,)), (6.95, (0,)), (7.5, (1,)), (8.0, (1,)), (8.75, (0,)), (9.9, (0,)), (10.8, (0.5,)), (11.6, (0.5,)), (12.3, (0,))]
+ARM = 12.5  # when the arm part starts
+# the ending: out to the front, the decision log over the blurred machine, five decisions on the machine, back to the first frame
+OUT, FRONT, BLUR, LOG, SHARP, BACK, PARTS, EACH, WIPE, SECONDS = 19.5, 21.3, 21.8, 22.3, 25.5, 26.7, 26.8, 0.85, 31.3, 32.3
+FACE = (0, 8, (93, 350, 110), 1900)
+DECISIONS = [  # number, words, part (pick_parts.py), its label's place from the part's middle (px)
+    ("D-39", "The spindle", "spindle", (-345, -105)), ("D-383", "A cast base", "base", (-330, 170)), ("D-385", "The fixture plate", "plate", (-330, -190)),
+    ("D-479", "A custom keyboard", "keyboard", (-380, -160)), ("D-484", "A hatchback tool locker", "locker", (60, -235))]
+FIRST_SCREEN = 5.6  # the monitor's pictures start when the new layout first shows
+LINE = [(5.6, (1,)), (6.4, (0,)), (6.95, (0,)), (7.5, (1,)), (8.0, (1,)), (8.75, (0,)), (9.9, (0,)), (10.8, (0.5,)), (11.6, (0.5,)), (12.3, (0,)), (WIPE, (0,)), (WIPE + 0.75, (1,))]
 MOVE = {"b": (4.8, 6.85), "c": (7.5, 9.35)}  # when each panel travels
 # how much of each picture: "full", "open" (no doors) and "bare" (no doors, no bench)
 LOOK = {"old": [(4.0, (1, 0, 0)), (4.6, (0, 1, 0)), (9.0, (0, 1, 0)), (9.1, (1, 0, 0))],
         "new": [(7.7, (0, 1, 0)), (7.8, (0, 0.3, 0.7)), (9.5, (0, 0.3, 0.7)), (10.2, (1, 0, 0))]}
 CAMERA = [(2.2, HOME), (4.7, SIDE), (9.5, SIDE), (10.8, "above"), (11.6, "above")] + [(ARM + t, v) for t, v in [
     (0.2, (80, 9, (560, -60, 560), 1500)), (2.0, (80, 8, (700, -200, 570), 1250)), (3.1, (79, 7, (870, -285, 590), 720)),
-    (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (7.0, (68, 10, (480, -280, 560), 1300))]]
+    (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (7.0, (68, 10, (480, -280, 560), 1300))]] + [(FRONT, FACE), (SHARP, FACE), (BACK, HOME)]
+LOG_FILE = "cad/v6/render/decisions.md"  # a copy of the newest docs/decisions.md
 PAUSE = (9.6, 2.7)  # the voice waits here for the view from above
 # take 8 as edited (take-08-edit.wav), word by word and without PAUSE; see subtitles.py for the marks
 WORDS = [
@@ -67,6 +75,17 @@ def camera(scene, t):
     return az, el, (x, y, z), math.exp(w)
 
 
+def frame(scene, i):
+    """The picture used for frame i: where nothing moves, one is enough."""
+    t = i / FPS
+    if t <= CAMERA[0][0] or (scene == "old" and t > BACK):
+        return 0
+    for a, b in ((FRONT, SHARP), (BACK, SECONDS + 1)):
+        if a < t <= b:
+            return math.ceil(a * FPS)
+    return i
+
+
 def line(t):
     """Where the line is, 0 = left edge, 1 = right edge."""
     return keyed(LINE, t)[0]
@@ -86,7 +105,7 @@ def arm(t):
     """The monitor arm, t seconds into its part: from the front out to the side, back in, then forward and aft while the screen turns."""
     if t < 4.7:
         return arm_swing.pose(keyed([(0.2, (1,)), (2.0, (0,)), (3.4, (0,)), (4.7, (1,))], t)[0])
-    return arm_swing.reach(*keyed([(4.6, (0, 0)), (5.5, (290, 26)), (6.4, (20, -10)), (7.0, (90, 4))], t))
+    return arm_swing.reach(*keyed([(4.6, (0, 0)), (5.5, (290, 26)), (6.4, (20, -10)), (7.0, (90, 4)), (8.6, (0, 0))], t))
 
 
 def path(shot, u):
@@ -184,18 +203,19 @@ def render(folder, scene, step="1", screen=None, size="100"):
     hub = setup(scene)
     image = monitor("%s/s0000.png" % screen) if screen and scene == "new" else None
     n = round(SECONDS * FPS)
-    late = n - len(list(Path(screen).glob("s*.png"))) if image else 0  # the last screen picture ends the clip
-    for i in range(0, n, int(step)):
+    last = len(list(Path(screen).glob("s*.png"))) - 1 if image else 0
+    if scene == "new":
+        parts(folder, hub)
+    shown = [i for i in range(0, n, int(step)) if (line(i / FPS) > 0 if scene == "old" else line(i / FPS) < 1)]
+    for i in sorted({frame(scene, i) for i in shown}):
         t = i / FPS
-        if line(t) <= 0 if scene == "old" else line(t) >= 1:
-            continue
         cad_look.view(*camera(scene, t))
         for k in "bc":
             place(hub[k], k, scene, panel(k, scene, t))
         if scene == "new":
             turn_arm(arm(max(0, t - ARM)))
         if image:
-            image.filepath = "%s/s%04d.png" % (screen, max(0, i - late))
+            image.filepath = "%s/s%04d.png" % (screen, min(last, max(0, i - round(FIRST_SCREEN * FPS))))
             image.reload()
         for _, name in look(scene, t):
             show(hub["doors"], name == "full")
@@ -208,6 +228,108 @@ def render(folder, scene, step="1", screen=None, size="100"):
             time.sleep(0.4)  # leaves the graphics card free for the desktop
 
 
+def parts(folder, hub):
+    """Each decision's part alone on a clear background, from the home view."""
+    import bpy
+    import numpy as np
+    import cad_look
+    sc, was = bpy.context.scene, {o: o.hide_render for o in bpy.data.objects}
+    data = np.load("cad/v6/render/type0-v6.1-parts.npz")
+    for o in was:
+        o.hide_render = True
+    sc.render.film_transparent = True
+    cad_look.view(*HOME)
+    for _, _, name, _ in DECISIONS:
+        sc.render.filepath = "%s/part-%s.png" % (folder, name)
+        if Path(sc.render.filepath).exists():
+            continue
+        me = bpy.data.meshes.new(name)
+        me.from_pydata((data[name + "_v"] / 1000).tolist(), [], data[name + "_t"].tolist())
+        colours, which = np.unique(data[name + "_c"].round(3), axis=0, return_inverse=True)
+        for c in colours:
+            me.materials.append(cad_look.flat(name, [float(x) ** 2.2 for x in c]))
+        me.polygons.foreach_set("material_index", which.reshape(-1).astype("i4"))
+        o = bpy.data.objects.new(name, me)
+        sc.collection.objects.link(o)
+        bpy.context.view_layer.update()
+        lines = cad_look.tubes(cad_look.cad_edges(o))
+        bpy.ops.render.render(write_still=True)
+        time.sleep(0.4)
+        bpy.data.objects.remove(o), bpy.data.objects.remove(lines)
+    sc.render.film_transparent = False
+    for o, h in was.items():
+        o.hide_render = h
+
+
+def log_over(im, t):
+    """The machine out of focus with the decision log running over it, faster and faster."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    import decision_log
+    k = min(ease((t - BLUR) / (LOG - BLUR)), 1 - ease((t - SHARP + 0.3) / 0.6))
+    if k <= 0:
+        return im
+    im = Image.blend(im.filter(ImageFilter.GaussianBlur(26 * k * im.width / 1080)), Image.new("RGBA", im.size, (24, 27, 36, 255)), 0.5 * k)
+    if not hasattr(log_over, "strip"):
+        a = np.asarray(decision_log.strip(LOG_FILE)).astype("f4") / 255
+        a[..., :3] *= a[..., 3:]
+        log_over.strip = np.concatenate([a, a[:1600]])
+    s, long = log_over.strip, len(log_over.strip) - 1600
+    top, high = 130, 900
+    where = lambda x: 40 * x + 5200 * (max(0, x - 0.7) / (SHARP - LOG - 0.7)) ** 3.2
+    x = max(0, t - LOG + 0.3)
+    steps = np.linspace(where(max(0, x - 0.6 / FPS)), where(x), 24 if where(x) - where(max(0, x - 1 / FPS)) > 3 else 1)
+    got = np.mean([s[int(y) % long:int(y) % long + high] for y in steps], 0)
+    edge = np.clip(np.minimum(np.arange(high), high - 1 - np.arange(high)) / 170, 0, 1)
+    got = got * (edge * edge * (3 - 2 * edge) * k)[:, None, None]
+    out = np.asarray(im.resize((1080, 1350)).convert("RGB")).astype("f4") / 255
+    out[top:top + high] = out[top:top + high] * (1 - got[..., 3:]) + got[..., :3]
+    return Image.fromarray((out.clip(0, 1) * 255 + 0.5).astype("u1")).convert("RGBA")
+
+
+def on_screen(p, view):
+    """Where a point (mm) is in the 1080 x 1350 picture, as cad_look.view() sees it."""
+    az, el, at, w = view
+    a, e = math.radians(az), math.radians(el)
+    x, y, z = (q - c for q, c in zip(p, at))
+    right, back = x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a)
+    return 540 + right * 1080 / w, 675 - (z * math.cos(e) + back * math.sin(e)) * 1080 / w
+
+
+def decisions(folder, im, t):
+    """One part after another keeps its light while the rest of the machine dims, with its number in the log."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    import subtitles
+    u = (t - PARTS) / EACH
+    dim = min(ease((t - PARTS) / 0.3), 1 - ease((t - PARTS - EACH * len(DECISIONS)) / 0.3))
+    if dim <= 0:
+        return im
+    im = Image.blend(im.resize((1080, 1350)), Image.new("RGBA", (1080, 1350), (46, 51, 64, 255)), 0.72 * dim)
+    data = np.load("cad/v6/render/type0-v6.1-parts.npz")
+    for k, (number, words, name, (dx, dy)) in enumerate(DECISIONS):
+        a = min(ease((u - k) * EACH / 0.16), 1 - ease((u - k - 1) * EACH / 0.16))
+        if a <= 0:
+            continue
+        part = Image.open("%s/part-%s.png" % (folder, name)).convert("RGBA").resize((1080, 1350))
+        part.putalpha(part.getchannel("A").point(lambda q: int(q * a)))
+        im.alpha_composite(part)
+        v = data[name + "_v"]
+        x, y = on_screen((v.min(0) + v.max(0)) / 2, HOME)
+        layer = Image.new("RGBA", im.size, (236, 238, 242, 0))
+        d, big, small = ImageDraw.Draw(layer), subtitles.ImageFont.truetype(subtitles.SANS, 76), subtitles.ImageFont.truetype(subtitles.SANS, 36)
+        X, Y, ink = x + dx, y + dy, (244, 245, 248, int(255 * a))
+        wide = max(big.getlength(number), small.getlength(words))
+        X = min(max(X, 60), 1020 - wide)
+        d.line([(x, y), (min(max(x, X), X + wide), Y)], fill=ink, width=3)
+        d.line([(X, Y), (X + wide, Y)], fill=ink, width=3)
+        d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=ink)
+        d.text((X, Y - 66), number, font=big, anchor="ls", fill=ink)
+        d.text((X, Y - 18), words, font=small, anchor="ls", fill=ink)
+        im.alpha_composite(layer)
+    return im
+
+
 def picture(folder, i):
     """One frame: the old layout left of the thin line, the new one right of it."""
     from PIL import Image, ImageDraw
@@ -216,12 +338,13 @@ def picture(folder, i):
     def load(scene):
         im, sofar = None, 0
         for k, name in look(scene, t):
-            one, sofar = Image.open("%s/%s-%s-%04d.png" % (folder, scene, name, i)).convert("RGBA"), sofar + k
+            one, sofar = Image.open("%s/%s-%s-%04d.png" % (folder, scene, name, frame(scene, i))).convert("RGBA"), sofar + k
             im = Image.blend(im, one, k / sofar) if im else one
         return im
     u = line(t)
     if u <= 0 or u >= 1:
-        return load("new" if u <= 0 else "old")
+        im = load("new" if u <= 0 else "old")
+        return decisions(folder, log_over(im, t), t) if BLUR < t < WIPE else im
     im, old = load("new"), load("old")
     x = round((im.width + 8) * u) - 4
     if x > 0:

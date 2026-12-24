@@ -43,8 +43,8 @@ docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (17 files)
   type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (8 files)  # simulator ini builder + checks
-tools/  (100 files)  # calc scripts, BOM generators, hook
-  blender/  (18 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (102 files)  # calc scripts, BOM generators, hook
+  blender/  (20 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -141,18 +141,22 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   elbow(p), pose(u), place(p, turn), reach(out, turn)
 - `tools/blender/cad_look.py` (300) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
-- `tools/blender/cad_moves_clip.py` (259) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
-  keyed(keys, t), camera(scene, t), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o, z), show(hub, on), setup(...
+- `tools/blender/cad_moves_clip.py` (382) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
+  keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o, z), show...
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
 - `tools/blender/callouts.py` (405) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
   font(size, bold), ease(u), box_size(c), rect(c), hull(pts), check(cues, tr), leader(c, tip), class Pixels, bevel(d, box, fill, sunk, width), window(d, box, name, press...
+- `tools/blender/decision_log.py` (47) The decision log as a picture strip for the clips: python tools/blender/decision_log.py <decisions.md> <out.pn  
+  rows(path), strip(path)
 - `tools/blender/keyboard_clip.py` (213) The keyboard clip (task 36), in a headless Blender with an empty scene:  
   span(o), press(cap, t, hold)
 - `tools/blender/mouth_clean.py` (94) De-click and de-ess a voice recording with Paul Licameli's DeClicker and DeEsser, run in a separate portable A  
   settings(), talk(commands), main(commands, sound), clean(src, dst, ess, mix)
+- `tools/blender/pick_parts.py` (100) Single parts of a STEP for highlighting in a clip: pick_parts.py <in.step> <out.npz>  
+  names(step), main(step, out)
 - `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
 - `tools/blender/render_setup.py` (779) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...
