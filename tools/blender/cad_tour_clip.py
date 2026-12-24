@@ -2,7 +2,7 @@
 base light up, the axes run over the plate, one front-row tool change, and the line wipes the enclosure back on.
 
     python tools/blender/one_blender.py -b cad/v6/render/cad-tour.blend -P tools/blender/cad_tour_clip.py -- <frames dir> [every nth frame] [size %]
-    python tools/blender/cad_tour_clip.py <frames dir> <out.mp4> [voice file] [also|change]
+    python tools/blender/cad_tour_clip.py <frames dir> <out.mp4> [voice file]
 
 cad-tour.blend comes from cad_tour_scene.py. The monitor's pictures are <frames dir>/screen/s0000.png and on.
 The monitor stays swung out to the right: in front it would stop the right door. All times are seconds of the clip."""
@@ -33,24 +33,24 @@ RACK = (30, 28, (15, 375, 275), 800)
 CAMERA = [(beat(n), v) for n, v in ((5, HOME), (8, BARE), (13.5, BARE), (16, PLATE), (17, PLATE), (19, RACK), (28, RACK), (31, HOME))]
 LINE = [(beat(n), (x,)) for n, x in ((6, 1), (7, 0), (31, 0), (32, 1))]  # the enclosure is left of the line
 DOORS = beat(4), beat(6)
-LIGHT = [("beam", beat(8), beat(10.5)), ("base", beat(11), beat(13.5))]  # part, on, off
+LIGHT = [("frame", beat(8), beat(10.5)), ("base", beat(11), beat(13.5))]  # part, on, off; the frame with its gantry
 CHANGE = beat(18)
 RUN = [(beat(a), beat(b), k, to) for a, b, k, to in [  # the axes over the plate, then in front of the first pocket
     (13.5, 15, "X", 140), (13.5, 15, "Y", -330), (14, 15, "Z", -150), (15, 16, "X", 330), (16, 17, "Y", -210),
     (17, 18, "X", moves.READY["X"]), (17, 18, "Y", moves.READY["Y"]), (17, 18, "Z", 0)]]
 BACK = beat(29), beat(31)
-# take 10, word by word in seconds of the clip (faster-whisper on the joined take, voice_join.py)
+# take 11, word by word in seconds of the clip (faster-whisper on the joined take, voice_join.py)
 LINES = {
-    "shed": [(0.25, "This"), (0.40, "is"), (0.50, "the"), (0.62, "CNC"), (0.92, "mill"), (1.22, "/I\u2019m"), (1.36, "going"), (1.50, "to"), (1.64, "build"), (1.82, "in"), (1.94, "my"), (2.06, "shed.")],
-    "steel": [(4.99, "The"), (5.08, "gantry\u2019s"), (5.52, "steel"), (5.72, "hollow"), (5.96, "section,")],
-    "base": [(6.88, "the"), (6.96, "base"), (7.20, "is"), (7.34, "cast"), (7.56, "/from"), (7.68, "epoxy"), (8.00, "granite,")],
-    "parts": [(8.94, "and"), (9.04, "it\u2019s"), (9.14, "designed"), (9.36, "to"), (9.50, "make"), (9.64, "/small"), (9.86, "parts")],
-    "metals": [(10.18, "in"), (10.36, "aluminium,"), (10.72, "/brass"), (11.02, "and"), (11.20, "steel.")],
-    "tools": [(12.46, "It"), (12.56, "also"), (12.70, "has"), (12.88, "an"), (12.96, "/automatic"), (13.32, "tool"), (13.62, "changer.")],
-    "order": [(19.55, "I\u2019ll"), (19.72, "start"), (19.92, "ordering"), (20.24, "/the"), (20.40, "parts"), (20.62, "in"), (20.74, "January,")],
-    "plan": [(21.36, "and"), (21.46, "if"), (21.53, "it"), (21.58, "all"), (21.66, "goes"), (21.84, "to"), (21.96, "plan,")],
+    "shed": [(0.22, "This"), (0.36, "is"), (0.46, "the"), (0.58, "CNC"), (0.90, "mill"), (1.18, "/I\u2019m"), (1.32, "going"), (1.38, "to"), (1.44, "build"), (1.62, "in"), (1.72, "my"), (1.84, "shed.")],
+    "frame": [(4.34, "The"), (4.46, "frame"), (4.74, "and"), (4.88, "gantry"), (5.22, "are"), (5.40, "/assembled"), (5.82, "from")],
+    "steel": [(6.00, "steel"), (6.26, "hollow"), (6.54, "section,")],
+    "base": [(7.40, "while"), (7.52, "the"), (7.66, "base"), (7.94, "is"), (8.08, "/cast"), (8.30, "from"), (8.48, "epoxy"), (8.84, "granite.")],
+    "parts": [(9.72, "It\u2019s"), (9.84, "designed"), (10.20, "to"), (10.34, "make"), (10.50, "/small"), (10.78, "parts")],
+    "metals": [(11.20, "in"), (11.34, "aluminium,"), (11.86, "/brass"), (11.98, "and"), (12.14, "steel,")],
+    "tools": [(12.86, "and"), (13.08, "it"), (13.42, "can"), (13.54, "change"), (13.74, "tools"), (14.00, "/automatically.")],
+    "order": [(19.36, "I\u2019ll"), (19.50, "start"), (19.72, "ordering"), (20.06, "/parts"), (20.42, "in"), (20.56, "January,")],
+    "plan": [(20.98, "and"), (21.60, "if"), (21.80, "it"), (21.90, "all"), (22.00, "goes"), (22.18, "to"), (22.32, "plan,")],
 }
-CHANGE_LINE = [(12.46, "And"), (12.60, "it"), (12.70, "can"), (12.82, "change"), (13.08, "tools"), (13.38, "/automatically.")]  # the other try
 
 
 def camera(t):
@@ -101,7 +101,7 @@ def render(folder, step="1", size="100"):
     sc, ob = bpy.context.scene, bpy.data.objects
     sc.render.resolution_percentage = int(size)
     top = lambda o: top(o.parent) if o.parent and o.parent.name.startswith(("hub", "Arm")) else o
-    keep = {"hub " + k for k in ("Z", "X", "Y", "beam", "base", "plate", "rack", "fixed", "bench")} | {"hub tool%d" % k for k in range(7)}
+    keep = {"hub " + k for k in ("Z", "X", "Y", "beam", "frame", "base", "plate", "rack", "fixed", "bench")} | {"hub tool%d" % k for k in range(7)}
     screen = "%s/screen" % folder
     image = monitor(screen + "/s0000.png")  # before the arm turns: it hangs on the monitor as drawn
     turn_arm(arm_swing.pose(0))
@@ -142,7 +142,7 @@ def render(folder, step="1", size="100"):
     sc.render.film_transparent = True
     for part, _, _ in LIGHT:
         for o in drawn:
-            o.hide_render = top(o).name != "hub " + part
+            o.hide_render = top(o).name not in (["hub frame", "hub beam"] if part == "frame" else ["hub " + part])
         still("%s/part-%s.png" % (folder, part))
 
 
@@ -172,9 +172,9 @@ def picture(folder, i):
     return im
 
 
-def cut(folder, out, voice=None, line="also"):
+def cut(folder, out, voice=None):
     import subtitles
-    rows = list(dict(LINES, tools=CHANGE_LINE).values() if line == "change" else LINES.values())
+    rows = list(LINES.values())
     n = round(SECONDS * FPS)
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1350", "-r", str(FPS), "-i", "-"]
     if voice:
@@ -196,4 +196,4 @@ if __name__ == "__main__":
     if "--" in sys.argv:
         render(*sys.argv[sys.argv.index("--") + 1:])
     else:
-        cut(*sys.argv[1:5])
+        cut(*sys.argv[1:4])

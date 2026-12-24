@@ -146,7 +146,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/blender/cad_moves_clip.py` (388) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
 - `tools/blender/cad_tour_clip.py` (199) The tour clip (Type_0_v6.1), one shot that loops: the doors open, a line wipes the enclosure away, the gantry   
-  beat(n), camera(t), pose(t), door(t), left(t), shows(t), frame(i), render(folder, step, size), picture(folder, i), cut(folder, out, voice, line)
+  beat(n), camera(t), pose(t), door(t), left(t), shows(t), frame(i), render(folder, step, size), picture(folder, i), cut(folder, out, voice)
 - `tools/blender/cad_tour_moves.py` (65) Where every moving part of the tour clip is: the tool change, the doors and the machine's own poses (all mm, f  
   ease(u), seat(k), follow(moves, start, t), change(t)
 - `tools/blender/cad_tour_scene.py` (101) The scene for cad_tour_clip.py: the machine in parts that move, and the two enclosure doors on their hinges.  
@@ -176,7 +176,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   load(name), events(cues, tabs, step), make(cues, seconds, path, tabs, step)
 - `tools/blender/split_arm.py` (129) Split the monitor arm of the new layout at its joints, so it can swing: split_arm.py <in.step> <in.glb> <out.g  
   bodies(step), main(step, src, dst)
-- `tools/blender/split_machine.py` (56) The machine of Type_0_v6.1 as one mesh per thing that moves: split_machine.py <in.step> <out.npz>  
+- `tools/blender/split_machine.py` (57) The machine of Type_0_v6.1 as one mesh per thing that moves: split_machine.py <in.step> <out.npz>  
   span(*r), main(step, out)
 - `tools/blender/subtitles.py` (58) Subtitles for the update clips: no box, one plain sans font, words that arrive as they are spoken.  
   font(), scrim(w, h), draw(img, words, t, until)

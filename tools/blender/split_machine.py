@@ -10,7 +10,7 @@ import numpy as np
 import pick_parts
 
 MACHINE = 514  # the first bodies are the component "Machine (unchanged)"
-CHECK = {1: "XGantry Tubing", 82: "HGH15CA", 160: "80mm 3 Hole Spindle Clamp", 183: "Fixture Plate", 184: "EG Monolithic Base", 233: "ISO20 Modular Fork Pair 1",
+CHECK = {0: "YFrame Tubing", 1: "XGantry Tubing", 3: "YFrame Tubing (1)", 82: "HGH15CA", 160: "80mm 3 Hole Spindle Clamp", 183: "Fixture Plate", 184: "EG Monolithic Base", 233: "ISO20 Modular Fork Pair 1",
          310: "KSS 80mm Coolant Ring", 419: "Floor", 476: "LiMo HM10-60 mount", 514: "Front Drip Lip"}
 OWN_TOOL = 171
 
@@ -24,6 +24,7 @@ GROUPS = {
     "X": span(2, (19, 23), (31, 37), (51, 53), 57, 58, 69, 73, 80, 81, (97, 111), 157, (419, 423), (476, 513)),
     "beam": span(1, 78, 79),  # the gantry's tube with its ends; rides on Y
     "Y": span(5, 6, (9, 18), (24, 30), 39, 40, (42, 46), (48, 50), 55, (59, 64), 70, 71, 75, (276, 309), (311, 418)),
+    "frame": span(0, 3),  # the two Y tubes; they stand still, but light up with the gantry
     "base": span(184), "plate": span(183), "curtain": span((258, 261)),
     "rack": span(208, 214, (219, 254)),
 }
