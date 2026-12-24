@@ -2,7 +2,7 @@
 
     python tools/blender/add_music.py <clip.mp4> <track> <out.mp4> [repeat length in s] [music level, dB] [start, s]
 
-The track is sped up or slowed by up to 3% so a whole number of repeats fills the clip exactly."""
+The track is sped up or slowed by up to 3.5% so a whole number of repeats fills the clip exactly."""
 import subprocess
 import sys
 
@@ -47,7 +47,7 @@ def main(clip, track, out, repeat=2.58, level=-27, start=None):
     n = len(voice)
     secs = n / RATE
     length = round(secs / repeat) * repeat
-    assert abs(length / secs - 1) < 0.03, "no whole number of repeats fits"
+    assert abs(length / secs - 1) < 0.035, "no whole number of repeats fits"
     start = best_start(track, length) if start is None else float(start)
     x = read(track)
     fade = 0.03  # blends the end of the stretch into the music just before its start

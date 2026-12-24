@@ -7,8 +7,8 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 24 Dec 2026: LinkedIn tour clip (branch `claude/dazzling-goodall-0c7ecf`, based on `claude/inspiring-antonelli-0687c3`)
-- **Done:** the 12 Dec renders post as a 22.9 s clip, `docs/img/linkedin/2026-12-24-tour/tour.mp4`, with post text in `docs/linkedin-post-2026-12-24-tour.md`. No design, BOM or Fusion change.
-- **Left:** the owner checks the clip by ear (take 11, music version `tour-11-music.mp4`, local) and posts it.
+- **Done:** the 12 Dec renders post as a 30 s clip, `docs/img/linkedin/2026-12-24-tour/tour.mp4`, with post text in `docs/linkedin-post-2026-12-24-tour.md`. No design, BOM or Fusion change.
+- **Left:** the owner posts it (final; music version `tour-final-music.mp4`, local).
 - **Exact next step:** none for the clip, unless the owner wants a change. The CNC work itself goes on from the newer handover on `claude/hopeful-sagan-28twty`; `.claude/NEXT_PROMPT.md` was left alone for that reason.
 
 ## 23 Dec 2026 (108th session): smaller enclosure sketched (owner's idea, not approved)

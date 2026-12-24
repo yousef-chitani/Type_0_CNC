@@ -8,7 +8,7 @@ AXIS = (-235.0, 438.0)  # the spindle's axis as modelled
 FRONT_Y, PITCH = 513.0, 56.0  # the front row's axis, rack parked; holders are 56 apart, the fourth at X 0
 Z_ENGAGED = 213.15 + 0.25 - 413.8  # nose face just clear of the forks
 DROP, TAKE = 2, 4  # pocket the tool goes back to, pocket of the next tool (0 to 6 from the left)
-BEAT = 30.5 / 48  # seconds: the music of the first clip, so both run at the same pace
+BEAT = 30 / 36  # seconds; three of these are one bar (4 beats) of the music
 LENGTH = 11 * BEAT  # seconds of the change
 
 

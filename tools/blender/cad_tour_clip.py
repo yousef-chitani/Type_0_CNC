@@ -19,7 +19,7 @@ from cad_moves_clip import keyed  # noqa: E402
 from cad_update_clip import HOLD, ease, monitor, turn_arm  # noqa: E402
 
 FPS, BEATS = 24, 36
-SECONDS = BEATS * moves.BEAT  # 9 bars
+SECONDS = BEATS * moves.BEAT  # 30 s, 12 bars of the music
 
 
 def beat(n):
@@ -42,14 +42,14 @@ BACK = beat(29), beat(31)
 # take 11, word by word in seconds of the clip (faster-whisper on the joined take, voice_join.py)
 LINES = {
     "shed": [(0.22, "This"), (0.36, "is"), (0.46, "the"), (0.58, "CNC"), (0.90, "mill"), (1.18, "/I\u2019m"), (1.32, "going"), (1.38, "to"), (1.44, "build"), (1.62, "in"), (1.72, "my"), (1.84, "shed.")],
-    "frame": [(4.34, "The"), (4.46, "frame"), (4.74, "and"), (4.88, "gantry"), (5.22, "are"), (5.40, "/assembled"), (5.82, "from")],
-    "steel": [(6.00, "steel"), (6.26, "hollow"), (6.54, "section,")],
-    "base": [(7.40, "while"), (7.52, "the"), (7.66, "base"), (7.94, "is"), (8.08, "/cast"), (8.30, "from"), (8.48, "epoxy"), (8.84, "granite.")],
-    "parts": [(9.72, "It\u2019s"), (9.84, "designed"), (10.20, "to"), (10.34, "make"), (10.50, "/small"), (10.78, "parts")],
-    "metals": [(11.20, "in"), (11.34, "aluminium,"), (11.86, "/brass"), (11.98, "and"), (12.14, "steel,")],
-    "tools": [(12.86, "and"), (13.08, "it"), (13.42, "can"), (13.54, "change"), (13.74, "tools"), (14.00, "/automatically.")],
-    "order": [(19.36, "I\u2019ll"), (19.50, "start"), (19.72, "ordering"), (20.06, "/parts"), (20.42, "in"), (20.56, "January,")],
-    "plan": [(20.98, "and"), (21.60, "if"), (21.80, "it"), (21.90, "all"), (22.00, "goes"), (22.18, "to"), (22.32, "plan,")],
+    "frame": [(5.89, "The"), (6.01, "frame"), (6.29, "and"), (6.43, "gantry"), (6.77, "are"), (6.95, "/assembled"), (7.37, "from")],
+    "steel": [(7.55, "steel"), (7.81, "hollow"), (8.09, "section,")],
+    "base": [(9.25, "while"), (9.37, "the"), (9.51, "base"), (9.79, "is"), (9.93, "/cast"), (10.15, "from"), (10.33, "epoxy"), (10.69, "granite.")],
+    "parts": [(12.02, "It\u2019s"), (12.14, "designed"), (12.50, "to"), (12.64, "make"), (12.80, "/small"), (13.08, "parts")],
+    "metals": [(13.50, "in"), (13.64, "aluminium,"), (14.16, "/brass"), (14.28, "and"), (14.44, "steel,")],
+    "tools": [(17.52, "and"), (17.74, "it"), (18.08, "can"), (18.20, "change"), (18.40, "tools"), (18.66, "/automatically.")],
+    "order": [(26.35, "I\u2019ll"), (26.49, "start"), (26.71, "ordering"), (27.05, "/parts"), (27.41, "in"), (27.55, "January,")],
+    "plan": [(27.97, "and"), (28.59, "if"), (28.79, "it"), (28.89, "all"), (28.99, "goes"), (29.17, "to"), (29.31, "plan,")],
 }
 
 
