@@ -151,8 +151,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   font(size, bold), ease(u), box_size(c), rect(c), hull(pts), check(cues, tr), leader(c, tip), class Pixels, bevel(d, box, fill, sunk, width), window(d, box, name, press...
 - `tools/blender/keyboard_clip.py` (213) The keyboard clip (task 36), in a headless Blender with an empty scene:  
   span(o), press(cap, t, hold)
-- `tools/blender/mouth_clean.py` (88) De-click and de-ess a voice recording with Paul Licameli's DeClicker and DeEsser, run in a separate portable A  
-  settings(), talk(commands), main(commands, sound), clean(src, dst, ess)
+- `tools/blender/mouth_clean.py` (94) De-click and de-ess a voice recording with Paul Licameli's DeClicker and DeEsser, run in a separate portable A  
+  settings(), talk(commands), main(commands, sound), clean(src, dst, ess, mix)
 - `tools/blender/render_clip.py` (73) Render the task-36 clips (or single check frames) in a headless Blender, no MCP and no UI:
 - `tools/blender/render_setup.py` (779) Blender 5.3 scene setup for renders of Type_0_v6 (task 36). Runs inside Blender via the MCP:  
   pick_dlss(), setup_cycles(samples), materials(), assign_materials(), add_lights(), set_doors(open_), rack_parts(), set_rack(dy), set_view(view), add_cameras(names), im...

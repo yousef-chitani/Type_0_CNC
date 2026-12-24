@@ -75,13 +75,19 @@ def main(commands, sound=None):
         p.wait(20)
 
 
-def clean(src, dst, ess=-32):
-    """Mouth clicks at the plug-in's own settings, then the S sounds. `ess` suits a voice whose loud vowels are near -23 dB."""
+def clean(src, dst, ess=-32, mix=0.5):
+    """Mouth clicks at the plug-in's own settings, then the S sounds. `ess` suits a voice whose loud vowels are near -23 dB.
+    Only `mix` of the de-essed voice is used: at 1 the hardest S sounds drop by over 10 dB and it lisps (24 Dec 2026)."""
     path = lambda f: Path(f).resolve().as_posix()  # Audacity reads \\n in a path as a new line
-    done = main(['Import2: Filename="%s"' % path(src), "SelectAll:", "De-clicker:", "De-esser: control-absolute-threshold=%d" % ess,
-                 'Export2: Filename="%s" NumChannels=1' % path(dst)])
+    plain, soft = (Path(dst).with_suffix(x) for x in (".clicks.wav", ".ess.wav"))
+    export = 'Export2: Filename="%s" NumChannels=1'
+    done = main(['Import2: Filename="%s"' % path(src), "SelectAll:", "De-clicker:", export % path(plain),
+                 "De-esser: control-absolute-threshold=%d" % ess, export % path(soft)])
     if any("OK" not in d for d in done):
         raise RuntimeError("Audacity did not finish: %s" % done)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(plain), "-i", str(soft), "-filter_complex",
+                    "[0]volume=%.2f[a];[1]volume=%.2f[b];[a][b]amix=2:normalize=0" % (1 - mix, mix), "-c:a", "pcm_s16le", str(dst)], check=True)
+    plain.unlink(), soft.unlink()
 
 
 if __name__ == "__main__":
