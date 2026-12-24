@@ -272,12 +272,14 @@ def load(glb, skip=(), move_mm=(0, 0, 0)):
     bpy.context.view_layer.update()
 
 
-def draw():
-    """Flat colours, CAD lines, camera and background for everything in the scene."""
+def draw(groups=None):
+    """Flat colours, CAD lines, camera and background for everything in the scene.
+    groups: {empty: its objects}; each group keeps its own lines, which move with the empty."""
     sc = bpy.context.scene
     obs = [o for o in sc.objects if o.type == "MESH"]
     moving = [o for o in obs if o.name.startswith("Arm ")]  # split_arm.py: these keep their own lines, to move with them
-    e = np.concatenate([cad_edges(o) for o in obs if o not in moving])
+    grouped = {o for g in (groups or {}).values() for o in g}
+    e = np.concatenate([cad_edges(o) for o in obs if o not in moving and o not in grouped])
     print("edges", len(e))
     for m in bpy.data.materials:
         b = m.node_tree.nodes.get("Principled BSDF") if m.node_tree else None
@@ -289,6 +291,9 @@ def draw():
         t = tubes(cad_edges(o))
         t.name = "CAD edges " + o.name
         t.parent, t.matrix_parent_inverse = o, o.matrix_world.inverted()
+    for hub, g in (groups or {}).items():
+        t = tubes(np.concatenate([cad_edges(o) for o in g]))
+        t.name, t.parent = "CAD edges " + hub.name, hub
     cam = bpy.data.cameras.new("cam")
     cam.type, cam.clip_end, cam.sensor_fit = "ORTHO", 20, "AUTO"
     sc.camera = bpy.data.objects.new("cam", cam)

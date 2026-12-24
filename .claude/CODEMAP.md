@@ -33,9 +33,9 @@ cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (85 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (66 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (260 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
-  img/  (38 files)
+  img/  (39 files)
   knowledge/  (9 files)
   sketches/  (50 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
@@ -141,14 +141,14 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/arm_swing.py` (60) The monitor arm's joints, from tools/fusion/v6_small_enclosure_console.py (D-477): where each part goes when t  
   elbow(p), pose(u), place(p, turn), reach(out, turn)
-- `tools/blender/cad_look.py` (314) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
+- `tools/blender/cad_look.py` (319) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
 - `tools/blender/cad_moves_clip.py` (388) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
-- `tools/blender/cad_versions_clip.py` (99) Every version of the machine, v1 to v6.1, at one scale and angle, standing on one floor.  
-  greys(name), main(folder, names), cut(folder, out)
+- `tools/blender/cad_versions_clip.py` (396) Every version of the machine, v1 to v6.1, in one camera move, with the spindle running through all of them.  
+  starts(), edges(), spline(keys, t), camera(t), nose(t), offsets(name, t), tree(o), greys(name), cut_off(o, name, inside), points(o), take(o, name, hit), split_v61(o), ...
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
 - `tools/blender/callouts.py` (405) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
