@@ -5,11 +5,14 @@ places, then the monitor arm and the keys. Uses the scenes and helpers of cad_up
     blender -b cad/v6/render/cad-new-arm.blend -P tools/blender/cad_moves_clip.py -- <frames dir> new ... (the same)
     python tools/blender/cad_moves_clip.py <frames dir> <out.mp4> [voice file]
 
+Run one Blender at a time: three together filled the memory and froze the PC (24 Dec 2026).
+
 In a shot with a swipe both layouts are drawn from the same camera and the picture is wiped from one to the other. A
 panel on the move is in the same place in both, so it passes through the wipe. Change SHOTS and WORDS to retime it."""
 import math
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -18,16 +21,25 @@ from cad_update_clip import FPS, HOLD, KEYS, SCREEN, at, ease, monitor, swing  #
 HOME = (45, 35.26, (185, 340, -10), 2130)  # Fusion's home view: front, right and top
 # name, seconds, from, to (azimuth, elevation, point in mm, width in mm), swipe from and to (seconds) or the one layout shown
 SHOTS = [
-    ("a", 5.2, HOME, (41, 32, (150, 340, -10), 2080), (3.1, 4.3)),
-    ("b", 4.2, (64, 13, (240, 200, 90), 2350), (28, 17, (120, 100, 40), 2050), (1.3, 2.5)),
-    ("c", 2.8, (64, 14, (330, 480, 60), 2200), (56, 14, (230, 420, 20), 1950), (0.9, 1.8)),
-    ("e", 3.45, (8, 20, (520, -150, 500), 1350), KEYS, "new"),
-    ("f", 2.3, KEYS, SCREEN, "new"),
-    ("g", 2.0, SCREEN, (0, 8, (452, -240, 558), 672), "new"),
+    ("a", 4.9, HOME, (41, 32, (150, 340, -10), 2080), (3.6, 4.6)),
+    ("b", 2.6, (64, 13, (240, 200, 90), 2350), (28, 17, (120, 100, 40), 2050), (0.75, 1.5)),
+    ("c", 2.3, (64, 14, (330, 480, 60), 2200), (56, 14, (230, 420, 20), 1950), (0.7, 1.35)),
+    ("e", 3.2, (8, 20, (520, -150, 500), 1350), KEYS, "new"),
+    ("f", 3.2, KEYS, (12, 16, (500, -170, 520), 1300), "new"),
 ]
-SWING = "e", 0.1, 2.1
-MOVE = {"b": (0.2, 3.7), "c": (0.1, 2.4)}  # when the panel of that shot travels
-VOICE_FROM, WORDS = 0.0, []
+SWING = {"e": (0.1, 1.9, 0, 1), "f": (0.5, 2.3, 1, 0.35)}  # the arm: from and to (seconds), then how far in (0 folded, 1 in front)
+MOVE = {"b": (0.2, 2.2), "c": (0.15, 1.9)}  # when the panel of that shot travels
+VOICE_FROM = 0.0
+# take 8 as edited (take-08-edit.wav), word by word; see subtitles.py for the marks
+WORDS = [
+    [(0.50, "I\u2019ve"), (0.62, "been"), (0.70, "working"), (0.96, "on"), (1.12, "/the"), (1.22, "design"), (1.52, "of"), (1.64, "my"), (1.80, "CNC"), (2.16, "mill.")],
+    [(3.36, "This"), (3.54, "week"), (3.74, "I\u2019ve"), (3.92, "made"), (4.04, "/the"), (4.14, "footprint"), (4.42, "smaller")],
+    [(4.82, "by"), (5.00, "moving"), (5.24, "the"), (5.36, "electronics"), (5.68, "/from"), (5.90, "the"), (6.02, "side"), (6.28, "to"), (6.44, "the"), (6.52, "front,")],
+    [(7.50, "and"), (7.62, "the"), (7.72, "pneumatic"), (8.12, "panel"), (8.32, "/from"), (8.48, "the"), (8.60, "side"), (8.82, "to"), (8.98, "the"), (9.06, "rear.")],
+    [(10.10, "I\u2019ve"), (10.28, "also"), (10.46, "mounted"), (10.78, "/the"), (10.96, "monitor"), (11.22, "on"), (11.36, "an"), (11.50, "arm")],
+    [(12.08, "and"), (12.22, "put"), (12.34, "the"), (12.44, "HMI"), (12.84, "under"), (13.08, "it,")],
+    [(13.56, "giving"), (13.80, "me"), (13.92, "the"), (14.04, "freedom"), (14.26, "/to"), (14.42, "move"), (14.60, "it"), (14.70, "around.")],
+]
 # each panel: the middle of its old place, two handles for the curve, the middle of its new place (mm), and its turn
 PATHS = {
     "b": ((430.5, 360, 707), (1900, 360, 707), (92, -1450, -225), (92, 62.5, -225), 90),
@@ -149,7 +161,8 @@ def render(folder, scene, step="1", shots="", screen=None, size="100"):
                     a, b = MOVE[k]
                     place(hub[k], k, scene, ease((i / FPS - a) / (b - a)) if k == s[0] else scene == "new")
                 if scene == "new":
-                    swing(ease((i / FPS - SWING[1]) / (SWING[2] - SWING[1])) if s[0] == SWING[0] else 1)
+                    a, b, p, q = SWING.get(s[0], (0, 1, 1, 1))
+                    swing(p + (q - p) * ease((i / FPS - a) / (b - a)))
                 if image:
                     image.filepath = "%s/s%04d.png" % (screen, max(0, first + i - late))
                     image.reload()
@@ -157,7 +170,10 @@ def render(folder, scene, step="1", shots="", screen=None, size="100"):
                     for o in hub.get("shell", []):
                         o.hide_render = s[0] == "c" and name != "solid"
                     sc.render.filepath = "%s/%s-%s%04d.png" % (folder, name, s[0], i)
+                    if Path(sc.render.filepath).exists():  # carry on after a stop
+                        continue
                     bpy.ops.render.render(write_still=True)
+                    time.sleep(0.4)  # leaves the graphics card free for the desktop
         first += n
 
 
