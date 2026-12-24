@@ -14,7 +14,7 @@ v6.1 is the one I'm planning to build.
 
 ## Alt text
 
-CAD animation of six versions of a CNC mill. The camera swings from side to side while the spindle keeps moving, and the machine changes around it. Labels point out what changed. v1: huge cast base, moving table. v2: smaller castings, tool wheel. v3: moving gantry, one cast tub. v4: moving table again, aluminium base. v6: moving gantry again, full enclosure, built-in monitor. v6.1: smaller enclosure, monitor on an arm, electronics under the bench. It then loops back to v1.
+CAD animation of six versions of a CNC mill. The camera swings from side to side while the spindle keeps moving, and the machine changes around it. Labels point out what changed. v1: huge cast base, moving table. v2: smaller castings, tool wheel. v3: 12-tool wheel, one cast tub. v4: back to a moving table, aluminium base. v6: moving gantry, full enclosure, built-in monitor. v6.1: smaller enclosure, monitor on an arm, electronics under the bench. It then loops back to v1.
 
 ## Sources
 
@@ -30,7 +30,7 @@ CAD animation of six versions of a CNC mill. The camera swings from side to side
 
 Facts in the post: v1's base casting is 265 kg (`cad/out/dimensions.md`) and v2 was made smaller so it could be moved (D-71); too many commissioned parts in v4 (D-338).
 
-Labels: v2 smaller castings D-71, tool wheel D-73; v3 moving gantry and one cast tub D-137; v4 moving table D-305, aluminium extrusion base with epoxy granite fill D-306; v6 moving gantry (kept from v5, D-341), enclosure D-404, monitor in the front D-406; v6.1 smaller enclosure, monitor on an arm and electronics under the bench D-476 to D-484.
+Labels: v2 smaller castings D-71, tool wheel D-73; v3 one cast tub D-137, 12-tool wheel from the model (12 holders); v4 moving table D-305, aluminium extrusion base with epoxy granite fill D-306; v6 moving gantry (kept from v5, D-341), enclosure D-404, monitor in the front D-406; v6.1 smaller enclosure, monitor on an arm and electronics under the bench D-476 to D-484.
 
 ## How it was made
 
