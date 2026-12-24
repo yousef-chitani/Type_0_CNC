@@ -43,8 +43,8 @@ docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (17 files)
   type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (8 files)  # simulator ini builder + checks
-tools/  (104 files)  # calc scripts, BOM generators, hook
-  blender/  (22 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (105 files)  # calc scripts, BOM generators, hook
+  blender/  (23 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -141,12 +141,14 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/arm_swing.py` (60) The monitor arm's joints, from tools/fusion/v6_small_enclosure_console.py (D-477): where each part goes when t  
   elbow(p), pose(u), place(p, turn), reach(out, turn)
-- `tools/blender/cad_look.py` (300) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
+- `tools/blender/cad_look.py` (314) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
 - `tools/blender/cad_moves_clip.py` (388) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
+- `tools/blender/cad_versions_clip.py` (99) Every version of the machine, v1 to v6.1, at one scale and angle, standing on one floor.  
+  greys(name), main(folder, names), cut(folder, out)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
   bind_anchors(cues), track(anchors, cues)
 - `tools/blender/callouts.py` (405) Draw animated text callouts (and captions) on rendered clip frames, then encode. Plain Python + Pillow + ffmpe  
