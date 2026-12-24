@@ -39,3 +39,5 @@ Not available as CAD: HGR20R rail alone (use the rail stub or the values above),
 `drawings/`: supplier drawings given by the owner on 18 Nov 2026 (spindle, clamp, nut, HM12-60-V, coupling, sensor). Values and open flags are in `drawings/README.md`.
 
 `raspberry_pi_pico_r3.step`: official Raspberry Pi Pico model from Raspberry Pi (23 Dec 2026), used by `tools/fusion/v6_keyboard_parts.py`.
+
+`intel_nuc8ixbek_chassis.step`: Intel NUC8i3BEK mini PC (E02, bought 24 Dec 2026), whole slim chassis, Intel's own model from the [ASUS NUC drawings page](https://www.asus.com/support/faq/1052528/) (`NUC8ixBEK-Chassis-STEP.zip`), 24 Dec 2026. Measured: 117.0 x 112.5 x 35.7 with feet, 50 solids; height is Y, feet at Y -6.0, top at 29.7. Four case screws at X ±47.5, Z -45.9 / 45.0 (in the feet); two more bottom screws at X 0, Z ±42.5 (85 apart), probably for the VESA bracket: check on the real one.
