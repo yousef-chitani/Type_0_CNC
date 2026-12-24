@@ -22,6 +22,7 @@
 - **Real Z motor and LiMo HM10-60 in v6.1 (D-490):** no clashes; motor top at Z 825, 45 under the roof light. The screw is still drawn 300 (350 is ordered) and the coupling is a 30 long one bored to 10, not the bought D25L35.
 - **Motor connectors:** all four motors have GX16 4-pin female and DB15 male; `E29` was picked as GX20-4 and GX16-6, which do not mate. Whether the X and Y kits include extension cables is not confirmed (StepperOnline's page blocks curl).
 - **Z plate:** only the lower of the HM10-60's two bolt rows lands on it; needs about 40 more height or another fixing before `M12` is ordered. The printed bracket on the upper row's right hole is 1.5 shorter in the model; reprint file not changed.
+- **Mini PC bought (D-491):** Intel NUC8i3BEK, £40. RAM and SSD to buy before LinuxCNC goes on it (from 25 Jan). Model still has the placeholder: official CAD is on ASUS's page https://www.asus.com/support/faq/1052528/ (NUC8ixBEK chassis STEP), not downloaded; owner asked by the LinuxCNC session. Check it against 117 x 112 x 36.
 - **Left:** the rest of the audit's Wave 2 rows; cable entry (plugs or glands); audit questions 3, 4 and 6 to 9; riser re-quote and belt plate slot before 26 Apr; interlock bracket.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 00.
 

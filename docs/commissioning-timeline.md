@@ -51,7 +51,7 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 **The biggest risks to the dates:**
 - A grinding turnaround if the tubes are not flat enough (A1). Buying the steel in January (D-466) gives about eight weeks before the 12 Apr pour.
 - LiMo's prices or stock changing by 26 Apr (prices last read 2 Dec), or a slow sea crossing: 45 working days lands on 28 Jun, three weeks before the Y axis. Ask LiMo when it will ship as soon as the order is in.
-- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all, against Phase 1 at £5,302.27 (with tooling) plus `M17`, `M18`, `E32`. Phase 2 (£776.01) is not funded before the September payment.
+- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all, against Phase 1 at £5,342.25 (with tooling and the £40 mini PC already bought) plus `M17`, `M18`, `E32`. Phase 2 (£776.01) is not funded before the September payment.
 - A shed colder than 18 °C in April. The tent and heater are bought in Wave 3; part B asks for an empty test first.
 - Semester 1 of the next year may start before 10 Oct (not checked): commissioning would then share the weeks with term.
 

@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,302.25** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,342.25** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,403.75 |
 | Spindle | £1,543.25 |
-| Electronics | £824.65 |
+| Electronics | £864.65 |
 | Stand | £306.88 |
 | Metrology | £442.87 |
 | Fixings | £114.42 |
-| **Total** | **£5,302.25** |
+| **Total** | **£5,342.25** |
 
 ## Frame
 
@@ -78,7 +78,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | ID | Item | Qty | £ |
 |---|---|---|---|
 | E01 | Mesa 7i76EU | 1 pcs | £257.74 |
-| E02 | Mini-PC (owner already has) | 1 pcs | £0.00 |
+| E02 | Mini-PC: Intel NUC8i3BEK, used (bought) | 1 pcs | £40.00 |
 | E03 | Monitor + keyboard + mouse (owner already has) | 1 set | £0.00 |
 | E04 | 48 V PSU StepperOnline S-500-48 (500 W, 48 V, 10.5 A, panel-mount; replaces RS SDR-480-48) | 1 pcs | £54.04 |
 | E05 | 24 V DC PSU, DIN rail (Mean Well HDR-150-24) | 1 pcs | £27.62 |

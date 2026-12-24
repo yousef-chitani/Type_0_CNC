@@ -11,19 +11,19 @@ Full list: [bom.csv](bom.csv). **115 line items, 112 priced.** Prices were read 
 | Spindle | 9 | 9 | £1,654.65 |
 | Tool changer | 3 | 3 | £192.54 |
 | Pneumatics | 5 | 5 | £92.60 |
-| Electronics | 28 | 27 | £833.14 |
+| Electronics | 28 | 27 | £873.14 |
 | Enclosure | 4 | 4 | £370.98 |
 | Stand | 17 | 17 | £306.88 |
 | Metrology | 9 | 9 | £442.87 |
 | Fixings | 4 | 4 | £114.42 |
-| **All** | **115** | **112** | **£6,078.26** |
+| **All** | **115** | **112** | **£6,118.26** |
 
-**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£6,078.26**. Not priced yet: M17, M18, E32.
+**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£6,118.26**. Not priced yet: M17, M18, E32.
 
 ## Phase totals (D-66, D-86)
 | Phase | What | GBP priced |
 |---|---|---|
-| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £5,302.25 |
+| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £5,342.25 |
 | 2 | ATC spindle + holders, air, mist, enclosure, tool wheel (D-86) | £776.01 |
 
 Lines still TO PRICE: see the list above.
@@ -103,7 +103,7 @@ Lines still TO PRICE: see the list above.
 | P05 | 2 | Push-fit tubing and fittings 6/8 mm | 1 lot |  | [product](https://www.aliexpress.com/item/1005006780298909.html) | Transparent 10m 6x4mm £7.09 + 8x5mm £9.99 = £17.08 inc VAT, Choice free ship (AliExpress logged in, 8 Dec 2026) | 17.08 | 10 m 6 × 4 + 10 m 8 × 5 PU. Fittings NOT priced |
 | P06 | 2 | Push-in fittings | 12 pcs | 10 × RS PRO 6 mm × R1/8 push-in (2 packs) + 5 × John Guest PM010812E 8 mm × G1/4 | [product](https://www.amazon.co.uk/dp/B097JXM3Y8) | ERGAOBOY 10× 6 mm × 1/4" BSP (£9.49) + 10× 8 mm × 1/8" BSP (£7.49) = £16.98 inc VAT, free delivery (£35+) (Amazon UK, 2 Dec 2026) | 16.98 | 2 Dec 2026 (live browser, Amazon UK Swansea SA2): ERGAOBOY 10× 6mm OD × 1/4" BSP (B097JXM3Y8, £9.49; 1/8" BSP B097JZXYWY £8.49) + 10× 8mm OD × 1/8" BSP (B097JXKQJ2, £7.49) = £16.98 inc VAT. Replaces RS £27.34 (saves £10.36). |
 | E01 | 1 | Mesa 7i76EU | 1 pcs |  | [product](https://store.mesanet.com/index.php?route=product/product&product_id=399) | €309.31 = £257.74 incl. import VAT (owner-confirmed price, not yet bought) | 257.74 | Price includes import VAT. Order in wave 1 (week 1) |
-| E02 | 1 | Mini-PC (owner already has) | 1 pcs |  | [product]() | Owner sourced | 0.00 | D-58. Onboard Intel NIC goes to the Mesa board. No 2nd NIC: machine stays offline |
+| E02 | 1 | Mini-PC: Intel NUC8i3BEK, used (bought) | 1 pcs | Intel NUC8i3BEK (BOXNUC8I3BEK3), i3-8109U, slim case 117 x 112 x 36 mm incl. feet (size not checked against the CAD). Bare: no RAM, no SSD | [product]() | £40.00 including postage, paid (owner, 24 Dec 2026) | 40.00 | 24 Dec 2026 (D-491): bought, in no order wave. STILL TO BUY, not priced: 8 GB DDR4-2400 SODIMM and a 256 GB M.2 2280 NVMe SSD. To check on arrival: power supply included (19 V, 4.74 A on the label), VESA bracket, network chip (believed Intel I219-V), LinuxCNC latency. D-58. Onboard Intel NIC goes to the Mesa board. No 2nd NIC: machine stays offline |
 | E03 | 1 | Monitor + keyboard + mouse (owner already has) | 1 set |  | [product]() | Owner sourced | 0.00 | D-58 |
 | E04 | 1 | 48 V PSU StepperOnline S-500-48 (500 W, 48 V, 10.5 A, panel-mount; replaces RS SDR-480-48) | 1 pcs | StepperOnline S-500-48, 48 V 10.5 A 500 W enclosed panel-mount PSU (mounts to E12 steel backplate; not DIN-rail); output adjustable 41.8 to 52.1 V: set to 43 to 45 V (D-461) | [product](https://www.omc-stepperonline.com/) | £44.04 (StepperOnline DE warehouse, 7 in stock) + £10.00 est. DE DHL Paket shipping delta (added to M09/M14 parcel) = £54.04 (8 Dec 2026) | 54.04 | 14 Dec 2026 (D-461): kept. Turn the +V ADJ screw down to 43 to 45 V with the drivers disconnected, before first use: 48 V is the drivers' limit. 8 Dec 2026 (cost-reduction swap): StepperOnline DE warehouse S-500-48 (500 W 48 V 10.5 A, 7 in stock) £44.04 + conservative £10.00 est. extra 1.1 kg DE DHL Paket shipping delta with M09/M14 = £54.04 (replaces RS Mean Well SDR-480-48 £136.06, saves £82.02). Note: panel-mount enclosed PSU, not DIN-rail — verify mounting holes on E12 backplate. |
 | E05 | 1 | 24 V DC PSU, DIN rail (Mean Well HDR-150-24) | 1 pcs | Mean Well HDR-150-24, DIN rail | [product](https://www.omc-stepperonline.com/hdr-150-24-mean-well-24vdc-5-31a-127-4w-115vac-6-25a-150w-230vac-ultra-slim-step-shape-din-rail-power-supply-hdr-150-24) | £27.62 (CN warehouse, pre-order ~17 days; ships with M10 in £37.89 CN FedEx + £30.81 DDP tax) (StepperOnline live cart, 2 Dec 2026) | 27.62 | 24 Dec 2026 (D-488): stays with StepperOnline (China, pre-order about 17 days) in one basket with M10, 15 Jan; the UK price was £37.74 delivered and the wait does not matter. 2 Dec 2026 (live browser cart to Swansea SA2): Still pre-order from China warehouse (~17 days est. delivery; no UK/DE stock). Shared CN shipping + DDP tax recorded on M10. D-84: kept at StepperOnline (genuine Mean Well). |
