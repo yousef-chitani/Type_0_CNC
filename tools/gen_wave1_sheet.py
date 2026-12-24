@@ -35,13 +35,19 @@ CHECKS = {
     "E34": "Unconfirmed estimate — confirm live price/link (sole main isolator)",
     "S05": "Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes)",
     "M09": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
-    "M10": "CN warehouse low stock (2 left); ships with E05 via FedEx DDP",
+    "M10": "CN warehouse low stock (2 left on 2 Dec). Price includes the FedEx and DDP tax once shared with E05: re-check the cart",
     "M14": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
     "M05": "Re-check LiMo 4-screw V6 DDP sea shipping (currently old $129 V4 Checkout7 figure); LiMo 6a answers; steel housing size; code 10OFF",
     "M08": "3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389)",
     "M13": "Basket had HM10-60: must be HM12-60. Holes 49.5 mm: LiMo to drill to 50 (6a)",
     "M01": "Rail accuracy class (6a)",
-    "G16": "Express Metals plate: collect only, quote valid 24 h; K I Metals tubes: collect SA2. Measure the tubes on arrival (A1)",
+    "G16": "Collect SA2. Measure the tubes on arrival (A1). The plate is G17, Wave 3",
+    "T03": "Price of 8 Nov: check at the desk",
+    "T05": "Take the cutting plan (docs/v6-bench-cutlist.md); ask about the 195 wide waste strip",
+    "T07": "Nuts, T11 6x150 screws and T18 pulls in one Amazon basket (£36.37) for free delivery",
+    "T13": "Price of 8 Nov; only 1 tin per Swansea store then",
+    "T18": "Hinge price £4.99 a pair NOT confirmed (Screwfix blocks checks): look at the page first",
+    "X02": "Read its sensitivity per metre before paying",
 }
 
 

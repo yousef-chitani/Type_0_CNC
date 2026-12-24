@@ -65,7 +65,7 @@ It keeps coolant away from the 230 V side, so check it for gaps with a torch bef
 1. **Legs:** glue the halves face to face with 5 x 70 screws every 150, staggered. When dry, trim all four to one length: 711 less the fitted `T02` foot height, square both ends.
 2. **Feet:** drill the leg bottoms centrally, fit the M10 inserts (`T09`) and the feet.
 3. **Side frames:** glue each side apron and side rail between its legs, outer faces flush, and fix through the 89 deep legs with the long `T11` screws, 2 per end (16 in all), clear of the bolts in step 4. Check the diagonals.
-4. **Bolts (`T07`):** 8.5 hole through the leg into the apron or rail end, 2 per apron end and 1 per rail end, and a cross hole for the barrel nut. **Measure the nuts before drilling.** Recess the bolt heads and washers about 8 deep on the outer faces, or the left and back panels will not lie flat; set the nut position from the real bolt.
+4. **Bolts (`T07`):** 8.5 hole through the leg into the apron or rail end, 2 per apron end and 1 per rail end, and a cross hole for the barrel nut. The nuts are 12 in diameter and 18 long: **measure them before drilling.** Recess the bolt heads and washers about 8 deep on the outer faces, or the left and back panels will not lie flat; set the nut position from the real bolt.
 5. **Stand the frame:** bolt the front and rear aprons and rails between the side frames. Diagonals equal within 2 before tightening.
 6. **Joists:** glue and screw each pair, then 2 bolts per end through the aprons.
 7. **Infill uprights:** `T10` angle brackets at the top, spare corner braces at the bottom.
@@ -73,7 +73,7 @@ It keeps coolant away from the 230 V side, so check it for gaps with a torch bef
 9. **Shelf** on its rails and ledges, then the partition (section 3).
 10. **Top:** glue and screw the two layers (4 x 30 from below, 150 grid), drill the three 65 holes, fix with 8 corner braces.
 11. **Varnish** (`T13`, 3 coats): top, shelf, partition, sump door and the inside faces of the sump bay.
-12. **Doors:** two 35 mm hinges each, 90 from the door ends; stops from `T19`, 101 (front) and 558 (side). Drill the cups to the hinge maker's sheet: the drawing uses Blum's sizes.
+12. **Doors:** two 35 mm hinges each, 90 from the door ends; stops from `T19` (15 x 15), 101 (front) and 558 (side). Drill the cups to the hinge maker's sheet: the drawing uses Blum's sizes.
 13. **Level** both ways with the feet (`X02`).
 
 **Tools needed, not in the BOM:** a 65 mm hole saw, a 35 mm Forstner bit and a 22 to 25 mm flat or Forstner bit.

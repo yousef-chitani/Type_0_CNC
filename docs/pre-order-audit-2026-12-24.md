@@ -154,7 +154,7 @@ These sizes come from the sketch scripts. If the layout changes again, redo the 
 1. The owner answers questions 1 to 5.
 2. Correct the Wave 1 lines and the bench cut list, and regenerate the order sheet.
 3. Correct Wave 2 before 25 January.
-4. ~~With Fusion open, take the measurements marked [F]~~ (done 24 Dec, below); `M01`, `M02` and `M05` corrected in the BOM, D-485; the Y screw length waits for LiMo's BK12 drawing.
+4. ~~With Fusion open, take the measurements marked [F]~~ (done 24 Dec, below); `M01`, `M02` and `M05` corrected in the BOM, D-485; Y screws 725 with longer risers (D-486). Section 2 (Wave 1) is done, D-487.
 5. LinuxCNC corrections go into task 19; the mould changes go into the mould drawing.
 
 ## 8. [F] measurements, 24 Dec 2026

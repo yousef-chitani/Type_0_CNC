@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,348.77** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,333.24** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -10,10 +10,10 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Motion | £1,403.75 |
 | Spindle | £1,543.25 |
 | Electronics | £855.64 |
-| Stand | £322.41 |
+| Stand | £306.88 |
 | Metrology | £442.87 |
 | Fixings | £114.42 |
-| **Total** | **£5,348.77** |
+| **Total** | **£5,333.24** |
 
 ## Frame
 
@@ -35,7 +35,8 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | F23 | Tent heater: owner domestic electric heater (controlled by F24 INKBIRD) | 1 pcs | £0.00 |
 | F24 | Thermostat controller with remote probe | 1 pcs | £28.89 |
 | F34 | Y1/Y2 PETG belt covers (2x, Type_0_v6) | 2 pcs | £0.00 |
-| G16 | Type_0_v6 frame hollow sections & 20×6 flat bar (K I Metals) + 6 mm base plate (Express Metals Swansea) | 1 lot | £263.13 |
+| G16 | Type_0_v6 frame hollow sections & 20×6 flat bar (K I Metals) | 1 lot | £147.93 |
+| G17 | 6 mm steel base plate 810 × 710 (Express Metals Swansea) | 1 lot | £115.20 |
 
 ## Motion
 
@@ -45,7 +46,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | M02 | HGR20 rail set X: 2 × 625 mm cut to length + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
 | M03 | HGR15 rail set Z: 2 × 350 mm + 4 HGH15CA blocks (Type_0_v6) | 2 pcs | £22.08 |
 | M04 | HGW20CC (X/Y) + HGH15CA (Z) carriages (in the rail kits) | 12 pcs | £0.00 |
-| M05 | Ballscrew sets Type_0_v6: Y1 and Y2 about 730 (length to settle) / X 742.5 (DFU1605 double nut) / Z 350 (1204) | 4 pcs | £472.06 |
+| M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 742.5 (DFU1605 double nut) / Z 350 (1204) | 4 pcs | £472.06 |
 | M06 | BK12 + BF12 end supports, C5 (in the screw sets) | 3 sets | £0.00 |
 | M07 | Steel nut housings (in the screw sets) | 3 pcs | £0.00 |
 | M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 3 pcs | £6.56 |
@@ -111,20 +112,21 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 |---|---|---|---|
 | T01 | Bench (owner-built timber) | 1 lot | £0.00 |
 | T02 | Anti-vibration feet | 4 pcs | £12.19 |
-| T03 | CLS timber 38 x 89 x 2.4 m (bench frame) | 6 lengths | £39.90 |
+| T03 | CLS timber 38 x 89 x 2.4 m (bench frame) | 7 lengths | £46.55 |
 | T04 | CLS timber 38 x 63 x 2.4 m (bench rails) | 2 lengths | £7.50 |
-| T05 | Hardwood plywood 18 mm 2440 x 1220 (bench top 1220x1000, shelf) | 2 sheets | £74.60 |
+| T05 | Hardwood plywood 18 mm 2440 x 1220 (bench top 1035 x 910, shelf, doors) | 2 sheets | £77.10 |
 | T06 | Hardwood plywood 12 mm 2440 x 1220 (bench panels + watertight sump partition) | 1 sheet | £27.65 |
-| T07 | M8 x 120 bolts + nuts, washers, M8 barrel nuts | 20 sets | £29.07 |
+| T07 | M8 x 120 bolts + nuts, washers, M8 barrel nuts | 20 sets | £32.02 |
 | T09 | M10 × 25 hex-drive threaded wood inserts, zinc-plated carbon steel (20-pack) | 20 pcs (1 pack) | £6.99 |
 | T10 | Steel corner braces + angle brackets | 10 pcs | £7.48 |
-| T11 | Wood screws 5 x 70, 4 x 30, 4 x 40 | 3 boxes | £10.47 |
+| T11 | Wood screws 5 x 70, 4 x 30, 4 x 40, 6 x 150 | 4 boxes | £25.87 |
 | T12 | PVA wood glue D3/D4, 1 L | 1 pcs | £11.99 |
-| T13 | Yacht varnish 750 ml | 1 pcs | £11.99 |
+| T13 | Yacht varnish 750 ml | 2 pcs | £23.98 |
 | T15 | Cable grommet for the bench top (3D printed) | 1 pcs | £0.00 |
 | T16 | Bench fit-out parts (3D printed, design pending) | 1 set | £0.00 |
 | T17 | Base support pads (3-point) | 3 pcs | £0.00 |
-| T18 | Bench drawers, pull-out keyboard tray & wet-bay door hardware (V6 Bench D-408) | 1 lot | £82.58 |
+| T18 | Bench door hardware: inset hinges and pulls | 1 lot | £23.96 |
+| T19 | Door stops: pine stripwood 15 x 15 x 900 | 1 length | £3.60 |
 
 ## Metrology
 

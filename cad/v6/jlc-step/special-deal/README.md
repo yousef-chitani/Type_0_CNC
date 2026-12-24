@@ -7,7 +7,7 @@ Quota: **10 pcs / month** (shown on your account). Every file below is a verifie
 ## Tier 1 — Already verified on promo uploader (5 pcs total)
 | File | Qty | Size (mm) | Vol (cm³) | Promo Price | Notes |
 |---|---:|---|---:|---:|---|
-| `Y_Drive_BK12_Riser_60x41.5x30_6061.step` | 2 | `60.0 × 41.5 × 30.0` | 60.3 | £4.98 ea | Y1/Y2 drive risers (was £40.27 for ×2) |
+| `Y_Drive_BK12_Riser_60x47.15x30_6061.step` (D-486) | 2 | `60.0 × 47.15 × 30.0` | 70.5 | re-quote (£4.98 ea was the 41.5 long one) | Y1/Y2 drive risers (was £40.27 for ×2) |
 | `X_HM12_Riser_99x60x30_6061.step` | 1 | `99.0 × 60.0 × 30.0` | 167.2 | £6.77 | Replaces D-420 3D-print + self-mill |
 | `M12_2Z_Tram_Plate_145x125x12_6061.step` | 1 | `145.0 × 125.0 × 12.0` | 175.1 | £7.46 | Was £30.88; check Simulation Result for back 3 mm pocket |
 | `M12_XRoller_Shim_125x80x8_6061.step` | 1 | `125.0 × 80.0 × 8.0` | 78.9 | £1.80 | Was £12.43. **Dropped (D-431):** the Mod X-Roller replaces the XRollers tube + shim; do not order |
