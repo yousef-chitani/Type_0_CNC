@@ -13,7 +13,7 @@ The electronics have moved from the side to the front, and the pneumatic panel h
 
 ## Alt text
 
-CAD animation of a CNC mill on a timber bench. A line sweeps across and the old wide layout becomes a narrower one. The electronics panel slides out of the side and in under the front of the bench, then the pneumatic panel does the same at the rear. Seen from the side, the monitor swings out on its arm to show LinuxCNC running above a keyboard, then swings back in and moves forward and back.
+CAD animation of a CNC mill on a timber bench. The electronics panel slides out of the side and round to the front while a line wipes across to a smaller version of the machine. The line wipes back, and the pneumatic panel does the same towards the rear. Both versions are shown side by side from above, the new one narrower. Then the monitor swings out on its arm to show LinuxCNC running above a keyboard, swings back in, and moves forward and back.
 
 ## Voiceover, as spoken
 

@@ -1,14 +1,15 @@
-"""The second update clip: swipe from the old layout to the new one, the electronics and pneumatics moving to their new
-places, then the monitor arm and the keys. Uses the scenes and helpers of cad_update_clip.py.
+"""The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, wipes
+right back, the pneumatics move and it wipes left again; both layouts side by side from above; then the monitor arm.
+Uses the scenes and helpers of cad_update_clip.py.
 
-    blender -b cad/v6/render/cad-old.blend -P tools/blender/cad_moves_clip.py -- <frames dir> old [every nth frame] [shots] [screen dir] [size %]
+    blender -b cad/v6/render/cad-old.blend -P tools/blender/cad_moves_clip.py -- <frames dir> old [every nth frame] [screen dir] [size %]
     blender -b cad/v6/render/cad-new-arm.blend -P tools/blender/cad_moves_clip.py -- <frames dir> new ... (the same)
     python tools/blender/cad_moves_clip.py <frames dir> <out.mp4> [voice file]
 
 Run one Blender at a time: three together filled the memory and froze the PC (24 Dec 2026).
 
-In a shot with a swipe both layouts are drawn from the same camera and the picture is wiped from one to the other. A
-panel on the move is in the same place in both, so it passes through the wipe. Change SHOTS and WORDS to retime it."""
+The old layout is always left of the line and the new one right of it. A panel on the move is in the same place in both,
+so it passes through the wipe. All times are seconds of the clip."""
 import math
 import subprocess
 import sys
@@ -20,18 +21,19 @@ import arm_swing  # noqa: E402
 from cad_update_clip import FPS, HOLD, ease, monitor, turn_arm  # noqa: E402
 
 HOME = (45, 35.26, (185, 340, -10), 2130)  # Fusion's home view: front, right and top
-SIDE = (62, 16, (240, 300, 40), 2250)  # both cuts between the layouts happen on this one view, so the machine stays put
-# name, seconds, camera [(seconds, (azimuth, elevation, point in mm, width in mm)), ...], swipe from and to (seconds) or the one layout shown
-SHOTS = [
-    ("a", 4.9, [(2.2, HOME), (4.9, SIDE)], (3.6, 4.6)),
-    ("b", 2.6, [(0, SIDE)], (0.75, 1.5)),
-    ("c", 2.3, [(0, SIDE)], (0.7, 1.35)),
-    ("e", 7.0, [(0.2, (80, 9, (560, -60, 560), 1500)), (2.0, (80, 8, (700, -200, 570), 1250)), (3.1, (79, 7, (870, -285, 590), 720)),
-                (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (7.0, (68, 10, (480, -280, 560), 1300))], "new"),
-]
-MOVE = {"b": (0.2, 2.2), "c": (0.15, 1.9)}  # when the panel of that shot travels
-VOICE_FROM = 0.0
-# take 8 as edited (take-08-edit.wav), word by word; see subtitles.py for the marks
+SIDE = (62, 16, (240, 300, 40), 2250)
+ABOVE = {"old": (0, 90, (900, 300, 300), 2860), "new": (0, 90, (-622, 300, 300), 2860)}  # each in the middle of its half
+SECONDS, ARM = 19.5, 12.5  # the length, and when the arm part starts
+LINE = [(5.6, (1,)), (6.4, (0,)), (6.95, (0,)), (7.5, (1,)), (8.0, (1,)), (8.75, (0,)), (9.9, (0,)), (10.8, (0.5,)), (11.6, (0.5,)), (12.3, (0,))]
+MOVE = {"b": (4.8, 6.85), "c": (7.5, 9.35)}  # when each panel travels
+# how much of each picture: "full", "open" (no doors) and "bare" (no doors, no bench)
+LOOK = {"old": [(4.0, (1, 0, 0)), (4.6, (0, 1, 0)), (9.0, (0, 1, 0)), (9.1, (1, 0, 0))],
+        "new": [(7.7, (0, 1, 0)), (7.8, (0, 0.3, 0.7)), (9.5, (0, 0.3, 0.7)), (10.2, (1, 0, 0))]}
+CAMERA = [(2.2, HOME), (4.7, SIDE), (9.5, SIDE), (10.8, "above"), (11.6, "above")] + [(ARM + t, v) for t, v in [
+    (0.2, (80, 9, (560, -60, 560), 1500)), (2.0, (80, 8, (700, -200, 570), 1250)), (3.1, (79, 7, (870, -285, 590), 720)),
+    (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (7.0, (68, 10, (480, -280, 560), 1300))]]
+PAUSE = (9.6, 2.7)  # the voice waits here for the view from above
+# take 8 as edited (take-08-edit.wav), word by word and without PAUSE; see subtitles.py for the marks
 WORDS = [
     [(0.50, "I\u2019ve"), (0.62, "been"), (0.70, "working"), (0.96, "on"), (1.12, "/the"), (1.22, "design"), (1.52, "of"), (1.64, "my"), (1.80, "CNC"), (2.16, "mill.")],
     [(3.36, "This"), (3.54, "week"), (3.74, "I\u2019ve"), (3.92, "made"), (4.04, "/the"), (4.14, "footprint"), (4.42, "smaller")],
@@ -59,14 +61,29 @@ def keyed(keys, t):
     return keys[-1][1]
 
 
-def camera(shot, t):
-    flat = [(s, (az, el, *at, math.log(w))) for s, (az, el, at, w) in shot[2]]
-    az, el, x, y, z, w = keyed(flat, t)
+def camera(scene, t):
+    views = [(s, ABOVE[scene] if v == "above" else v) for s, v in CAMERA]
+    az, el, x, y, z, w = keyed([(s, (az, el, *at, math.log(w))) for s, (az, el, at, w) in views], t)
     return az, el, (x, y, z), math.exp(w)
 
 
+def line(t):
+    """Where the line is, 0 = left edge, 1 = right edge."""
+    return keyed(LINE, t)[0]
+
+
+def look(scene, t):
+    return [(k, n) for k, n in zip(keyed(LOOK[scene], t), ("full", "open", "bare")) if k > 0.002]
+
+
+def panel(k, scene, t):
+    """How far a panel is on its way, 0 to 1. Outside its own move it is where this layout has it."""
+    a, b = MOVE[k]
+    return ease((t - a) / (b - a)) if a - 0.1 < t < b + 0.05 else float(scene == "new")
+
+
 def arm(t):
-    """The monitor arm in shot e: from the front out to the side, back in, then forward and aft while the screen turns."""
+    """The monitor arm, t seconds into its part: from the front out to the side, back in, then forward and aft while the screen turns."""
     if t < 4.7:
         return arm_swing.pose(keyed([(0.2, (1,)), (2.0, (0,)), (3.4, (0,)), (4.7, (1,))], t)[0])
     return arm_swing.reach(*keyed([(4.6, (0, 0)), (5.5, (290, 26)), (6.4, (20, -10)), (7.0, (90, 4))], t))
@@ -159,93 +176,80 @@ def place(hub, shot, scene, u):
     hub.matrix_world = T(p, 1) @ Matrix.Rotation(math.radians(turn - back), 4, "Z") @ T(home, -1)
 
 
-def seen(shot, scene, t):
-    """Is this layout in the picture at t seconds of the shot?"""
-    w = shot[3]
-    return w == scene if isinstance(w, str) else (t <= w[1] + 0.05 if scene == "old" else t >= w[0] - 0.05)
-
-
-def render(folder, scene, step="1", shots="", screen=None, size="100"):
+def render(folder, scene, step="1", screen=None, size="100"):
     import bpy
     import cad_look
     sc = bpy.context.scene
     sc.render.resolution_percentage = int(size)
     hub = setup(scene)
     image = monitor("%s/s0000.png" % screen) if screen and scene == "new" else None
-    first = 0
-    late = sum(round(s[1] * FPS) for s in SHOTS) - len(list(Path(screen).glob("s*.png"))) if image else 0  # the last screen picture ends the clip
-    for s in SHOTS:
-        n = round(s[1] * FPS)
-        if not shots or s[0] in shots:
-            show(hub["doors"], s[0] not in "bc")
-            for i in range(0, n, int(step)):
-                if not seen(s, scene, i / FPS):
-                    continue
-                cad_look.view(*camera(s, i / FPS))
-                for k in "bc":
-                    a, b = MOVE[k]
-                    place(hub[k], k, scene, ease((i / FPS - a) / (b - a)) if k == s[0] else scene == "new")
-                if scene == "new":
-                    turn_arm(arm(i / FPS) if s[0] == "e" else arm_swing.pose(1))
-                if image:
-                    image.filepath = "%s/s%04d.png" % (screen, max(0, first + i - late))
-                    image.reload()
-                for name in [scene] + (["solid"] if s[0] == "c" and scene == "new" else []):
-                    for o in hub.get("shell", []):
-                        o.hide_render = s[0] == "c" and name != "solid"
-                    sc.render.filepath = "%s/%s-%s%04d.png" % (folder, name, s[0], i)
-                    if Path(sc.render.filepath).exists():  # carry on after a stop
-                        continue
-                    bpy.ops.render.render(write_still=True)
-                    time.sleep(0.4)  # leaves the graphics card free for the desktop
-        first += n
+    n = round(SECONDS * FPS)
+    late = n - len(list(Path(screen).glob("s*.png"))) if image else 0  # the last screen picture ends the clip
+    for i in range(0, n, int(step)):
+        t = i / FPS
+        if line(t) <= 0 if scene == "old" else line(t) >= 1:
+            continue
+        cad_look.view(*camera(scene, t))
+        for k in "bc":
+            place(hub[k], k, scene, panel(k, scene, t))
+        if scene == "new":
+            turn_arm(arm(max(0, t - ARM)))
+        if image:
+            image.filepath = "%s/s%04d.png" % (screen, max(0, i - late))
+            image.reload()
+        for _, name in look(scene, t):
+            show(hub["doors"], name == "full")
+            for o in hub.get("shell", []):
+                o.hide_render = name == "bare"
+            sc.render.filepath = "%s/%s-%s-%04d.png" % (folder, scene, name, i)
+            if Path(sc.render.filepath).exists():  # carry on after a stop
+                continue
+            bpy.ops.render.render(write_still=True)
+            time.sleep(0.4)  # leaves the graphics card free for the desktop
 
 
-def picture(folder, s, i):
-    """One frame, wiped from the old layout on the left to the new one behind a thin line moving right."""
+def picture(folder, i):
+    """One frame: the old layout left of the thin line, the new one right of it."""
     from PIL import Image, ImageDraw
-    file = lambda name: Path("%s/%s-%s%04d.png" % (folder, name, s[0], i))
+    t = i / FPS
 
     def load(scene):
-        im = Image.open(file(scene)).convert("RGBA")
-        if scene == "new" and file("solid").exists():  # the bench see-through, so the panel is seen arriving inside it
-            im = Image.blend(im, Image.open(file("solid")).convert("RGBA"), 0.3)
+        im, sofar = None, 0
+        for k, name in look(scene, t):
+            one, sofar = Image.open("%s/%s-%s-%04d.png" % (folder, scene, name, i)).convert("RGBA"), sofar + k
+            im = Image.blend(im, one, k / sofar) if im else one
         return im
-    t, w = i / FPS, s[3]
-    if isinstance(w, str):
-        return load(w)
-    u = ease((t - w[0]) / (w[1] - w[0]))
+    u = line(t)
     if u <= 0 or u >= 1:
-        return load("old" if u <= 0 else "new")
-    im, new = load("old"), load("new")
+        return load("new" if u <= 0 else "old")
+    im, old = load("new"), load("old")
     x = round((im.width + 8) * u) - 4
     if x > 0:
-        im.paste(new.crop((0, 0, x, im.height)), (0, 0))
+        im.paste(old.crop((0, 0, x, im.height)), (0, 0))
     ImageDraw.Draw(im).rectangle((x - 2, 0, x + 1, im.height), fill=(236, 238, 242, 255))
     return im
 
 
 def cut(folder, out, voice=None):
     import subtitles
-    seconds = sum(round(s[1] * FPS) for s in SHOTS) / FPS
+    at, wait = PAUSE
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1350", "-r", str(FPS), "-i", "-"]
-    cmd += ["-ss", str(VOICE_FROM), "-i", voice, "-af", "afade=t=in:d=0.15,afade=t=out:st=%.2f:d=0.4,apad" % (seconds - 0.4), "-t", "%.3f" % seconds, "-c:a", "aac", "-b:a", "192k"] if voice else []
+    if voice:
+        sound = ("[1]asplit[a][b];[a]atrim=0:%.3f,afade=t=in:d=0.15,afade=t=out:st=%.3f:d=0.08,apad=pad_dur=%.3f[c];[b]atrim=%.3f,asetpts=PTS-STARTPTS,"
+                 "afade=t=in:d=0.08[d];[c][d]concat=n=2:v=0:a=1,afade=t=out:st=%.2f:d=0.4,apad[v]" % (at, at - 0.08, wait, at, SECONDS - 0.4))
+        cmd += ["-i", voice, "-filter_complex", sound, "-map", "0:v", "-map", "[v]", "-t", "%.3f" % SECONDS, "-c:a", "aac", "-b:a", "192k"]
     p = subprocess.Popen(cmd + ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    lines = [[(t - VOICE_FROM, w) for t, w in line] for line in WORDS]
-    ends = [min(line[-1][0] + HOLD, after) for line, after in zip(lines, [n[0][0] - 0.06 for n in lines[1:]] + [seconds + 1])]
-    first = 0
-    for s in SHOTS:
-        for i in range(round(s[1] * FPS)):
-            im, t = picture(folder, s, i), (first + i) / FPS
-            now = [k for k, line in enumerate(lines) if line[0][0] - 0.06 <= t < ends[k]]
-            if lines:
-                subtitles.draw(im, lines[now[-1]] if now else [], t, ends[now[-1]] if now else 0)
-            p.stdin.write(im.convert("RGB").resize((1080, 1350)).tobytes())
-        first += round(s[1] * FPS)
+    lines = [[(t + (wait if t > at else 0), w) for t, w in row] for row in WORDS]
+    ends = [min(row[-1][0] + HOLD, after) for row, after in zip(lines, [n[0][0] - 0.06 for n in lines[1:]] + [SECONDS + 1])]
+    for i in range(round(SECONDS * FPS)):
+        im, t = picture(folder, i), i / FPS
+        now = [k for k, row in enumerate(lines) if row[0][0] - 0.06 <= t < ends[k]]
+        subtitles.draw(im, lines[now[-1]] if now else [], t, ends[now[-1]] if now else 0)
+        p.stdin.write(im.convert("RGB").resize((1080, 1350)).tobytes())
     p.stdin.close()
     if p.wait():
         raise SystemExit("ffmpeg failed")
-    print("%s: %.1f s" % (out, seconds))
+    print("%s: %.1f s" % (out, SECONDS))
 
 
 if __name__ == "__main__":

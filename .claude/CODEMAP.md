@@ -141,8 +141,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   elbow(p), pose(u), place(p, turn), reach(out, turn)
 - `tools/blender/cad_look.py` (300) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
-- `tools/blender/cad_moves_clip.py` (255) The second update clip: swipe from the old layout to the new one, the electronics and pneumatics moving to the  
-  keyed(keys, t), camera(shot, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o, z), show(hub, on), setup(scene), place(hub, shot, scene, u), seen(shot,...
+- `tools/blender/cad_moves_clip.py` (259) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
+  keyed(keys, t), camera(scene, t), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o, z), show(hub, on), setup(...
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
 - `tools/blender/callout_tracks.py` (73) Follow machine parts through a clip, for the text callouts (task 36). Runs inside Blender, from render_clip.py  
