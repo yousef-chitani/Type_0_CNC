@@ -145,8 +145,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
 - `tools/blender/cad_moves_clip.py` (388) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
-- `tools/blender/cad_tour_clip.py` (200) The tour clip (Type_0_v6.1), one shot that loops: the doors open, a line wipes the enclosure away, the gantry   
-  beat(n), camera(t), pose(t), door(t), left(t), shows(t), frame(i), render(folder, step, size), picture(folder, i), cut(folder, out, voice, words)
+- `tools/blender/cad_tour_clip.py` (198) The tour clip (Type_0_v6.1), one shot that loops: the doors open, a line wipes the enclosure away, the gantry   
+  beat(n), camera(t), pose(t), door(t), left(t), shows(t), frame(i), render(folder, step, size), picture(folder, i), cut(folder, out, voice)
 - `tools/blender/cad_tour_moves.py` (65) Where every moving part of the tour clip is: the tool change, the doors and the machine's own poses (all mm, f  
   ease(u), seat(k), follow(moves, start, t), change(t)
 - `tools/blender/cad_tour_scene.py` (101) The scene for cad_tour_clip.py: the machine in parts that move, and the two enclosure doors on their hinges.  
@@ -380,7 +380,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
-- LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`; `docs/linkedin-post-2026-12-24-tour.md` (tour clip, final cut waits for the owner)
+- LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`; `docs/linkedin-post-2026-12-24-tour.md` (tour clip)
 - Printed parts and settings → `docs/printed-parts.md`
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 
