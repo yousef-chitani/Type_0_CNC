@@ -43,8 +43,8 @@ def run(_c):
     for b in list(K.bRepBodies):
         if b.name.startswith(('Partition','Side door','Side infill','Door stop','Shelf ledge')): b.deleteMe()
     for x,n in((XR,'right'),(-375.,'left')): add(K,box(x,x+38,-11,709,-654,-591),'Shelf ledge %s 38x63 CLS, 720 long'%n,pine)      # screwed to the side rails, flush with the shelf: carries its edge and the bucket
-    redo('Watertight',box(-337,572,148,160,-591,-51),'Watertight Cross-Partition 909x540 (12mm Sealed Ply)')      # stops under the joists; 38x89 blocks fill between them
-    for x0,x1 in((-261,327),(403,572)): add(K,box(x0,x1,135,173,-51,38),'Partition block 38x89 CLS, %d long'%(x1-x0),pine)
+    redo('Watertight',box(-413,572,148,160,-591,-51),'Watertight Cross-Partition 985x540 (12mm Sealed Ply)')      # stops under the joists; 38x89 blocks fill between them
+    for x0,x1 in((-375,-337),(-261,327),(403,572)): add(K,box(x0,x1,135,173,-51,38),'Partition block 38x89 CLS, %d long'%(x1-x0),pine)
     for y in(-11,78): add(K,box(572,610,y,y+89,-609,-51),'Side infill 38x89 CLS, 558 long',pine)
     # table top, all with one 65 mm hole saw: drain, one cable hole (dry side, about 28% full), one hose hole (wet side, about 18% full)
     for i,(z0,z1) in enumerate(((38,56),(56,74))):

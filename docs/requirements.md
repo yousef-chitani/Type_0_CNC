@@ -12,8 +12,8 @@ The V4 version (fixed gantry) is in git history, commit `a003892`. "Measured" me
 | Layout | **Moving gantry, fixed bed** (`D-341`) | PrintNC V4 Metalcutter, re-sized |
 | Base | Monolithic epoxy-granite casting, 650 × 708.8, on a 6 mm steel plate (`D-383`, `D-393`, `D-397`) | 19.66 L, about 44 kg (BOM `F01`). 60 mm plinths under the fixture plate and rack rails |
 | Frame | YFrame 120 × 80 × 6.3 RHS, YRoller 80 × 80 × 3 SHS, XGantry 120 × 120 × 8 SHS (`D-388`) | Y tubes sit on the base plate (`D-393`). X rails on the beam's top and bottom faces (measured) |
-| Rails | Y 2 × HGR20 × 625 + 4 × HGW20CC, X 2 × HGR20 × 625 + 4 × HGW20CC (`D-414`); Z 2 × HGR15 × 350 + 4 × HGH15CA (`D-388`) | X and Y ordered as 650 (BOM `M01`, `M02`) |
-| Ballscrews | Y1 725, Y2 725, X 725 (`1605`, `D-414`), Z 300 (`1204`) (measured) | BOM `M05` |
+| Rails | Y 2 × HGR20 × 625 + 4 × HGW20CC, X 2 × HGR20 × 625 + 4 × HGW20CC (`D-414`); Z 2 × HGR15 × 350 + 4 × HGH15CA (`D-388`) | X and Y cut to 625, not 650 (BOM `M01`, `M02`, D-485) |
+| Ballscrews | Y1 725, Y2 725, X 725 (`1605`, `D-414`), Z 300 (`1204`) (as drawn) | Order X 742.5, Z 350, Y about 730.7 to settle (BOM `M05`, D-485) |
 | Drives | 3 × 4 Nm NEMA 24 closed-loop (X, Y1, Y2) + 3 Nm brake motor on Z, CL57T V4.1 drives (`M09`, `M10`, `M14`) | X and Z inline (`D-390`, `D-396`); Y by 1:1 HTD 5M belt at the front (`D-389`) |
 | Spindle | **Phase 1: Jianken JGL-80/2.2R24-20 ISO20 ATC** (`S01`, `D-39`, `D-414`; G-Penny `S08` dropped) | 2.2 kW, 24,000 rpm, standalone 2.2 kW VFD (`S02`), 80 mm clamp (`S03`), 20 L bucket cooling (`S05`, `D-135`) |
 | Tool changer | **Phase 2: 14 tools (2 × 7), sliding rear rack**, 168 stroke, CY3B10-200 rodless cylinder (`D-386`, `D-391`, `D-392`) | Parked behind the work, comes forward only for tool changes |

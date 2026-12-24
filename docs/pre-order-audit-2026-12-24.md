@@ -154,5 +154,17 @@ These sizes come from the sketch scripts. If the layout changes again, redo the 
 1. The owner answers questions 1 to 5.
 2. Correct the Wave 1 lines and the bench cut list, and regenerate the order sheet.
 3. Correct Wave 2 before 25 January.
-4. With Fusion open, take the measurements marked [F], then correct `M01`, `M02` and `M05`.
+4. ~~With Fusion open, take the measurements marked [F]~~ (done 24 Dec, below); `M01`, `M02` and `M05` corrected in the BOM, D-485; the Y screw length waits for LiMo's BK12 drawing.
 5. LinuxCNC corrections go into task 19; the mould changes go into the mould drawing.
+
+## 8. [F] measurements, 24 Dec 2026
+Read-only from `Type_0_v6` version 69 (bounding boxes and cylinder faces). All six points stand.
+
+| Point | Measured in the model | Result |
+|---|---|---|
+| `M01` Y rails | Risers at Y 41.5 and 674.5: 633 apart; rail Y 49 to 674 | 650 does not fit, 625 does |
+| `M02` upper X rail | Risers at X -321 and 306: 627 apart; rail X -320 to 305 | 650 does not fit, 625 does with 1 each end |
+| `M05` Z screw | 300 overall, thread 236; nut 35 long | At most 201 of travel before end clearances, against 220 planned |
+| `M05` X screw | Its 12 mm bearing journal ends at X 343.3; the real motor mount starts at X 341.2 | Does not reach the bearings |
+| `M05` Y screws | Shoulder at Y 34.2, BF12 at Y 688.2 to 708.3 | Same as the audit's figures. The 5.7 also relies on the Engder BK12 STEP, not LiMo's own part |
+| X limit | Block meets the motor riser at spindle X +224.1; the sensor's edge reaches the target at +223.6 | At most about 0.5 of warning, and none if the sensor needs more overlap |

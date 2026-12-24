@@ -1,19 +1,19 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,345.36** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,348.77** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
 | Subsystem | £ |
 |---|---|
 | Frame | £666.43 |
-| Motion | £1,400.34 |
+| Motion | £1,403.75 |
 | Spindle | £1,543.25 |
 | Electronics | £855.64 |
 | Stand | £322.41 |
 | Metrology | £442.87 |
 | Fixings | £114.42 |
-| **Total** | **£5,345.36** |
+| **Total** | **£5,348.77** |
 
 ## Frame
 
@@ -41,11 +41,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 
 | ID | Item | Qty | £ |
 |---|---|---|---|
-| M01 | HGR20 rail set Y: 2 × 625 mm (order 650 mm) + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
-| M02 | HGR20 rail set X: 2 × 625 mm (order 650 mm) + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
+| M01 | HGR20 rail set Y: 2 × 625 mm cut to 625 + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
+| M02 | HGR20 rail set X: 2 × 625 mm cut to 625 + 4 HGW20CC blocks (Type_0_v6) | 2 pcs | £30.53 |
 | M03 | HGR15 rail set Z: 2 × 350 mm + 4 HGH15CA blocks (Type_0_v6) | 2 pcs | £22.08 |
 | M04 | HGW20CC (X/Y) + HGH15CA (Z) carriages (in the rail kits) | 12 pcs | £0.00 |
-| M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 725 (DFU1605 double nut) / Z 300 (1204) | 4 pcs | £468.65 |
+| M05 | Ballscrew sets Type_0_v6: Y1 and Y2 about 730 (length to settle) / X 742.5 (DFU1605 double nut) / Z 350 (1204) | 4 pcs | £472.06 |
 | M06 | BK12 + BF12 end supports, C5 (in the screw sets) | 3 sets | £0.00 |
 | M07 | Steel nut housings (in the screw sets) | 3 pcs | £0.00 |
 | M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 3 pcs | £6.56 |

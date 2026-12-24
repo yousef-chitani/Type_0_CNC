@@ -1,66 +1,85 @@
-# Type_0_v6 Timber Bench, Drawers & Keyboard Tray Cut-List (D-402, D-407, D-408)
+# Type_0_v6 timber bench cut list (1035 x 910, D-476 to D-482)
 
-Measured directly from live Fusion 360 **`Type_0_v6`** (`V6 Bench & Under-Bench Sump (1220x1000, D-402):1` and `V6 Enclosure Finish & Drawers (D-407):1`, 30 Nov 2026).
+Rewritten 24 Dec 2026 for the smaller bench; the 1220 x 1000 bench with drawers is dropped (D-476). Sizes come from the Fusion sketch scripts
+(`v6_small_enclosure_sketch.py`, `v6_bench_doors.py`), not from a saved model. Quantities were nested twice, separately (`pre-order-audit-2026-12-24.md`).
+If the layout changes again, redo this page before ordering. All sizes in mm.
 
-## Overall Envelope & Reference Datums
-- **Bench top:** `1220 W × 1000 D × 36 mm` (2 × `18 mm` glued hardwood plywood), `X = [-425, +795]`, `Y = [-170, +830]`, `Z = [+38, +74]`.
-- **Floor datum:** `Z = -711 mm` (top surface at `785 mm` above floor on `4 × T02` M10 levelling feet, `30 mm` tall).
-- **Drain cutout:** single `Ø65 mm` vertical cutout centred at **`(X = 0, Y = +660)`** through both `18 mm` top layers, dropping straight vertically via `Ø50 mm` pipe into Stage 1 of the rotated `400 W × 600 D × 250 H` Euro-box sump (`X = [-100, +300]`, `Y = [+160, +760]`).
-- **Zoning:** Full-width `12 mm` sealed plywood watertight cross-partition at `Y = [+148, +160]` separates the **front dry drawer bay** (`Y = -160..+148`, `270 mm` deep drawers + slide-out keyboard tray under the 27" monitor) from the **rear open-right wet bay** (`Y = +160..+820`, sump + `S05` 20 L spindle cooling bucket).
+- **Top:** 1035 x 910 x 36 (2 x 18 mm ply), X -425 to 610, Y -100 to 810, Z 38 to 74. Floor at Z -711.
+- **Three 65 mm holes in the top** (D-480): drain (0, 660), cables (530, 80), hoses (535, 600).
+- **Zones:** the partition at Y 148 to 160 separates the electronics (front) from the sump (rear). It must close the full width.
+- The owner has no jigsaw or circular saw: sheet parts are shop-cut rectangles and openings are drilled.
 
----
+## 1. Timber
 
-## 1. Timber Frame — CLS C16 Whitewood (`T03` & `T04`, B&Q Swansea)
-
-### `T03`: 38 × 89 × 2400 mm CLS (6 lengths)
-| Part | Qty | Cut length (mm) | Assembly / Notes |
+### `T03`: CLS 38 x 89 x 2400, 7 lengths
+| Part | Qty | Length | Notes |
 |---|---:|---:|---|
-| Legs (4× laminated `76 × 89`) | 8 | `719` | 2 pieces glued & screwed per leg (`Z = -681..+38`); M10 threaded insert (`T09`) in bottom |
-| Front & Rear Aprons | 2 | `1048` | `X = [-339, +709]`, `Z = [-51, +38]`, bolted to legs (`T07` M8×120 + barrel nuts) |
-| Side Aprons (L & R) | 2 | `802` | `Y = [-71, +731]`, `Z = [-51, +38]` |
-| Load Joists (2× laminated `76 × 89`) | 4 | `904` | `Y = [-122, +782]`, `Z = [-51, +38]`, under `Y1` (`X = -339..-263`) and `Y2` (`X = +327..+403`) |
+| Leg halves | 8 | 725, trimmed after gluing | Glued and screwed in pairs (76 x 89). Drawn at 719: **trim to suit the real `T02` foot height** |
+| Front and rear aprons | 2 | 871 | X -337 to 534, top at Z 38 |
+| Side aprons | 2 | 720 | Y -11 to 709, top at Z 38 |
+| Joist halves | 4 | 822 | Glued in pairs, Y -62 to 760, under the two Y tubes |
+| Side infill uprights | 2 | 558 | Right side, X 572 to 610, Y -11 to 78 and 78 to 167 |
+| Partition blocks | 3 | 588, 169, **38** | Between the joists above the partition; the 38 closes the gap at the left (X -375 to -337) |
 
-- **Total `38 × 89` required:** `8×719 + 2×1048 + 2×802 + 4×904 = 13,068 mm` → fits comfortably in **6 × 2400 mm lengths (`14,400 mm`)**.
+| Bar | Cuts | Left (5 mm per cut) |
+|---|---|---:|
+| 1 | 871, 558, 558, 169, 38 | 181 |
+| 2 | 871 | 1524 |
+| 3 | 822, 720, 588 | 255 |
+| 4 | 822, 725, 720 | 118 |
+| 5 | 822, 725, 725 | 113 |
+| 6 | 822, 725, 725 | 113 |
+| 7 | 725, 725, 725 | 210 |
 
-### `T04`: 38 × 63 × 2400 mm CLS (2 lengths)
-| Part | Qty | Cut length (mm) | Assembly / Notes |
-|---|---:|---:|---|
-| Front & Rear Lower Rails | 2 | `1048` | `X = [-339, +709]`, `Z = [-672, -609]` (supports lower shelf) |
-| Side Lower Rails (L & R) | 2 | `802` | `Y = [-71, +731]`, `Z = [-672, -609]` |
+The 1524 left on bar 2 replaces any one spoiled piece and gives the batten for the partition.
 
-- **Total `38 × 63` required:** `2×1048 + 2×802 = 3,700 mm` → fits in **2 × 2400 mm lengths (`4,800 mm`)**.
+### `T04`: CLS 38 x 63 x 2400, 2 lengths
+| Part | Qty | Length |
+|---|---:|---:|
+| Front and rear lower rails | 2 | 871 |
+| Side lower rails | 2 | 720 |
+| Shelf ledges (screwed to the side rails, tops flush with the shelf) | 2 | 720 |
 
----
+Each bar: 871, 720, 720 (74 left). **No spare: one wrong cut means a third length.**
 
-## 2. Structural Plywood — `18 mm` Hardwood Ply (`T05`, 2 × `2440 × 1220 mm` sheets)
+## 2. Ply, cut at B&Q (16 cuts: 5 free + 11 x 50p = £5.50)
 
-| Sheet | Part | Qty | Size (mm) | Notes |
-|---|---|---:|---|---|
-| Sheet 1 | Bench Top Layer 1 & Layer 2 | 2 | `1220 × 1000` | Glue & screw together (`T12` D4 PVA + `T11`); cut `Ø65` drain at `(0, 660)`; leaves `436 × 1220` offcut |
-| Sheet 2 | Lower Shelf | 1 | `1048 × 980` | `X = [-339, +709]`, `Y = [-160, +820]`, `Z = [-609, -591]`; seal with 3 coats yacht varnish (`T13`) |
-| Sheet 2 | Drawer Fronts (`L-Bot/Mid/Top`, `R-Bot/Mid`) | 5 | `514 × 172` | `Y = [-138, -120]` (flush inside front bay; `130 mm` pulls) |
-| Sheet 2 | Drawer Front `R-Top` (trimmed) | 1 | `514 × 106` | Below keyboard tray (`Z = -227..-121`) |
-| Sheet 2 | Keyboard Tray Front | 1 | `514 × 58` | Directly under 27" monitor (`Z = -113..-55`) |
-| Sheet 2 | Keyboard Tray Deck | 1 | `488 × 250` | On `250 mm` side ball-bearing slides (`13 mm` each side, `X = 203..691, Y = -120..+130`) |
+| Sheet | Cuts | Pieces |
+|---|---|---|
+| `T05` 18 mm, sheet 1 | Rip at 910, then cross-cut 1035 and 1035 (3 cuts) | Top layers, 2 x **1035 x 910** |
+| `T05` 18 mm, sheet 2 | Cross-cut strips 871, 538, 536; trim to 898; to 554; to 432 + 432 (7 cuts) | Shelf **871 x 898**; sump door **538 x 554**; electronics doors 2 x **432 x 536** |
+| `T06` 12 mm | Cross-cut strips 719, 719, 540; trim to 1023; to 910; to 985 (6 cuts) | Back **1023 x 719**; left panel **910 x 719**; partition **985 x 540** |
 
-- All drawer fronts + keyboard tray nest easily onto the remaining `1390 × 1220` area of Sheet 2 (or Sheet 1's `436 × 1220` offcut).
+**Ask at the desk:** the waste strip beside the 1023 back panel is about 195 wide, and B&Q's stated minimum is 230.
 
----
+## 3. Closing the partition
 
-## 3. Cladding & Watertight Partition — `12 mm` Hardwood Ply (`T06`, 1 × `2440 × 1220 mm` sheet)
+It keeps coolant away from the 230 V side, so check it for gaps with a torch before the sump goes in.
+- 985 wide, X -413 to 572: from the left panel to the right infill. Z -591 to -51, on the shelf and ledges and under the aprons and joists.
+- Left end: a 38 x 18 packer (door ply offcut) on the side rail, whose top is 18 below the shelf, and the 38 block above.
+- Screw it on every edge: shelf, blocks, infill, and a batten on the left panel. It also helps stop the frame racking.
+- Silicone all round with `F18`, which arrives in Wave 3 (March). Do it before the sump is fitted; no coolant is near the bench until then.
 
-| Part | Qty | Size (mm) | Position / Notes |
-|---|---:|---|---|
-| Watertight Cross-Partition | 1 | `1048 × 629` | `X = [-339, +709]`, `Y = [+148, +160]`, `Z = [-591, +38]`; silicone-seal all 4 edges (`F18`) + yacht varnish (`T13`) |
-| Bench Side Panel Left | 1 | `980 × 719` | `X = [-427, -415]`, `Y = [-160, +820]`, `Z = [-681, +38]` |
-| Bench Side Panel Right (Dry Bay only) | 1 | `320 × 719` | `X = [+785, +797]`, `Y = [-160, +160]`, `Z = [-681, +38]` |
-| Hinged Bench Wet-Bay Door (Right Side) | 1 | `658 × 719` | `X = [+785, +797]`, `Y = [+162, +820]`, `Z = [-681, +38]`; 2× rear hinges (`Y = 820`, `0..115°` swing) + vertical pull |
+## 4. Assembly
 
-- **Sheet 1 nesting (`2440 × 1220`):** `1048×629` + `980×719` + `320×719` + `658×719` = `2.07 m²` out of `2.98 m²` → fits on **1 sheet** with offcuts left for drawer carcases (or add 1 sheet `12 mm` ply for 6 drawer boxes).
+1. **Legs:** glue the halves face to face with 5 x 70 screws every 150, staggered. When dry, trim all four to one length: 711 less the fitted `T02` foot height, square both ends.
+2. **Feet:** drill the leg bottoms centrally, fit the M10 inserts (`T09`) and the feet.
+3. **Side frames:** glue each side apron and side rail between its legs, outer faces flush, and fix through the 89 deep legs with the long `T11` screws, 2 per end (16 in all), clear of the bolts in step 4. Check the diagonals.
+4. **Bolts (`T07`):** 8.5 hole through the leg into the apron or rail end, 2 per apron end and 1 per rail end, and a cross hole for the barrel nut. **Measure the nuts before drilling.** Recess the bolt heads and washers about 8 deep on the outer faces, or the left and back panels will not lie flat; set the nut position from the real bolt.
+5. **Stand the frame:** bolt the front and rear aprons and rails between the side frames. Diagonals equal within 2 before tightening.
+6. **Joists:** glue and screw each pair, then 2 bolts per end through the aprons.
+7. **Infill uprights:** `T10` angle brackets at the top, spare corner braces at the bottom.
+8. **Panels:** back and left, screws every 150: they stop the frame racking, as the right side is open.
+9. **Shelf** on its rails and ledges, then the partition (section 3).
+10. **Top:** glue and screw the two layers (4 x 30 from below, 150 grid), drill the three 65 holes, fix with 8 corner braces.
+11. **Varnish** (`T13`, 3 coats): top, shelf, partition, sump door and the inside faces of the sump bay.
+12. **Doors:** two 35 mm hinges each, 90 from the door ends; stops from `T19`, 101 (front) and 558 (side). Drill the cups to the hinge maker's sheet: the drawing uses Blum's sizes.
+13. **Level** both ways with the feet (`X02`).
 
----
+**Tools needed, not in the BOM:** a 65 mm hole saw, a 35 mm Forstner bit and a 22 to 25 mm flat or Forstner bit.
+**Not calculated:** the stiffness of the frame against racking; it was judged by structure.
 
-## 4. EG Base Pouring Mould Stock (`F10`, D-397 — Sloped Single-Drain Base)
+## 5. EG Base Pouring Mould Stock (`F10`, D-397 — Sloped Single-Drain Base)
 - **Net EG volume:** `19.66 L` (~`44.2 kg` EG, `~4.4 kg` Ampreg 30 binder + `~1.0 kg` test bricks, covered by `F01`).
 - **Mould boards:** 22 straight-cut table-saw boards from **1× `18 mm` white melamine-faced chipboard (`2440 × 1220`)** + **1× half-sheet `12 mm` MDF** (for internal slope formers & `Ø72 × 3 mm` drain boss locator at `(0, 660)`), sealed with `F18` neutral-cure silicone + `F12` wax/PVA release.
 - **Note:** Price `F10` at B&Q (`docs/price-check-task-19.md` #13) before Wave 2 (15 Feb 2027).

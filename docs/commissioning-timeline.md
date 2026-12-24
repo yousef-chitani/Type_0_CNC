@@ -26,7 +26,7 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | 22 Mar to 4 Apr | Mix bricks A1 to A4 at 10 to 13 % epoxy, with the materials actually bought (`F03` is 1 to 3 mm, part B). Cure **48 h at 18 °C or more**, demould, saw in half, pick the epoxy level. | O pours and judges; C reads the photos | 5.5 h over 3 sessions (`eg-mix-test-plan.md` §5) |
 | 5 to 11 Apr | Final mould preparation, release as tested (D-120). | O | 5 h |
 | **12 to 25 Apr** | **Cast the BASE.** Materials indoors for 48 h first. Cure **48 h at 18 °C or more** (thermostat 20 °C), then raise 10 °C an hour to 50 °C, **hold 16 h**, cool overnight in the closed tent, then demould. At least about 4 days from pour to demould. | **O pours** (with a helper; about 44 kg of EG, so about 4 batches of 10 to 12 kg, est. 2 h) | `curing-heat.md`; batch size from `eg-mix-test-plan.md` §4, mass from the V6 base (19.66 L) |
-| **Mon 26 Apr** | **Order Wave 4** (£813.53 + `M17`, `M18` unpriced): **LiMo** rails, screws, mounts, couplings (sea, 30 to 45 working days, so about 7 to 28 Jun), and the **JLCCNC plates** (`M12` risers, sized from the rail-seat method). Paid from the 12 Apr payment (arrives by 15 Apr; all of it for the CNC, D-472). Ask LiMo first about `M13`, class H and shipping. | **O pays** | D-472; JLCCNC lead time not in the docs |
+| **Mon 26 Apr** | **Order Wave 4** (£816.94 + `M17`, `M18` unpriced): **LiMo** rails, screws, mounts, couplings (sea, 30 to 45 working days, so about 7 to 28 Jun), and the **JLCCNC plates** (`M12` risers, sized from the rail-seat method). Paid from the 12 Apr payment (arrives by 15 Apr; all of it for the CNC, D-472). Ask LiMo first about `M13`, class H and shipping. | **O pays** | D-472; JLCCNC lead time not in the docs |
 | 26 Apr to 2 May | Was the portal pour. Now: gantry frame assembly (steel only). | O | Est.: freed week 17 |
 | **3 May to 4 Jul** | **ASSESSMENT PERIODS (owner, 16 Dec). No hands-on CNC work for the owner** (assumed: none at all). The cast base waits. | O | Owner |
 | 3 May to 4 Jul | Without the owner: the V6 error budget (`v6-improvements.md` E) and the pass rule for the ±0.02 check; LinuxCNC config fixes from part C; assembly notes. | C, G | Est. |
@@ -36,7 +36,7 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | 2 to 15 Aug | X and Z axes, Z plate, brake motor, spindle clamp and spindle. | O | 10 h |
 | 16 to 29 Aug | Wire the machine to the cabinet: motors, sensors, e-stops, spindle, cooling, flow switch. | O | 10 h |
 | 30 Aug to 12 Sep | LinuxCNC on the machine: directions, scale, homing, soft limits, spindle; jog every axis. **Phase 1 done: the machine moves (about 12 Sep; was 22 Jul before the assessment block).** About 1 week of slack is inside these two weeks. | O; C fixes the config | 10 h (schedule weeks 27 and 28) |
-| **Mon 6 Sep** | **Order Wave 6** (£577.79): fixture plate `M11`, tool holders `S06`, collets `S07`, micrometer `X22`, touch probe `X23`, bolt-down vise and cutting tools `X24` (£198.12, D-473, D-474, `tooling-list.md`). After Waves 4 to 6, about £298 is left for `M17` and `M18`. | **O pays** | D-472 |
+| **Mon 6 Sep** | **Order Wave 6** (£577.79): fixture plate `M11`, tool holders `S06`, collets `S07`, micrometer `X22`, touch probe `X23`, bolt-down vise and cutting tools `X24` (£198.12, D-473, D-474, `tooling-list.md`). After Waves 4 to 6, about £251 is left for `M17` and `M18`. | **O pays** | D-472 |
 | 13 to 19 Sep | **Commissioning 1.** Tram and squareness with the dial indicator (`X01`) and square (`X10`). Find where each drive alarms, then set `MAX_VELOCITY` and `MAX_ACCELERATION` to **80 %** of that. | O; C edits `type0.ini` | Est. 5 h; `cnc-books-review.md` note 3 |
 | 20 to 26 Sep | **Commissioning 2.** Circle test with the dial indicator (backlash, quadrant spikes, squareness). Fix the mechanics first, then the D-10 screw mapping run and `COMP_FILE`, **warm up first and note the temperature** (5 °C uses up the ±0.02). | O; C | Est. 5 h; `linuxcnc.md` §7, `cnc-course-review.md` item 7 |
 | 27 Sep to 3 Oct | **First cuts.** Air cut, then aluminium facing and a pocket, with a spindle warm-up. Do not leave an ISO20 holder in a hot spindle. | O | Est. 5 h; `cnc-books-review.md` note 2 |
@@ -57,7 +57,7 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 
 ## Owner only (nobody else can do these)
 - **16 Dec to 14 Jan:** short decisions: rack stop, A12 warehouse, hose, chain, Z motor mount; log in once so the baskets can be refreshed.
-- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £965.05 (then collect the steel), Wave 2 **25 Jan** £920.37, Wave 3 **1 Mar** £428.70, Wave 4 **26 Apr** £813.53 (LiMo, JLCCNC), Wave 5 **28 Jun** £1,639.92 (spindle), Wave 6 **6 Sep** £577.79 (with tooling).
+- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £965.05 (then collect the steel), Wave 2 **25 Jan** £920.37, Wave 3 **1 Mar** £428.70, Wave 4 **26 Apr** £816.94 (LiMo, JLCCNC), Wave 5 **28 Jun** £1,639.92 (spindle), Wave 6 **6 Sep** £577.79 (with tooling).
 - **15 to 24 Jan:** build the bench first (D-469).
 - **25 Jan to 7 Feb:** PC set-up; collect the steel, measure the tubes; choose the rail-seat method (D-455) by mid-February.
 - **8 Feb to 7 Mar:** cabinet build, bench tests.

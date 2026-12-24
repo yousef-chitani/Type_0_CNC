@@ -7,11 +7,14 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 24 Dec 2026 (109th session): pre-order audit
-- **Done:** agents checked every area, and others tried to disprove each finding: 110 findings, 69 upheld, 39 corrected, 1 rejected, 1 unproven. Report: **`docs/pre-order-audit-2026-12-24.md`**. **No BOM, CAD, decision or order was changed.**
+- **Done:** agents checked every area, and others tried to disprove each finding: 110 findings, 69 upheld, 39 corrected, 1 rejected, 1 unproven. Report: **`docs/pre-order-audit-2026-12-24.md`**. The audit itself changed no BOM, CAD, decision or order.
 - **Worst:** Wave 1: `T03` needs 7 lengths, the bench partition is 76 short (sump open to the 230 V bay), `T18` still buys drawers. Wave 4: Z screw 300 too short (order 350), 650 rails do not fit (order 625), X screw 742.5. LinuxCNC: Home All would drive Z down; Z scale must be 400. Phase 1 has no air for the spindle.
 - **Limits:** Fusion not connected, geometry from the 11 Dec export; lengths marked [F] in the report need one live measurement each. LinuxCNC not run, prices not checked.
 - **Backup before the audit:** git tag `backup-2026-12-24-pre-audit`; folder copy and bundle in `C:/Users/FQN/Backups/Type_0_CNC-2026-12-24`. Fusion is not in it. Working files: `.superpowers/audit/` (this PC only, do not commit).
-- **Left:** the owner's answers to questions 1 to 9 (1 to 5 before 25 Jan); then the corrections.
+- **Then (Fusion open):** all six [F] points measured in `Type_0_v6` v69 and tested solid against solid; all stand. `M01`, `M02` to 625, `M05` X 742.5 and Z 350 (+£3.41; Wave 4 £816.94), D-485. The model still shows the old screw lengths. The adopted 23 Dec layout copies the machine unchanged, so the lengths hold for it; it is still not in `Type_0_v6`. Bench cut list rewritten, partition 985 wide in `v6_bench_doors.py` (not run).
+- **Owner's answers:** `G16` plate to Wave 3; UK barrel nuts; AliExpress cabinet parts and `M10` to 15 Jan. **Not in the BOM yet:** waiting for prices (Antigravity task 20261224140313-370f45).
+- **Fusion link:** MathWorksServiceHost held port 27182; its login start is now off. Fusion answered on its own port (`http://127.0.0.1:<port>/mcp`).
+- **Left:** the Wave 1 lines; Y screw length from LiMo's BK12 drawing; audit questions 3, 4 and 6 to 9.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, item 00.
 
 ## 23 Dec 2026 (108th session): smaller enclosure sketched, then adopted by the owner (D-476 to D-484)
