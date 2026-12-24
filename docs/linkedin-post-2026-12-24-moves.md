@@ -6,11 +6,11 @@ Facts: D-476 to D-484 (smaller layout, monitor on an arm, keyboard); 489 decisio
 
 ## Post
 
-I've been working on the design of my CNC mill, and this week was about making its footprint smaller.
+I've been working on the design of my CNC mill, and this week was mostly about making it smaller.
 
-The electronics have moved from the side to the front, and the pneumatic panel has gone to the rear, both under the bench. The monitor is on an arm now with the HMI under it, so I can move it to wherever I'm working.
+The electronics and pneumatics used to sit at the side, so I've moved them under the bench. The monitor is on an arm now with the keyboard under it, which I think will make it a lot nicer to use.
 
-These are just some of the recent changes. I keep a log of every decision I make on this machine and it's past 400 now, which I think will help a lot when I start putting it together.
+I keep a log of my design decisions and it's past 400 now. I'd rather sort things out in CAD than halfway through the build.
 
 #CNC #MechanicalEngineering #PrintNC #Fusion360
 
