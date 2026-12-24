@@ -43,51 +43,63 @@ def names(step):
                     yield m[1], style.get(i, (0.6, 0.6, 0.6))
 
 
-def main(step, out):
-    from OCP.Bnd import Bnd_Box
-    from OCP.BRep import BRep_Tool
-    from OCP.BRepBndLib import BRepBndLib
-    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+def solids(step):
+    """Every body of the STEP: [(name, colour, shape)], in the file's order."""
     from OCP.STEPControl import STEPControl_Reader
-    from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_SOLID
+    from OCP.TopAbs import TopAbs_SOLID
     from OCP.TopExp import TopExp_Explorer
-    from OCP.TopLoc import TopLoc_Location
-    from OCP.TopoDS import TopoDS
     rd = STEPControl_Reader()
     rd.ReadFile(step)
     rd.TransferRoots()
-    solids, x = [], TopExp_Explorer(rd.OneShape(), TopAbs_SOLID)
+    got, x = [], TopExp_Explorer(rd.OneShape(), TopAbs_SOLID)
     while x.More():
-        solids.append(x.Current())
+        got.append(x.Current())
         x.Next()
     name = list(names(step))
-    if len(name) != len(solids):
-        raise SystemExit("%d names, %d solids" % (len(name), len(solids)))
+    if len(name) != len(got):
+        raise SystemExit("%d names, %d solids" % (len(name), len(got)))
+    return [(n, c, s) for (n, c), s in zip(name, got)]
+
+
+def mesh(s, V, T):
+    """Adds the body's triangles to V (point lists, mm) and T; returns how many triangles."""
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+    BRepMesh_IncrementalMesh(s, 0.05, False, 0.2, True)
+    f, was, at = TopExp_Explorer(s, TopAbs_FACE), len(T), sum(map(len, V))
+    while f.More():
+        face, loc = TopoDS.Face_s(f.Current()), TopLoc_Location()
+        f.Next()
+        m = BRep_Tool.Triangulation_s(face, loc)
+        if m is None:
+            continue
+        tr = loc.Transformation()
+        p = [m.Node(j + 1).Transformed(tr) for j in range(m.NbNodes())]
+        V.append([(a.X(), a.Y(), a.Z()) for a in p])
+        t = [m.Triangle(j + 1).Get() for j in range(m.NbTriangles())]
+        flip = face.Orientation() == TopAbs_REVERSED
+        T += [(at + a - 1, at + (c if flip else b) - 1, at + (b if flip else c) - 1) for a, b, c in t]
+        at += len(p)
+    return len(T) - was
+
+
+def main(step, out):
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
     got = {k: ([], [], [], []) for k in PARTS}
-    for (n, colour), s in zip(name, solids):
+    for n, colour, s in solids(step):
         b = Bnd_Box()
         BRepBndLib.Add_s(s, b)
         q = b.Get()
         for k, test in PARTS.items():
-            if not test(n, q[:3], q[3:]):
-                continue
-            BRepMesh_IncrementalMesh(s, 0.05, False, 0.2, True)
-            V, T, C, N = got[k]
-            N.append(n)
-            f = TopExp_Explorer(s, TopAbs_FACE)
-            while f.More():
-                face, loc = TopoDS.Face_s(f.Current()), TopLoc_Location()
-                f.Next()
-                m = BRep_Tool.Triangulation_s(face, loc)
-                if m is None:
-                    continue
-                at, tr = sum(map(len, V)), loc.Transformation()
-                p = [m.Node(j + 1).Transformed(tr) for j in range(m.NbNodes())]
-                V.append([(a.X(), a.Y(), a.Z()) for a in p])
-                t = [m.Triangle(j + 1).Get() for j in range(m.NbTriangles())]
-                flip = face.Orientation() == TopAbs_REVERSED
-                T += [(at + a - 1, at + (c if flip else b) - 1, at + (b if flip else c) - 1) for a, b, c in t]
-                C += [colour] * len(t)
+            if test(n, q[:3], q[3:]):
+                V, T, C, N = got[k]
+                N.append(n)
+                C += [colour] * mesh(s, V, T)
     keep = {}
     for k, (V, T, C, N) in got.items():
         v = np.concatenate(V).astype("f4")
