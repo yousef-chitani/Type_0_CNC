@@ -4,7 +4,7 @@ Uses the scenes and helpers of cad_update_clip.py.
 
     blender -b cad/v6/render/cad-old.blend -P tools/blender/cad_moves_clip.py -- <frames dir> old [every nth frame] [screen dir] [size %]
     blender -b cad/v6/render/cad-v6.1.blend -P tools/blender/cad_moves_clip.py -- <frames dir> new ... (the same)
-    python tools/blender/cad_moves_clip.py <frames dir> <out.mp4> [voice file] [voice file of the ending]
+    python tools/blender/cad_moves_clip.py <frames dir> <out.mp4> [voice file]
 
 Run one Blender at a time: three together filled the memory and froze the PC (24 Dec 2026).
 
@@ -31,43 +31,38 @@ def beat(n):
     return 0.02 + n * SECONDS / 48
 
 
-ARM = beat(20)  # when the arm part starts
+ARM = beat(22)  # when the arm part starts
 # the ending: out to the front, the decision log over the blurred machine, five decisions on the machine, back to the first frame
-FRONT, BLUR, LOG, SHARP, BACK, WIPE = (beat(n) for n in (32, 32, 33, 37, 39, 46))
-PARTS = [beat(n) - 0.04 for n in (39, 41, 42, 43, 44, 45.5)]  # each decision lights up, then the last one goes out
+FRONT, BLUR, LOG, SHARP, BACK, WIPE = (beat(n) for n in (34, 34, 35, 38, 40, 46))
+PARTS = [beat(n) - 0.04 for n in (40, 41, 42, 43, 44, 45.5)]  # each decision lights up, then the last one goes out
 FACE = (0, 8, (93, 350, 110), 1900)
 DECISIONS = [  # number, words, part (pick_parts.py), its label's place from the part's middle (px)
     ("D-39", "The spindle", "spindle", (-345, -105)), ("D-383", "A cast base", "base", (-330, 170)), ("D-385", "The fixture plate", "plate", (-330, -190)),
     ("D-479", "A custom keyboard", "keyboard", (-380, -160)), ("D-484", "A hatchback tool locker", "locker", (60, -235))]
-FIRST_SCREEN = beat(9)  # the monitor's pictures start when the new layout first shows
-LINE = [(beat(n), (x,)) for n, x in ((9, 1), (10, 0), (11, 0), (12, 1), (13, 1), (14, 0), (16, 0), (17, 0.5), (18, 0.5), (19, 0), (46, 0), (47, 1))]
-MOVE = {"b": (beat(8), beat(11)), "c": (beat(12), beat(15))}  # when each panel travels
+FIRST_SCREEN = beat(10)  # the monitor's pictures start when the new layout first shows
+LINE = [(beat(n), (x,)) for n, x in ((10, 1), (11, 0), (12, 0), (13, 1), (14, 1), (15, 0), (18, 0), (19, 0.5), (20.5, 0.5), (21.5, 0), (46, 0), (47, 1))]
+MOVE = {"b": (beat(9), beat(12)), "c": (beat(13), beat(16))}  # when each panel travels
 # how much of each picture: "full", "open" (no doors) and "bare" (no doors, no bench)
-LOOK = {"old": [(beat(6), (1, 0, 0)), (beat(7), (0, 1, 0)), (9.0, (0, 1, 0)), (9.1, (1, 0, 0))],
-        "new": [(7.7, (0, 1, 0)), (7.8, (0, 0.3, 0.7)), (beat(15), (0, 0.3, 0.7)), (beat(16), (1, 0, 0))]}
+LOOK = {"old": [(beat(6), (1, 0, 0)), (beat(7), (0, 1, 0)), (beat(15) + 0.1, (0, 1, 0)), (beat(15) + 0.2, (1, 0, 0))],
+        "new": [(beat(13) + 0.1, (0, 1, 0)), (beat(13) + 0.2, (0, 0.3, 0.7)), (beat(17), (0, 0.3, 0.7)), (beat(18), (1, 0, 0))]}
 CAMERA = [(beat(n), v) for n, v in [
-    (3, HOME), (7, SIDE), (15, SIDE), (17, "above"), (18, "above"), (20, (80, 9, (560, -60, 560), 1500)), (23, (80, 8, (700, -200, 570), 1250)),
-    (24, (79, 7, (870, -285, 590), 720)), (25, (79, 7, (870, -285, 590), 720)), (27, (72, 10, (480, -260, 560), 1350)),
-    (29, (68, 10, (480, -280, 560), 1300)), (32, FACE), (37, FACE), (39, HOME)]]
+    (3, HOME), (7, SIDE), (17, SIDE), (19, "above"), (20.5, "above"), (22, (80, 9, (560, -60, 560), 1500)), (25, (80, 8, (700, -200, 570), 1250)),
+    (26, (79, 7, (870, -285, 590), 720)), (27, (79, 7, (870, -285, 590), 720)), (29, (72, 10, (480, -260, 560), 1350)),
+    (31, (68, 10, (480, -280, 560), 1300)), (34, FACE), (38, FACE), (40, HOME)]]
 LOG_FILE = "cad/v6/render/decisions.md"  # a copy of the newest docs/decisions.md
-PAUSE = (9.6, 2.7)  # the voice waits here for the view from above
-# take 8 as edited (take-08-edit.wav), word by word and without PAUSE; see subtitles.py for the marks
+# takes 20 and 23 joined (voice_join.py), word by word in seconds of the clip; see subtitles.py for the marks
 WORDS = [
-    [(0.50, "I\u2019ve"), (0.62, "been"), (0.70, "working"), (0.96, "on"), (1.12, "/the"), (1.22, "design"), (1.52, "of"), (1.64, "my"), (1.80, "CNC"), (2.16, "mill.")],
-    [(3.36, "This"), (3.54, "week"), (3.74, "I\u2019ve"), (3.92, "made"), (4.04, "/the"), (4.14, "footprint"), (4.42, "smaller")],
-    [(4.82, "by"), (5.00, "moving"), (5.24, "the"), (5.36, "electronics"), (5.68, "/from"), (5.90, "the"), (6.02, "side"), (6.28, "to"), (6.44, "the"), (6.52, "front,")],
-    [(7.50, "and"), (7.62, "the"), (7.72, "pneumatic"), (8.12, "panel"), (8.32, "/from"), (8.48, "the"), (8.60, "side"), (8.82, "to"), (8.98, "the"), (9.06, "rear.")],
-    [(10.10, "I\u2019ve"), (10.28, "also"), (10.46, "mounted"), (10.78, "/the"), (10.96, "monitor"), (11.22, "on"), (11.36, "an"), (11.50, "arm")],
-    [(12.08, "and"), (12.22, "put"), (12.34, "the"), (12.44, "HMI"), (12.84, "under"), (13.08, "it,")],
-    [(13.56, "giving"), (13.80, "me"), (13.92, "the"), (14.04, "freedom"), (14.26, "/to"), (14.42, "move"), (14.60, "it"), (14.70, "around.")],
-]
-VOICE_2 = 18.02  # when the second recording starts (take 16); its words are timed from its own start
-WORDS_2 = [
-    [(0.88, "These"), (1.02, "are"), (1.12, "just"), (1.26, "some"), (1.50, "of"), (1.58, "the"), (1.68, "/refinements"), (2.14, "I\u2019ve"), (2.30, "made"), (2.46, "recently.")],
-    [(3.54, "I"), (3.64, "have"), (3.76, "a"), (3.86, "log"), (3.98, "of"), (4.12, "over"), (4.30, "400"), (4.68, "/decisions"), (5.22, "I\u2019ve"), (5.42, "made.")],
-    [(6.52, "I"), (6.98, "record"), (7.28, "any"), (7.48, "small"), (7.78, "/improvements"), (8.30, "I"), (8.54, "make")],
-    [(9.14, "as"), (9.26, "I"), (9.34, "prepare"), (9.60, "to"), (9.76, "actually"), (10.04, "/assemble"), (10.44, "the"), (10.60, "machine,")],
-    [(11.60, "and"), (11.74, "that\u2019s"), (11.94, "why...")],
+    [(0.24, "I\u2019ve"), (0.40, "been"), (0.50, "working"), (0.80, "on"), (0.94, "/the"), (1.04, "design"), (1.30, "of"), (1.44, "my"), (1.60, "CNC"), (1.92, "mill.")],
+    [(3.02, "This"), (3.18, "week"), (3.44, "I\u2019ve"), (3.76, "made"), (3.88, "/the"), (4.00, "footprint"), (4.30, "smaller")],
+    [(4.80, "by"), (5.04, "moving"), (5.28, "the"), (5.44, "electronics"), (5.86, "panel"), (6.24, "/from"), (6.52, "the"), (6.64, "side"), (6.98, "to"), (7.22, "the"), (7.32, "front,")],
+    [(8.02, "and"), (8.12, "the"), (8.22, "pneumatic"), (8.58, "panel"), (8.92, "/from"), (9.30, "the"), (9.40, "side"), (9.78, "to"), (10.12, "the"), (10.22, "rear.")],
+    [(13.96, "I\u2019ve"), (14.36, "also"), (14.56, "mounted"), (14.88, "/the"), (15.06, "monitor"), (15.34, "on"), (15.54, "an"), (15.66, "arm")],
+    [(15.96, "and"), (16.18, "put"), (16.32, "the"), (16.42, "HMI"), (16.84, "under"), (17.06, "it,")],
+    [(17.66, "giving"), (17.80, "me"), (17.94, "the"), (18.02, "freedom"), (18.28, "/to"), (18.44, "move"), (18.64, "it"), (18.72, "around.")],
+    [(19.74, "These"), (19.84, "are"), (19.92, "just"), (20.02, "some"), (20.26, "of"), (20.34, "the"), (20.44, "/refinements"), (20.86, "I\u2019ve"), (21.04, "made"), (21.18, "recently.")],
+    [(22.38, "I"), (22.46, "have"), (22.58, "a"), (22.66, "log"), (22.82, "of"), (22.96, "over"), (23.10, "400"), (23.50, "/decisions"), (24.06, "I\u2019ve"), (24.32, "made.")],
+    [(26.38, "I"), (26.48, "want"), (26.62, "to"), (26.74, "get"), (26.88, "it"), (27.02, "right"), (27.20, "/before"), (27.44, "I"), (27.58, "actually"), (27.80, "build"), (28.08, "the"), (28.22, "machine,")],
+    [(29.60, "and"), (29.74, "that\u2019s"), (29.96, "why...")],
 ]
 # each panel: the middle of its old place, two handles for the curve, the middle of its new place (mm), and its turn
 PATHS = {
@@ -122,9 +117,9 @@ def panel(k, scene, t):
 def arm(t):
     """The monitor arm, t seconds into its part: from the front out to the side, back in, then forward and aft while the screen turns."""
     b = lambda n: beat(n) - ARM
-    if t < b(27):
-        return arm_swing.pose(keyed([(b(20), (1,)), (b(23), (0,)), (b(25), (0,)), (b(27), (1,))], t)[0])
-    return arm_swing.reach(*keyed([(b(27), (0, 0)), (b(28), (290, 26)), (b(29), (20, -10)), (b(30), (0, 0))], t))
+    if t < b(29):
+        return arm_swing.pose(keyed([(b(22), (1,)), (b(25), (0,)), (b(27), (0,)), (b(29), (1,))], t)[0])
+    return arm_swing.reach(*keyed([(b(29), (0, 0)), (b(30), (290, 26)), (b(31), (20, -10)), (b(32), (0, 0))], t))
 
 def path(shot, u):
     """The panel's middle (mm) and turn (degrees) at u, 0 in the old layout and 1 in the new."""
@@ -243,7 +238,7 @@ def render(folder, scene, step="1", screen=None, size="100"):
             if Path(sc.render.filepath).exists():  # carry on after a stop
                 continue
             bpy.ops.render.render(write_still=True)
-            time.sleep(0.4)  # leaves the graphics card free for the desktop
+            time.sleep(0.2)  # leaves the graphics card free for the desktop
 
 
 def parts(folder, hub):
@@ -370,19 +365,13 @@ def picture(folder, i):
     return im
 
 
-def cut(folder, out, voice=None, voice_2=None):
+def cut(folder, out, voice=None):
     import subtitles
-    at, wait = PAUSE
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1350", "-r", str(FPS), "-i", "-"]
     if voice:
-        sound = ("[1]asplit[a][b];[a]atrim=0:%.3f,afade=t=in:d=0.15,afade=t=out:st=%.3f:d=0.08,apad=pad_dur=%.3f[c];[b]atrim=%.3f,asetpts=PTS-STARTPTS,"
-                 "afade=t=in:d=0.08[d];[c][d]concat=n=2:v=0:a=1,afade=t=out:st=%.2f:d=0.3,apad[one]" % (at, at - 0.08, wait, at, VOICE_2 + 0.2))
-        two = voice_2 or voice
-        sound += ";[2]afade=t=in:d=0.1,adelay=%d:all=1,volume=%d,afade=t=out:st=%.2f:d=0.2,apad[two];[one][two]amix=2:normalize=0[v]" % (VOICE_2 * 1000, bool(voice_2), SECONDS - 0.2)
-        cmd += ["-i", voice, "-i", two, "-filter_complex", sound, "-map", "0:v", "-map", "[v]", "-t", "%.3f" % SECONDS, "-c:a", "aac", "-b:a", "192k"]
+        cmd += ["-i", voice, "-map", "0:v", "-map", "1:a", "-af", "apad", "-t", "%.3f" % SECONDS, "-c:a", "aac", "-b:a", "192k"]
     p = subprocess.Popen(cmd + ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    lines = [[(t + (wait if t > at else 0), w) for t, w in row] for row in WORDS]
-    lines += [[(t + VOICE_2, w) for t, w in row] for row in WORDS_2]
+    lines = WORDS
     ends = [min(row[-1][0] + HOLD, after) for row, after in zip(lines, [n[0][0] - 0.06 for n in lines[1:]] + [SECONDS + 1])]
     for i in range(round(SECONDS * FPS)):
         im, t = picture(folder, i), i / FPS
@@ -399,4 +388,4 @@ if __name__ == "__main__":
     if "--" in sys.argv:
         render(*sys.argv[sys.argv.index("--") + 1:])
     else:
-        cut(*sys.argv[1:5])
+        cut(*sys.argv[1:4])

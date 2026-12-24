@@ -43,8 +43,8 @@ docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (17 files)
   type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (8 files)  # simulator ini builder + checks
-tools/  (103 files)  # calc scripts, BOM generators, hook
-  blender/  (21 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (104 files)  # calc scripts, BOM generators, hook
+  blender/  (22 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -143,7 +143,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   elbow(p), pose(u), place(p, turn), reach(out, turn)
 - `tools/blender/cad_look.py` (300) Draw a CAD export in Blender the way Fusion's viewport shows it: flat shading, black edges, dark blue backgrou  
   shade(m, rgb, alpha, wood), cad_edges(o), tubes(e), panel(name, lo, hi, rgb), view(az, el, at_mm, width_mm), wood_material(), patches(o, i), paint(o, i, mat, when, gra...
-- `tools/blender/cad_moves_clip.py` (402) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
+- `tools/blender/cad_moves_clip.py` (391) The second update clip, one shot without cuts: the electronics move and a line wipes left to the new layout, w  
   beat(n), keyed(keys, t), camera(scene, t), frame(scene, i), line(t), look(scene, t), panel(k, scene, t), arm(t), path(shot, u), tree(o), lift(obs, name), split_high(o,...
 - `tools/blender/cad_update_clip.py` (157) The CAD-look update clip: old layout, new layout, the monitor arm swinging in, the simulator running on its sc  
   ease(u), at(shot, u), starts(), swing(u), turn_arm(pose), monitor(picture), render(folder, scene, step, shots, screen), cut(folder, out, voice)
@@ -170,6 +170,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   bodies(step), main(step, src, dst)
 - `tools/blender/subtitles.py` (58) Subtitles for the update clips: no box, one plain sans font, words that arrive as they are spoken.  
   font(), scrim(w, h), draw(img, words, t, until)
+- `tools/blender/voice_join.py` (43) Lay pieces of raw takes on one timeline, with the room's own sound between them; clean the result afterwards i  
+  read(path), main(table, out)
 - `tools/blender/voice_recorder.py` (216) Record a voiceover: level meter, record, play; cleaning only when asked. Needs ffmpeg, DeepFilterNet (NET belo  
   mics(), levels(path), ff(src, dst, chain), clean(src, dst), class Mic, window(test_input)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
