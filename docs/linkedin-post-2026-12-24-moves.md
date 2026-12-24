@@ -2,7 +2,7 @@
 
 For the owner to edit and post. The second take on `docs/linkedin-post-2026-12-23-smaller.md`: post one or the other. Video: `docs/img/linkedin/2026-12-24-moves/moves.mp4` (the owner's own voice, subtitles burnt in). The monitor shows real footage of the LinuxCNC simulator with this machine's config, sped up 8 times.
 The new layout is `Type_0_v6.1` (v7, exported 24 Dec); the large one is the layout before it.
-Facts: D-476 to D-484 (smaller layout, monitor on an arm, keyboard); 489 decisions in the log on 24 Dec; parts shown: D-39, D-383, D-385, D-479, D-484. The scrolling log leaves out rows with prices, shops, people and dates (`tools/blender/decision_log.py`). Made with `tools/blender/cad_moves_clip.py`; the voice is takes 8 and 16, cleaned with `tools/blender/voice_recorder.py`.
+Facts: D-476 to D-484 (smaller layout, monitor on an arm, keyboard); 489 decisions in the log on 24 Dec; parts shown: D-39, D-383, D-385, D-479, D-484. The scrolling log leaves out rows with prices, shops, people and dates (`tools/blender/decision_log.py`). Made with `tools/blender/cad_moves_clip.py`; the voice is takes 8 and 16, cleaned with `tools/blender/voice_recorder.py`. A version with music is local only, `cad/v6/render/moves-music.mp4` (made with `tools/blender/add_music.py`): the track is commercial, so it stays out of this public repo.
 
 ## Post
 

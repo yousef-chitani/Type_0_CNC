@@ -43,8 +43,8 @@ docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (s
 linuxcnc/  (17 files)
   type0/  (17 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (8 files)  # simulator ini builder + checks
-tools/  (102 files)  # calc scripts, BOM generators, hook
-  blender/  (20 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
+tools/  (103 files)  # calc scripts, BOM generators, hook
+  blender/  (21 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (37 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
@@ -135,6 +135,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
   draw(ax, tall, zoom)
+- `tools/blender/add_music.py` (84) Put a music track under a finished clip: picks a stretch that loops with the clip, and dips it while the voice  
+  read(path, rate, ch), flux(x, rate, hop), best_start(path, length), main(clip, track, out, repeat, level, start)
 - `tools/blender/animate.py` (449) Animate the Type_0_v6 axes (task 36): a short demo pass over the fixture plate.  
   axis_of(o), groups(), animate(path), reset_pose(), clear_clip(), motion_clip(rapid, plunge, feed, view, orbit), tool_change_clip(drop, take), film_clip(drop, take)
 - `tools/blender/arm_swing.py` (60) The monitor arm's joints, from tools/fusion/v6_small_enclosure_console.py (D-477): where each part goes when t  
