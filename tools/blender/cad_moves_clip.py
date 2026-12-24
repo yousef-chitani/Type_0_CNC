@@ -47,8 +47,7 @@ LOOK = {"old": [(beat(6), (1, 0, 0)), (beat(7), (0, 1, 0)), (beat(15) + 0.1, (0,
         "new": [(beat(13) + 0.1, (0, 1, 0)), (beat(13) + 0.2, (0, 0.3, 0.7)), (beat(17), (0, 0.3, 0.7)), (beat(18), (1, 0, 0))]}
 CAMERA = [(beat(n), v) for n, v in [
     (3, HOME), (7, SIDE), (17, SIDE), (19, "above"), (20.5, "above"), (22, (80, 9, (560, -60, 560), 1500)), (25, (80, 8, (700, -200, 570), 1250)),
-    (26, (79, 7, (870, -285, 590), 720)), (27, (79, 7, (870, -285, 590), 720)), (29, (72, 10, (480, -260, 560), 1350)),
-    (31, (68, 10, (480, -280, 560), 1300)), (34, FACE), (38, FACE), (40, HOME)]]
+    (26, (79, 7, (870, -285, 590), 720)), (28, (79, 7, (870, -285, 590), 720)), (31, (68, 10, (480, -280, 560), 1300)), (34, FACE), (38, FACE), (40, HOME)]]
 LOG_FILE = "cad/v6/render/decisions.md"  # a copy of the newest docs/decisions.md
 # takes 20 and 23 joined (voice_join.py), word by word in seconds of the clip; see subtitles.py for the marks
 WORDS = [
@@ -57,8 +56,7 @@ WORDS = [
     [(4.80, "by"), (5.04, "moving"), (5.28, "the"), (5.44, "electronics"), (5.86, "panel"), (6.24, "/from"), (6.52, "the"), (6.64, "side"), (6.98, "to"), (7.22, "the"), (7.32, "front,")],
     [(8.02, "and"), (8.12, "the"), (8.22, "pneumatic"), (8.58, "panel"), (8.92, "/from"), (9.30, "the"), (9.40, "side"), (9.78, "to"), (10.12, "the"), (10.22, "rear.")],
     [(13.96, "I\u2019ve"), (14.36, "also"), (14.56, "mounted"), (14.88, "/the"), (15.06, "monitor"), (15.34, "on"), (15.54, "an"), (15.66, "arm")],
-    [(15.96, "and"), (16.18, "put"), (16.32, "the"), (16.42, "HMI"), (16.84, "under"), (17.06, "it,")],
-    [(17.66, "giving"), (17.80, "me"), (17.94, "the"), (18.02, "freedom"), (18.28, "/to"), (18.44, "move"), (18.64, "it"), (18.72, "around.")],
+    [(15.96, "and"), (16.18, "put"), (16.32, "the"), (16.42, "HMI"), (16.84, "under"), (17.06, "it.")],
     [(19.74, "These"), (19.84, "are"), (19.92, "just"), (20.02, "some"), (20.26, "of"), (20.34, "the"), (20.44, "/refinements"), (20.86, "I\u2019ve"), (21.04, "made"), (21.18, "recently.")],
     [(22.38, "I"), (22.46, "have"), (22.58, "a"), (22.66, "log"), (22.82, "of"), (22.96, "over"), (23.10, "400"), (23.50, "/decisions"), (24.06, "I\u2019ve"), (24.32, "made.")],
     [(26.38, "I"), (26.48, "want"), (26.62, "to"), (26.74, "get"), (26.88, "it"), (27.02, "right"), (27.20, "/before"), (27.44, "I"), (27.58, "actually"), (27.80, "build"), (28.08, "the"), (28.22, "machine,")],
@@ -115,11 +113,10 @@ def panel(k, scene, t):
 
 
 def arm(t):
-    """The monitor arm, t seconds into its part: from the front out to the side, back in, then forward and aft while the screen turns."""
+    """The monitor arm, t seconds into its part: from the front out to the side, and back in after the close-up."""
     b = lambda n: beat(n) - ARM
-    if t < b(29):
-        return arm_swing.pose(keyed([(b(22), (1,)), (b(25), (0,)), (b(27), (0,)), (b(29), (1,))], t)[0])
-    return arm_swing.reach(*keyed([(b(29), (0, 0)), (b(30), (290, 26)), (b(31), (20, -10)), (b(32), (0, 0))], t))
+    return arm_swing.pose(keyed([(b(22), (1,)), (b(25), (0,)), (b(28), (0,)), (b(31), (1,))], t)[0])
+
 
 def path(shot, u):
     """The panel's middle (mm) and turn (degrees) at u, 0 in the old layout and 1 in the new."""
