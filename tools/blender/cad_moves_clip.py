@@ -16,18 +16,19 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from cad_update_clip import FPS, HOLD, KEYS, SCREEN, at, ease, monitor, swing  # noqa: E402
+import arm_swing  # noqa: E402
+from cad_update_clip import FPS, HOLD, ease, monitor, turn_arm  # noqa: E402
 
 HOME = (45, 35.26, (185, 340, -10), 2130)  # Fusion's home view: front, right and top
-# name, seconds, from, to (azimuth, elevation, point in mm, width in mm), swipe from and to (seconds) or the one layout shown
+SIDE = (62, 16, (240, 300, 40), 2250)  # both cuts between the layouts happen on this one view, so the machine stays put
+# name, seconds, camera [(seconds, (azimuth, elevation, point in mm, width in mm)), ...], swipe from and to (seconds) or the one layout shown
 SHOTS = [
-    ("a", 4.9, HOME, (41, 32, (150, 340, -10), 2080), (3.6, 4.6)),
-    ("b", 2.6, (64, 13, (240, 200, 90), 2350), (28, 17, (120, 100, 40), 2050), (0.75, 1.5)),
-    ("c", 2.3, (64, 14, (330, 480, 60), 2200), (56, 14, (230, 420, 20), 1950), (0.7, 1.35)),
-    ("e", 3.2, (8, 20, (520, -150, 500), 1350), KEYS, "new"),
-    ("f", 3.2, KEYS, (12, 16, (500, -170, 520), 1300), "new"),
+    ("a", 4.9, [(2.2, HOME), (4.9, SIDE)], (3.6, 4.6)),
+    ("b", 2.6, [(0, SIDE)], (0.75, 1.5)),
+    ("c", 2.3, [(0, SIDE)], (0.7, 1.35)),
+    ("e", 7.0, [(0.2, (80, 9, (560, -60, 560), 1500)), (2.0, (80, 8, (700, -200, 570), 1250)), (3.1, (79, 7, (870, -285, 590), 720)),
+                (3.5, (79, 7, (870, -285, 590), 720)), (4.7, (72, 10, (480, -260, 560), 1350)), (7.0, (68, 10, (480, -280, 560), 1300))], "new"),
 ]
-SWING = {"e": (0.1, 1.9, 0, 1), "f": (0.5, 2.3, 1, 0.35)}  # the arm: from and to (seconds), then how far in (0 folded, 1 in front)
 MOVE = {"b": (0.2, 2.2), "c": (0.15, 1.9)}  # when the panel of that shot travels
 VOICE_FROM = 0.0
 # take 8 as edited (take-08-edit.wav), word by word; see subtitles.py for the marks
@@ -45,6 +46,30 @@ PATHS = {
     "b": ((430.5, 360, 707), (1900, 360, 707), (92, -1450, -225), (92, 62.5, -225), 90),
     "c": ((590, 752, 360), (1750, 752, 360), (1550, 752, -220), (350, 752, -220), 0),
 }
+
+
+def keyed(keys, t):
+    """Eased from one key to the next; keys are (seconds, numbers)."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (a, p), (b, q) in zip(keys, keys[1:]):
+        if t < b:
+            u = ease((t - a) / (b - a))
+            return [x + (y - x) * u for x, y in zip(p, q)]
+    return keys[-1][1]
+
+
+def camera(shot, t):
+    flat = [(s, (az, el, *at, math.log(w))) for s, (az, el, at, w) in shot[2]]
+    az, el, x, y, z, w = keyed(flat, t)
+    return az, el, (x, y, z), math.exp(w)
+
+
+def arm(t):
+    """The monitor arm in shot e: from the front out to the side, back in, then forward and aft while the screen turns."""
+    if t < 4.7:
+        return arm_swing.pose(keyed([(0.2, (1,)), (2.0, (0,)), (3.4, (0,)), (4.7, (1,))], t)[0])
+    return arm_swing.reach(*keyed([(4.6, (0, 0)), (5.5, (290, 26)), (6.4, (20, -10)), (7.0, (90, 4))], t))
 
 
 def path(shot, u):
@@ -136,7 +161,7 @@ def place(hub, shot, scene, u):
 
 def seen(shot, scene, t):
     """Is this layout in the picture at t seconds of the shot?"""
-    w = shot[4]
+    w = shot[3]
     return w == scene if isinstance(w, str) else (t <= w[1] + 0.05 if scene == "old" else t >= w[0] - 0.05)
 
 
@@ -156,13 +181,12 @@ def render(folder, scene, step="1", shots="", screen=None, size="100"):
             for i in range(0, n, int(step)):
                 if not seen(s, scene, i / FPS):
                     continue
-                cad_look.view(*at((s[0], None, None, s[2], s[3]), i / (n - 1)))
+                cad_look.view(*camera(s, i / FPS))
                 for k in "bc":
                     a, b = MOVE[k]
                     place(hub[k], k, scene, ease((i / FPS - a) / (b - a)) if k == s[0] else scene == "new")
                 if scene == "new":
-                    a, b, p, q = SWING.get(s[0], (0, 1, 1, 1))
-                    swing(p + (q - p) * ease((i / FPS - a) / (b - a)))
+                    turn_arm(arm(i / FPS) if s[0] == "e" else arm_swing.pose(1))
                 if image:
                     image.filepath = "%s/s%04d.png" % (screen, max(0, first + i - late))
                     image.reload()
@@ -187,7 +211,7 @@ def picture(folder, s, i):
         if scene == "new" and file("solid").exists():  # the bench see-through, so the panel is seen arriving inside it
             im = Image.blend(im, Image.open(file("solid")).convert("RGBA"), 0.3)
         return im
-    t, w = i / FPS, s[4]
+    t, w = i / FPS, s[3]
     if isinstance(w, str):
         return load(w)
     u = ease((t - w[0]) / (w[1] - w[0]))

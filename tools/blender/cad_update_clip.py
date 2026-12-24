@@ -67,10 +67,14 @@ def starts():
 
 
 def swing(u):
+    import arm_swing
+    turn_arm(arm_swing.pose(u))
+
+
+def turn_arm(pose):
     import bpy
     from mathutils import Matrix
-    import arm_swing
-    for name, (pivot, to, turn) in arm_swing.pose(u).items():
+    for name, (pivot, to, turn) in pose.items():
         o = bpy.data.objects[name]
         if "home" not in o:
             o["home"] = [x for r in o.matrix_world for x in r]
