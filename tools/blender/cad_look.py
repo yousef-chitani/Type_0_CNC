@@ -255,11 +255,26 @@ def soften():
 
 def build(glb, out, skip=()):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    load(glb, skip)
+    draw()
+    bpy.ops.wm.save_as_mainfile(filepath=out)
+
+
+def load(glb, skip=(), move_mm=(0, 0, 0)):
+    """Add a model to the scene, without the parts whose name contains one of `skip`, moved by some mm."""
+    before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=glb, merge_vertices=False)
-    sc = bpy.context.scene
-    bpy.context.view_layer.update()
-    for o in [o for o in sc.objects if o.type == "MESH" and any(s in o.name for s in skip)]:
+    new = [o for o in bpy.data.objects if o not in before]
+    for o in [o for o in new if o.parent is None]:
+        o.location += Vector(move_mm) / 1000
+    for o in [o for o in new if o.type == "MESH" and any(s in o.name for s in skip)]:
         bpy.data.objects.remove(o)
+    bpy.context.view_layer.update()
+
+
+def draw():
+    """Flat colours, CAD lines, camera and background for everything in the scene."""
+    sc = bpy.context.scene
     obs = [o for o in sc.objects if o.type == "MESH"]
     moving = [o for o in obs if o.name.startswith("Arm ")]  # split_arm.py: these keep their own lines, to move with them
     e = np.concatenate([cad_edges(o) for o in obs if o not in moving])
@@ -284,7 +299,6 @@ def build(glb, out, skip=()):
     sc.render.engine, sc.eevee.taa_render_samples = "BLENDER_EEVEE", 16
     sc.render.resolution_x, sc.render.resolution_y, sc.render.fps = W, H, 24
     sc.view_settings.view_transform = "Standard"
-    bpy.ops.wm.save_as_mainfile(filepath=out)
 
 
 if __name__ == "__main__" and "--" in sys.argv:
