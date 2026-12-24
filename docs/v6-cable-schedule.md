@@ -70,7 +70,7 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | **Data** | | | | | | | |
 | C70 | mini-PC | Mesa | - | Ethernet | A | grey | not in BOM |
 | C71 | mini-PC, USB adapter `E24` | VFD RS+, RS- | - | screened pair | A | grey | `E24`, cable not in BOM |
-| C72 | mini-PC | monitor | HDMI coupler `E30` | HDMI | A, front | grey | cable not in BOM |
+| C72 | mini-PC | monitor | - (PC beside the monitor, D-483) | HDMI | front | grey | cable not in BOM |
 | **Water and coolant** | | | | | | | |
 | H01, H02 | bucket pump `S05` | spindle in and out | not through the bay | 8 mm inside, braided | XY | light blue | `S05`, 5 m in all |
 | H03 | sump pump `S10` | coolant collar on the spindle | not through the bay | 8 mm inside | XY | light blue | `S10` |

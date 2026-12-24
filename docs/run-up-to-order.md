@@ -8,8 +8,8 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 | Order | Date | Needs finished first |
 |---|---|---|
 | **Wave 1:** bench, frame tubes, measuring tools, Mesa, AliExpress parts, Z motor, 24 V supply (£1,177.03) | **Fri 15 Jan** | Bench cut list; steel sizes (`G16`) |
-| Wave 2: cabinet electrics, X and Y motors, drivers (£577.66) | Mon 25 Jan | `E32` priced, `E33` quoted; cabinet parts final |
-| Wave 3: base plate, mould, epoxy, sand, tent (£543.90) | Mon 1 Mar | Mould drawing, casting final |
+| Wave 2: cabinet electrics, X and Y motors, drivers (£471.68) | Mon 25 Jan | `E32` priced; cabinet parts final |
+| Wave 3: base plate, mould, epoxy, sand, tent, held connectors (£618.89) | Mon 1 Mar | Mould drawing, casting final |
 | Wave 4: LiMo and JLCCNC plates (£816.94 + `M17`, `M18`) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
 | Wave 5: spindle set, fasteners, sensors, chain, cable (£1,639.92) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
 | Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£577.79) | Mon 6 Sep | Prices re-checked on the day |
@@ -20,7 +20,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 1. **Decide (owner, one sitting).** Part done 14 Dec (D-453 to D-456: steel Z plate, no taller roller). Left: plate thickness, then A1 to A14 in `docs/v6-improvements.md`. Biggest for the order: rail seats (A1), Z screw mount and coupling (A2), safety relay (A3), class C or H rails. Send the LiMo and VFD seller messages now: their answers take days.
 2. **Finish the CAD.** Put the decisions into `Type_0_v6`: X roller, Z plate, motor and mount on Z, rail seats and risers.
 3. **Dress rehearsal, mechanical parts** (plan Task 6, without cables). Log each failure, fix it, repeat that step. It must also give the fastener counts.
-4. **BOM complete for Wave 1.** Every line: exact part, live price, link, date. Known gaps: `E32`, `E33`, `E14`, `S04`, `E10`, `M14`, German import VAT (£60.19), tube and its fittings (`M08` and `M13` are now Wave 2, D-467). `X20` (Wave 2) must change to 12.9.
+4. **BOM complete for Wave 1.** Every line: exact part, live price, link, date. Known gaps: `E32`, `E14`, `S04`, `E10`, `M14`, German import VAT (£60.19), tube and its fittings (`M08` and `M13` are now Wave 2, D-467). `X20` (Wave 2) must change to 12.9.
 5. **Cost pass,** after the CAD is fixed. Phase 1 stood at £4,927.35 on 12 Dec and Phase 1+2 was £189.52 over £5,500, before `M17`, `M18`, `E32` and the VAT.
 6. **Baskets (28 Dec to 14 Jan; re-check 11 to 14 Jan).** Fill each seller's basket, then check line by line against the BOM: part number, quantity, shipping, VAT. The owner logs in and pays.
 7. **15 Jan: the owner orders Wave 1** (D-465; was 4 Jan, moved after the 14 Jan exam).
@@ -58,13 +58,12 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 ## Purchase order review (16 Dec 2026)
 Owner's choices: D-466 to D-470. Waves: see the just-in-time line below. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
 
-**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £1,177.03, 25 Jan £577.66, 1 Mar £543.90, 26 Apr £816.94 + `M17`/`M18`, 28 Jun £1,639.92, 6 Sep £577.79 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
+**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £1,177.03, 25 Jan £471.68, 1 Mar £618.89, 26 Apr £816.94 + `M17`/`M18`, 28 Jun £1,639.92, 6 Sep £577.79 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
 
 **Not to be ordered as they stand, and what each needs:**
 | Line | Wave | Needs |
 |---|---|---|
 | `E32` DIN duct | 2 | A live RS price (RS blocks curl; owner's basket or Antigravity), by 24 Jan |
-| `E33` 3 mm alu sub-plate | 2 | Phil's Express Metals quote (asked; it replaces the £18 estimate), by 24 Jan |
 | `E10` M8 sensors | 5 | Priced and chosen (D-463); its 1.2 m leads must be lengthened: add the joint or longer lead to the cable plan |
 | `S04` spindle cable | 5 | Buy only with the cable chain (D-462); the chain (25 × 77) waits for the owner's choice and the hose |
 | `E14` chain | 5 | The 25 × 38 chain priced is too small; replace with the 25 × 77 once chosen, with its length |

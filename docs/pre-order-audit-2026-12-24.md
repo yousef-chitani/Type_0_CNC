@@ -65,7 +65,7 @@ These sizes come from the sketch scripts. If the layout changes again, redo the 
 
 | Wave | Line | Problem | Correction |
 |---|---|---|---|
-| 2 (25 Jan) | `E30`, `E33` (£30.99) | Made for the upper bay that D-476 removed. (ELECTRICS-1) | Remove. Hold `E28` and `E29` (£72.42) until the new cable entry is drawn |
+| 2 (25 Jan) | `E30`, `E33` (£30.99) | Made for the upper bay that D-476 removed. (ELECTRICS-1) | **Done 24 Dec, D-489.** Removed; `E28` and `E29` held in Wave 3 until the new cable entry is drawn |
 | 2 | Not in the BOM | 13 A plug, mains flex, 24 V fuses, earth wire and network cable. (ELECTRICS-5) | One new line |
 | 2 | Z motor leads | Z is a bare motor and driver, so it has no motor, encoder or brake cable. (ELECTRICS-4) | One cable set in the same order; read the kit page for X and Y |
 | 3 (1 Mar) | Not in the BOM | 20 frame-to-base M6 screws come up through the base plate, which sits flat on the bench: no room for heads. (FRAME-3) | Countersunk M6, bought before the pour |

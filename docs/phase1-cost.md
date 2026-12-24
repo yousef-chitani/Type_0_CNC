@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,333.24** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,302.25** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,403.75 |
 | Spindle | £1,543.25 |
-| Electronics | £855.64 |
+| Electronics | £824.65 |
 | Stand | £306.88 |
 | Metrology | £442.87 |
 | Fixings | £114.42 |
-| **Total** | **£5,333.24** |
+| **Total** | **£5,302.25** |
 
 ## Frame
 
@@ -89,7 +89,6 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E27 | Homing sensor brackets + trigger flags (3D printed, design pending) | 4 sets | £0.00 |
 | E28 | D-413 bulkhead power & EMC gland (Neutrik PowerCON True1 + Lapp M20 EMC gland) | 1 lot | £44.30 |
 | E29 | D-413 bulkhead aviation connectors: 4× GX20-4, 6× GX16-6, 1× GX16-8, 1× GX20-12 (replaces Deutsch DT, D-415) | 12 pairs | £28.12 |
-| E30 | D-413 bulkhead D-type HDMI panel-mount coupler (2-pack, replaces RS NAHDMI-W) | 1 pack (2 pcs) | £12.99 |
 | E06 | E-stop contact blocks (clip on the two E07 contactors; no separate safety relay) | 2 pcs | £22.74 |
 | E07 | Contactors with 24 V coil, two in series | 2 pcs | £54.38 |
 | E08 | E-stop buttons 2 NC (×5) | 1 set | £11.80 |
@@ -103,7 +102,6 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E21 | Reset button 22 mm green (in your basket) | 1 pcs | £4.51 |
 | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 |
 | E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | to price |
-| E33 | Removable 3 mm aluminium hybrid bulkhead sub-plate (820 × 170 × 3 mm, V6 Sealed Upper Bulkhead) | 1 pcs | £18.00 |
 | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.98 |
 
 ## Stand
