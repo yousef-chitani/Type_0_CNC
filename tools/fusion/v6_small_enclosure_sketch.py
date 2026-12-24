@@ -4,9 +4,9 @@ import adsk.core, adsk.fusion, math
 def run(_c):
     app=adsk.core.Application.get()
     for x in app.documents:
-        if x.name.startswith('Type_0_v6'): x.activate()
+        if x.name=='Type_0_v6': x.activate()   # not Type_0_v6.1, which this script's result became
     src=app.activeDocument
-    assert src.name.startswith('Type_0_v6'), src.name
+    assert src.name=='Type_0_v6', src.name
     root=adsk.fusion.Design.cast(app.activeProduct).rootComponent
     T=adsk.fusion.TemporaryBRepManager.get(); P=adsk.core.Point3D.create; V=adsk.core.Vector3D.create
     out={}; miss=[]

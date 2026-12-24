@@ -23,7 +23,7 @@ VENDORS = [  # (domain fragment, vendor name), in the order to place the orders
 # Open checks (open-questions.md "Before wave 1" and the bom.csv notes)
 CHECKS = {
     "E04": "Confirm exact StepperOnline DE DHL shipping delta (currently £10 est.) and product URL; DE->UK ex import VAT",
-    "E05": "Was pre-order: check stock",
+    "E05": "Pre-order from China (about 17 days): same basket as M10, shipping and tax are shared",
     "E07": "Genuine part not verified",
     "E12": "Free metals4U delivery only if ordered with G16 (>£150 ex VAT); else +£14.40 inc VAT",
     "E13": "DIN rail low stock (3 left); verify ferrule/crimper/wire basket quantities",
@@ -35,7 +35,7 @@ CHECKS = {
     "E34": "Unconfirmed estimate — confirm live price/link (sole main isolator)",
     "S05": "Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes)",
     "M09": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
-    "M10": "CN warehouse low stock (2 left on 2 Dec). Price includes the FedEx and DDP tax once shared with E05: re-check the cart",
+    "M10": "CN warehouse low stock (2 left on 2 Dec). Same basket as E05: this line carries the shipping and tax for both",
     "M14": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
     "M05": "Re-check LiMo 4-screw V6 DDP sea shipping (currently old $129 V4 Checkout7 figure); LiMo 6a answers; steel housing size; code 10OFF",
     "M08": "3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389)",

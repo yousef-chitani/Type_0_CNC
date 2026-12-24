@@ -31,8 +31,8 @@ Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves
 
 | Wave | Order in week | Date | What | £ |
 |---|---|---|---|---|
-| 1 | 1 | **Fri 15 Jan 2027** (D-465) | Bench first, frame tubes and the tools to measure them, Mesa (D-466, D-469); AliExpress cabinet parts, belts and the Z motor, ahead of Chinese New Year (D-487): T02, T03, T04, T05, T06, T07, T09, T10, T11, T12, T13, T18, T19, G16, X01, X02, X05, X06, X10, E01, E07, E08, E09, E13, E17, E18, E21, M10, M15, M16 | £1,149.41 (24 Dec 2026, D-487; 30 lines) |
-| 2 | 3 | Mon 25 Jan 2027 | Cabinet electrics, X and Y motors and drivers: E04, E05, E06, E12, E23, E24, E25, E28, E29, E30, E31, E32, E33, E34, M09, M14 | £605.28 (24 Dec 2026, D-487; 16 lines; to price: E32) |
+| 1 | 1 | **Fri 15 Jan 2027** (D-465) | Bench first, frame tubes and the tools to measure them, Mesa (D-466, D-469); AliExpress cabinet parts, belts, the Z motor and its basket-mate the 24 V supply, ahead of Chinese New Year (D-487): T02, T03, T04, T05, T06, T07, T09, T10, T11, T12, T13, T18, T19, G16, X01, X02, X05, X06, X10, E01, E05, E07, E08, E09, E13, E17, E18, E21, M10, M15, M16 | £1,177.03 (24 Dec 2026, D-487, D-488; 31 lines) |
+| 2 | 3 | Mon 25 Jan 2027 | Cabinet electrics, X and Y motors and drivers: E04, E06, E12, E23, E24, E25, E28, E29, E30, E31, E32, E33, E34, M09, M14 | £577.66 (24 Dec 2026, D-487, D-488; 15 lines; to price: E32) |
 | 3 | 9 | Mon 01 Mar 2027 | Base plate, mould stock, casting materials, curing tent, PPE: G17, F10, F17, F18, F01, F02, F12, F03, F04, F06, F22, F23, F24, X09 | £543.90 (24 Dec 2026, D-487; 14 lines) |
 | 4 | 17 | Mon 26 Apr 2027 | LiMo motion parts (DDP sea) and JLCCNC plates; ask LiMo first about M13, class H and shipping: M01, M02, M03, M05, M08, M13, M12, M17, M18 | £816.94 (24 Dec 2026: Z screw 350, D-485; just in time, D-472; 9 lines; to price: M17, M18) |
 | 5 | 26 | Mon 28 Jun 2027 | Spindle, VFD, clamp, cooling loop (D-471); machine fasteners; home sensors, cable chain, spindle cable: S01, S02, S03, S05, X03, X18, X20, X21, E10, E14, S04 | £1,639.92 (18 Dec 2026: E14 MHTNC chains £59.18, D-475; just in time, D-472; 11 lines) |

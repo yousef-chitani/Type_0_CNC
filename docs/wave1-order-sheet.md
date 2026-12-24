@@ -14,11 +14,12 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 |---|---|---|---|---|---|---|---|---|
 | ☐ | T02 | Anti-vibration feet | 4 pcs | £10.16 ex / £12.19 inc VAT (RS 028-5757) | 12.19 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/adjustable-feet/0285757) |  |
 
-## StepperOnline: £127.92
+## StepperOnline: £155.54
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
-| ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (CN warehouse, 2 in stock) + £37.89 shared CN FedEx Express IEN shipping (w/ E05) + £30.81 prepaid CN DDP estimated tax (StepperOnline live cart, 2 Dec 2026) | 127.92 | 2026-12-02 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | CN warehouse low stock (2 left on 2 Dec). Price includes the FedEx and DDP tax once shared with E05: re-check the cart |
+| ☐ | E05 | 24 V DC PSU, DIN rail (Mean Well HDR-150-24) | 1 pcs | £27.62 (CN warehouse, pre-order ~17 days; ships with M10 in £37.89 CN FedEx + £30.81 DDP tax) (StepperOnline live cart, 2 Dec 2026) | 27.62 | 2026-12-02 | [page](https://www.omc-stepperonline.com/hdr-150-24-mean-well-24vdc-5-31a-127-4w-115vac-6-25a-150w-230vac-ultra-slim-step-shape-din-rail-power-supply-hdr-150-24) | Pre-order from China (about 17 days): same basket as M10, shipping and tax are shared |
+| ☐ | M10 | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £59.22 (CN warehouse, 2 in stock) + £37.89 shared CN FedEx Express IEN shipping (w/ E05) + £30.81 prepaid CN DDP estimated tax (StepperOnline live cart, 2 Dec 2026) | 127.92 | 2026-12-02 | [page](https://www.omc-stepperonline.com/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280) | CN warehouse low stock (2 left on 2 Dec). Same basket as E05: this line carries the shipping and tax for both |
 
 ## AliExpress (log in, UK delivery): £244.20
 
@@ -57,4 +58,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | X06 | Feeler gauge set | 1 pcs | £5.19 inc VAT (Screwfix 4406R) | 5.19 | 2026-11-15 | [page](https://www.screwfix.com/p/hilka-pro-craft-12700132-32-blade-feeler-gauge/4406r) |  |
 | ☐ | X10 | Engineer's square 300 mm | 1 pcs | £9.58 inc VAT (Amazon, owner 15 Nov 2026; page says free delivery on a first order, otherwise Amazon's usual delivery) | 9.58 | 2026-11-15 | [page](https://www.amazon.co.uk/dp/B000LFTX1G) |  |
 
-**Wave 1 total: £1,149.41** (30 lines, 0 not priced; phase1-schedule.md says £1,149.41)
+**Wave 1 total: £1,177.03** (31 lines, 0 not priced; phase1-schedule.md says £1,177.03)

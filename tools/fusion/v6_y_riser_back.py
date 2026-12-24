@@ -1,4 +1,4 @@
-"""Y front BK12 blocks 5.65 further back so the 725 screws seat (D-486, 24 Dec 2026). Run once with `Type_0 new layout 2026-12-24` active; it does not save.
+"""Y front BK12 blocks 5.65 further back so the 725 screws seat (D-486, 24 Dec 2026). Already run: the result is in `Type_0_v6.1` (then called `Type_0 new layout 2026-12-24`).
 Each riser is stretched behind its middle screw (41.5 -> 47.15 long); only the four BK12 taps, the step and the two rear screws move. Refuses to run twice."""
 import adsk.core, adsk.fusion
 S=5.65; CUT=26.
