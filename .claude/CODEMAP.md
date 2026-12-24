@@ -33,9 +33,9 @@ cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (85 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (66 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (256 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (258 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
-  img/  (37 files)
+  img/  (38 files)
   knowledge/  (9 files)
   sketches/  (50 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
