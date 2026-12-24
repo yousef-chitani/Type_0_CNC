@@ -1,4 +1,4 @@
-# LinkedIn post: every version (draft, 24 Dec 2026)
+# LinkedIn post: every version (clip final, 24 Dec 2026)
 
 For the owner to edit and post, after `docs/linkedin-post-2026-12-24-moves.md` and before the redo of the earlier post. Video: `docs/img/linkedin/2026-12-24-versions/versions.mp4` (silent). Post the version with music, local only: `cad/v6/render/versions/versions-music.mp4` in the worktree `angry-haslett-b685e7`. The track is commercial, so it stays out of this public repo.
 
