@@ -168,7 +168,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   bodies(step), main(step, src, dst)
 - `tools/blender/subtitles.py` (58) Subtitles for the update clips: no box, one plain sans font, words that arrive as they are spoken.  
   font(), scrim(w, h), draw(img, words, t, until)
-- `tools/blender/voice_recorder.py` (207) Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg, DeepFilterNet  
+- `tools/blender/voice_recorder.py` (216) Record a voiceover: level meter, record, play; cleaning only when asked. Needs ffmpeg, DeepFilterNet (NET belo  
   mics(), levels(path), ff(src, dst, chain), clean(src, dst), class Mic, window(test_input)
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()

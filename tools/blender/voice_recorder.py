@@ -1,4 +1,4 @@
-"""Record a voiceover and clean it up: level meter, record, play it raw and filtered. Needs ffmpeg, DeepFilterNet (NET below) and mouth_clean.py.
+"""Record a voiceover: level meter, record, play; cleaning only when asked. Needs ffmpeg, DeepFilterNet (NET below) and mouth_clean.py.
 
     python tools/blender/voice_recorder.py                          the window (the mic is open only while it is)
     python tools/blender/voice_recorder.py --clean <in> <out.wav>   only the filter, on any recording
@@ -106,6 +106,7 @@ def window(test_input=None):
     w.title("Voiceover")
     w.configure(bg=SLATE, padx=26, pady=20)
     w.resizable(False, False)
+    w.attributes("-topmost", True)
     names = ["test"] if test_input else mics()
     if not names:
         raise SystemExit("No microphone found.")
@@ -143,25 +144,34 @@ def window(test_input=None):
             raw["state"] = nice["state"] = "disabled"
             return
         m.on = False
-        rec["text"], rec["state"], pick["state"] = "Record", "disabled", "readonly"
+        rec["text"], pick["state"] = "Record", "readonly"
         n = 1 + max([int(p.stem[5:7]) for p in OUT.glob("take-[0-9][0-9].wav")] or [0])
         take = OUT / ("take-%02d.wav" % n)
         with wave.open(str(take), "wb") as f:
             f.setnchannels(1), f.setsampwidth(2), f.setframerate(RATE), f.writeframes(b"".join(m.kept))
-        st["take"], st["busy"], say["text"] = take, True, "Cleaning up..."
+        st["take"] = take
+        say["text"] = "Saved %s.%s" % (take.stem, "  It clipped: turn the gain down a little and go again." if st["clip"] else "")
+        rec["state"] = raw["state"] = nice["state"] = "normal"
+
+    def tidy():
+        """Only when asked: cleaning takes a while and gets in the way between takes."""
+        take = st["take"]
+        st["busy"], say["text"], nice["state"] = True, "Cleaning %s... you can keep recording." % take.stem, "disabled"
 
         def work():
             try:
                 clean(take, take.with_name(take.stem + "-clean.wav"))
-                st["done"] = "Saved %s.%s" % (take.stem, "  It clipped: turn the gain down a little and go again." if st["clip"] else "")
+                st["done"] = "Cleaned %s." % take.stem
+                if not st["mic"].on:
+                    winsound.PlaySound(str(take.with_name(take.stem + "-clean.wav")), winsound.SND_FILENAME | winsound.SND_ASYNC)
             except Exception as e:
                 st["done"] = "Kept the raw take, but could not clean it: %s" % e
         threading.Thread(target=work, daemon=True).start()
 
-    def play(tail):
-        winsound.PlaySound(str(st["take"].with_name(st["take"].stem + tail + ".wav")), winsound.SND_FILENAME | winsound.SND_ASYNC)
+    def play():
+        winsound.PlaySound(str(st["take"]), winsound.SND_FILENAME | winsound.SND_ASYNC)
 
-    rec, raw, nice = button("Record", record), button("Play raw", lambda: play("")), button("Play cleaned", lambda: play("-clean"))
+    rec, raw, nice = button("Record", record), button("Play", play), button("Clean this take", tidy)
     raw["state"] = nice["state"] = "disabled"
 
     def tick():
@@ -176,8 +186,7 @@ def window(test_input=None):
             say["text"] = "Recording  %.0f s" % (time.time() - st["t0"])
         elif st["busy"] and "done" in st:
             say["text"], st["busy"] = st.pop("done"), False
-            rec["state"] = raw["state"] = "normal"
-            nice["state"] = "normal" if st["take"].with_name(st["take"].stem + "-clean.wav").exists() else "disabled"
+            nice["state"] = "normal"
         elif m.error and not st["busy"]:
             say["text"] = "Can't hear that input: " + m.error
         w.after(40, tick)
@@ -191,8 +200,8 @@ def window(test_input=None):
     w.protocol("WM_DELETE_WINDOW", bye)
     open_mic()
     tick()
-    if test_input:  # presses its own buttons: record 6 s, wait for the filter, close
-        w.after(1500, record), w.after(7500, record), w.after(17000, bye)
+    if test_input:  # presses its own buttons: record 6 s, close
+        w.after(1500, record), w.after(7500, record), w.after(9000, bye)
     w.mainloop()
 
 
