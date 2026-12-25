@@ -74,8 +74,8 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | C71 | mini-PC, USB adapter `E24` | VFD RS+, RS- | - | screened pair | A | grey | `E24`, cable not in BOM |
 | C72 | mini-PC | monitor | - (PC beside the monitor, D-483) | HDMI | front | grey | cable not in BOM |
 | **Water and coolant** | | | | | | | |
-| H01, H02 | bucket pump `S05` | spindle in and out | not through the bay | 8 mm inside, braided | XY | light blue | `S05`, 5 m in all |
-| H03 | sump pump `S10` | coolant collar on the spindle | not through the bay | 8 mm inside | XY | light blue | `S10` |
+| H01, H02 | bucket pump `S05` | spindle in and out | not through the bay | 8 mm inside, braided | XY | light blue | `S05`, about 8.6 m for both (D-509) |
+| H03 | coolant bucket pump `S10` | coolant collar on the spindle | not through the bay | 8 mm inside | XY | light blue | `S10` |
 | **Air** | | | | | | | |
 | A01 | rear bulkhead plate | air panel | - | 8 x 5 | B | white | `P05` |
 | A02 | air-seal regulator, 1.0 bar | spindle bearing seal | - | 6 x 4 | XY | white | `P05` |
@@ -89,8 +89,8 @@ Nothing here is routed yet. Positions are X, Y, Z in mm, gantry and spindle as m
 
 | Run | From | To | How |
 |---|---|---|---|
-| H01, H02 | bucket `S05`: X 365 to 675, Y 405 to 715, Z -591 to -221 | the spindle's 2 water barbs, 9.0 across: (-214, 470, 747) and (-214, 413, 747) | up through a new hole in the bench top, Y chain, X chain |
-| H03 | coolant pump in the sump: X 40 to 170, Y 200 to 320, top Z -461 | collar inlet (Y 492, Z 480, from X -175), fitting still to come (D-443) | under the bench top, then the same hole and chains |
+| H01, H02 | bucket `S05`, since D-509: centre (-167, 330), 320 across, Z -591 to -276 | the spindle's 2 water barbs, 9.0 across: (-214, 470, 747) and (-214, 413, 747) | up through a new hole in the bench top, Y chain, X chain |
+| H03 | coolant pump in its bucket, since D-509: centre (101, 559) | collar inlet (Y 492, Z 480, from X -175), fitting still to come (D-443) | under the bench top, then the same hole and chains |
 | A01 | shop air | shutoff valve: X 450 to 494, Y 741 to 787, Z 423 to 489 | see proposal 2 |
 | A02 to A05 | air panel: seal regulator X 468 to 508, Z 278 to 322; four 3/2 valves X 576 to 675, Z 277 to 307 | the spindle's 4 air fittings: (-235, 441.5), (-270, 441.5), (-246.7, 474.5), (-200, 441.5), tops Z 748 | down to the Y chain's fixed end, Y chain, X chain |
 | A06, A07 | 5/2 valve: X 696 to 708, Z 267 to 349 | rack cylinders X -210 and 210, Z 183; ends at Y 350 and 602 | fixed; see proposal 3 |
@@ -101,6 +101,7 @@ Nothing here is routed yet. Positions are X, Y, Z in mm, gantry and spindle as m
 3. **Rack cylinder air: through the right rear cheek at about (322, 750, 180)** behind the Y frame tube, then through the tub's rear wall under the tool cover. Two sealed glands.
 
 **Found**
+- **Since D-509 (buckets moved) about 12.4 m: H01 and H02 about 4.3 m each, H03 about 3.8 m, same square measure. Buy 15 m in one piece: `S05` pays for 11 m, `S10` for the rest.** Before that:
 - **Hose: about 11 m of 8 mm bore is needed, the BOM has 5 m.** H01 and H02 about 3.5 m each (0.9 from the bucket to the Y chain, 2.6 from there on, as the spindle cable). H03 about 4.2 m (1.6 to the Y chain). Measured square, to be confirmed by the routing. `S10` lists no hose at all.
 - **The spindle's 4 air fittings are all bored 6.5,** so they take 6 mm tube. `P05`'s 8 x 5 is then only for the shop air.
 - **What each of the 4 air fittings does is not written anywhere in the repo.** The schedule has bearing seal, drawbar, cone clean and mist. If the drawbar cylinder is air both ways, one more run and a different valve are needed. Ask Jianken.
@@ -199,7 +200,7 @@ Picture: `docs/sketches/v6-cable-routes.png`. Script and paths: `tools/fusion/v6
 
 **Spindle cable `S04`:** VFD to gland 0.35, to the Y chain 0.65, Y chain 0.68, to the X chain 0.43, X chain 0.76, to the spindle 0.44, Z loop 0.30 = **about 3.6 m, so 5 m is enough** (paths measured square, to be confirmed by the model).
 
-**Water hoses `S05`:** flow and return each follow the same two chains from the bench shelf, so each is at least as long as the spindle cable from the Y chain on (2.6 m) plus the drop to the shelf. **5 m for both is too short.** Since D-501: 11 m of braided PVC 8 x 12, 72 bend stated by the seller; the three runs need about 11.2 m by the square measure, so settle the length from the model before ordering.
+**Water hoses `S05`:** flow and return each follow the same two chains from the bench shelf, so each is at least as long as the spindle cable from the Y chain on (2.6 m) plus the drop to the shelf. **5 m for both is too short.** Since D-501: 11 m of braided PVC 8 x 12, 72 bend stated by the seller; the three runs need about 12.4 m by the square measure since the buckets moved (D-509): buy 15 m (£9.36 instead of £6.86, the extra is in `S10`).
 
 **Chain fill, the biggest open risk.** The X chain must carry C10, C15, C53, C21, C56, C59, C62, H01, H02, H03 and A02 to A05: 14 runs, of which 3 are water hoses. The Y chain carries those plus C12, C50, C57, C58 and C42. `E14` is 25 high x 38 wide inside. Cannot be judged until the outside diameters are known; three hoses in a row will probably not leave room.
 

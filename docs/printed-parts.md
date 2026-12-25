@@ -125,6 +125,11 @@ File `cad/v6/print/Cable_Entry_Hood.stl`, exported from `Type_0_v6.1` version 13
 - Fit: thread the bare cable ends through the hood and the hole, tie them to the slots, then a bead of sealant under the floor and 4 wood screws (4.5 holes) with the gantry at the back. Varnish the edge of the 65 hole.
 - Thinnest places: 2.1 over the tie channels, walls 3.5. Least at a screw hole: 3.0.
 
+## Drain strainer (D-509)
+File `cad/v6/print/Drain_Strainer.stl`, from `tools/fusion/v6_coolant_bucket.py`. Mesh closed, 70 x 70 x 13, 13.0 cm3. Phase 2, not sliced or printed yet: measure the cast 72 x 3 recess and the 50 hole first.
+- PETG, plate down, no supports. 37 holes of 4 mm; the ring under it sits in the base's 50 hole with 1 all round.
+- It only stops big chips: wipe it when water stands on the base. The sock takes the fine ones.
+
 ## Re-generating
 ```
 python cad/v2/printed_parts.py

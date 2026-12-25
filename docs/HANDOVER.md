@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (114th session): the coolant tank is a bucket (D-509)
+- **Done:** `S10` £45.66, was £111.40; Phase 2 £724.28, Phase 1 unchanged at £6,158.62. In the model (`Type_0_v6.1` version 17, `tools/fusion/v6_coolant_bucket.py`): coolant bucket under the drain, spindle's bucket at the left front, printed drain strainer (`cad/v6/print/Drain_Strainer.stl`). `docs/sketches/v6-coolant-bucket.png`. Nothing ordered or printed.
+- **Changed from the proposal:** the spindle's bucket moved, because it blocked the coolant bucket's way to the side door. The hoses now need about 12.4 m: order 15 m in one piece with `S05` in Wave 5; the extra £2.50 is in `S10`.
+- **Checked:** no solid overlap with any body; the way out to the door against bounding boxes, smallest gap 22. **Not checked:** the pump's real size (the model has an old placeholder), the bucket's rim and lid, the real flow (about 4 L/min is calculated), hose routes.
+- **Left:** Antigravity's answer "Coolant pump size" (task `20261225124401-fb98ae`, `outbox/`): put the size in `PUMP` in the script, run it again, correct the prices in `S10`. The coolant oil (about £14) is in no parts-list line.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
+
 ## 25 Dec 2026 (113th session): the "waiting for you" list
 - **Decided:** contact blocks `LADN20` (D-494); hose braided PVC 8 x 12 (D-501, replaces D-495); **one e-stop only**, on the console, `E26` dropped (D-498).
 - **Priced:** `E06` £18.90; `M17` £195.75 and `M18` £88.11 on JLCCNC, plus £87.32 DHL that no total includes. Nothing ordered or in the cart. The $2 monthly special took 10 of the 12 files (JLCONE, tab "Monthly CNC Prototyping"): no price when last seen; `M17`'s Bottom and Front still need uploading there, with file names of 50 characters at most.
@@ -14,16 +21,6 @@
 - **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5, model not chosen. Phase 1 £6,158.62; Waves 4 to 6 about £519 over, £606 with JLCCNC delivery. With the tool rack's Phase 2 lines (£268.65) the owner needs about £875 from shifts by 6 Sep; Waves 1 to 5 fit the money there is, with about £20 to spare.
 - **Left:** Jianken's air seal flow, then the compressor choice; entry of the cables that are not motors (proposal and parts found: `docs/v6-cable-schedule.md`).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
-
-## 25 Dec 2026 (112th session): the owner's eight jobs
-- **Written, not run:** LinuxCNC (Z 400 steps/mm, home inputs inverted, second Y motor, D-496); keyboard firmware `firmware/keyboard/type0_60/` (never compiled). **In the model (D-503, `Type_0_v6.1` version 10):** both cable chains, their 8 printed supports, the mini PC's two screws, the X home sensor and chain bracket swapped, 6 gantry tube holes moved. No solid overlap; full travel checked with bounding boxes, smallest gap 5.
-- **Parts list (D-497, D-499):** `E35` plug, flex, earth, network lead; `E36` Z motor cables; `E37` fuses; `X21` with the Z axis screws, `X25` new, `X03` dropped; `N01`, `N02` for the smaller enclosure; `E12` text. Later the same day (D-502): `E38` gantry earth, `S13` four 6 mm collets, `X26` to `X28` consumables and reamer. Phase 1 £5,796.75. Waves 4 to 6 are about £157 over the April payment, £244 with JLCCNC delivery.
-- **`docs/electrical.md`** matches the parts list; spindle current 6.0 A; 5 open e-stop points at the end of its section 2, reported and not changed. `docs/owner-todo.txt` rewritten, old 28-week plan removed.
-- **Found:** the Z motor `M10` (Wave 1) is out of stock; `24E1KBK20-30` fits in its place and is in stock (`docs/v6-part-a-checks.md`); owner: look again in the order week. UK import VAT on the German motor order (`M09`, `M14`, `E36`), about £54, is in no total. Not known until the chain arrives: link pitch and end connectors, so the supports have no connector holes yet (`docs/v6-cable-schedule.md`).
-- **Later the same day (D-507, D-508, version 16):** the socket box is replaced by one simple hood for signal; power has its own way in at the rear, and Y1 and Y2 go straight up into their tubes. `docs/sketches/v6-cable-routes.png`. The box was a mistake: the motor cables have loose wires at the drive end. Found: the X motor needs a second 4.7 m cable set (£22.00). **Waits for the owner's yes:** these routes, and the smaller coolant tank (about £44 instead of £111.40, `docs/v6-part-a-checks.md`). Each wave has a whole order week (D-506). The jacket in SLA: $11.09 each, live.
-- `Type_0_v6.1`: the unsaved changes were the owner's, saved as version 8.
-- **Left:** interlock bracket (the model's `E15` is a plain box and no drawing was found); shim stock, a 7.8 mm drill and the Z brake cable are in no line. The answer lands in the Antigravity `outbox/`: the task "Interlock size, chain pitch, Z brake motor stock".
-- **Exact next step:** `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

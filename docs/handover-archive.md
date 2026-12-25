@@ -2,6 +2,16 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 25 Dec 2026 (112th session): the owner's eight jobs
+- **Written, not run:** LinuxCNC (Z 400 steps/mm, home inputs inverted, second Y motor, D-496); keyboard firmware `firmware/keyboard/type0_60/` (never compiled). **In the model (D-503, `Type_0_v6.1` version 10):** both cable chains, their 8 printed supports, the mini PC's two screws, the X home sensor and chain bracket swapped, 6 gantry tube holes moved. No solid overlap; full travel checked with bounding boxes, smallest gap 5.
+- **Parts list (D-497, D-499):** `E35` plug, flex, earth, network lead; `E36` Z motor cables; `E37` fuses; `X21` with the Z axis screws, `X25` new, `X03` dropped; `N01`, `N02` for the smaller enclosure; `E12` text. Later the same day (D-502): `E38` gantry earth, `S13` four 6 mm collets, `X26` to `X28` consumables and reamer. Phase 1 £5,796.75. Waves 4 to 6 are about £157 over the April payment, £244 with JLCCNC delivery.
+- **`docs/electrical.md`** matches the parts list; spindle current 6.0 A; 5 open e-stop points at the end of its section 2, reported and not changed. `docs/owner-todo.txt` rewritten, old 28-week plan removed.
+- **Found:** the Z motor `M10` (Wave 1) is out of stock; `24E1KBK20-30` fits in its place and is in stock (`docs/v6-part-a-checks.md`); owner: look again in the order week. UK import VAT on the German motor order (`M09`, `M14`, `E36`), about £54, is in no total. Not known until the chain arrives: link pitch and end connectors, so the supports have no connector holes yet (`docs/v6-cable-schedule.md`).
+- **Later the same day (D-507, D-508, version 16):** the socket box is replaced by one simple hood for signal; power has its own way in at the rear, and Y1 and Y2 go straight up into their tubes. `docs/sketches/v6-cable-routes.png`. The box was a mistake: the motor cables have loose wires at the drive end. Found: the X motor needs a second 4.7 m cable set (£22.00). **Waits for the owner's yes:** these routes, and the smaller coolant tank (about £44 instead of £111.40, `docs/v6-part-a-checks.md`). Each wave has a whole order week (D-506). The jacket in SLA: $11.09 each, live.
+- `Type_0_v6.1`: the unsaved changes were the owner's, saved as version 8.
+- **Left:** interlock bracket (the model's `E15` is a plain box and no drawing was found); shim stock, a 7.8 mm drill and the Z brake cable are in no line. The answer lands in the Antigravity `outbox/`: the task "Interlock size, chain pitch, Z brake motor stock".
+- **Exact next step:** `.claude/NEXT_PROMPT.md`.
+
 ## 25 Dec 2026 (111th session): brass plates sketched, on hold (D-493)
 - **Done:** two plates sketched, no shared information: `docs/sketches/v6-nameplates.png`, from `tools/nameplate_sketch.py`. The owner wants them among the first parts milled on the machine.
 - **Checked on the drawing only:** a 1 mm cutter reaches 99.9 % of the oval's background and 99.4 % of the data plate's open background; the data plate's small lettering needs an engraving cutter. The finest serif strokes are under 0.5 mm.

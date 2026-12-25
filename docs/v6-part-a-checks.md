@@ -166,18 +166,21 @@ Both read from the maker's pages and dimension drawings by curl ([new](https://w
 - **Cost with the 24 V supply `E05`:** Germany about £119 with 20 % import VAT, in `M09`'s parcel, plus `E05` from the UK £37.74 = about £157. China about £186 for both, with the shipping and tax rate of the 2 Dec basket. In the parts list now: £155.54. Any duty, and more shipping for a heavier German parcel, are not counted.
 - Not checked: its torque at speed. The model keeps the old motor's shape, 0.2 longer.
 
-## Smaller coolant tank: PROPOSAL, 25 Dec 2026, not approved
-Sketch: `docs/sketches/v6-coolant-smaller.png`. Same drain, hose, jacket, pump and relay `E23`; only what stands on the lower shelf changes.
-| | Now (`S10`) | Proposed |
+## Smaller coolant tank: a 20 L bucket (D-509, owner 25 Dec 2026)
+Sketch: `docs/sketches/v6-coolant-bucket.png`. In the model: `tools/fusion/v6_coolant_bucket.py`. Same drain, hose, collar, pump and relay `E23`.
+| | Before | Now (`S10`) |
 |---|---|---|
-| Tank | 600 x 400 x 270 box, about 30 L, two baffles | a second 20 L lidded bucket like `S05`'s, 320 across, 315 high, about 14 L |
-| Cost | £111.40 | about £44: bucket £10.70, 2 socks £7.99, pump £12.60, pipe £4.88, hose barb £6.99 |
-| Left out | | box £32.95, sink strainer £12.72 (printed instead), four 1/4 nozzles £12.79 (not used since D-434), ball valve £11.99, magnets £8.49 |
-- **Flow is limited by the hose, not the pump:** calculated about 4 L/min (0.9 m lift, 4.2 m of 8 mm hose, six 2.5 jets, pump 3 m head), so 14 L is about 3.5 minutes of flow and 30 L about 7.5. Master Fluids gives typical tanks as 3 to 10 times the pump's capacity (https://masterfluids.com/na/en-us/technical-information/tb.php?tbid=081, point 7): 14 L is at the small end. It also recommends two baffles; the bucket has none and relies on the sock. **Measure the real flow with a jug first.**
+| Tank | 600 x 400 x 270 box, about 30 L, two baffles | a second 20 L lidded bucket like `S05`'s, 285 across the base, 320 across the top, 315 high, about 14 L |
+| Cost | £111.40 | £45.66: bucket £10.70, 2 socks £7.99, pump £12.60, pipe £4.88, hose barb £6.99, 4 m more hose £2.50 (bucket read live 25 Dec, the rest 9 Dec except the hose) |
+| Left out | | box £32.95, sink strainer £12.72 (printed: `cad/v6/print/Drain_Strainer.stl`), four 1/4 nozzles £12.79 (not used since D-434), ball valve £11.99, magnets £8.49 |
+- **Changed from the proposal: the two buckets swap sides.** As first drawn, the spindle's bucket stood between the coolant bucket and the side door, so the coolant bucket could not come out. Now the spindle's bucket stands at the left front, and the coolant bucket slides out past everything with 22 to spare. Its hoses get longer: about 12.4 m in all, so buy 15 m in one piece (+£2.50, in `S10`).
+- **How it goes together:** two 65 holes in the lid with the bench hole saw, one under the drain with the sock below it, one for the pump's hose and lead. The pipe ends 17 over the lid, so the bucket slides out without lifting. The pipe is glued into the base's 50 hole with silicone, top at Z 90, 17 below the strainer.
+- **Flow is limited by the hose, not the pump:** calculated about 4 L/min (0.9 m lift, 4 m of 8 mm hose, six 2.5 jets, pump 3 m head), so 14 L is about 3.5 minutes of flow and 30 L about 7.5. Master Fluids gives typical tanks as 3 to 10 times the pump's capacity (https://masterfluids.com/na/en-us/technical-information/tb.php?tbid=081, point 7): 14 L is at the small end. It also recommends two baffles; the bucket has none and relies on the sock. **Measure the real flow with a jug first.**
 - **Costs of going smaller:** less time for fine chips to settle, so the sock does the work and needs emptying more often; top up more often. No valve: the flow is on or off.
-- Coolant oil, in no parts-list line yet: LubeTech Lubesol NP 1 L, £13.99 delivered (https://www.amazon.co.uk/dp/B0DYF3C4QK), 5 to 10 % in water, "ferrous and non-ferrous"; aluminium is not named (Antigravity, 25 Dec 2026).
+- **Not known, measure when they arrive:** the pump's real size (130 x 120 x 124 in the model is an old placeholder, not a maker's; eBay blocks curl; up to about 130 x 120 across fits beside the sock); the bucket's wall (2 assumed), rim and lid (330 across assumed).
+- **In no parts-list line:** the coolant oil. Found: LubeTech Lubesol NP 1 L, £13.99 delivered (https://www.amazon.co.uk/dp/B0DYF3C4QK), 5 to 10 % in water, "ferrous and non-ferrous"; aluminium is not named (Antigravity, 25 Dec 2026).
 - Keep it apart from the spindle's water bucket: chips and oil must not reach the spindle.
-- **In no parts-list line:** the soluble cutting oil. **Weak point either way:** one silicone seam between the splash walls and the base.
+- **Weak point either way:** one silicone seam between the splash walls and the base.
 
 ## Coolant jacket in SLA resin: rough price, 25 Dec 2026
 **Live quote, 25 Dec 2026** (Antigravity, jlc3dp.com, signed out, our STL; not re-checked by Claude): 9600 resin $11.09 each, cheapest UK delivery $8.54 for one or $17.43 for three, before UK VAT. Tougher: JLC Black resin $29.19. Nylon: SLS 3201PA-F $35.11. The site showed no warnings for this part. The estimate below was right.
