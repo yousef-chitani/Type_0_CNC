@@ -13,7 +13,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
 ## Owner answers waiting (since the 113th session)
-- [x] **Smaller coolant tank: done (D-509, 114th session).** The pump's size could not be read anywhere: measure `S05`'s when it arrives (Wave 5), do not search again. Owner: coolant oil (about £14) into `S10`, yes or no.
+- [x] **Smaller coolant tank: done (D-509, 114th session).** The pump's size could not be read anywhere: measure `S05`'s when it arrives (Wave 5), do not search again. Coolant oil: £14 budget is in `S10` (owner, 25 Dec); choose the oil before ordering, one that names aluminium.
 - [ ] **Cable routes (D-507, D-508):** in the model, hood STL made. Owner to say yes. On yes: `docs/bom.csv`: drop `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), `E36` to 2 sets (+£22.00, Wave 2), then the 5 generators and the wave totals; cut the 7 holes in the model (`HOLES` in `tools/fusion/v6_cable_entry.py`); mark D-507 and D-508 as approved. All in `docs/v6-cable-schedule.md`, "Entry of all the cables".
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.

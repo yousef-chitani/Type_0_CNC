@@ -7,11 +7,11 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 25 Dec 2026 (114th session): the coolant tank is a bucket (D-509)
-- **Done:** `S10` £45.66, was £111.40; Phase 2 £724.28, Phase 1 unchanged at £6,158.62. In the model (`Type_0_v6.1` version 18, `tools/fusion/v6_coolant_bucket.py`): coolant bucket under the drain, spindle's bucket at the left front, printed drain strainer (`cad/v6/print/Drain_Strainer.stl`). `docs/sketches/v6-coolant-bucket.png`. Nothing ordered or printed.
+- **Done:** `S10` £59.66 with a £14 coolant oil budget, was £111.40 without oil; Phase 2 £738.28, Phase 1 unchanged at £6,158.62. In the model (`Type_0_v6.1` version 18, `tools/fusion/v6_coolant_bucket.py`): coolant bucket under the drain, spindle's bucket at the left front, printed drain strainer (`cad/v6/print/Drain_Strainer.stl`). `docs/sketches/v6-coolant-bucket.png`. Nothing ordered or printed.
 - **Changed from the proposal:** the spindle's bucket moved, because it blocked the coolant bucket's way to the side door. The hoses now need about 12.4 m: order 15 m in one piece with `S05` in Wave 5; the extra £2.50 is in `S10`.
 - **Checked:** no solid overlap with any body; the way out to the door against bounding boxes, smallest gap 22. **Not checked:** the pump's real size (the model has an old placeholder), the bucket's rim and lid, the real flow (about 4 L/min is calculated), hose routes.
 - **Pump size not found:** eBay blocks curl and Antigravity. `S05` buys the same pump in Wave 5: measure it, put the size in `PUMP` in the script and run it again, before `S10` is ordered (Phase 2). Socks (250 long) and pipe (41 outside) are real sizes now.
-- **Left:** the coolant oil (about £14) is in no parts-list line.
+- **Left:** choose the coolant oil before ordering `S10` (Phase 2): the £14 is a budget (owner, 25 Dec); take one that names aluminium.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
 
 ## 25 Dec 2026 (113th session): the "waiting for you" list
