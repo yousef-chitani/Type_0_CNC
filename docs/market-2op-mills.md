@@ -34,7 +34,7 @@ Same floor space and nearly the same work area. The 2OP is far heavier and has t
 |---|---|---|---|---|
 | B1 | **One pump also washes the tool changer's mouth** | The cutting pump feeds flexible lines at the enclosure's base that keep chips away from where the ATC comes out [2, 3.4.10] | All coolant leaves the spindle collar. The rack's flexible curtain (D-423) is the only barrier | A tee and two low jets: one along the curtain, one from the front towards the rear drain. The floor already slopes that way (D-397). **Needs the pump's real flow first** (measure `S05`, D-509): the collar must not starve |
 | B2 | **Chips lift out in a tray** | 2OP: lift the pan and pull it forward [2, 3.4.14]. Datron M8Cube: roll-out tray [6]. Datron neo: container under the table [7] | Chips stay on the tub floor until scooped out; only the strainer catches them | Loose thin trays in the gutter round the plinth, open or perforated towards the drain, lifted out through the front doors. No mould change. Check the height under the rack's path in the model |
-| B3 | **The machine's light says what it needs** | 2OP: green = running, **flashing green = waiting for you** [2, 3.4.13]. Haas adds flashing red = fault [5, 2.3.2]. Datron puts the colours in LED strips under the gantry cover [6] | One white work light (`N03`), no status light | A colour LED strip inside the enclosure instead of a tower: white = work, green = running, flashing = needs you, red = fault. About 3 outputs; 8 to 9 of 16 are used |
+| B3 | **The machine's light says what it needs** | 2OP, one green lamp: steady = running, **1 flash a second = waiting for you**, 3 a second = fault (M11 model [9, 2.4.13]). Haas adds flashing red = fault [5, 2.3.2]. Datron puts the colours in LED strips under the gantry cover [6] | One white work light (`N03`), no status light | Copy the 2OP: one green lamp or LED strip, one output, three flash patterns. Colours (white, green, red) would take about 3 outputs; 8 to 9 of 16 are used |
 | B4 | **Compressed air inside the cabin** | Datron M8Cube: quick-disconnect fittings inside, regulator on the front [6] | Air stops at the panel under the bench | One bulkhead push-fit in the wet box, hole drawn before the panels are cut. Later uses: air gun, vacuum plate, air vise |
 | B5 | **Lights and coolant switch themselves off** | Brother: automatic coolant off and work light off [8] | The spindle's cooling pump runs whenever the machine is on (`machine.hal`) | An idle timer: light off, then flood off. Leave the spindle's cooling loop alone |
 
@@ -59,10 +59,22 @@ Same floor space and nearly the same work area. The 2OP is far heavier and has t
 - **Alcohol as coolant** (Datron neo [7]): fire risk in a closed box in a shed.
 - **A tool store outside the cabin** (Datron [6]): far too large here.
 
+## F. Added from the wider search (Antigravity, 25 Dec; these checked at the source by Claude)
+
+| # | Idea | How they do it | Type_0 today | Proposal |
+|---|---|---|---|---|
+| F1 | **The rack watches itself** | 2OP: a fault if the front and back switches are both on, if clamp and unclamp are both on, or if the tool carrier is not back within 2 seconds [9, errors 208, 218] | Not written yet (Phase 2) | The same three checks in the tool-change logic. No extra parts if the sensors are fitted anyway |
+| F2 | **Teach one tool pocket, not 14** | Levil: set tool 1, enter the spacing along the row and to the second row, the rest is calculated [10] | 2 rows of 7, positions not set yet | Do this. It needs evenly spaced pockets, so check each pocket's error once |
+| F3 | **What an open door does** | Tormach: axes stop and the spindle drops to 1,000 rpm at most; the owner can set that to 0. After closing, the axes wait for Cycle Start. The door unlocks on hold, stop or a manual tool change [11] | Door interlock (`E15`) still open; safety circuit under study | Input for that study only, not a proposal to change it. For us: 0 rpm with the door open |
+| F4 | **Clear the fog before the door opens** | Röders: at the end a flap lets fresh air in while the extraction runs fast for a moment [12] | No mist extraction found in the decisions or requirements | At 24,000 rpm with flood coolant, expect mist. Leave room for one fan outlet and one flap in the enclosure panels |
+| F5 | **Short, strong air blast for the taper** | Brother stores air and releases three times the usual amount only when needed [13] | Cone clean on a plain valve; compressor not chosen (`P07`) | A small air tank just before the valve. It may allow a smaller compressor, so settle it before choosing one |
+
+Also reported, **not** checked by Claude: Haas can step a program line by line with the jog wheel (settings 103 and 104), a simpler form of A2. Brother washes tool holders with coolant thrown by compressed air. Tormach aims its coolant nozzle by tool length. Hermle covers each magazine pocket. Röders warns that evaporating coolant can cool the work area by more than 10 °C.
+
 ## Limits of this research
 - Read directly: the 2OP brochure, its 2013 operating manual, its M11 software notes, and pages from Haas, Brother and Datron.
 - The TRAK website could not be opened (expired certificate), so the newest 2OP model was only seen through its software notes, which show a 10,000 rpm version.
-- **Not covered yet:** Robodrill, Tormach, SYIL, Kira, Sugino, Kern. A wider search by Antigravity was still running when this was written.
+- The wider search covered Robodrill, Tormach, SYIL, Kira, Sugino, Kern, Hermle, Röders, Levil, Willemin and Penta. Little could be read on SYIL, Kira and Sugino. Full answer with links: `C:/Users/FQN/claude-antigravity/outbox/20261225231858-03a73f.json` (on the owner's PC, not in git).
 
 ## Sources
 1. TRAK 2OP brochure F16879, 2017 (the owner's PDF), page 4.
@@ -73,3 +85,8 @@ Same floor space and nearly the same work area. The 2OP is far heavier and has t
 6. Datron, M8Cube article: https://www.datron.com/resources/blog/5-things-you-didnt-know-about-the-datron-m8-cube/
 7. Datron neo: https://www.datron.com/cnc-machines/datron-neo/
 8. Brother Speedio feature pages: https://machinetool.global.brother/en-eu/sx1/feature/index.aspx and https://machinetool.global.brother/en-eu/mxd1/feature/index.aspx
+9. TRAK 2OP M11 Installation, Maintenance, Service and Parts List Manual, P/N 28170: https://www.southwesternindustries.com/media/manuals/28170_manual.pdf
+10. Levil WL-400 (distributor's copy): https://www.zacobria.com/levil-zacobria-desktop-cnc-milling-machine/pdf/levil-zacobria-desktop-cnc-milling-machine-wl-400-specifications.pdf
+11. Tormach Door Lock Switch Kit, TD10573: https://tormach.com/media/asset/t/d/td10573_door_lock_switch_kit_1118a.pdf
+12. Röders, high precision with emulsion: https://roeders.de/wp-content/uploads/ROE-High-precision-with-emulsion-EN-0926.pdf
+13. Brother, energy page: https://machinetool.global.brother/en-us/contents/blue-technology/energy

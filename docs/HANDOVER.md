@@ -9,7 +9,7 @@
 ## 25 Dec 2026 (117th session): what to lift from the TRAK 2OP and similar mills
 - **Research only: no decision, no BOM, CAD, LinuxCNC or e-stop change.** Findings: `docs/market-2op-mills.md` (7 free ideas, 5 small parts, 5 for later, what we already have, what to leave).
 - **Best three:** a known zero on the plate's dowel holes; the keyboard's feed knob driving the program for a first run (LinuxCNC `motion.adaptive-feed`); two low coolant jets at the tool rack's mouth.
-- **Left:** the owner chooses which ideas to take; each one taken gets a D-number (last used D-514). Antigravity's wider search (Robodrill, Tormach, SYIL, Kira, Sugino, Kern) was still running: task `20261225231858-03a73f`, answer in `C:/Users/FQN/claude-antigravity/outbox/`. Check it and add only what is new.
+- **Left:** the owner chooses which ideas to take; each one taken gets a D-number (last used D-514). Antigravity's wider search is folded in as part F.
 - **Exact next step:** unchanged, `.claude/NEXT_PROMPT.md` (digital twin part 1, safety circuit).
 
 ## 25 Dec 2026 (116th session, task 40): part 1 designed, nothing simulated yet
