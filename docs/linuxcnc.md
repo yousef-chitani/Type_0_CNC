@@ -3,7 +3,9 @@
 Config folder: [`linuxcnc/type0/`](../linuxcnc/type0/). LinuxCNC **2.9** (tested on 2.9.10), AXIS screen, mm.
 Decisions: D-92. Items marked **CHECK** must be confirmed on the hardware.
 
-> **The config is still the old 3-joint machine (X, Y, Z, fixed gantry).** The moving-gantry machine has two Y motors (D-137): step/dir 3 = Y2, Y2 home IN15, Y2 drive alarm IN16 (D-284). The travel and home positions below (X 570, Y 250) are also the old machine's; `Type_0_v3` gives X 430, Y 385 of spindle travel (D-233). The files are changed in task 19, where the simulator can be run (D-285); the list of changes is in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md`.
+> **25 Dec 2026: changed on paper, NOT RUN** (no LinuxCNC on the owner's PC): Z scale 400, the four home inputs inverted for the normally closed sensors (`E10`), Y2 added as joint 3 (D-284, D-496). Run `sim/test_sim.py` on a LinuxCNC PC before use; the simulator does not cover `hm2.hal`, so the inverted inputs are first tested in bench steps 5 and 14.
+>
+> **Still wrong, left for task 19:** the travel and home positions (X 570, Y 250, Z 150 are the old machine's); `spindle.hal` loads the wrong driver for the GT drive (`hy_gt_vfd` is needed, D-417); no home position is forgotten after an e-stop (`VOLATILE_HOME`); the e-stop text below describes the dropped safety relay (D-460). See the audit, section 4.
 
 ## 1. What is in the folder
 
@@ -23,9 +25,9 @@ Only `hm2.hal` knows about the Mesa board and only `spindle.hal` knows about the
 
 | Item | Value |
 |---|---|
-| Steps | CL57T at **1,600 pulses/rev**, 5 mm lead → **320 steps/mm** (0.003 mm per step) |
-| Speed (bring-up) | **2 m/min** (33.3 mm/s), accel **200 mm/s²** on every axis. Step rate 10.7 kHz. Raise later in `type0.ini` |
-| Homing | Z first (up), then X (to +X, the ATC side) and Y (to +Y) together. Search 10 mm/s (Z 5), latch back-off 1 mm/s (Z 0.5) |
+| Steps | CL57T at **1,600 pulses/rev**, X, Y1, Y2: 5 mm lead → **320 steps/mm** (0.003 mm per step). Z: 4 mm lead (1204 screw) → **400 steps/mm** (0.0025) |
+| Speed (bring-up) | **2 m/min** (33.3 mm/s), accel **200 mm/s²** on every axis. Step rate 10.7 kHz (Z 13.3). Raise later in `type0.ini` |
+| Homing | Z first (up), then X (to +X, the ATC side), then Y1 and Y2 together (to +Y): each stops on its own sensor, which squares the gantry. Search 10 mm/s (Z 5), latch back-off 1 mm/s (Z 0.5) |
 | Machine coordinates | X 0 … 570, Y 0 … 250, Z −150 … 0 (0 = top). Home switch = the upper limit of each axis |
 | After homing | X 565, Y 245, Z −2 |
 | Spindle | 6,000 … 24,000 rpm (CHECK the minimum on the spindle sheet), M3/M4/M5, waits for "at speed" |
@@ -40,7 +42,7 @@ Only `hm2.hal` knows about the Mesa board and only `spindle.hal` knows about the
 The hardwired chain (2 e-stops → XPSAC5121 → contactor) does the actual stopping (D-35). LinuxCNC only reads it and adds software interlocks on top:
 
 - **Can't enable** unless IN3 "machine power OK" (contactor aux) is on.
-- **E-stop (latched until you press e-stop reset in AXIS)** on any of: X/Y/Z drive alarm, Mesa watchdog, coolant fault, VFD link fault.
+- **E-stop (latched until you press e-stop reset in AXIS)** on any of: X/Y1/Y2/Z drive alarm, Mesa watchdog, coolant fault, VFD link fault.
 - **Drive enable (OUT0)** follows the machine-on state. **Z brake (OUT1)** releases 0.3 s after the drives enable (so the drive is holding first). On disable, the brake engages at once and the drives stay on 0.15 s more so Z can't drop.
 - **Pump (OUT2)** runs while the machine is on (or the spindle is on). OUT3 is spare (no radiator, D-135).
 - **Coolant interlock:** the flow switch must be on for 2 s before the VFD is allowed to run. If the spindle is on and flow is lost: the VFD is told to stop and the feed is held at once; if it lasts 5 s → e-stop. If you start the spindle within 2 s of machine-on, it simply waits for flow.
@@ -53,7 +55,7 @@ All timings are in the `[TYPE0]` section of `type0.ini`.
 
 ## 4. Simulator test (done 2026-11-08)
 
-`sim/test_sim.py` was run against LinuxCNC 2.9.10 (Debian 12 packages): **23 of 23 checks pass**: e-stop refusal without power OK, machine on, drive enable and brake timing, pump on, homing sequence and final positions, G0 moves, soft-limit refusal, spindle start with flow and at-speed wait, flow loss (spindle stop, feed hold, e-stop after 5 s), brake engage then drives off, drive alarm e-stop and reset, VFD link loss with the spindle on (e-stop) and off (no e-stop).
+`sim/test_sim.py` was run against LinuxCNC 2.9.10 (Debian 12 packages): **23 of 23 checks pass** (the old 3-joint config; the 25 Dec 2026 version with Y2 has 26 checks and has not been run): e-stop refusal without power OK, machine on, drive enable and brake timing, pump on, homing sequence and final positions, G0 moves, soft-limit refusal, spindle start with flow and at-speed wait, flow loss (spindle stop, feed hold, e-stop after 5 s), brake engage then drives off, drive alarm e-stop and reset, VFD link loss with the spindle on (e-stop) and off (no e-stop).
 
 The real `spindle.hal` was also loaded with `hy_vfd` against a dummy serial port: all pins link. `hm2.hal` can only be tested with the board; its pin and parameter names were checked against the LinuxCNC hostmot2 source.
 
@@ -88,8 +90,9 @@ Do every step with the motors **unloaded** (couplings off), Z motor lying on the
 
 **B. Inputs (LinuxCNC running, Machine → Halshow, watch the 7I76 input pins)**
 4. IN3 is on with the contactor in, off when an e-stop is pressed.
-5. Hold a steel object to each LJ12A3 sensor: IN0/1/2 turn on (and the sensor LED).
-6. Drive alarms IN4–6: with all drives healthy they must read **off**. If they read on, use the `-not` pins in `hm2.hal` (CHECK). Then unplug one motor's encoder cable: that drive should alarm, its input change, and LinuxCNC go to e-stop.
+5. **Home sensors (normally closed, inverted in `hm2.hal`).** Nothing near them: IN0, IN1, IN2 and IN15 are **on**, and the signals `home-x`, `home-y`, `home-z`, `home-y2` all read **false**. Hold steel to each sensor: its input turns off and its signal reads true. Then unplug one: its signal must read true.
+   **Before every first homing, check that all four signals read false.** If one is true at the start (steel on it, broken wire, no 24 V), LinuxCNC first moves the axis backwards to clear it: **Z goes down**.
+6. Drive alarms IN4–6 and IN16 (Y2): with all drives healthy they must read **off**. If they read on, use the `-not` pins in `hm2.hal` (CHECK). Then unplug one motor's encoder cable: that drive should alarm, its input change, and LinuxCNC go to e-stop.
 7. Flow switch IN7: blow through it or run the pump: on with flow, off without (CHECK contact rating first, open question 3).
 
 **C. Outputs and enable**
@@ -99,7 +102,7 @@ Do every step with the motors **unloaded** (couplings off), Z motor lying on the
 
 **D. Motion (couplings off)**
 11. Check every CL57T is at 1,600 pulses/rev: the V3.0 manual's factory DIP setting SW1–SW4 = on, off, on, on is 1,600. SW7 off = step/dir mode. CHECK the table in the V4.1 manual that comes with the drives.
-12. Jog each axis slowly. Mark the shaft: a 5 mm jog must be exactly 1 turn. Note the direction; fix with a negative `SCALE` in `type0.ini` if wrong.
+12. Jog each axis slowly. Mark the shaft: X, Y1 and Y2: a 5 mm jog must be exactly 1 turn. **Z: a 4 mm jog must be exactly 1 turn.** Y1 and Y2 cannot be jogged one at a time before homing; check that both turn the way that pushes the gantry the same way, **before any Y belt goes on**. Note the direction; fix with a negative `SCALE` in `type0.ini` if wrong.
 13. Run each axis at 2 m/min (G1 F2000 back and forth) for a few minutes: no drive alarms, no lost position (the closed-loop drives alarm if the error grows).
 14. Homing: trigger each home sensor by hand while the axis searches. The search direction must be toward +X, +Y, Z up.
 

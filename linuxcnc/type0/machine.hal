@@ -2,8 +2,8 @@
 # Uses only the signals named in hm2.hal, so it runs the same on the real board and the simulator.
 
 loadrt estop_latch
-# 6-input OR: anything that should stop the machine
-loadrt logic names=fault-or personality=0x206
+# 7-input OR: anything that should stop the machine
+loadrt logic names=fault-or personality=0x207
 loadrt timedelay names=brake-delay,drive-off-delay,flow-stable,flow-fault-delay,vfd-comm-delay
 loadrt not names=not-flow,not-vfd-comm
 loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad
@@ -34,6 +34,7 @@ net alarm-z          => fault-or.in-02
 net flow-fault       => fault-or.in-03
 net vfd-comm-fault   => fault-or.in-04
 net board-fault      => fault-or.in-05
+net alarm-y2         => fault-or.in-06
 net any-fault        fault-or.or => estop-latch.0.fault-in
 
 net machine-power-ok => estop-latch.0.ok-in
@@ -90,11 +91,12 @@ net vfd-comm-fault   vfd-comm-delay.out
 net spindle-run      spindle-run-ok.out
 
 # ---------------------------------------------------------------------------
-# Homing: one switch per axis, no limit switches (D-91).
+# Homing: one switch per joint, no limit switches (D-91). Y1 and Y2 home together (type0.ini).
 # ---------------------------------------------------------------------------
 net home-x => joint.0.home-sw-in
 net home-y => joint.1.home-sw-in
 net home-z => joint.2.home-sw-in
+net home-y2 => joint.3.home-sw-in
 
 # ---------------------------------------------------------------------------
 # Manual tool change (Phase 1, ER20): M6 opens a dialog and waits.

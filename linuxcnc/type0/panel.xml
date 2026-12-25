@@ -13,7 +13,8 @@
   </labelframe>
   <labelframe text="Drive alarms">
     <hbox><led><halpin>"alarm-x"</halpin><size>12</size><on_color>"red"</on_color><off_color>"grey"</off_color></led><label><text>"X"</text></label>
-          <led><halpin>"alarm-y"</halpin><size>12</size><on_color>"red"</on_color><off_color>"grey"</off_color></led><label><text>"Y"</text></label>
+          <led><halpin>"alarm-y"</halpin><size>12</size><on_color>"red"</on_color><off_color>"grey"</off_color></led><label><text>"Y1"</text></label>
+          <led><halpin>"alarm-y2"</halpin><size>12</size><on_color>"red"</on_color><off_color>"grey"</off_color></led><label><text>"Y2"</text></label>
           <led><halpin>"alarm-z"</halpin><size>12</size><on_color>"red"</on_color><off_color>"grey"</off_color></led><label><text>"Z"</text></label></hbox>
   </labelframe>
 </pyvcp>

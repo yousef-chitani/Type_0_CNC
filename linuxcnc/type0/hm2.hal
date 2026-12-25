@@ -3,9 +3,10 @@
 # so the simulator (sim/sim_hw.hal) can replace this file.
 #
 # Signals provided to machine.hal:
-#   home-x, home-y, home-z          (TB6 IN0-2, LJ12A3 PNP, true = on target)
+#   home-x, home-y, home-z, home-y2 (TB6 IN0-2 and IN15, PNP normally closed, inverted here:
+#                                    true = on target)
 #   machine-power-ok                (TB6 IN3, contactor aux: true = safety chain closed)
-#   alarm-x, alarm-y, alarm-z       (TB6 IN4-6, CL57T ALM, true = drive fault)
+#   alarm-x, alarm-y, alarm-z, alarm-y2 (TB6 IN4-6 and TB5 IN16, CL57T ALM, true = drive fault)
 #   coolant-flow-ok                 (TB6 IN7, flow switch, true = flowing)
 #   board-fault                     (Mesa watchdog bit)
 # Signals used from machine.hal:
@@ -28,7 +29,7 @@ addf hm2_[HOSTMOT2]BOARD.0.write        servo-thread
 # cycle (1 ms) later. That is fine for the relay, brake and pump.
 
 # ---------------------------------------------------------------------------
-# Step generators (TB2). Channel 0 = X, 1 = Y, 2 = Z.
+# Step generators (TB2). Channel 0 = X, 1 = Y1, 2 = Z, 3 = Y2 (D-284).
 # ---------------------------------------------------------------------------
 setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.step_type      0
 setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.control-type   0
@@ -69,12 +70,30 @@ net z-enable  joint.2.amp-enable-out => hm2_[HOSTMOT2]BOARD.0.stepgen.02.enable
 net z-pos-cmd joint.2.motor-pos-cmd  => hm2_[HOSTMOT2]BOARD.0.stepgen.02.position-cmd
 net z-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.02.position-fb => joint.2.motor-pos-fb
 
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.step_type      0
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.control-type   0
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-scale [JOINT_3]SCALE
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.maxvel         [JOINT_3]STEPGEN_MAX_VEL
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.maxaccel       [JOINT_3]STEPGEN_MAX_ACC
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.steplen        [JOINT_3]STEPLEN
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.stepspace      [JOINT_3]STEPSPACE
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.dirsetup       [JOINT_3]DIRSETUP
+setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.dirhold        [JOINT_3]DIRHOLD
+net y2-enable  joint.3.amp-enable-out => hm2_[HOSTMOT2]BOARD.0.stepgen.03.enable
+net y2-pos-cmd joint.3.motor-pos-cmd  => hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-cmd
+net y2-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-fb => joint.3.motor-pos-fb
+
 # ---------------------------------------------------------------------------
-# Field inputs (TB6). Inputs read +24 V as true.
+# Field inputs (TB6, and IN16 on TB5). Inputs read +24 V as true.
 # ---------------------------------------------------------------------------
-net home-x           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-00
-net home-y           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-01
-net home-z           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-02
+# Home sensors (E10) are PNP normally CLOSED: 24 V when clear, 0 V on target. So the "-not" pins.
+# DANGER: a broken wire, no 24 V or an unplugged sensor also reads "on target", and LinuxCNC then
+# starts homing BACKWARDS to clear the switch: Z moves DOWN. Before every first homing, check
+# that home-x, home-y, home-z and home-y2 all read FALSE.
+net home-x           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-00-not
+net home-y           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-01-not
+net home-z           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-02-not
+net home-y2          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-15-not
 net machine-power-ok <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-03
 # ALM wiring: ALM+ to +24 V, ALM- to the Mesa input (open-collector, 20 mA max at 5-24 V).
 # CHECK the ALM polarity on the bench: with the drive healthy, the input LED should be OFF.
@@ -82,6 +101,7 @@ net machine-power-ok <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-03
 net alarm-x          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-04
 net alarm-y          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-05
 net alarm-z          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-06
+net alarm-y2         <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-16
 net coolant-flow-ok  <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-07
 # Phase 2 (not wired yet): IN8 tool setter, IN9 door, IN10 air, IN11/12 tool clamped/released,
 # IN13 ATC index, IN14 ATC drive alarm.
@@ -98,7 +118,7 @@ net board-fault      <= hm2_[HOSTMOT2]BOARD.0.watchdog.has_bit
 setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.source 65535
 setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.sink   0
 
-# OUT0: drive enable, CL57T ENA on all 3 drives in parallel (ENA+ to OUT0, ENA- to 0 V).
+# OUT0: drive enable, CL57T ENA on all 4 drives in parallel (ENA+ to OUT0, ENA- to 0 V).
 # CL57T manual (V3.0): ENA accepts 4.5-24 V; "left unconnected = enabled"; for PNP
 # (sourcing) wiring the logic is reversed, i.e. 24 V on ENA = DISABLED. If the bench test
 # confirms this, set the invert below to 1. CHECK on the V4.1 drive (bench test step 8).

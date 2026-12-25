@@ -8,4 +8,5 @@ net machine-power-ok => pyvcp.power-ok
 net alarm-x          => pyvcp.alarm-x
 net alarm-y          => pyvcp.alarm-y
 net alarm-z          => pyvcp.alarm-z
+net alarm-y2         => pyvcp.alarm-y2
 net z-brake-release  => pyvcp.brake-released

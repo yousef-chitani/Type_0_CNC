@@ -66,16 +66,18 @@ time.sleep(0.5)
 check("Z brake released after the delay", sig("z-brake-release") is True)
 check("pump and fans on with the machine", sig("pump-on") is True)
 
-# 3. Homing: Z first, then X and Y
+# 3. Homing: Z first, then X, then Y1 and Y2 together
 c.mode(linuxcnc.MODE_MANUAL); c.wait_complete()
 c.teleop_enable(0); c.wait_complete()
 c.home(-1)
-ok = wait(lambda: all(s.homed[:3]), 120)
+ok = wait(lambda: all(s.homed[:4]), 120)
 check("all axes homed", ok)
 s.poll()
 pos = s.actual_position
 check(f"after homing at X565 Y245 Z-2 (got {pos[0]:.2f} {pos[1]:.2f} {pos[2]:.2f})",
       abs(pos[0] - 565) < 0.01 and abs(pos[1] - 245) < 0.01 and abs(pos[2] + 2) < 0.01)
+jp = s.joint_actual_position
+check(f"Y1 and Y2 joints level after homing (got {jp[1]:.3f} {jp[3]:.3f})", abs(jp[1] - jp[3]) < 0.01)
 
 # 4. Moves and soft limits
 mdi("G21 G90 G53 G0 X100 Y100 Z-50")
@@ -116,6 +118,11 @@ ok = wait(lambda: s.task_state == linuxcnc.STATE_ESTOP, 3)
 check("Y drive alarm: e-stop", ok)
 hal("sets alarm-y 0")
 check("reset after alarm clears", machine_on())
+hal("sets alarm-y2 1")
+ok = wait(lambda: s.task_state == linuxcnc.STATE_ESTOP, 3)
+check("Y2 drive alarm: e-stop", ok)
+hal("sets alarm-y2 0")
+check("reset after Y2 alarm clears", machine_on())
 
 # 7. VFD link lost while spindle on -> e-stop
 mdi("M3 S10000")
