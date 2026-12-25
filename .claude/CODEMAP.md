@@ -31,7 +31,7 @@ cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (272 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (273 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
@@ -43,10 +43,11 @@ firmware/  (4 files)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (92 files)  # calc scripts, BOM generators, hook
+tools/  (94 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (41 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
+  twin/  (2 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -257,6 +258,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
+- `tools/twin/hal_sim.py` (146) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
+  read_ini(path), parse(text, ini), class Hal, board_pins(text)
+- `tools/twin/safety_circuit.py` (302) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
+  hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
 - `tools/v4_frame_stiffness.py` (549) V4 frame options (Task 2): mass and hand stiffness of the base tray and upright choices.  
   hollow_rect(b, d, t, ro, ri, step), rect(b, d), steel(sec), kjn_pieces(layout), part(E, G, b, d, y, z, I_own, J, A, As, eg), composite(parts, bonded, block), tray(layo...
 - `tools/v4_joint_sweep.py` (40) V4 upright joints as rotation springs (task 28, D-321): how much the nose loses when the  
