@@ -14,8 +14,8 @@ Full list: [bom.csv](bom.csv). **116 line items, 113 priced.** Prices were read 
 | Electronics | 29 | 28 | £898.48 |
 | Enclosure | 4 | 4 | £384.99 |
 | Stand | 17 | 17 | £306.88 |
-| Metrology | 10 | 10 | £446.85 |
-| Fixings | 3 | 3 | £98.40 |
+| Metrology | 9 | 9 | £442.87 |
+| Fixings | 4 | 4 | £102.38 |
 | **All** | **116** | **113** | **£6,145.57** |
 
 **Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£6,145.57**. Not priced yet: M17, M18, E32.

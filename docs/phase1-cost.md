@@ -11,8 +11,8 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Spindle | £1,543.25 |
 | Electronics | £889.99 |
 | Stand | £306.88 |
-| Metrology | £446.85 |
-| Fixings | £98.40 |
+| Metrology | £442.87 |
+| Fixings | £102.38 |
 | **Total** | **£5,355.55** |
 
 ## Frame
@@ -139,7 +139,6 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X09 | PPE: nitrile gloves, safety glasses, FFP3 masks | 1 set | £25.40 |
 | X22 | Digital outside micrometer 0-25 mm, 0.001 mm (KATSU 401330A) | 1 pcs | £29.99 |
 | X24 | Workholding and cutting tools: FUYUMIC QH80 bolt-down milling vise, parallels, M8 clamp kit, 8 mm dowels, carbide end mills, chamfer mill, spot drill, deburring tool (docs/tooling-list.md) | 1 lot | £198.12 |
-| X25 | Countersunk screws, Y frame to steel base plate (20 needed, 24 bought) | 24 pcs | £3.98 |
 | X23 | 3D touch probe, 6 mm shank, NPN normally closed (AliExpress V6 anti-roll) | 1 pcs | £67.59 |
 
 ## Fixings
@@ -149,3 +148,4 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X18 | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring) | 1 lot | £27.81 |
 | X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 needed, 50 bought, Type_0_v6) | 50 pcs | £5.38 |
 | X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £65.21 |
+| X25 | Countersunk screws, Y frame to steel base plate (20 needed, 24 bought) | 24 pcs | £3.98 |

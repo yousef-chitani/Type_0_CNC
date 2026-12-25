@@ -5,15 +5,15 @@ rest by hand. Line numbers in `AUTO:where` are exact; docs are indexed by headin
 because they grow every session.
 
 ## Overview
-- A DIY CNC mill in planning. **The live CAD is the Fusion 360 document `Type_0_v6`** (PrintNC V4
-  Metalcutter, re-sized; V6 from D-383). It is **not in git** and is often unsaved: saved only with the owner's approval.
+- A DIY CNC mill in planning. **The live CAD is the Fusion 360 document `Type_0_v6.1`** (D-488: plain solid copies,
+  no timeline; project CNC mill). `Type_0_v6` and older are history. It is **not in git**. Saving is allowed if the model is not broken (D-453), with a version note.
 - The repo holds the decisions, BOM, design notes, price checks, calc scripts (Python 3.13) and the
   LinuxCNC config. `cad/v2`, `cad/type0_*.py`, `cad/v4` are history (fixed gantry, V4).
 - No build. Scripts: `python tools/<script>.py` (PowerShell: set `$env:PYTHONUTF8=1` first; stdlib; some need numpy/scipy/
   matplotlib/openpyxl; `cad/` needs `pip install cadquery`). Checks: `python tools/v5_sizes.py`
   (prints PASS), `python tools/v5_parts_check.py`, `python tools/codemap.py --check`.
 - Fusion scripts (`tools/fusion/*.py`) run inside Fusion through the MCP `fusion_mcp_execute`
-  (paste the file; `readOnly` for checks). Never with `python`. Save only with the owner's approval.
+  (paste the file; `readOnly` for checks). Never with `python`. Most `v6_*.py` scripts were written for `Type_0_v6`: check body names before running one on `Type_0_v6.1`.
 - LinuxCNC: `linuxcnc linuxcnc/type0/type0_sim.ini`, then `python linuxcnc/type0/sim/test_sim.py`
   (needs a LinuxCNC 2.9 PC or Debian 12 Docker; `docs/linuxcnc.md` §4).
 
@@ -38,12 +38,14 @@ docs/  (261 files)  # the project: decisions, BOM, design notes, price checks (s
   sketches/  (58 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
+firmware/  (4 files)
+  keyboard/  (4 files)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (88 files)  # calc scripts, BOM generators, hook
+tools/  (89 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (38 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (39 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
 <!-- /AUTO:tree -->
@@ -52,7 +54,8 @@ tools/  (88 files)  # calc scripts, BOM generators, hook
 - **Sessions:** `.claude/NEXT_PROMPT.md` → `.claude/TASKS.md` → `docs/tasks/README.md` (task table,
   rules, last D-number) → the task file. `docs/HANDOVER.md` = last two sessions; older in
   `docs/handover-archive.md`.
-- **Owner's list:** `docs/owner-todo.txt`. Open design issues: `docs/design-issues.md`,
+- **Keyboard firmware (QMK, never compiled):** `firmware/keyboard/type0_60/` (readme inside); board: `cad/pcb/`.
+- **Owner's list:** `docs/owner-todo.txt`. **Dated plan:** `docs/commissioning-timeline.md`; order waves: `docs/phase1-schedule.md`. Open design issues: `docs/design-issues.md`,
   `docs/open-questions.md`, `docs/spec-gaps.md`.
 - **BOM edit:** `docs/bom.csv` → hook `tools/bom_hook.py` (PostToolUse on Write|Edit, in
   `.claude/settings.json`) → the 5 generators.
@@ -125,7 +128,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (137) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+- `linuxcnc/type0/sim/test_sim.py` (144) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
   hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
@@ -171,6 +174,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
+- `tools/fusion/v6_cable_entry_example.py` (79) EXAMPLE for the owner (25 Dec 2026, not approved): cable entry box for the 8 motor sockets (D-492) and the sec  
+  run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
   tb(), pt(x, y, z), polar(r, a, z), cyl(p, q, r), obb(c, u, v, lu, lv, lw), box(x0, x1, y0, y1, z0, z1), add(a, b), cut(a, b), ring_occ(root), jet_point(a, aim, z), bui...
 - `tools/fusion/v6_dfu1605_check.py` (48) Read-only clash check of the 3 DFU1605 nuts in Type_0_v6 (P2 step 1a). Run through  
@@ -323,9 +328,9 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Mod X-Roller plates/holes/fasteners data → `cad/v6/mod_x_roller.py:49`
 - Mod X-Roller edge jigs: per-jig table → `cad/v6/mod_x_roller_jigs.py:56`
 - Mod X-Roller port into Type_0_v6: kept/hidden lists → `tools/fusion/v6_mod_x_roller_port.py:27`
-- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:114`
-- LinuxCNC HAL file list → `linuxcnc/type0/type0.ini:61`
-- LinuxCNC Mesa board config → `linuxcnc/type0/type0.ini:51`
+- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:117`
+- LinuxCNC HAL file list → `linuxcnc/type0/type0.ini:63`
+- LinuxCNC Mesa board config → `linuxcnc/type0/type0.ini:53`
 - Sim checks → `linuxcnc/type0/sim/test_sim.py:23`
 <!-- /AUTO:where -->
 - A decision → `docs/decisions.md`, search `D-NNN` (one line each; last used: see tasks README)
