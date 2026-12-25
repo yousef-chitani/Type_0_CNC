@@ -25,10 +25,10 @@
 ## Wave 1: 18 to 24 January, £1,177.03
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
-| 1.1 | [ ] E-stop, reset, both contactors, Z brake and "PC alive" work together, also with one contactor welded, a broken wire, or the PC dead | SIM, OWNER | **Fails:** "PC alive" has no output and no logic, so it cannot start. The weld check is not in LinuxCNC, and with K1 welded the reset button would still bring the mains back (read 25 Dec, not simulated). Two fixes to compare in the part 1 design | `electrical.md` §2 |
-| 1.2 | [ ] The Mesa output can hold K1's coil (0.1 to 0.25 A); `E21` has 2 NO contacts; 8 wires fit a console plug that has 6 pins | ASK, SIM | Open: coil current has no source yet; the owner reads the `E21` option in the basket. Plug: settled, no plugs since D-507, but the 8-core cable is in no parts line | `electrical.md` §2 |
-| 1.3 | [ ] The LinuxCNC setup runs, with the second Y motor and the inverted home switches | SIM | **Never run** since the change on 25 Dec. Travel limits are still the old machine's (570 x 250 x 150) | `linuxcnc.md` §4, task 19 |
-| 1.4 | [ ] Z motor: in stock, or `24E1KBK20-30` instead. Enough torque at Z speed, and it bolts to the real mount (holes on 50 against 49.5) | SIM, ASK | Out of stock on 25 Dec. No torque curve: the maker's UK pages were down that day | `v6-part-a-checks.md` |
+| 1.1 | [ ] E-stop, reset, both contactors, Z brake and "PC alive" work together, also with one contactor welded, a broken wire, or the PC dead | SIM, OWNER | **Fails as drawn (simulated 25 Dec):** it cannot start. Passes with fix B: OUT3 switches a small relay that feeds both contactors, plus two drive settings. The audit's simpler fix lets reset bring the mains back with K1 welded. **Waits for the owner's yes** | `electrical.md` §2; `tools/twin/` |
+| 1.2 | [ ] The Mesa output can hold K1's coil (0.1 to 0.25 A); `E21` has 2 NO contacts; 8 wires fit a console plug that has 6 pins | ASK, SIM | Coil passes: 0.225 A of 0.5 A (Schneider sheet). Plug: gone since D-507. **Left:** the owner reads in the basket that `E21` is the 2 NO option | `electrical.md` §2; `tools/twin/` |
+| 1.3 | [ ] The LinuxCNC setup runs, with the second Y motor and the inverted home switches | SIM | Home inputs checked: inverted, on the right pins. **The 26 checks run in a cloud session.** Travel limits are still the old machine's (570 x 250 x 150) | `linuxcnc.md` §4, task 19; `tools/twin/` |
+| 1.4 | [ ] Z motor: in stock, or `24E1KBK20-30` instead. Enough torque at Z speed, and it bolts to the real mount (holes on 50 against 49.5) | SIM, ASK | **Torque and brake pass for both Z motors** on the maker's curves. **Left:** stock in the order week, and bolting holes on 50 to a mount drilled 49.5 | `v6-part-a-checks.md`; `tools/twin/` |
 | 1.5 | [ ] Belt pulleys `M15`: the option in the basket is bore 10, to suit the shafts | ASK | The parts list says 10. The model is reported to show 6 | `M15`; Gemini, 18 Dec |
 | 1.6 | [ ] The frame tubes are still right with rail seats, and all their holes are in the model | SIM | Reported: about 30 M6 holes missing. Order lengths checked | Gemini, 18 Dec; audit §6 |
 | 1.7 | [ ] The level `X02` states its sensitivity | ASK | Open | `owner-todo.txt` |
@@ -36,10 +36,10 @@
 ## Wave 2: 25 to 31 January, £572.04
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
-| 2.1 | [ ] X and Y motors have the torque at cutting and rapid speed, with the real moving weight | SIM, ASK | No torque curve from StepperOnline yet; cutting planned at 2.5 to 3.5 m/min until then | `v6-improvements.md` C7 |
-| 2.2 | [ ] The 48 V supply carries 4 drives, and braking does not push it past the drives' 48 V limit | SIM | Size recalculated and right. No calculation of the braking found | audit §6, D-461 |
-| 2.3 | [ ] The 13 A plug and flex: 13.5 to 18 A estimated at full spindle power | SIM, OWNER | Open: 6.0 A drive limit, then measure, or a 16 A circuit | audit §4 |
-| 2.4 | [ ] The electronics bay stays under 40 °C | SIM | **Fails on the estimate:** 26 K over the room, 46 K at full power, with no vent drawn | `electrical.md` §7 |
+| 2.1 | [x] X and Y motors have the torque at cutting and rapid speed, with the real moving weight | SIM, ASK | **Passes on the maker's curves:** 2.6 times the torque needed for a 300 N cut at 3.5 m/min, moving 71 kg in Y | `v6-improvements.md` C7; `tools/twin/` |
+| 2.2 | [ ] The 48 V supply carries 4 drives, and braking does not push it past the drives' 48 V limit | SIM | **Size passes:** 286 W of 452 W. Braking passes if the motors keep 1.1 to 1.8 A while stopping, which is not published. Set 43 V; the peak can only be read on the bench. **Owner: accept that?** | audit §6, D-461; `tools/twin/` |
+| 2.3 | [ ] The 13 A plug and flex: 13.5 to 18 A estimated at full spindle power | SIM, OWNER | **Fails (simulated):** 13.9 to 19.2 A at the drive's 6.0 A limit. Up to 600 W at the spindle it stays under 8 A. **Owner:** 16 A circuit, or keep the plug and hold the spindle to about 900 W | audit §4; `tools/twin/` |
+| 2.4 | [ ] The electronics bay stays under 40 °C | SIM | **Fails closed:** 18 to 39 K over the shed. Passes with an inlet and an outlet, about 141 cm² free each, and 51 m³/h through the fan's filter. **To draw, and the flow of `E18` to read on its listing** | `electrical.md` §7; `tools/twin/` |
 | 2.5 | [ ] Every wire has two ends, a pin, a size and a length | SIM | **Fails, counted 25 Dec:** the list has no length, pin or wire size; 12 of 43 wires miss an end; C11, C54, C21, C30 are in no parts line | `v6-cable-runs.csv` |
 | 2.6 | [ ] `LADN20` blocks fit the contactors that arrived from Wave 1 | MEASURE | Wait for the parts if they come in time | D-494 |
 

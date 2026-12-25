@@ -1,7 +1,28 @@
 # Digital twin, part 1: electronics (design and plan, 25 Dec 2026)
 
-**Status: written, nothing built or simulated.** Task 40, D-511, D-512 (the owner left the way of building to Claude). Settles lines 1.1 to 1.4 and 2.1 to 2.5 of `docs/must-verify.md`.
+**Status: built and run on 25 Dec 2026, results next; the LinuxCNC test (1.3) runs in a cloud session.** Task 40, D-511, D-512 (the owner left the way of building to Claude). Settles lines 1.1 to 1.4 and 2.1 to 2.5 of `docs/must-verify.md`.
 This page holds the facts already dug out of the long files, so a session does not have to read them again. "Read" means read in a file, not tested.
+
+## Results, 25 Dec 2026
+Run each with `python -X utf8 tools/twin/<name>.py`. Everything here is simulated or calculated; nothing is wired or measured.
+
+| Line | Check | Result |
+|---|---|---|
+| 1.1 | `safety_circuit.py` (1,059 runs, the real `machine.hal` and `hm2.hal`) | **FAIL as drawn:** it cannot start. **Fix B passes** together with the two drive settings below. **Fix A fails:** with K1 welded, reset brings the mains back |
+| 1.2 | the same | PASS: a coil takes 0.225 A (5.4 W, Schneider LC1D09BD sheet) of the 0.5 A a Mesa output gives. Both coils straight from one output would take 0.45 A: too close, hence the relay |
+| 1.3 | `hal_sim.py` | PASS for the four inverted home inputs only. The 26 checks: cloud session |
+| 1.4, 2.1 | `motors.py`, with the maker's torque curves from stepperonline.co.uk | PASS. X and Y have 2.6 times what a 300 N cut at 3.5 m/min needs, and 2 times up to about 4.5 m/min. Both Z motors pass; the one in stock (`24E1KBK20-30`) has 3.1 times what drilling needs. Moving weights: Z 12.6, X 29.2, Y 71.3 kg |
+| 2.2 | `power.py` | PASS: 286 W of 452 W with all axes cutting at 3.5 m/min. Braking stays under 48 V if each motor still carries 1.1 to 1.8 A of its 5 A while stopping. That current is not published: set 43 V, not 45, and read the peak on the bench |
+| 2.3 | `power.py` | **FAIL:** 13.9 to 19.2 A at the drive's 6.0 A limit. The plug can pass 10 A from about 900 W at the spindle, 13 A from about 1,500 W |
+| 2.4 | `power.py` | **FAIL closed:** 18 to 39 K over the shed. PASS with an inlet and an outlet if the fan moves 51 m³/h through its filter, about 141 cm² of free opening on each side |
+
+**Fix B, for the owner's yes (nothing in `linuxcnc/` or `electrical.md` is changed yet).** The exact lines are in `hal_texts()` in `safety_circuit.py`:
+1. OUT3 switches a small relay; its contact feeds +24 V to both channels.
+2. OUT3 is on while exactly one of IN3 ("both in") and IN17 ("both dropped out") is on, checked over 0.5 s. A weld, a broken sensing wire or one missing contactor switches it off.
+3. **Drive settings:** `output-00-invert` to 1. By the CL57T manual V3.0, 24 V on ENA switches the drive off, so with the present 0 the brake frees while the drives are off and Z can drop. And set the drives' alarm output to be on when healthy, then invert the four alarm inputs: today a dead 48 V supply or a broken alarm wire goes unnoticed while the brake is free. CHECK both in the V4.1 manual (its file host refuses automated readers) or on the bench.
+
+**Limits left with fix B:** a jammed reset button brings the mains back when the e-stop is released (nothing moves until the screen reset); a failed brake output frees the brake while the machine is only off on screen (the e-stop still grips it); a failed relay or OUT3 means a dead PC no longer cuts the mains (the e-stop still does); a broken enable wire leaves the drives holding, unnoticed.
+**Assumed:** pull-in at 0.7 of 24 V, relay 9 mA, 1 s for a drive to start, 110 ms for LinuxCNC to react, cutting forces of 300 and 500 N, screw and rail friction on the high side, mains and drive capacitor as ranges, heat losses. All are marked in the scripts.
 
 ## Approach
 Small separate checks in `tools/twin/`, one per question. Each prints `PASS` or `FAIL` with the line number of `must-verify.md`, and ends with a non-zero exit code if anything fails.
