@@ -17,7 +17,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    cut. Ask at the desk.
 
 
-=== BEFORE MON 25 JAN: ORDER WAVE 2 (GBP 497.02 + E32) ===
+=== BEFORE MON 25 JAN: ORDER WAVE 2 (GBP 527.36 + E32) ===
 1. E32 trunking: read the RS price in your basket (25 x 25 slotted with lid,
    301-1924 or 136-9146), unless Antigravity has found it by then.
 2. E35 plug and flex: measure from the wall socket to where the control panel
