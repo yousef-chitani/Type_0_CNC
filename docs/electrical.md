@@ -22,19 +22,20 @@ PC + monitor: own plug (or the third C6 MCB).
 ## 2. Safety chain (hardwired, D-35)
 
 ### Two contactors (D-460, 14 Dec 2026): this is the design; draft, check on the bench before mains
-K1 and K2 are the two `E07` contactors, each with one LADN11 block (`E06`). Their main poles are in series: both must be in.
+K1 and K2 are the two `E07` contactors, each with one LADN20 block, 2 NO (`E06`, D-494). Their main poles are in series: both must be in.
 
 ```
 Mains:     L, N ─ K1 poles 1, 2 ─ K2 poles 1, 2 ─ VFD          L ─ K1 pole 3 ─ K2 pole 3 ─ 48 V PSU
 Channel 1: Mesa "PC alive" output ─ [E-stop 1 NC-a] ─ [E-stop 2 NC-a] ─ [reset NO-a, or K1's own NO 13-14] ─ K1 coil ─ 0V
 Channel 2: +24V (fused)           ─ [E-stop 1 NC-b] ─ [E-stop 2 NC-b] ─ [reset NO-b, or K2's own NO 13-14] ─ K2 coil ─ 0V
-Z brake:   Mesa OUT1 ─ K1 block NO ─ K2 block NO ─ brake coil (TVS E25 across it) ─ 0V
-Feedback:  +24V ─ K1 block NC ─ K2 block NC ─ Mesa input "both dropped out"
+Z brake:   Mesa OUT1 ─ K1 block NO 1 ─ K2 block NO 1 ─ brake coil (TVS E25 across it) ─ 0V
+Power OK:  +24V ─ K1 block NO 2 ─ K2 block NO 2 ─ Mesa IN3 "machine power OK" (both in)
+Weld check: +24V ─ K1 own NC 21-22 ─ K2 own NC 21-22 ─ Mesa input "both dropped out" (IN17 proposed)
 ```
 - **E-stop pressed:** both coils lose power, the drives and the VFD lose mains, and the brake grips. If one contactor has welded, the other still does all of it.
 - **PC, Mesa or link dies:** the Mesa's watchdog drops its outputs, K1 drops, so the mains goes off and the brake grips. It does not come back until reset is pressed.
 - **Finding a weld:** LinuxCNC must see "both dropped out" before it allows a new start. This is a software check, less than a safety relay gives.
-- **To check:** the Mesa output can carry K1's coil (about 0.1 to 0.25 A), if not use a small relay; reset button `E21` really has 2 NO; the console needs 8 wires for e-stop and reset alone, its GX16-6 plug has 6. "Machine power OK" (IN3) now has no contact of its own: use the new input, inverted, or add a block.
+- **To check:** the Mesa output can carry K1's coil (about 0.1 to 0.25 A), if not use a small relay; reset button `E21` really has 2 NO; the console needs 8 wires for e-stop and reset alone, its GX16-6 plug has 6. Never use "both dropped out" inverted as "machine power OK": it reads OK with only one contactor in (D-494).
 - Still needed in the VFD: PC.04 and PC.05 set so it stops on lost contact (A3).
 
 ### Before D-460 (safety relay XPSAC5121, dropped 8 Dec 2026)
@@ -107,7 +108,7 @@ Inputs are **sinking** (they read a positive voltage). The PNP sensors connect d
 | 1 | IN0 | X home | LJ12A3-4-Z/BY (brown +24, blue 0 V, black → IN) |
 | 2 | IN1 | Y1 home | LJ12A3 |
 | 3 | IN2 | Z home | LJ12A3 |
-| 4 | IN3 | Machine power OK (e-stop chain) | contactor aux NO from +24 V |
+| 4 | IN3 | Machine power OK (e-stop chain) | second NO of the K1 and K2 blocks in series, from +24 V (D-494) |
 | 5 | IN4 | X drive alarm | CL57T ALM (CHECK polarity, invert in HAL if needed) |
 | 6 | IN5 | Y1 drive alarm | CL57T ALM |
 | 7 | IN6 | Z drive alarm | CL57T ALM |
