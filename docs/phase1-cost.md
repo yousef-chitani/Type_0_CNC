@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,796.75** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £6,158.62** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,12 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,687.61 |
 | Spindle | £1,567.43 |
+| Pneumatics | £361.87 |
 | Electronics | £935.87 |
 | Stand | £306.88 |
 | Metrology | £470.37 |
 | Fixings | £162.16 |
-| **Total** | **£5,796.75** |
+| **Total** | **£6,158.62** |
 
 ## Frame
 
@@ -73,6 +74,12 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | S06 | ISO20 ER16 holders with pull studs (Phase 1, D-414) | 8 pcs | £82.32 |
 | S07 | ER16 collet set (Phase 1, D-414) | 1 set | £16.06 |
 | S13 | Extra ER16 collets, 6 mm | 4 pcs | £21.36 |
+
+## Pneumatics
+
+| ID | Item | Qty | £ |
+|---|---|---|---|
+| P07 | Air compressor, regulator and fine filter (budget line, model not chosen) | 1 lot | £361.87 |
 
 ## Electronics
 

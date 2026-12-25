@@ -11,7 +11,8 @@
 - **Priced:** `E06` £18.90; `M17` £195.75 and `M18` £88.11 on JLCCNC, plus £87.32 DHL that no total includes. Nothing ordered or in the cart. The $2 monthly special took 10 of the 12 files (JLCONE, tab "Monthly CNC Prototyping"): no price when last seen; `M17`'s Bottom and Front still need uploading there, with file names of 50 characters at most.
 - **In the model (D-500, `Type_0_v6.1` version 9):** motor cable entry box beside the Y chain, with the real encoder sockets: `tools/fusion/v6_cable_entry.py`, `docs/sketches/v6-cable-entry.png`. No overlap with any body or the chain's whole sweep. Not checked: cable bends, reaching the plugs through the side door, the encoder plugs' real size.
 - **Found:** no compressor is in the parts list, and Jianken's sheets in the repo give no air seal flow. Antigravity is asked ("Air compressor for the spindle").
-- **Left:** compressor choice; entry of the cables that are not motors (proposal and parts found: `docs/v6-cable-schedule.md`).
+- **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5, model not chosen. Phase 1 £6,158.62; Waves 4 to 6 about £519 over, £606 with JLCCNC delivery. With the tool rack's Phase 2 lines (£268.65) the owner needs about £875 from shifts by 6 Sep; Waves 1 to 5 fit the money there is, with about £20 to spare.
+- **Left:** Jianken's air seal flow, then the compressor choice; entry of the cables that are not motors (proposal and parts found: `docs/v6-cable-schedule.md`).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
 
 ## 25 Dec 2026 (112th session): the owner's eight jobs

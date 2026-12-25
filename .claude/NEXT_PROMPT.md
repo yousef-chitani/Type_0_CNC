@@ -15,7 +15,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 ## Owner answers waiting (113th session)
 - [ ] **Smaller coolant tank:** yes or no to a 20 L bucket for about £44 instead of £111.40 (`docs/v6-part-a-checks.md`, "Smaller coolant tank"). On yes: change `S10`, the sump in the model, D-397 and D-400. Then read "SLA quote for coolant collar" in the Antigravity `outbox/`.
 - [ ] **Cable entry:** box, now also the grommet of its hole, in the model and STL files made (D-500, D-504). Owner to say yes to it. Owner to answer the proposal for the other cables (`docs/v6-cable-schedule.md`, "Entry of the other cables"); then `E28`, `E29`, `E32`, `S10` from the "Parts found" table below it.
-- [ ] **Compressor:** read the answer to "Air compressor for the spindle" in the Antigravity `outbox/`, check it by curl, offer options with links, then add a parts-list line and correct the wave totals.
+- [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 
 ## Files to load (exact paths + line ranges)

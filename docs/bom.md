@@ -1,6 +1,6 @@
 # Bill of materials (summary)
 
-Full list: [bom.csv](bom.csv). **122 line items, 121 priced.** Prices were read from live pages on 2026-11-04/05 (by this session and a local browser session).
+Full list: [bom.csv](bom.csv). **123 line items, 122 priced.** Prices were read from live pages on 2026-11-04/05 (by this session and a local browser session).
 
 **Pricing rule:** `price_listed` is exactly what the page showed. `price_gbp` is the GBP line total (all units + listed shipping), inc VAT where known. Lines marked *VAT?* may get VAT added, and import VAT may apply to non-UK orders. EUR/USD prices are not converted.
 
@@ -10,20 +10,20 @@ Full list: [bom.csv](bom.csv). **122 line items, 121 priced.** Prices were read 
 | Motion | 18 | 18 | £1,687.61 |
 | Spindle | 10 | 10 | £1,678.83 |
 | Tool changer | 3 | 3 | £192.54 |
-| Pneumatics | 5 | 5 | £92.60 |
+| Pneumatics | 6 | 6 | £454.47 |
 | Electronics | 31 | 30 | £944.36 |
 | Enclosure | 4 | 4 | £384.99 |
 | Stand | 17 | 17 | £306.88 |
 | Metrology | 10 | 10 | £470.37 |
 | Fixings | 6 | 6 | £162.16 |
-| **All** | **122** | **121** | **£6,586.77** |
+| **All** | **123** | **122** | **£6,948.64** |
 
-**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£6,586.77**. Not priced yet: E32.
+**Budget (D-127): Phase 1 ≤ £4,200. Phases 2 and 3 later.** Priced total: **£6,948.64**. Not priced yet: E32.
 
 ## Phase totals (D-66, D-86)
 | Phase | What | GBP priced |
 |---|---|---|
-| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £5,796.75 |
+| 1 | Frame, motion, electronics, ER20 spindle, cooling, stand | £6,158.62 |
 | 2 | ATC spindle + holders, air, mist, enclosure, tool wheel (D-86) | £790.02 |
 
 Lines still TO PRICE: see the list above.
@@ -33,6 +33,7 @@ Lines still TO PRICE: see the list above.
 |---|---|---|
 | S01 | Jianken JGL-80/2.2R24-20 ATC spindle (Phase 1 from start, D-414) | 1,154.36 |
 | M05 | Ballscrew sets Type_0_v6: Y1 725 / Y2 725 / X 742.5 (DFU1605 double nut) / Z 350 (1204) | 472.06 |
+| P07 | Air compressor, regulator and fine filter (budget line, model not chosen) | 361.87 |
 | E01 | Mesa 7i76EU | 257.74 |
 | M12 | Type_0_v6 JLCCNC CNC & sheet-metal pack (2× Y_Drive_BK12_Riser, 2× Y_Motor_Belt_Plate 304SS, ZPlate, Tram Plate, XRoller Bottom 3mm 304SS) | 229.31 |
 | M09 | NEMA 24 closed-loop stepper + driver about 4 Nm (X, Y1, Y2 — Type_0_v6) | 212.68 |
@@ -40,7 +41,6 @@ Lines still TO PRICE: see the list above.
 | M17 | V6 Mod Y-Roller plates, 6061-T6 (Y1 & Y2: 2× Bottom, 2× Front, 2× Back face-only, 4 sideplates; 10 pcs) | 195.75 |
 | N02 | Enclosure & splash tub panels: 3 mm white ACM (MDP Swansea) + 5 mm white foam PVC + 6 mm clear PC doors (Simply Plastics) | 188.78 |
 | N01 | Enclosure frame & bellows: 2020 extrusion + 4× accordion bellows + hardware (Type_0_v6) | 184.62 |
-| M11 | Table fixture plate 6082 450 × 280 × 25 (Type_0_v6) | 183.71 |
 
 ## Warnings
 - **Not in the total yet:** spindle import VAT (if not collected at checkout), GCL pallet delivery, vibration table top sheet.
@@ -103,6 +103,7 @@ Lines still TO PRICE: see the list above.
 | P03 | 2 | SMC ISE30A-01-N digital air pressure switch (D-410) | 1 pcs | SMC ISE30A-01-N digital pressure switch (NPN/PNP 24 V) on D-410 320×320 pneumatic panel | [product](https://www.aliexpress.com/item/1005013285557375.html) | £5.36 + £3.93 shipping = £9.29 inc VAT (AliExpress logged in, QPM11-NO-02, 8 Dec 2026) | 9.29 | 30 Nov 2026 (D-410): £8.96 is old QPM11-NO-02 price; re-price ISE30A-01-N before Stage 2. |
 | P05 | 2 | Push-fit tubing and fittings 6/8 mm | 1 lot |  | [product](https://www.aliexpress.com/item/1005006780298909.html) | Transparent 10m 6x4mm £7.09 + 8x5mm £9.99 = £17.08 inc VAT, Choice free ship (AliExpress logged in, 8 Dec 2026) | 17.08 | 10 m 6 × 4 + 10 m 8 × 5 PU. Fittings NOT priced |
 | P06 | 2 | Push-in fittings | 12 pcs | 10 × RS PRO 6 mm × R1/8 push-in (2 packs) + 5 × John Guest PM010812E 8 mm × G1/4 | [product](https://www.amazon.co.uk/dp/B097JXM3Y8) | ERGAOBOY 10× 6 mm × 1/4" BSP (£9.49) + 10× 8 mm × 1/8" BSP (£7.49) = £16.98 inc VAT, free delivery (£35+) (Amazon UK, 2 Dec 2026) | 16.98 | 2 Dec 2026 (live browser, Amazon UK Swansea SA2): ERGAOBOY 10× 6mm OD × 1/4" BSP (B097JXM3Y8, £9.49; 1/8" BSP B097JZXYWY £8.49) + 10× 8mm OD × 1/8" BSP (B097JXKQJ2, £7.49) = £16.98 inc VAT. Replaces RS £27.34 (saves £10.36). |
+| P07 | 1 | Air compressor, regulator and fine filter (budget line, model not chosen) | 1 lot | Must hold 6 to 7 bar at the spindle for the drawbar and give 1 to 1.5 bar clean dry air all the time the spindle turns. Budgeted on: Einhell TE-AC 270/50 Silent (50 L, 10 bar, oil free) + Clarke CAT190 filter regulator (5 um) + Clarke CAT181 coalescing filter | [product](https://www.mytoolshed.co.uk/einhell-te-ac-270-50-silent-vertical-oil-free-air-compressor-50-litre/prod/843756/) | £288.95 (live curl, stock due 22 Jan 2027) + £15.95 delivery (Antigravity in its browser) + £23.99 + £32.98 (live curl) = £361.87 inc VAT, 25 Dec 2026. Filter delivery not stated (free over £50 ex VAT; these are £47.47) | 361.87 | 25 Dec 2026: NOT CHOSEN. First ask Jianken the air seal flow in L/min: it decides the size. The Einhell is rated S3 50 % and gives 98 L/min at 7 bar; restart at about 8 bar is from its manual as read by Antigravity. Checked: Hyundai HY27550X £298.99, 7 bar maximum, restart pressure not stated: too low to be sure of the drawbar; Scheppach HC26Si £148.45, enough only if the seal uses little. Filters: https://www.sitebox.ltd.uk/clarke-cat190-14-miniature-airline-filterregulator-with-gauge-code-3120507-oclarke_3120507 and https://www.sitebox.ltd.uk/clarke-cat-181-compact-coalescing-filter-code-3120198-oclarke_3120198 ; they do not remove water vapour. May overlap P01 in Phase 2. |
 | E01 | 1 | Mesa 7i76EU | 1 pcs |  | [product](https://store.mesanet.com/index.php?route=product/product&product_id=399) | €309.31 = £257.74 incl. import VAT (owner-confirmed price, not yet bought) | 257.74 | Price includes import VAT. Order in wave 1 (week 1) |
 | E02 | 1 | Mini-PC: Intel NUC8i3BEK, used (bought) | 1 pcs | Intel NUC8i3BEK (BOXNUC8I3BEK3), i3-8109U, slim case 117 x 112 x 36 mm incl. feet (CAD: 117 x 112.5 x 35.7, cad/vendor/intel_nuc8ixbek_chassis.step). Bare: no RAM, no SSD | [product]() | £40.00 including postage, paid (owner, 24 Dec 2026) | 40.00 | 24 Dec 2026 (D-491): bought, in no order wave. STILL TO BUY, not priced: 8 GB DDR4-2400 SODIMM and a 256 GB M.2 2280 NVMe SSD. To check on arrival: power supply (label 19 V DC, 4.74 A, so probably an external brick, no place for it in the model yet), VESA bracket (hole spacing, before drilling the ply plate), network chip (believed Intel I219-V), LinuxCNC latency. D-58. Onboard Intel NIC goes to the Mesa board. No 2nd NIC: machine stays offline |
 | E03 | 1 | Monitor + keyboard + mouse (owner already has) | 1 set |  | [product]() | Owner sourced | 0.00 | D-58 |

@@ -46,9 +46,9 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    ordered in this wave. Suggested: yes.
 
 
-=== BEFORE MON 28 JUNE: ORDER WAVE 5 (GBP 1,693.74) ===
-1. Do you have a compressor? What pressure and flow? Without air, Phase 1
-   cannot load a tool.
+=== BEFORE MON 28 JUNE: ORDER WAVE 5 (GBP 2,055.61) ===
+1. Ask Jianken: "How many litres of air per minute does the JGL-80 2.2 kW seal
+   use, and at what pressure?" The answer picks the compressor (P07).
 2. Drawbar release: a hand valve, or a solenoid valve that only works with the
    spindle stopped? Suggested: the solenoid valve.
 3. Coolant inlet fitting (G1/8 male to 8 mm barb, 15 mm or less across its

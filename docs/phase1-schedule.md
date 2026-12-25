@@ -4,7 +4,7 @@
 
 ## Order waves (just in time, D-471, D-472; replaces the four waves of D-94)
 
-Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves 1 to 3, £2,335.56) and all of the 12 Apr 2027 payment, £3,100.12 (Waves 4 to 6, £3,421.19 with `M17`, `M18`; with £164 carried from January that is about £157 short, and about £244 short with JLCCNC delivery of about £87). The owner's balance stays above £500.
+Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves 1 to 3, £2,335.56) and all of the 12 Apr 2027 payment, £3,100.12 (Waves 4 to 6, £3,783.06 with `M17`, `M18`; with £164 carried from January that is about £519 short, and about £606 short with JLCCNC delivery of about £87). The owner's balance stays above £500.
 
 | Wave | Order in week | Date | What | £ |
 |---|---|---|---|---|
@@ -12,9 +12,9 @@ Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves
 | 2 | 3 | Mon 25 Jan 2027 | Cabinet electrics, X and Y motors and drivers: E04, E06, E12, E23, E24, E31, E32, E34, M09, M14, E35, E36, E37 | £527.36 (25 Dec 2026, D-487 to D-489, D-494, D-497, D-499; 13 lines; to price: E32) |
 | 3 | 9 | Mon 01 Mar 2027 | Base plate, mould stock, casting materials, curing tent, PPE; held until the cable entry is drawn: E28, E29 (and E25, same RS order); the rest: G17, F10, F17, F18, F01, F02, F12, F03, F04, F06, F22, F23, F24, X09, X25, X27 | £631.17 (25 Dec 2026, D-487, D-489, D-497, D-502; 19 lines) |
 | 4 | 17 | Mon 26 Apr 2027 | LiMo motion parts (DDP sea) and JLCCNC plates; ask LiMo first about M13, class H and shipping: M01, M02, M03, M05, M08, M13, M12, M17, M18 | £1,100.80 (24 Dec 2026: Z screw 350, D-485; just in time, D-472; 9 lines; M17, M18 quoted 25 Dec 2026, DHL £87.32 for them not included) |
-| 5 | 26 | Mon 28 Jun 2027 | Spindle, VFD, clamp, cooling loop (D-471); machine fasteners; home sensors, cable chain, spindle cable: S01, S02, S03, S05, X18, X20, X21, E10, E14, S04, X26, E38 | £1,693.74 (25 Dec 2026: E38 and X26 added, D-502; S05 hose, D-501; X03 dropped, Z axis screws in X21, D-497; just in time, D-472; 12 lines) |
+| 5 | 26 | Mon 28 Jun 2027 | Spindle, VFD, clamp, cooling loop (D-471); machine fasteners; home sensors, cable chain, spindle cable: S01, S02, S03, S05, X18, X20, X21, E10, E14, S04, X26, E38, P07 | £2,055.61 (25 Dec 2026: compressor P07 added, D-505; E38 and X26 added, D-502; S05 hose, D-501; X03 dropped, Z axis screws in X21, D-497; just in time, D-472; 13 lines) |
 | 6 | 36 | Mon 06 Sep 2027 | Fixture plate, tool holders, collets, micrometer, touch probe (D-470); workholding and cutting tools (`tooling-list.md`, D-473, D-474): M11, S06, S07, X22, X23, X24, S13, X28 | £626.65 (25 Dec 2026: S13 and X28 added, D-502; just in time, D-472; X24 tooling £198.12 with the FUYUMIC vise, D-474; 8 lines) |
-| | | | **Total** | **£5,796.75** Phase 1 in `docs/bom.csv` (25 Dec 2026, D-502: Waves 1–6 = **£5,756.75**, plus the £40 mini PC already bought, with the micrometer, probe and tooling, E32 to price; Phase 2 = £790.02 after `N02` rose; combined Phase 1+2 = **£6,586.77**, £1,086.77 over the £5,500 target; the target stays and the cost pass comes after the CAD is final, D-468) |
+| | | | **Total** | **£6,158.62** Phase 1 in `docs/bom.csv` (25 Dec 2026, D-505: Waves 1–6 = **£6,118.62**, plus the £40 mini PC already bought, with the micrometer, probe and tooling, E32 to price; Phase 2 = £790.02 after `N02` rose; combined Phase 1+2 = **£6,948.64**, £1,448.64 over the £5,500 target; the target stays and the cost pass comes after the CAD is final, D-468) |
 
 3D-printed parts (D-100, docs/printed-parts.md): fan grills, cable grommet and e-stop box can be printed any time before the bench is fitted out (week 8).
 
