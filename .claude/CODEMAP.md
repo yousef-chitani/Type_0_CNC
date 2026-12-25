@@ -31,12 +31,12 @@ cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (271 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (272 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (66 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (16 files)  # specs/ and plans/ (design docs and step plans, dated)
+  superpowers/  (17 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
   keyboard/  (4 files)
@@ -128,8 +128,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (144) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
-  hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
+- `linuxcnc/type0/sim/test_sim.py` (183) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
@@ -337,7 +337,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:117`
 - LinuxCNC HAL file list → `linuxcnc/type0/type0.ini:63`
 - LinuxCNC Mesa board config → `linuxcnc/type0/type0.ini:53`
-- Sim checks → `linuxcnc/type0/sim/test_sim.py:23`
+- Sim checks → `linuxcnc/type0/sim/test_sim.py:27`
 <!-- /AUTO:where -->
 - A decision → `docs/decisions.md`, search `D-NNN` (one line each; last used: see tasks README)
 - Task state, budget line, branch → `docs/tasks/README.md` (rules at top, table under `## Tasks`)
@@ -357,7 +357,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - **Live:** `must-verify.md` (what must be proved before each order wave, D-511), `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
   `requirements.md`, `owner-todo.txt`, `open-questions.md`, `design-issues.md`, `spec-gaps.md`,
   `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `cnc-books-review.md` (Kief and Overby books: window, taper, commissioning notes), `printnc-community-review.md`, `v6-improvements.md` (ranked list), `cad-check-list.md` (run on every CAD change: thin walls, holes, motion), `run-up-to-order.md` (order of work to 15 Jan 2027; purchase order review and just-in-time draft), `tooling-list.md` (workholding and cutting tools, preliminary, not priced), `commissioning-timeline.md` (dated plan 16 Dec 2026 to commissioning, exams blocked out, critical path), `pre-order-audit-2026-12-24.md` (110 checked findings on BOM, waves, CAD, wiring and LinuxCNC; owner questions; bench cutting plan), `v6-part-a-checks.md` (Z plate sum, taller roller, error budget, hose, A10 to A12, prices 14 Dec), `v6-night-check-2026-12-14.md` (measured rail gaps, Z screw, Z plate), `knowledge/` (its 8 source reports),
-  `feedback-discord-2026-11-2*.md`, `supplier-messages.md`, `electrical.md`, `linuxcnc.md`,
+  `feedback-discord-2026-11-2*.md`, `supplier-messages.md`, `electrical.md`, `linuxcnc.md`, `linuxcnc-sim-test-2026-12.md`,
   `printed-parts.md`, `phase1-schedule.md`.
 - **V4 (frozen, D-324; RFQ on hold):** `v4-*.md`, `price-check-v4.md`, `task28-folds-and-footprint.md`.
 - **Price checks for the owner's browser:** `price-check-task-11..19.md` (one per run; the first ten are in `docs/archive/price-checks/`), `cad-download-task.md`.
