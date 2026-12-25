@@ -15,6 +15,17 @@ Run each with `python -X utf8 tools/twin/<name>.py`. Everything here is simulate
 | 2.2 | `power.py` | PASS: 286 W of 452 W with all axes cutting at 3.5 m/min. Braking stays under 48 V if each motor still carries 1.1 to 1.8 A of its 5 A while stopping. That current is not published: set 43 V, not 45, and read the peak on the bench |
 | 2.3 | `power.py` | **FAIL:** 13.9 to 19.2 A at the drive's 6.0 A limit. The plug can pass 10 A from about 900 W at the spindle, 13 A from about 1,500 W |
 | 2.4 | `power.py` | **FAIL closed:** 18 to 39 K over the shed. PASS with an inlet and an outlet if the fan moves 51 m³/h through its filter, about 141 cm² of free opening on each side |
+| 2.5 | `wires.py` on the new `docs/v6-wire-list.csv` (one row per core) | **Pins PASS:** 13 inputs and outputs and 4 step channels go where LinuxCNC expects them. **Safety wiring PASS:** wire for wire the circuit that passed 1.1 with fix B. **Parts FAIL:** see below |
+
+Plug and heat were calculated a second time in MATLAB (`power_check.m`): the same to 0.1 A and 1 K. Both use the same assumed values, so this checks the sums, not the assumptions. Motors and supply are simple sums and were done in Python only, not in MATLAB as D-512 says.
+
+**Wires, what is missing (for the owner or task 41):**
+- **In no parts line:** 48 V wire 1.5 mm² 4.0 m (C11); 6-core 0.5 mm² 1.8 m for the console (C30); 2-core 0.5 mm² 4.5 m for the Z brake, for moving chains (C21; the 3.5 m noted in `E36` is too short); 2 screened pairs 2.4 m for step and direction (C54); 3-core 0.25 mm² 10.8 m to lengthen the four home sensors, for moving chains; 2-core 2.0 m for the flow switch (C60); screened pair 1.2 m to the spindle drive (C71); HDMI lead (C72). Lengths are net: add some.
+- **Too little:** 18 AWG 19.9 m needed, 10 m in `E13`.
+- **Spindle circuit (C04): 2.5 mm², about 3 m,** instead of 1.5: that carries about 15 A in a 40 °C bay, against a 16 A breaker and up to 19 A at full spindle power. Wire ratings are from memory (BS 7671): check before wiring.
+- **No part or no place:** the earth joint in the console (the earth is never switched), a way in for the coolant pump lead, a third breaker for the spindle pump, an earth stud. **The second contactor, the fuse terminals and the small relay are not in the model.**
+- **The red stop button (`E34`) is in no circuit.** Proposal: leave it out; the e-stop and the screen do its job.
+- **To read on the part:** which two of R, S, T take single phase on the spindle drive (its manual does not say), the pins of the spindle's plug, the marks on the e-stop and reset contacts.
 
 **Fix B, for the owner's yes (nothing in `linuxcnc/` or `electrical.md` is changed yet).** The exact lines are in `hal_texts()` in `safety_circuit.py`:
 1. OUT3 switches a small relay; its contact feeds +24 V to both channels.
@@ -70,7 +81,7 @@ In both: OUT3 is on while LinuxCNC runs and the weld check is clear. Extra to of
 `linuxcnc/type0/sim/test_sim.py`, 26 checks, needs LinuxCNC 2.9 on Debian 12. **Owner to choose where:** a cloud session as on 8 Nov (nothing installed here), or WSL on this PC. The simulator replaces `hm2.hal`, so it cannot show the inverted home inputs: `hal_sim.py` checks those four links and the pin list instead. Travel limits are still the old machine's: X should be -225 to 225 (D-450, stop 6 to 8 short), Z 220 (D-388), Y from the model; machine zero is the owner's choice (task 19).
 
 ## 3. Motor torque (1.4, 2.1)
-**No maker's torque curve found yet.** On 25 Dec both Z motor pages on stepperonline.co.uk answered 503 (site busy); not searched further. Try again slowly, then Antigravity, then ask StepperOnline. Without a curve the lines stay open: a sum from winding data is a rough limit, not the maker's figure, and must be labelled so.
+**Update, 25 Dec: the maker's curves are found** (stepperonline.co.uk product pages, links and points in `tools/twin/motors.py`). Results are at the top of this page; the winding data below was not needed.
 
 | | X, Y1, Y2: `24HS40-5004D-E1000` | Z: `24HS34-5004D-E1000-B280` |
 |---|---|---|

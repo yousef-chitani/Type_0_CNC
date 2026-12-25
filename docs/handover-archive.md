@@ -2,6 +2,19 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 25 Dec 2026 (116th session, task 40): part 1 designed, nothing simulated yet
+- **Stopped early on the 130,000 token rule:** reading the sources for part 1 used it all. **No check was built or run, no line is ticked, nothing was ordered.** No BOM, CAD, LinuxCNC or e-stop change.
+- **Done:** design and plan for part 1 with the facts from the long files gathered in one page: `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Five steps, one session each.
+- **Found by reading (not simulated):**
+  - With "PC alive" only in channel 1, a welded K1 lets the reset button bring the mains back, and a dead PC no longer cuts it. A small relay feeding both channels should cure it (fix B in the design).
+  - `docs/v6-cable-runs.csv` has no length, pin or wire size; 12 of its 43 wires miss an end; C11, C54, C21 and C30 are in no parts line.
+  - No torque curve: stepperonline.co.uk answered 503 for both Z motor pages. Winding data for the motors is in the design.
+- **Not verified:** the contactor's coil current, the contacts of `E21`, the audit's plug and heat figures (no working in the repo).
+- **Owner to answer:** where the LinuxCNC test runs, a cloud session as on 8 Nov or WSL on this PC.
+- **For task 41 (it owns the parts list):** nothing to change yet. Likely later: one more relay like `E23`, and cable for C11, C21, C30, C54.
+- **Split with task 41 still holds:** task 40 edits `linuxcnc/`, `docs/electrical.md`, new scripts, `docs/must-verify.md`, `.claude/NEXT_PROMPT.md` and Fusion, with D-515 to D-529 (none used yet). Task 41 edits the parts list and its generated files, the schedules, `docs/owner-todo.txt` and `docs/requirements.md`, with D-530 to D-549. Full table: 115th session, `docs/handover-archive.md`.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: step 1 of the plan, the safety circuit check. Part 2 (assembly) follows when part 1 is done.
+
 ## 25 Dec 2026 (113th session, retired by the owner): compressor, JLCCNC special, money
 - **State:** retired; nothing of it is running or uncommitted. Its cable box, print files and cable proposal were replaced by D-507, D-508 and D-510.
 - **Compressor (D-505, `P07`, £361.87, Wave 5):** budget line, no model chosen. Seal air flow is not in Jianken's papers; HSD states about 48 L/min for a bigger spindle. Einhell TE-AC 270/50 £288.95 (10 bar, back in stock 22 Jan, rated to run half the time); Hyundai HY27550X £298.99 is 7 bar maximum with no restart pressure stated, too low to be sure of the 6 to 7 bar tool release. Links and catches: the `P07` row. The full comparison is only in `C:/Users/FQN/claude-antigravity/outbox/20261225101455-00e825.json`.

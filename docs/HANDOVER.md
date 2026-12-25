@@ -6,24 +6,24 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (118th session, task 40): electronics simulated; four fixes wait for the owner
+- **Done:** every line of part 1 except the LinuxCNC run has a result, in `docs/must-verify.md` (1.1 to 1.4, 2.1 to 2.5). Details, limits and assumed values: top of `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Checks: `tools/twin/` (all together under a minute). Simulated or calculated only: nothing is wired or measured, nothing was ordered, no e-stop, brake, BOM or CAD change. No D-number used.
+- **Pass:** motor torque on all axes with the maker's curves, also for the Z motor that is in stock (`24E1KBK20-30`); size of the 48 V supply; Mesa pins against LinuxCNC.
+- **Fail, with a fix each, for the owner:**
+  1. **Safety circuit (1.1):** cannot start as drawn. Fix B passes: Mesa OUT3 switches a small relay that feeds both contactors, plus two drive settings.
+  2. **Plug (2.3):** up to 19 A at full spindle power. Keep the plug and hold the spindle to about 900 W, or a 16 A circuit.
+  3. **Bay heat (2.4):** 18 to 39 K over the shed when closed. An inlet and an outlet, about 141 cm² each.
+  4. **Red stop button:** in no circuit. Leave it out.
+- **For task 41 (parts list, not changed here):** one more `E23`-type relay (fix B); 8 cables in no line; 10 m more 18 AWG; about 3 m of 2.5 mm² for the spindle circuit; a joint for the console's earth. Lengths: the design page, "Wires".
+- **Not verified:** the 26 LinuxCNC checks (1.3): asked for as a cloud session, not confirmed that it started; it writes `docs/linuxcnc-sim-test-2026-12.md` on its own branch. The CL57T V4.1 manual (the maker's site refuses automated readers). The current the drives keep while braking. `E21` is 2 NO (basket). Flow of fan `E18`.
+- **Found for part 2:** the second contactor, the fuse terminals and the small relay are not in `Type_0_v6.1`; ways in for the pump leads, the network lead and the spindle drive's data cable are not drawn.
+- **Exact next step:** the owner's yes or no on fix B, then put it in `machine.hal`, `hm2.hal` and `electrical.md` (D-515). Then part 2, assembly: `.claude/NEXT_PROMPT.md`.
+
 ## 25 Dec 2026 (117th session): what to lift from the TRAK 2OP and similar mills
 - **Research only: no decision, no BOM, CAD, LinuxCNC or e-stop change.** Findings: `docs/market-2op-mills.md` (7 free ideas, 5 small parts, 5 for later, what we already have, what to leave).
 - **Best three:** a known zero on the plate's dowel holes; the keyboard's feed knob driving the program for a first run (LinuxCNC `motion.adaptive-feed`); two low coolant jets at the tool rack's mouth.
 - **Left:** the owner chooses which ideas to take; each one taken gets a D-number (last used D-514). Antigravity's wider search is folded in as part F.
 - **Exact next step:** unchanged, `.claude/NEXT_PROMPT.md` (digital twin part 1, safety circuit).
-
-## 25 Dec 2026 (116th session, task 40): part 1 designed, nothing simulated yet
-- **Stopped early on the 130,000 token rule:** reading the sources for part 1 used it all. **No check was built or run, no line is ticked, nothing was ordered.** No BOM, CAD, LinuxCNC or e-stop change.
-- **Done:** design and plan for part 1 with the facts from the long files gathered in one page: `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Five steps, one session each.
-- **Found by reading (not simulated):**
-  - With "PC alive" only in channel 1, a welded K1 lets the reset button bring the mains back, and a dead PC no longer cuts it. A small relay feeding both channels should cure it (fix B in the design).
-  - `docs/v6-cable-runs.csv` has no length, pin or wire size; 12 of its 43 wires miss an end; C11, C54, C21 and C30 are in no parts line.
-  - No torque curve: stepperonline.co.uk answered 503 for both Z motor pages. Winding data for the motors is in the design.
-- **Not verified:** the contactor's coil current, the contacts of `E21`, the audit's plug and heat figures (no working in the repo).
-- **Owner to answer:** where the LinuxCNC test runs, a cloud session as on 8 Nov or WSL on this PC.
-- **For task 41 (it owns the parts list):** nothing to change yet. Likely later: one more relay like `E23`, and cable for C11, C21, C30, C54.
-- **Split with task 41 still holds:** task 40 edits `linuxcnc/`, `docs/electrical.md`, new scripts, `docs/must-verify.md`, `.claude/NEXT_PROMPT.md` and Fusion, with D-515 to D-529 (none used yet). Task 41 edits the parts list and its generated files, the schedules, `docs/owner-todo.txt` and `docs/requirements.md`, with D-530 to D-549. Full table: 115th session, `docs/handover-archive.md`.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`: step 1 of the plan, the safety circuit check. Part 2 (assembly) follows when part 1 is done.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

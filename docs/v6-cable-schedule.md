@@ -20,6 +20,8 @@
 **Zones:** A = upper bay, fixed. B = lower right bay, fixed. C = left side and front, fixed. Y = through the Y chain. XY = through the Y chain and the X chain.
 
 ## Runs
+**Every core with its pins, size, colour and length: `docs/v6-wire-list.csv` (25 Dec 2026, checked by `tools/twin/wires.py`).** Where it differs from the table below, the wire list is newer. It replaces `docs/v6-cable-runs.csv`, which is for the old cabinet.
+
 Screens are joined at the cabinet end only. Every screened cable's screen goes to its connector's metal shell, not to a pin.
 
 **Motor plugs (maker's drawings, 24 Dec, D-490).** X, Y1, Y2 and Z all have 300 mm leads: motor on a 4-pin GX16 female plug (1 A+, 2 A-, 3 B+, 4 B-), encoder on a 15-pin DB male plug (1 EA+, 2 VCC, 3 GND, 11 EB+, 12 EB-, 13 EA-). The Z brake is two bare wires, 180 long (red +, black -). The GX20-4 and GX16-6 entries in C12 to C15 and C50 to C53 do not mate with these. **Since D-507 (proposed) there are no sockets at the bench:** the extension cables have a plug at the motor end only and loose wires at the drive end (maker's drawings), so they run straight to the drives (D-508).

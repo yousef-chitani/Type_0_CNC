@@ -1,0 +1,199 @@
+run,cable,from,from_pin,to,to_pin,mm2,colour,amps,length_m,length_from,part,state,note
+C01,C01,PLUG,L,ISOLATOR,1,1.5,brown,13,2.75,model + assumed,E35 flex,ok,0.9 m from the panel to the isolator is from the model; 1.8 m to the wall socket is ASSUMED
+C01,C01,PLUG,N,ISOLATOR,3,1.5,blue,13,2.75,model + assumed,E35 flex,ok,0.9 m from the panel to the isolator is from the model; 1.8 m to the wall socket is ASSUMED
+C01,C01,PLUG,E,EARTH JOINT,1,1.5,green-yellow,13,2.75,model + assumed,E35 flex,gap,"the earth is never switched, so C01 and C02 need a joint in the console: no part for it"
+C02,C02,ISOLATOR,2,MCB C16,1,1.5,brown,13,2.20,model,E35 flex,ok,isolator marks: read them on the part
+C02,C02,ISOLATOR,4,N,1,1.5,blue,13,2.20,model,E35 flex,ok,isolator marks: read them on the part
+C02,C02,EARTH JOINT,2,PE,stud,1.5,green-yellow,13,2.20,model,E35 flex,ok,
+C03,,MCB C16,1,MCB C6a,1,1.5,brown,13,0.25,square + 0.2 m,E13 1.5 mm2,ok,
+C03,,MCB C6a,1,MCB C6b,1,1.5,brown,13,0.25,square + 0.2 m,E13 1.5 mm2,ok,
+C04,,MCB C16,2,FILTER,line L,1.5,brown,16,0.40,square + 0.2 m,E13 1.5 mm2,ok,
+C04,,N,2,FILTER,line N,1.5,blue,16,0.45,square + 0.2 m,E13 1.5 mm2,ok,
+C04,,FILTER,load L,K1,1/L1,1.5,brown,16,0.30,square + 0.2 m,E13 1.5 mm2,ok,
+C04,,FILTER,load N,K1,3/L2,1.5,blue,16,0.30,square + 0.2 m,E13 1.5 mm2,ok,
+C04,,K1,2/T1,K2,1/L1,1.5,brown,16,0.25,"square, K2 not in the model",E13 1.5 mm2,ok,
+C04,,K1,4/T2,K2,3/L2,1.5,blue,16,0.25,"square, K2 not in the model",E13 1.5 mm2,ok,
+C04,,K2,2/T1,VFD,R,1.5,brown,16,0.45,"square, K2 not in the model",E13 1.5 mm2,check,"which two of R, S, T take single phase is not in the GT manual: read it on the drive"
+C04,,K2,4/T2,VFD,S,1.5,blue,16,0.45,"square, K2 not in the model",E13 1.5 mm2,check,"which two of R, S, T take single phase is not in the GT manual: read it on the drive"
+C05,,MCB C6a,2,K1,5/L3,1.5,brown,6,0.30,square + 0.2 m,E13 1.5 mm2,ok,
+C05,,K1,6/T3,K2,5/L3,1.5,brown,6,0.25,"square, K2 not in the model",E13 1.5 mm2,ok,
+C05,,K2,6/T3,PSU48,L,1.5,brown,6,0.60,"square, K2 not in the model",E13 1.5 mm2,ok,
+C05,,N,3,PSU48,N,1.5,blue,6,0.35,square + 0.2 m,E13 1.5 mm2,ok,
+C06,,MCB C6b,2,L-AUX,1,1.5,brown,6,0.35,"square, L-AUX not in the model",E13 1.5 mm2,ok,
+C06,,L-AUX,2,HDR,AC/L,1.5,brown,6,0.50,"square, L-AUX not in the model",E13 1.5 mm2,ok,
+C06,,N,4,HDR,AC/N,1.5,blue,6,0.50,square + 0.2 m,E13 1.5 mm2,ok,
+C06,,L-AUX,3,FAN,L,1.5,brown,1,1.00,assumed,E13 1.5 mm2,check,place of the fan is not drawn
+C06,,N,5,FAN,N,1.5,blue,1,1.00,assumed,E13 1.5 mm2,check,place of the fan is not drawn
+C07,,L-AUX,4,PUMP RLY,11,1.5,brown,1,0.30,"square, L-AUX not in the model",E13 1.5 mm2,ok,
+C07,C07,PUMP RLY,14,COOLANT PUMP,L,0.75,brown,1,1.50,assumed,S10 pump's own lead,gap,"the pump comes with a moulded 13 A plug, and no hole for its lead is drawn in the partition"
+C07,C07,N,6,COOLANT PUMP,N,0.75,blue,1,1.50,assumed,S10 pump's own lead,gap,"the pump comes with a moulded 13 A plug, and no hole for its lead is drawn in the partition"
+C07,C07,PE,stud,COOLANT PUMP,E,0.75,green-yellow,1,1.50,assumed,S10 pump's own lead,gap,"the pump comes with a moulded 13 A plug, and no hole for its lead is drawn in the partition"
+C08,C08,THIRD BREAKER,2,SPINDLE PUMP,own plug,0.75,brown,1,1.50,assumed,S05 pump's own lead,gap,"D-446 wants it on a third breaker; E17 has two C6, both used"
+C09,C09,WALL,socket,PC AND MONITOR,own plugs,own,black,1,1.50,assumed,"E02, E03 own leads",ok,the PC power brick has no place in the model
+C10,C10,VFD,U,SPINDLE,1,1.5,1,6,3.70,model,S04,check,pins of the spindle plug: ask Jianken or read them on the spindle
+C10,C10,VFD,V,SPINDLE,2,1.5,2,6,3.70,model,S04,check,pins of the spindle plug: ask Jianken or read them on the spindle
+C10,C10,VFD,W,SPINDLE,3,1.5,3,6,3.70,model,S04,check,pins of the spindle plug: ask Jianken or read them on the spindle
+C10,C10,VFD,PE,SPINDLE,4,1.5,green-yellow,6,3.70,model,S04,check,pins of the spindle plug: ask Jianken or read them on the spindle
+C10,C10,BACKPLATE,gland E28,C10 SCREEN,screen,1.5,screen,0,3.70,model,S04,ok,cabinet end only
+C11,,PSU48,+V,DRV X,+Vdc,1.5,red,5,0.55,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C11,,PSU48,-V,DRV X,GND,1.5,black,5,0.55,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C11,,PSU48,+V,DRV Y1,+Vdc,1.5,red,5,0.50,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C11,,PSU48,-V,DRV Y1,GND,1.5,black,5,0.50,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C11,,PSU48,+V,DRV Y2,+Vdc,1.5,red,5,0.50,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C11,,PSU48,-V,DRV Y2,GND,1.5,black,5,0.50,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C11,,PSU48,+V,DRV Z,+Vdc,1.5,red,5,0.45,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C11,,PSU48,-V,DRV Z,GND,1.5,black,5,0.45,square + 0.2 m,NOT BOUGHT: 48 V wire 1.5 mm2,ok,
+C12,C12,DRV X,A+,MOTOR X,1,0.5,A+,5,2.31,model,E36,ok,
+C12,C12,DRV X,A-,MOTOR X,2,0.5,A-,5,2.31,model,E36,ok,
+C12,C12,DRV X,B+,MOTOR X,3,0.5,B+,5,2.31,model,E36,ok,
+C12,C12,DRV X,B-,MOTOR X,4,0.5,B-,5,2.31,model,E36,ok,
+C50,C50,DRV X,EA+,ENCODER X,1,0.13,EA+,0.1,2.67,model,E36,ok,
+C50,C50,DRV X,EA-,ENCODER X,13,0.13,EA-,0.1,2.67,model,E36,ok,
+C50,C50,DRV X,EB+,ENCODER X,11,0.13,EB+,0.1,2.67,model,E36,ok,
+C50,C50,DRV X,EB-,ENCODER X,12,0.13,EB-,0.1,2.67,model,E36,ok,
+C50,C50,DRV X,VCC,ENCODER X,2,0.13,VCC,0.1,2.67,model,E36,ok,
+C50,C50,DRV X,EGND,ENCODER X,3,0.13,EGND,0.1,2.67,model,E36,ok,
+C13,C13,DRV Y1,A+,MOTOR Y1,1,0.5,A+,5,0.60,model,M09 1.7 m set,ok,
+C13,C13,DRV Y1,A-,MOTOR Y1,2,0.5,A-,5,0.60,model,M09 1.7 m set,ok,
+C13,C13,DRV Y1,B+,MOTOR Y1,3,0.5,B+,5,0.60,model,M09 1.7 m set,ok,
+C13,C13,DRV Y1,B-,MOTOR Y1,4,0.5,B-,5,0.60,model,M09 1.7 m set,ok,
+C51,C51,DRV Y1,EA+,ENCODER Y1,1,0.13,EA+,0.1,0.85,model,M09 1.7 m set,ok,
+C51,C51,DRV Y1,EA-,ENCODER Y1,13,0.13,EA-,0.1,0.85,model,M09 1.7 m set,ok,
+C51,C51,DRV Y1,EB+,ENCODER Y1,11,0.13,EB+,0.1,0.85,model,M09 1.7 m set,ok,
+C51,C51,DRV Y1,EB-,ENCODER Y1,12,0.13,EB-,0.1,0.85,model,M09 1.7 m set,ok,
+C51,C51,DRV Y1,VCC,ENCODER Y1,2,0.13,VCC,0.1,0.85,model,M09 1.7 m set,ok,
+C51,C51,DRV Y1,EGND,ENCODER Y1,3,0.13,EGND,0.1,0.85,model,M09 1.7 m set,ok,
+C14,C14,DRV Y2,A+,MOTOR Y2,1,0.5,A+,5,0.70,model,M09 1.7 m set,ok,
+C14,C14,DRV Y2,A-,MOTOR Y2,2,0.5,A-,5,0.70,model,M09 1.7 m set,ok,
+C14,C14,DRV Y2,B+,MOTOR Y2,3,0.5,B+,5,0.70,model,M09 1.7 m set,ok,
+C14,C14,DRV Y2,B-,MOTOR Y2,4,0.5,B-,5,0.70,model,M09 1.7 m set,ok,
+C52,C52,DRV Y2,EA+,ENCODER Y2,1,0.13,EA+,0.1,0.95,model,M09 1.7 m set,ok,
+C52,C52,DRV Y2,EA-,ENCODER Y2,13,0.13,EA-,0.1,0.95,model,M09 1.7 m set,ok,
+C52,C52,DRV Y2,EB+,ENCODER Y2,11,0.13,EB+,0.1,0.95,model,M09 1.7 m set,ok,
+C52,C52,DRV Y2,EB-,ENCODER Y2,12,0.13,EB-,0.1,0.95,model,M09 1.7 m set,ok,
+C52,C52,DRV Y2,VCC,ENCODER Y2,2,0.13,VCC,0.1,0.95,model,M09 1.7 m set,ok,
+C52,C52,DRV Y2,EGND,ENCODER Y2,3,0.13,EGND,0.1,0.95,model,M09 1.7 m set,ok,
+C15,C15,DRV Z,A+,MOTOR Z,1,0.5,A+,5,3.70,model,E36,ok,
+C15,C15,DRV Z,A-,MOTOR Z,2,0.5,A-,5,3.70,model,E36,ok,
+C15,C15,DRV Z,B+,MOTOR Z,3,0.5,B+,5,3.70,model,E36,ok,
+C15,C15,DRV Z,B-,MOTOR Z,4,0.5,B-,5,3.70,model,E36,ok,
+C53,C53,DRV Z,EA+,ENCODER Z,1,0.13,EA+,0.1,4.05,model,E36,ok,
+C53,C53,DRV Z,EA-,ENCODER Z,13,0.13,EA-,0.1,4.05,model,E36,ok,
+C53,C53,DRV Z,EB+,ENCODER Z,11,0.13,EB+,0.1,4.05,model,E36,ok,
+C53,C53,DRV Z,EB-,ENCODER Z,12,0.13,EB-,0.1,4.05,model,E36,ok,
+C53,C53,DRV Z,VCC,ENCODER Z,2,0.13,VCC,0.1,4.05,model,E36,ok,
+C53,C53,DRV Z,EGND,ENCODER Z,3,0.13,EGND,0.1,4.05,model,E36,ok,
+C20,,HDR,+V,FUSE,F1 in,0.82,dark blue,6,0.30,"square, FUSE not in the model",E13 18 AWG,ok,
+C20,,FUSE,F1 in,FUSE,F2 in,0.82,dark blue,6,0.10,link,E13 18 AWG,ok,
+C20,,FUSE,F2 in,FUSE,F3 in,0.82,dark blue,6,0.10,link,E13 18 AWG,ok,
+C20,,FUSE,F3 in,FUSE,F4 in,0.82,dark blue,6,0.10,link,E13 18 AWG,ok,
+C20,,HDR,-V,0V,1,0.82,dark blue,6,0.35,square + 0.2 m,E13 18 AWG,ok,
+C20,,FUSE,F1 out,MESA,TB1-1,0.82,dark blue,2,0.40,"square, FUSE not in the model",E13 18 AWG,ok,
+C20,,0V,2,MESA,TB1-6,0.82,dark blue,2,0.35,square + 0.2 m,E13 18 AWG,ok,
+C20,,FUSE,F2 out,MESA,TB3-21,0.82,dark blue,1,0.40,"square, FUSE not in the model",E13 18 AWG,ok,
+C20,,0V,3,MESA,TB3-23,0.82,dark blue,1,0.35,square + 0.2 m,E13 18 AWG,ok,
+C20,,FUSE,F3 out,24V-S,1,0.82,dark blue,2,0.30,"square, 24V-S and FUSE not in the model",E13 18 AWG,ok,
+C20,,FUSE,F4 out,24V-I,1,0.82,dark blue,2,0.30,"square, 24V-I and FUSE not in the model",E13 18 AWG,ok,
+C20,,MESA,TB6-19,PUMP RLY,A1,0.82,dark blue,0.01,0.75,square + 0.2 m,E13 18 AWG,ok,
+C20,,PUMP RLY,A2,0V,4,0.82,dark blue,0.01,0.65,square + 0.2 m,E13 18 AWG,ok,
+C20,,MESA,TB6-20,K3,A1,0.82,dark blue,0.01,0.75,"square, K3 not in the model",E13 18 AWG,fix B,
+C20,,K3,A2,0V,5,0.82,dark blue,0.01,0.65,"square, K3 not in the model",E13 18 AWG,fix B,
+C20,,24V-S,2,K3,11,0.82,dark blue,0.45,0.65,"square, 24V-S and K3 not in the model",E13 18 AWG,fix B,
+C30,C30,K3,14,E-STOP,11,0.5,1,0.45,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
+C30,,E-STOP,11,E-STOP,21,0.5,link,0.45,0.05,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,link at the button
+C30,,E-STOP,12,RESET,13,0.5,link,0.23,0.15,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,link in the console
+C30,,E-STOP,22,RESET,23,0.5,link,0.23,0.15,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,link in the console
+C30,C30,RESET,13,K1,13,0.5,2,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
+C30,C30,RESET,14,K1,14,0.5,3,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
+C30,C30,RESET,23,K2,13,0.5,4,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
+C30,C30,RESET,24,K2,14,0.5,5,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
+C20,,K1,14,K1,A1,0.82,dark blue,0.23,0.15,link,E13 18 AWG,fix B,
+C20,,K1,A2,0V,6,0.82,dark blue,0.23,0.75,square + 0.2 m,E13 18 AWG,ok,
+C20,,K2,14,K2,A1,0.82,dark blue,0.23,0.15,link,E13 18 AWG,fix B,
+C20,,K2,A2,0V,7,0.82,dark blue,0.23,0.80,"square, K2 not in the model",E13 18 AWG,ok,
+C21,,MESA,TB6-18,K1,53,0.82,dark blue,0.19,0.80,square + 0.2 m,E13 18 AWG,ok,
+C21,,K1,54,K2,53,0.82,dark blue,0.19,0.25,"square, K2 not in the model",E13 18 AWG,ok,
+C21,,K2,54,BRK,+,0.82,dark blue,0.19,0.75,"square, BRK and K2 not in the model",E13 18 AWG,ok,
+C21,C21,BRK,+,Z BRAKE,red,0.5,red,0.19,4.50,model,"NOT BOUGHT: 2-core 0.5 mm2, 5 m, for moving chains",ok,longer than the 3.5 m noted in E36
+C21,C21,0V,8,Z BRAKE,black,0.5,black,0.19,4.50,model,"NOT BOUGHT: 2-core 0.5 mm2, 5 m, for moving chains",ok,
+C21,,BRK,+,TVS E25,1,own,-,0.19,0.05,own lead,E25 own leads,ok,either way round
+C21,,0V,9,TVS E25,2,own,-,0.19,0.05,own lead,E25 own leads,ok,
+C20,,24V-S,3,K1,63,0.82,dark blue,0.01,0.70,"square, 24V-S not in the model",E13 18 AWG,ok,
+C20,,K1,64,K2,63,0.82,dark blue,0.01,0.25,"square, K2 not in the model",E13 18 AWG,ok,
+C20,,K2,64,MESA,TB6-4,0.82,dark blue,0.01,0.85,"square, K2 not in the model",E13 18 AWG,ok,
+C20,,24V-S,4,K1,21,0.82,dark blue,0.01,0.70,"square, 24V-S not in the model",E13 18 AWG,ok,
+C20,,K1,22,K2,21,0.82,dark blue,0.01,0.25,"square, K2 not in the model",E13 18 AWG,ok,
+C20,,K2,22,MESA,TB5-2,0.82,dark blue,0.01,0.85,"square, K2 not in the model",E13 18 AWG,fix B,
+C30,,RED STOP,?,?,?,?,?,0,0.00,none,E34,gap,the button is in the parts list and on the panel (D-477) but in no circuit
+C40,,PE,stud,BACKPLATE,stud,1.5,green-yellow,0,0.10,bolted,E13 1.5 mm2,ok,
+C40,,PE,stud,DIVIDER,stud,1.5,green-yellow,0,0.50,square + 0.2 m,E13 1.5 mm2,ok,
+C40,,PE,stud,VFD,PE,1.5,green-yellow,0,0.65,"square, PE not in the model",E13 1.5 mm2,ok,
+C40,,PE,stud,PSU48,PE,1.5,green-yellow,0,0.40,"square, PE not in the model",E13 1.5 mm2,ok,
+C40,,PE,stud,FILTER,PE,1.5,green-yellow,0,0.45,"square, PE not in the model",E13 1.5 mm2,ok,
+C40,,PE,stud,MESA,frame ground,1.5,green-yellow,0,0.70,"square, PE not in the model",E13 1.5 mm2,ok,"blade 6.3, manual p. 6"
+C41,,PE,stud,BASE PLATE,stud,4,green-yellow,0,0.80,assumed,E35 4 mm2,check,no route or hole drawn
+C41,,PE,stud,Y FRAME,stud,4,green-yellow,0,0.90,assumed,E35 4 mm2,check,no route or hole drawn
+C41,,PE,stud,ENCLOSURE FRAME,stud,4,green-yellow,0,1.00,assumed,E35 4 mm2,check,no route or hole drawn
+C42,C42,Y FRAME,stud,GANTRY,stud,4,green-yellow,0,2.45,model,E38,ok,"model runs it from the cabinet, E38 says from the Y frame: 5 m does both"
+C54,C54 X,MESA,TB2-2,DRV X,PUL-,0.25,PUL-,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 X,MESA,TB2-3,DRV X,PUL+,0.25,PUL+,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 X,MESA,TB2-4,DRV X,DIR-,0.25,DIR-,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 X,MESA,TB2-5,DRV X,DIR+,0.25,DIR+,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 X,MESA,TB2-1,C54 X SCREEN,screen,0.25,screen,0,0.45,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,cabinet end only
+C54,C54 Y1,MESA,TB2-8,DRV Y1,PUL-,0.25,PUL-,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y1,MESA,TB2-9,DRV Y1,PUL+,0.25,PUL+,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y1,MESA,TB2-10,DRV Y1,DIR-,0.25,DIR-,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y1,MESA,TB2-11,DRV Y1,DIR+,0.25,DIR+,0.02,0.55,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y1,MESA,TB2-7,C54 Y1 SCREEN,screen,0.25,screen,0,0.45,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,cabinet end only
+C54,C54 Z,MESA,TB2-14,DRV Z,PUL-,0.25,PUL-,0.02,0.65,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Z,MESA,TB2-15,DRV Z,PUL+,0.25,PUL+,0.02,0.65,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Z,MESA,TB2-16,DRV Z,DIR-,0.25,DIR-,0.02,0.65,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Z,MESA,TB2-17,DRV Z,DIR+,0.25,DIR+,0.02,0.65,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Z,MESA,TB2-13,C54 Z SCREEN,screen,0.25,screen,0,0.45,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,cabinet end only
+C54,C54 Y2,MESA,TB2-20,DRV Y2,PUL-,0.25,PUL-,0.02,0.60,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y2,MESA,TB2-21,DRV Y2,PUL+,0.25,PUL+,0.02,0.60,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y2,MESA,TB2-22,DRV Y2,DIR-,0.25,DIR-,0.02,0.60,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y2,MESA,TB2-23,DRV Y2,DIR+,0.25,DIR+,0.02,0.60,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,
+C54,C54 Y2,MESA,TB2-19,C54 Y2 SCREEN,screen,0.25,screen,0,0.45,square + 0.2 m,"NOT BOUGHT: 2 screened pairs 0.25 mm2, 3 m",ok,cabinet end only
+C55,,MESA,TB6-17,DRV X,ENA+,0.82,violet,0.05,0.55,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV X,ENA+,DRV Y1,ENA+,0.82,violet,0.05,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y1,ENA+,DRV Y2,ENA+,0.82,violet,0.05,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y2,ENA+,DRV Z,ENA+,0.82,violet,0.05,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,0V,10,DRV X,ENA-,0.82,violet,0.05,0.45,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV X,ENA-,DRV Y1,ENA-,0.82,violet,0.05,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y1,ENA-,DRV Y2,ENA-,0.82,violet,0.05,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y2,ENA-,DRV Z,ENA-,0.82,violet,0.05,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,24V-I,2,DRV X,ALM+,0.82,violet,0.02,0.50,"square, 24V-I not in the model",E13 18 AWG,ok,
+C55,,DRV X,ALM-,MESA,TB6-5,0.82,violet,0.02,0.55,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV X,ALM+,DRV Y1,ALM+,0.82,violet,0.02,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y1,ALM-,MESA,TB6-6,0.82,violet,0.02,0.55,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y1,ALM+,DRV Y2,ALM+,0.82,violet,0.02,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y2,ALM-,MESA,TB5-1,0.82,violet,0.02,0.60,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Y2,ALM+,DRV Z,ALM+,0.82,violet,0.02,0.25,square + 0.2 m,E13 18 AWG,ok,
+C55,,DRV Z,ALM-,MESA,TB6-7,0.82,violet,0.02,0.65,square + 0.2 m,E13 18 AWG,ok,
+C56,C56,24V-I,3,C56 X HOME,brown,0.25,brown,0.02,2.95,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C56,C56,0V,11,C56 X HOME,blue,0.25,blue,0.02,2.95,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C56,C56,MESA,TB6-1,C56 X HOME,black,0.25,black,0.02,2.95,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C57,C57,24V-I,4,C57 Y1 HOME,brown,0.25,brown,0.02,2.75,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C57,C57,0V,12,C57 Y1 HOME,blue,0.25,blue,0.02,2.75,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C57,C57,MESA,TB6-2,C57 Y1 HOME,black,0.25,black,0.02,2.75,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C58,C58,24V-I,5,C58 Y2 HOME,brown,0.25,brown,0.02,1.80,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C58,C58,0V,13,C58 Y2 HOME,blue,0.25,blue,0.02,1.80,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C58,C58,MESA,TB6-16,C58 Y2 HOME,black,0.25,black,0.02,1.80,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C59,C59,24V-I,6,C59 Z HOME,brown,0.25,brown,0.02,3.25,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C59,C59,0V,14,C59 Z HOME,blue,0.25,blue,0.02,3.25,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C59,C59,MESA,TB6-3,C59 Z HOME,black,0.25,black,0.02,3.25,model,"NOT BOUGHT: 3-core 0.25 mm2 to lengthen the home sensors, for moving chains",ok,less the 1.2 m on the sensor
+C60,C60,24V-I,7,FLOW SWITCH,1,0.25,brown,0.01,2.00,model + assumed,"NOT BOUGHT: 2-core 0.25 mm2, 2 m",ok,either way round
+C60,C60,MESA,TB6-8,FLOW SWITCH,2,0.25,blue,0.01,2.00,model + assumed,"NOT BOUGHT: 2-core 0.25 mm2, 2 m",ok,
+C70,C70,PC,RJ45,MESA,RJ45,own,grey,0,1.70,square + 0.2 m,E35 3 m lead,check,PC is beside the monitor: the way into the bay is not drawn
+C71,C71,RS485 E24,A+,VFD,485+,0.25,A+,0,1.20,square + 0.2 m,"NOT BOUGHT: screened pair + 1 core, 1.5 m",check,the way into the bay is not drawn
+C71,C71,RS485 E24,B-,VFD,485-,0.25,B-,0,1.20,square + 0.2 m,"NOT BOUGHT: screened pair + 1 core, 1.5 m",check,the way into the bay is not drawn
+C71,C71,RS485 E24,GND,VFD,GND,0.25,GND,0,1.20,square + 0.2 m,"NOT BOUGHT: screened pair + 1 core, 1.5 m",check,the way into the bay is not drawn
+C72,C72,PC,HDMI,MONITOR,HDMI,own,grey,0,1.00,assumed,NOT BOUGHT: HDMI lead,ok,
+C22,,MESA,"TB6-21, 22, 23",VALVES,coils,-,-,-,-,-,-,later,6-core
+C23,,24V,-,LED BAR,-,-,-,-,-,-,-,later,switch not decided
+C32,,DOOR,-,MESA,TB6-10,-,-,-,-,-,-,later,door switch E15
+C61,,TOOL SETTER,-,MESA,TB6-9,-,-,-,-,-,-,later,place not set
+C62,,SPINDLE SENSORS,-,MESA,"TB6-12, 13",-,-,-,-,-,-,later,"clamped and released, 4 cores"
+C63,,AIR SWITCH,-,MESA,TB6-11,-,-,-,-,-,-,later,P03
+C64,,RACK SWITCHES,-,MESA,"TB5-3, 4",-,-,-,-,-,-,later,proposed inputs

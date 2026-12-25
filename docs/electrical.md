@@ -43,7 +43,7 @@ Weld check: +24V ─ K1 own NC 21-22 ─ K2 own NC 21-22 ─ Mesa input "both dr
 - **To check:** the Mesa output can carry K1's coil (about 0.1 to 0.25 A), if not use a small relay; reset button `E21` really has 2 NO; the console needs 8 wires for e-stop and reset alone, its GX16-6 plug has 6. Never use "both dropped out" inverted as "machine power OK": it reads OK with only one contactor in (D-494).
 - Still needed in the VFD: PC.04 and PC.05 set so it stops on lost contact (A3).
 
-**Open problems, reported 25 Dec 2026, not changed (owner to decide):**
+**Open problems, reported 25 Dec 2026, not changed (owner to decide). Simulated on 25 Dec: a tested fix for 1 and 2 ("fix B") waits for the owner's yes, see the results in `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`:**
 1. **The machine cannot start as drawn.** Channel 1 needs a Mesa "PC alive" output, but none is assigned and LinuxCNC has no logic for it. The audit suggests OUT3 (spare), on whenever LinuxCNC runs, and never dependent on the drives being on (that would lock itself out).
 2. **The weld check is not in LinuxCNC yet.** IN17 is only proposed (D-494).
 3. **There is one e-stop, on the console (D-498), and the keyboard hides it from close up** (D-478). Check that it can be seen and reached before the console is built.
@@ -188,5 +188,5 @@ The old 600 x 400 x 200 box is gone. The parts sit on the open 820 x 330 steel b
 
 ## 9. Parts this adds or changes
 - `E23` pump relay, `E24` USB-RS485 adapter and `E25` TVS diode are priced in the BOM. `E22` (5 V supply) is shelved.
-- Not in any BOM line yet: the 48 V wiring from `E04` to the drives and the screened step/dir pairs (runs C11 and C54, `docs/v6-cable-schedule.md`).
+- Not in any BOM line yet: 8 cables, listed by `tools/twin/wires.py` from `docs/v6-wire-list.csv` (every core with its pins, size and length).
 - Ferrules and crimper: `E13`. Glands: `E28` for the spindle screen; a plain M20 for the mains flex in the rear panel is still to buy. No plugs at the bench (D-507).

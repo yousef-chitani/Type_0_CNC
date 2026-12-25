@@ -31,7 +31,7 @@ cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (273 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (274 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
@@ -43,11 +43,11 @@ firmware/  (4 files)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (96 files)  # calc scripts, BOM generators, hook
+tools/  (98 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (41 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
-  twin/  (4 files)
+  twin/  (6 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -266,6 +266,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   supply(), rectifier(p, r, l, c, cycles, dt), plug(), heat()
 - `tools/twin/safety_circuit.py` (302) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
   hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
+- `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
+  say(ok, text, bad), groups(pairs, ends), main()
 - `tools/v4_frame_stiffness.py` (549) V4 frame options (Task 2): mass and hand stiffness of the base tray and upright choices.  
   hollow_rect(b, d, t, ro, ri, step), rect(b, d), steel(sec), kjn_pieces(layout), part(E, G, b, d, y, z, I_own, J, A, As, eg), composite(parts, bonded, block), tray(layo...
 - `tools/v4_joint_sweep.py` (40) V4 upright joints as rotation springs (task 28, D-321): how much the nose loses when the  
@@ -355,7 +357,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - V5 numbers → `docs/v5-sizes.md`; beam/price → `docs/price-check-v5.md`
 - A price or vendor → `docs/bom.csv` columns `price_gbp,date_checked,link` (CRLF, `""` quotes)
 - Phase 1 total → `docs/phase1-cost.md` (generated)
-- Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
+- Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; every wire with pins, size, length → `docs/v6-wire-list.csv` (check: `tools/twin/wires.py`); wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
 - LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`
