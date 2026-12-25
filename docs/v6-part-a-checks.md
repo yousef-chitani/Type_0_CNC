@@ -151,6 +151,21 @@ Half the force gives half the movement. Ranges are glued to screws-only.
 ## Brake motor
 Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flange (maker's drawing A4717, `cad/vendor/24hs34_brake_motor.pdf`). With the 8 mm screw end the coupling is **8 x 10**. HM10-60 foot holes: **LiMo's page has one photo and no sizes** (checked 14 Dec), so the drawing must come from LiMo.
 
+## Smaller coolant tank: PROPOSAL, 25 Dec 2026, not approved
+Sketch: `docs/sketches/v6-coolant-smaller.png`. Same drain, hose, jacket, pump and relay `E23`; only what stands on the lower shelf changes.
+| | Now (`S10`) | Proposed |
+|---|---|---|
+| Tank | 600 x 400 x 270 box, about 30 L, two baffles | a second 20 L lidded bucket like `S05`'s, 320 across, 315 high, about 14 L |
+| Cost | £111.40 | about £44: bucket £10.70, 2 socks £7.99, pump £12.60, pipe £4.88, hose barb £6.99 |
+| Left out | | box £32.95, sink strainer £12.72 (printed instead), four 1/4 nozzles £12.79 (not used since D-434), ball valve £11.99, magnets £8.49 |
+- **Flow is limited by the hose, not the pump:** calculated about 4 L/min (0.9 m lift, 4.2 m of 8 mm hose, six 2.5 jets, pump 3 m head), so 14 L is about 3.5 minutes of flow and 30 L about 7.5. Master Fluids gives typical tanks as 3 to 10 times the pump's capacity (https://masterfluids.com/na/en-us/technical-information/tb.php?tbid=081, point 7): 14 L is at the small end. It also recommends two baffles; the bucket has none and relies on the sock. **Measure the real flow with a jug first.**
+- **Costs of going smaller:** less time for fine chips to settle, so the sock does the work and needs emptying more often; top up more often. No valve: the flow is on or off.
+- Keep it apart from the spindle's water bucket: chips and oil must not reach the spindle.
+- **In no parts-list line:** the soluble cutting oil. **Weak point either way:** one silicone seam between the splash walls and the base.
+
+## Coolant jacket in SLA resin: rough price, 25 Dec 2026
+`cad/v6/print/Coolant_Collar.stl`: 142 cm3, 122 x 128.5 x 72. A review page got $2.05 for a 22.5 cm3 part in JLC3DP's 9600 resin on 16 Nov 2026 (https://3dprintpick.com/3d-printing-service); JLC3DP then cut that resin by about 15.91 %. Scaled by volume: **about $11 to $13 each, before UK delivery and VAT.** Not a quote: Antigravity is asked for the live one. Tune it in PETG first (D-443).
+
 ## Hose suggestion: 12 outside, 8 inside, polyether polyurethane, all three lines
 | Limit | 12 x 8 | 10 x 6.5 | 13 x 8 braided |
 |---|---|---|---|

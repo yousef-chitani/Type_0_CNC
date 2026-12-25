@@ -10,7 +10,7 @@
 | Point | X, Y, Z |
 |---|---|
 | Electronics backplate (upper bay, right) | X 367 to 517, Y -50 to 770, Z 542 to 872 |
-| Motor cable entry box (D-500, in `Type_0_v6.1` from version 9) | sockets on its rear face, Y 118; encoder X 542, motor X 570.5; Z 96 (X), 124 (Y1), 152 (Y2), 180 (Z); plugs reach Y 164; the cables drop through the 65 cable hole already at (530, 80) (D-480), X 528 to 562 of it opens into the box |
+| Motor cable entry box, also the grommet of its hole (D-500, D-504, in `Type_0_v6.1`; this shape from version 12) | sockets on its rear face, Y 118; encoder X 542, motor X 570.5; Z 96 (X), 124 (Y1), 152 (Y2), 180 (Z); plugs reach Y 164; the cables drop through the 65 cable hole already at (530, 80) (D-480), X 528 to 562 of it opens into the box |
 | Bulkhead connectors, on the bay floor | stepper plugs X 625; signal plugs X 698; plate Z 532; plugs hang to about Z 500, PowerCON plugs to Z 449 |
 | Spindle EMC gland | 660, 695, 532 |
 | Y chain, right side (X 423 to 519, D-503) | fixed end Y 626.5, Z 130; moving end on the gantry Y 526.5, Z 280 (gantry at home), 460 of travel assumed |
@@ -164,7 +164,7 @@ Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 
 The electronics now sit right under the machine and stay there, so the cables that are not motors run straight through the bench top to their terminals, with no plugs at the bay.
 | Way in | Cables | How |
 |---|---|---|
-| 65 hole at (530, 80), the part left of the entry box (X 497.5 to 524) | sensors C56 to C59, clamp sensors C62, Z brake C21, flow switch C60, console C30, gantry earth C42 | about 330 of the 1,270 mm2 left open, so about a quarter full (cable sizes partly assumed); printed cover with a slot and a clamp to take the pull |
+| 65 hole at (530, 80), the part left of the entry box (X 497.5 to 524) | sensors C56 to C59, clamp sensors C62, Z brake C21, flow switch C60, console C30, gantry earth C42 | about 330 of the 1,270 mm2 left open, so about a quarter full (cable sizes partly assumed); the side cover of the entry box (D-504, drawn): they leave to the left under the Y chain between two TPU pads, slot 69 x 15 |
 | **New hole, 35, at (450, 90)** (the 35 Forstner bit is already on the bench tool list) | spindle cable C10, mains C01/C02 | screened gland (`E28`'s Lapp M20) for C10 at the backplate; keeps both about 50 or more from the encoder cables at the hole |
 - **Checked in version 10, bounding boxes:** at (450, 90) nothing lies between the bench top and the Y chain (56 high) or in the 185 below the bench top; 30 of plywood is left to the 65 hole. Not checked: the cables' bends, screws and wiring on the backplate.
 - **It would drop** the PowerCON set (£32.89 of `E28`) and the GX20-12, GX16-8 and 2 GX16-6 of `E29` (about £8.48), and closes the "short of pins" problem below. The price: a cable is freed at its terminals, not by a plug.
