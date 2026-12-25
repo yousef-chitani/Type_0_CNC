@@ -7,10 +7,10 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 25 Dec 2026 (112th session, last part): cable routes final, long runs in trunking (D-510)
-- **Done:** the owner approved D-507 and D-508 and asked for perforated channel on every long run. `Type_0_v6.1` version 19 (20 is the same, only the view saved): 5 pieces of slotted trunking, the 7 cable holes cut in the bench, base plate, Y tubes and rear panel. 0 clashes. `docs/sketches/v6-cable-routes.png`; sizes and places: `docs/v6-cable-schedule.md`, "Entry of all the cables".
-- **Parts list:** `E29` and the PowerCON set out, `E36` 2 sets, `E32` priced (£17.46). Wave 2 £566.82, Wave 3 £570.16, Phase 1 £6,137.07. Nothing ordered.
-- **Corrected:** the mains flex is 11.9 thick, not 8. The partition hole and the rear hole moved a little to suit it (cut list is up to date).
-- **Not checked:** the trunking's slot width and height with the lid on (the shop's PDF, `GF-DINA.pdf`, needs the owner's yes to download); drive cooling under the trunking; hoses in the Y chain.
+- **Done:** the owner approved D-507 and D-508 and asked for perforated channel on every long run. `Type_0_v6.1` version 21 (22 is the same, only the view saved): 5 pieces of slotted trunking at the real size from the maker's data sheet, the 7 cable holes cut in the bench, base plate, Y tubes and rear panel. 0 clashes. `docs/sketches/v6-cable-routes.png`; sizes and places: `docs/v6-cable-schedule.md`, "Entry of all the cables".
+- **Parts list:** `E29` and the PowerCON set out, `E36` 2 sets, `E32` 4 x 2 m (£22.68). Wave 2 £572.04, Wave 3 £570.16, Phase 1 £6,142.29. Nothing ordered.
+- **Corrected:** the piece under the Y chain is 37.5 x 25, the 25 x 25 was 65 % full (data sheet); piece 5 clears the bay's side door by 4, not 2. The mains flex is 11.9 thick, not 8. The partition hole and the rear hole moved a little to suit it (cut list is up to date).
+- **Not checked:** drive cooling under the trunking; hoses in the Y chain.
 - **Left:** a plain M20 gland for the mains flex, in no line yet; pump plugs C07 and C08.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Do this bundle".
 

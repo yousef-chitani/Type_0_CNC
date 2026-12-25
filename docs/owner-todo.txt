@@ -22,10 +22,10 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    cut. Ask at the desk.
 
 
-=== WEEK OF 25 TO 31 JAN: ORDER WAVE 2 (GBP 566.82) ===
-1. E32 trunking: 3 pieces of 2 m from TLA, in one order with E06 (shop closed
-   until 4 Jan). I took the price as per metre (GBP 17.46); if the basket says
-   per piece it is GBP 8.73. Read the delivery there too.
+=== WEEK OF 25 TO 31 JAN: ORDER WAVE 2 (GBP 572.04) ===
+1. E32 trunking: 4 pieces of 2 m from TLA, in one order with E06 (shop closed
+   until 4 Jan). I took the price as per metre (GBP 22.68); if the basket says
+   per piece it is GBP 11.34. Read the delivery there too.
 2. E35 plug and flex: measure from the wall socket to where the control panel
    will be. I assumed 5 m of flex; about 3.2 m of it is used inside the machine,
    so the socket must be within about 1.8 m of the rear panel, or buy more.

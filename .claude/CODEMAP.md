@@ -176,8 +176,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_cable_chain.py` (126) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws (D-503, 25  
   box(x0, x1, y0, y1, z0, z1), cyl(p, q, d), cut(b, *t), add(b, *t), swap(b), chain(af, am, c, w0, zl, ax), centre(af, am, L), support(u0, u1, uh, face, out, ztop, zh, a...
-- `tools/fusion/v6_cable_entry.py` (174) Cable routes (D-507, D-508, D-510): signal through one printed hood over the 65 mm hole at (530, 80); power ap  
-  sig(xs, ys, zs, zl, yl, xt, xh, yh, xm, zm, x, zb, ym, zt), pw(end, xe, a, x, yc, z, h, y, zt), fil(pts, R), main(bodies), run(_c)
+- `tools/fusion/v6_cable_entry.py` (206) Cable routes (D-507, D-508, D-510): signal through one printed hood over the 65 mm hole at (530, 80); power ap  
+  planes(H, W), local(b, ax, ba, sg), cross(s, d, b, ax, ba, sg), sig(xs, ys, zs, zl, yl, xt, xh, yh, xm, zm, x, zb, ym, zt), pw(end, xe, a, x, yc, z, h, y, zt), fil(pts...
 - `tools/fusion/v6_coolant_bucket.py` (84) Coolant tank as a 20 L lidded bucket (D-509): replaces the 600 x 400 box, its baffles, sock, pump and drain pi  
   paper(), run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  

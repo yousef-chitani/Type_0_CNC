@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £6,137.07** (budget £4,200, D-127). Every line priced. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £6,142.29** (budget £4,200, D-127). Every line priced. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -10,11 +10,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Motion | £1,687.61 |
 | Spindle | £1,567.43 |
 | Pneumatics | £361.87 |
-| Electronics | £914.32 |
+| Electronics | £919.54 |
 | Stand | £306.88 |
 | Metrology | £470.37 |
 | Fixings | £162.16 |
-| **Total** | **£6,137.07** |
+| **Total** | **£6,142.29** |
 
 ## Frame
 
@@ -107,7 +107,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E18 | Cabinet filter fan 120 mm (9803 series; exhaust grille dropped D-412/D-416) | 1 set | £17.97 |
 | E21 | Reset button 22 mm green (in your basket) | 1 pcs | £4.51 |
 | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 |
-| E32 | Slotted PVC trunking with lid, 3 pieces of 2 m (cabinet and every long cable run) | 3 × 2 m | £17.46 |
+| E32 | Slotted PVC trunking with lid, 4 pieces of 2 m (cabinet and every long cable run) | 4 × 2 m | £22.68 |
 | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.98 |
 | E35 | Mains plug and flex, earth wire, network cable (TLC-Direct) | 1 lot | £25.34 |
 | E37 | 24 V fuse terminals and 2 A fuses | 1 lot | £12.18 |

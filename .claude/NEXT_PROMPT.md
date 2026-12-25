@@ -2,7 +2,7 @@
 
 ## Context (≤5 lines)
 114th session (25 Dec 2026) made the coolant tank a 20 L bucket (D-509, version 18). The 112th did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
-CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 to 19 one simple hood for signal, separate power routes, long runs in slotted trunking and the cable holes cut (D-507, D-508, D-510); 20 is the same, only the view saved.
+CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 to 19 one simple hood for signal, separate power routes, long runs in slotted trunking and the cable holes cut (D-507, D-508, D-510); 20 is the same, only the view saved. Version 21: trunking at the real size from the maker's data sheet, the piece under the Y chain 37.5 x 25; 22 is the same, only the view saved.
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
 ## Do this bundle: ends of the eight jobs
@@ -14,7 +14,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 
 ## Owner answers waiting (since the 113th session)
 - [x] **Smaller coolant tank: done (D-509, 114th session).** The pump's size could not be read anywhere: measure `S05`'s when it arrives (Wave 5), do not search again. Coolant oil: £14 budget is in `S10` (owner, 25 Dec); choose the oil before ordering, one that names aluminium.
-- [x] **Cable routes: done (D-507, D-508, D-510, version 19).** Two small ends: `E32` at TLA, read in the basket whether the price is per metre and the delivery (shop opens 4 Jan); slot width and lid height are only in the shop's PDF `GF-DINA.pdf`: ask the owner before downloading, then check trunking 5 against the bay's side door (2 mm gap).
+- [x] **Cable routes: done (D-507, D-508, D-510, version 21).** One small end: `E32` at TLA, read in the basket whether the price is per metre and the delivery (shop opens 4 Jan). The maker's data sheet is read; the trunking is at its real size.
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 

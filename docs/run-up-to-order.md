@@ -8,7 +8,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 | Order | Date | Needs finished first |
 |---|---|---|
 | **Wave 1:** bench, frame tubes, measuring tools, Mesa, AliExpress parts, Z motor, 24 V supply (£1,177.03) | **18 to 24 Jan** (D-506) | Bench cut list; steel sizes (`G16`) |
-| Wave 2: cabinet electrics, X and Y motors, drivers (£566.82) | 25 to 31 Jan | Cabinet parts final |
+| Wave 2: cabinet electrics, X and Y motors, drivers (£572.04) | 25 to 31 Jan | Cabinet parts final |
 | Wave 3: base plate, mould, epoxy, sand, tent, one gland (£570.16) | 1 to 7 Mar | Mould drawing, casting final |
 | Wave 4: LiMo and JLCCNC plates (£1,100.80 with `M17`, `M18`; JLCCNC delivery about £87 extra) | 26 Apr to 2 May | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
 | Wave 5: spindle set, fasteners, sensors, chain, cable, compressor (£2,055.61) | 28 Jun to 4 Jul | Rehearsal (fastener counts), chain and hose choice, cable lengths |
@@ -59,12 +59,12 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 ## Purchase order review (16 Dec 2026)
 Owner's choices: D-466 to D-470. Waves: see the just-in-time line below. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
 
-**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): in the weeks of 18 Jan £1,177.03, 25 Jan £566.82, 1 Mar £570.16, 26 Apr £1,100.80, 28 Jun £2,055.61, 6 Sep £626.65 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
+**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): in the weeks of 18 Jan £1,177.03, 25 Jan £572.04, 1 Mar £570.16, 26 Apr £1,100.80, 28 Jun £2,055.61, 6 Sep £626.65 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
 
 **Not to be ordered as they stand, and what each needs:**
 | Line | Wave | Needs |
 |---|---|---|
-| `E32` trunking | 2 | Priced at TLA (D-510): £17.46 if per metre, £8.73 if per 2 m piece. Read it in the basket, with the delivery, from 4 Jan |
+| `E32` trunking | 2 | Priced at TLA (D-510): £22.68 if per metre, £11.34 if per 2 m piece. Read it in the basket, with the delivery, from 4 Jan |
 | `E10` M8 sensors | 5 | Priced and chosen (D-463); its 1.2 m leads must be lengthened: add the joint or longer lead to the cable plan |
 | `S04` spindle cable | 5 | Buy only with the cable chain (D-462); the chain (25 × 77) waits for the owner's choice and the hose |
 | `E14` chain | 5 | The 25 × 38 chain priced is too small; replace with the 25 × 77 once chosen, with its length |

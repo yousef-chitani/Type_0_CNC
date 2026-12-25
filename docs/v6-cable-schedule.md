@@ -164,7 +164,7 @@ Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 
 
 ## Checks done on paper
 **Entry of all the cables: signal and power apart, long runs in trunking (D-507, D-508, D-510), approved by the owner 25 Dec 2026**
-Picture: `docs/sketches/v6-cable-routes.png`. Script and paths: `tools/fusion/v6_cable_entry.py`. In `Type_0_v6.1` version 19. Every cable runs straight to its terminal, with no plugs at the bench.
+Picture: `docs/sketches/v6-cable-routes.png`. Script and paths: `tools/fusion/v6_cable_entry.py`. In `Type_0_v6.1` version 21, with the trunking at its real size from the maker's data sheet ([GF-DINA.pdf](https://tlauk.net/document/40000/GF-DINA.pdf)). Every cable runs straight to its terminal, with no plugs at the bench.
 | Group | Cables | Way |
 |---|---|---|
 | Signal | sensors C56 to C59, brake and clamp C21 and C62, X and Z encoders, flow switch C60, console C30 | trunking 1 to the right, up through the hood at (530, 80), out at its back, trunking 4, back into the machine side of the Y chain's fixed end |
@@ -172,20 +172,25 @@ Picture: `docs/sketches/v6-cable-routes.png`. Script and paths: `tools/fusion/v6
 | Mains lead C01 | wall to isolator | rear bay panel at (565, Z 100), trunking 5; C02 comes back in the same trunking |
 | Y1, Y2 | motor and encoder each | trunking 2 and 1, then straight up into the frame tube, below and behind the motor |
 
-| Trunking (`E32`) | Size H x W | Cut | Place | Fixed to | Full |
+| Trunking (`E32`) | Size H x W (real, lid on) | Cut | Place | Fixed to | Full |
 |---|---|---:|---|---|---:|
-| 1 Signal, front of cabinet | 50 x 25 | 755 | X -300 to 455, Y -55 to -30, Z -101 to -51, lid down | both joists, and a 60 long offcut of 38 x 89 on the front apron (X 0 to 60) | 30 % |
-| 2 Power, top of backplate | 50 x 25 | 680 | X -285 to 395, Y 76 to 126, Z -83.5 to -58.5, lid to the front | backplate; the standoff bolts at X -48 and 223 go through it | 28 % |
-| 3 Power, under the bench top | 50 x 37.5 | 470 | X 458 to 495.5, Y 180 to 650, Z -12 to 38, lid down | bench top | 17 % |
-| 4 Signal, under the Y chain | 25 x 25 | 405 | X 432.5 to 457.5, Y 285 to 690, Z 74 to 99, lid up | bench top | 45 % |
-| 5 Mains, right bench edge | 50 x 25 | 500 | X 579 to 604, Y 170 to 670, Z 74 to 124, lid up | bench top | 22 % |
+| 1 Signal, front of cabinet | 50 x 25 (48 x 23) | 755 | X -300 to 455, Y -54 to -31, Z -99 to -51, lid down | both joists, and a 60 long offcut of 38 x 89 on the front apron (X 0 to 60) | 38 % |
+| 2 Power, top of backplate | 50 x 25 (48 x 23) | 670 | X -285 to 385, Y 78 to 126, Z -82.5 to -59.5, lid to the front | backplate; the standoff bolts at X -48 and 223 go through it | 35 % |
+| 3 Power, under the bench top | 50 x 37.5 (48 x 35.5) | 470 | X 459 to 494.5, Y 180 to 650, Z -10 to 38, lid down | bench top | 20 % |
+| 4 Signal, under the Y chain | **37.5 x 25** (35.5 x 23) | 405 | X 433.5 to 456.5, Y 285 to 690, Z 74 to 109.5, lid up | bench top | 38 % |
+| 5 Mains, right bench edge | 50 x 25 (48 x 23) | 500 | X 579 to 602, Y 170 to 670, Z 74 to 122, lid up | bench top | 27 % |
 
-From three 2 m pieces: 50 x 25 gives 755 + 680 + 500 (65 left); 25 x 25 gives 405 and the 4 x 180 on the backplate; 50 x 37.5 gives 470. Fix with `T11` 4 x 30 screws and washers. Cables enter and leave through the slotted sides or the ends; break out a finger where a thick one leaves.
+From four 2 m pieces: 50 x 25 gives 755 + 670 + 500 (75 left); 37.5 x 25 gives 405; 50 x 37.5 gives 470; 25 x 25 gives the 4 x 180 on the backplate. Those four stay 25 high: C02 passes in front of the top one. Piece 4 was 25 x 25 until the data sheet: its cables fill 65 % of that one (the maker counts on 50 %).
+Fix with `T11` 4 x 30 screws and washers: the floor comes punched, 4.5 and 6.5 wide slots by turns every 25. The two standoff bolts behind piece 2 are 270 apart, so at least one needs its own 5.5 hole.
+**Fingers to break out** (slots are 5 wide, so any thicker cable needs one out; distances from the left end, piece 4 from its front end; * = also the strip under them, scored for this):
+- Piece 1, cabinet side: 69 to 149*, 149 to 174, 194 to 224, 231 to 261, 306 to 336, 344 to 386, 644 to 661.
+- Piece 2, lower side: 182 to 212, 220 to 238, 258 to 288, 295 to 312, 345 to 362*, 432 to 475. Upper side: 632 to 650.
+- Piece 4, right side: 156 to 186*. Pieces 3 and 5: none, cables use the ends.
 
 **Holes (cut in the model; positions for the workshop in `docs/v6-bench-cutlist.md`):** bench top 35 at (489, 740); partition block 35 at X 473.5, Z 1.5; rear bay panel 20 at X 565, Z 100 (gland); four of 14 through timber, base plate `G17` and tube floor at (-360, 35), (-360, 112), (360, 35), (360, 112). Y 35 is the encoder, Y 112 the motor. Seal the partition block; grommets in the steel; varnish the timber. The hole at (489, 740) opens above the sump bay, so it needs no hood.
-- **Checked:** 0 clashes, 23 bodies against 1,544 parts and the Y chain's sweep; every hole removed exactly its own volume and nothing else changed. Power to signal at the chain: 40 for the spindle, 24 for the motors, 18 for the earth; in the cabinet 22 for the spindle, 35 or more for the rest. Only inside each Y tube do a motor and its own encoder cable come to 9. Bends: spindle 68, mains 39, the others 24 to 32. Smallest gaps: trunking 5 to the bay's side door 2, trunking 1 to the earth divider 6, trunking 2 to the drives 18, trunking 4 to the chain's sweep 18.
-- **ASSUMED:** outside diameters except the spindle's 9.5 (igus) and the mains flex's 11.9 (TLC-Direct); trunking walls 1.5; where each cable ends inside the cabinet. "Full" counts outside diameters, bundles as one circle.
-- **Not checked:** the trunking's slot width and real height with the lid on (only in the shop's PDF), so check trunking 5 against the door first; cooling of the drives under trunking 2; the makers' bend limits; noise in use; the water and air hoses (not drawn; they share the Y chain and may not all fit beside these).
+- **Checked:** 0 clashes, 23 bodies against 1,544 parts and the Y chain's sweep, and every cable against the real walls, fingers and lids; every hole removed exactly its own volume and nothing else changed. Power to signal at the chain: 40 for the spindle, 24 for the motors, 17 for the earth; in the cabinet 22 for the spindle, 35 or more for the rest. Only inside each Y tube do a motor and its own encoder cable come to 9. Bends: spindle 68, mains 38, the others 24 to 32. Smallest gaps: trunking 5 to the bay's side door 4, trunking 1 to the earth divider 6, trunking 2 to the drives 19, trunking 4 to the chain's sweep 7.5.
+- **ASSUMED:** outside diameters except the spindle's 9.5 (igus) and the mains flex's 11.9 (TLC-Direct); where each cable ends inside the cabinet. "Full" counts outside diameters, bundles as one circle.
+- **Not checked:** cooling of the drives under trunking 2; the makers' bend limits; noise in use; the water and air hoses (not drawn; they share the Y chain and may not all fit beside these).
 - **Lengths from the model, with 0.8 in the Y chain and about 0.3 on the gantry, less the motor's 0.3 lead:** X encoder about 2.6 m, X motor 2.3 m: a second 4.7 m set (`E36`, now 2 sets). Y1 and Y2 need under 1 m: their 1.7 m sets are enough. Z about 3.7 m: `E36` is enough. Spindle about 3.7 m of the 5 m. **Mains flex: C01 and C02 use about 3.2 m of the 5 m in `E35`, so the wall socket must be within about 1.8 m of the rear panel, or order more.**
 - **Off the parts list:** all of `E29` (£28.12) and the PowerCON set (£32.89 of `E28`). The Lapp M20 gland (£11.41) stays, for the spindle cable's screen at the backplate. The price: a cable is freed at its terminals, not by a plug. Still to buy: a plain M20 gland for the 11.9 flex in the rear panel.
 - Pump plugs C07 and C08 still need their own answer: the pumps come with 13 A plugs.
@@ -193,7 +198,7 @@ From three 2 m pieces: 50 x 25 gives 755 + 680 + 500 (65 left); 25 x 25 gives 40
 **Parts found, 25 Dec 2026 (pages read by curl; nothing ordered, parts list not changed)**
 | For | Part | Price | Open |
 |---|---|---|---|
-| `E32` duct 25 x 25: now in the parts list with two more sizes (D-510) | [SES GFDINA7/5-25X25, TLA](https://tlauk.net/cables-cable-management/panel-trunking/gfdina75-25x25), the same shop as `E06` | £2.30 each inc VAT, 114 available | length per piece (1 m or 2 m, either is enough), lid and delivery not stated: ask from 4 Jan |
+| `E32` duct 25 x 25: now in the parts list with three more sizes (D-510) | [SES GFDINA7/5-25X25, TLA](https://tlauk.net/cables-cable-management/panel-trunking/gfdina75-25x25), the same shop as `E06` | £2.30 each inc VAT, 114 available | 2 m pieces with lids (maker's data sheet); price per metre or per piece, and delivery, not stated: read the basket from 4 Jan |
 | `S10` coolant inlet, G1/8 x 8 | [PrecisionGeek brass, hex 12, 41 long](https://www.amazon.co.uk/dp/B082MPDW2R) | £7.50, 2 left | replaces the £6.99 barb in `S10`; cheaper: [5 for £5.29](https://www.amazon.co.uk/dp/B07MQRVKSC), 11 wide, only 6 of thread |
 
 **Pins at the bulkhead** (history: no plugs since D-507)
