@@ -2,6 +2,14 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 25 Dec 2026 (112th session, last part): cable routes final, long runs in trunking (D-510)
+- **Done:** the owner approved D-507 and D-508 and asked for perforated channel on every long run. `Type_0_v6.1` version 21 (22 is the same, only the view saved): 5 pieces of slotted trunking at the real size from the maker's data sheet, the 7 cable holes cut in the bench, base plate, Y tubes and rear panel. 0 clashes. `docs/sketches/v6-cable-routes.png`; sizes and places: `docs/v6-cable-schedule.md`, "Entry of all the cables".
+- **Parts list:** `E29` and the PowerCON set out, `E36` 2 sets, `E32` 4 x 2 m (£22.68). Wave 2 £572.04, Wave 3 £570.16, Phase 1 £6,142.29. Nothing ordered.
+- **Corrected:** the piece under the Y chain is 37.5 x 25, the 25 x 25 was 65 % full (data sheet); piece 5 clears the bay's side door by 4, not 2. The mains flex is 11.9 thick, not 8. The partition hole and the rear hole moved a little to suit it (cut list is up to date).
+- **Not checked:** drive cooling under the trunking; hoses in the Y chain.
+- **Left:** a plain M20 gland for the mains flex, in no line yet; pump plugs C07 and C08.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Do this bundle".
+
 ## 25 Dec 2026 (114th session): the coolant tank is a bucket (D-509)
 - **Done:** `S10` £59.66 with a £14 coolant oil budget, was £111.40 without oil; Phase 2 £738.28, Phase 1 unchanged at £6,158.62. In the model (`Type_0_v6.1` version 18, `tools/fusion/v6_coolant_bucket.py`): coolant bucket under the drain, spindle's bucket at the left front, printed drain strainer (`cad/v6/print/Drain_Strainer.stl`). `docs/sketches/v6-coolant-bucket.png`. Nothing ordered or printed.
 - **Changed from the proposal:** the spindle's bucket moved, because it blocked the coolant bucket's way to the side door. The hoses now need about 12.4 m: order 15 m in one piece with `S05` in Wave 5; the extra £2.50 is in `S10`.

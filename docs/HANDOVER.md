@@ -6,6 +6,16 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (113th session, retired by the owner): compressor, JLCCNC special, money
+- **State:** retired; nothing of it is running or uncommitted. Its cable box, print files and cable proposal were replaced by D-507, D-508 and D-510.
+- **Compressor (D-505, `P07`, £361.87, Wave 5):** budget line, no model chosen. Seal air flow is not in Jianken's papers; HSD states about 48 L/min for a bigger spindle. Einhell TE-AC 270/50 £288.95 (10 bar, back in stock 22 Jan, rated to run half the time); Hyundai HY27550X £298.99 is 7 bar maximum with no restart pressure stated, too low to be sure of the 6 to 7 bar tool release. Links and catches: the `P07` row. The full comparison is only in `C:/Users/FQN/claude-antigravity/outbox/20261225101455-00e825.json`.
+- **JLCCNC $2 special (JLCONE, tab "Monthly CNC Prototyping", read 25 Dec):** all 10 uploaded plates priced, **$76.36 for one of each**, 6 days, DHL £19.92 at 0.96 kg. Read: ModX Back Wall £2.96, Front Wall £2.12, both Ends £4.94 each, Floor £8.32; one ModY sideplate £8.04, ModY Back £2.96; three rows below the view not read. Compare `M17` + `M18`: £283.85 + £87.32 DHL. **Not in the parts list:** three rows still say "Threads: Please select" (must be None), and `M17`'s Bottom and Front are not uploaded.
+- **To finish it:** the page holds 10 files, so take some off first; upload `cad/v6/jlc-step/special-deal/ModYRoller_Bottom_Plate...` and `...Front_Plate...` as copies with names of 50 characters at most. That needs the owner's OK for screen control. 15 pieces are needed (ModY Bottom, Front and Back are 2 each) and the limit is 10 a month, so two orders in two months. Never press Submit Order.
+- **Money (owner covers the gap with paid shifts, Wave 6 stays):** Waves 4 to 6 about £502 over, £589 with JLCCNC delivery. Testing the tool rack also needs Phase 2 lines `A12`, `P01`, `P02`, `P03`, `P05`, `P06`, £268.65, partly old placeholder prices: **about £858 by the week of 6 Sep.** UK import VAT on the German order (about £54) is on top.
+- **Owner to do, after the exams (7 and 14 Jan):** one message to Jianken: seal air flow and pressure, is glycol allowed, which pull stud (`docs/owner-todo.txt`).
+- **Left open:** Fusion may still hold an unsaved document with "EXAMPLE cables": close it without saving. Pump plugs `C07`, `C08`.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting"; the digital twin bundle there comes first.
+
 ## 25 Dec 2026 (115th session): MUST VERIFY list before ordering (D-511)
 - **Done:** `docs/must-verify.md`: one table per order wave, each line marked simulate, ask, measure, test or decide, with today's state and source. The owner's rule: no wave is paid until its lines are ticked. Built from the repo's audits; **nothing was simulated or measured this session**, and no BOM, CAD or config was changed.
 - **Fails already on paper:** the safety circuit cannot start (1.1), no vent in the electronics bay (2.4), no V6 mould drawing and no studs or inserts in the casting (3.1, 3.2), Z plate too short for its motor mount (4.2), X home switch too late (4.6).
@@ -22,14 +32,6 @@
 | D-numbers | D-515 to D-529 | D-530 to D-549 |
 
 - **Exact next step:** task 40: `.claude/NEXT_PROMPT.md`, part 1 (electronics). Task 41: review first, then the owner's choices.
-
-## 25 Dec 2026 (112th session, last part): cable routes final, long runs in trunking (D-510)
-- **Done:** the owner approved D-507 and D-508 and asked for perforated channel on every long run. `Type_0_v6.1` version 21 (22 is the same, only the view saved): 5 pieces of slotted trunking at the real size from the maker's data sheet, the 7 cable holes cut in the bench, base plate, Y tubes and rear panel. 0 clashes. `docs/sketches/v6-cable-routes.png`; sizes and places: `docs/v6-cable-schedule.md`, "Entry of all the cables".
-- **Parts list:** `E29` and the PowerCON set out, `E36` 2 sets, `E32` 4 x 2 m (£22.68). Wave 2 £572.04, Wave 3 £570.16, Phase 1 £6,142.29. Nothing ordered.
-- **Corrected:** the piece under the Y chain is 37.5 x 25, the 25 x 25 was 65 % full (data sheet); piece 5 clears the bay's side door by 4, not 2. The mains flex is 11.9 thick, not 8. The partition hole and the rear hole moved a little to suit it (cut list is up to date).
-- **Not checked:** drive cooling under the trunking; hoses in the Y chain.
-- **Left:** a plain M20 gland for the mains flex, in no line yet; pump plugs C07 and C08.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Do this bundle".
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

@@ -28,7 +28,7 @@ How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or
 - [x] **Smaller coolant tank: done (D-509, 114th session).** The pump's size could not be read anywhere: measure `S05`'s when it arrives (Wave 5), do not search again. Coolant oil: £14 budget is in `S10` (owner, 25 Dec); choose the oil before ordering, one that names aluminium.
 - [x] **Cable routes: done (D-507, D-508, D-510, version 21).** One small end: `E32` at TLA, read in the basket whether the price is per metre and the delivery (shop opens 4 Jan). The maker's data sheet is read; the trunking is at its real size.
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
-- [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
+- [ ] **JLCCNC $2 special:** 10 of 12 files priced, $76.36 for one of each (`docs/HANDOVER.md`, 113th session). Left: threads to None on three rows, the last two `M17` files, two orders in two months; then `M17`, `M18` and the totals. Ask the owner before taking the screen; never press Submit Order.
 
 ## Files to load (exact paths + line ranges)
 - `docs/must-verify.md`: whole file. `docs/electrical.md:26-52`; `linuxcnc/type0/` for part 1.
