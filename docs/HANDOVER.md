@@ -12,7 +12,16 @@
 - **Found again:** Gemini's clash report of 18 Dec (`C:/Users/FQN/claude-antigravity/outbox/20261217235209-9d3390.json`) was never checked. Its 69-step assembly order and viewer are only in `C:/Users/FQN/.gemini/antigravity/brain/9a698444-1355-4204-b897-12fbaf9fef2c/scratch/assembly-viewer/`, not in git.
 - **On this PC:** MATLAB R2026b with Simulink, Stateflow and Simscape Electrical (no Multibody, no PDE toolbox), KiCad with ngspice, Blender, cadquery, gmsh, scipy. No Docker and no WSL, so LinuxCNC cannot run here yet.
 - **Way of simulating chosen (D-512; the owner left it to Claude):** four linked checks, MATLAB for the physics only, no Simscape Multibody. The owner can add MATLAB toolboxes from the university licence: PDE Toolbox is the only one wanted, for parts 3 and 4.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, part 1 (electronics).
+- **Also decided:** every fastener and hole numbered, tool and hand reach checked, covers last (D-513, D-514).
+- **Two sessions from here (owner, 25 Dec), independent of each other:**
+
+| | Task 40, simulations | Task 41, waves and phases |
+|---|---|---|
+| Branch | `claude/hopeful-sagan-28twty` | its own, merged here only on the owner's yes |
+| Only this one edits | `linuxcnc/`, `docs/electrical.md`, new scripts, results in `docs/must-verify.md`, `.claude/NEXT_PROMPT.md`, Fusion | `docs/bom.csv` and its generated files, `docs/phase1-schedule.md`, `docs/commissioning-timeline.md`, `docs/run-up-to-order.md`, `docs/owner-todo.txt`, `docs/requirements.md` |
+| D-numbers | D-515 to D-529 | D-530 to D-549 |
+
+- **Exact next step:** task 40: `.claude/NEXT_PROMPT.md`, part 1 (electronics). Task 41: review first, then the owner's choices.
 
 ## 25 Dec 2026 (112th session, last part): cable routes final, long runs in trunking (D-510)
 - **Done:** the owner approved D-507 and D-508 and asked for perforated channel on every long run. `Type_0_v6.1` version 21 (22 is the same, only the view saved): 5 pieces of slotted trunking at the real size from the maker's data sheet, the 7 cable holes cut in the bench, base plate, Y tubes and rear panel. 0 clashes. `docs/sketches/v6-cable-routes.png`; sizes and places: `docs/v6-cable-schedule.md`, "Entry of all the cables".
