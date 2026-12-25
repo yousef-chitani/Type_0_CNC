@@ -1,7 +1,7 @@
 # Next session
 
 ## Context (≤5 lines)
-114th session (25 Dec 2026) made the coolant tank a 20 L bucket (D-509, version 17). The 112th did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
+114th session (25 Dec 2026) made the coolant tank a 20 L bucket (D-509, version 18). The 112th did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
 CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 to 16 one simple hood for signal and separate power routes in place of the box (D-507, D-508).
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
@@ -13,7 +13,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
 ## Owner answers waiting (since the 113th session)
-- [x] **Smaller coolant tank: done (D-509, 114th session).** Left: the pump's real size from Antigravity (task `20261225124401-fb98ae`, `outbox/`) into `PUMP` in `tools/fusion/v6_coolant_bucket.py`, run it again (WRITE = True), save, and correct the prices in `S10`. Owner: coolant oil (about £14) into `S10`, yes or no.
+- [x] **Smaller coolant tank: done (D-509, 114th session).** The pump's size could not be read anywhere: measure `S05`'s when it arrives (Wave 5), do not search again. Owner: coolant oil (about £14) into `S10`, yes or no.
 - [ ] **Cable routes (D-507, D-508):** in the model, hood STL made. Owner to say yes. On yes: `docs/bom.csv`: drop `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), `E36` to 2 sets (+£22.00, Wave 2), then the 5 generators and the wave totals; cut the 7 holes in the model (`HOLES` in `tools/fusion/v6_cable_entry.py`); mark D-507 and D-508 as approved. All in `docs/v6-cable-schedule.md`, "Entry of all the cables".
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.

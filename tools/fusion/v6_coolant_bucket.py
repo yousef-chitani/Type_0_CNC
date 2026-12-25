@@ -8,8 +8,8 @@ except ImportError: adsk=None
 WRITE=False; COMP='Coolant and sump'; STL='D:/Repos/Type_0_CNC/cad/v6/print/Drain_Strainer.stl'
 ZS=-591.; H=315.; D0,D1=285.,320.; W=2.; RIM=330.; LID=3.          # shelf top, bucket, lid
 DRAIN=(0.,660.); CB=(60.,600.); SB=(-167.,330.)                       # drain, coolant bucket, spindle bucket
-SOCK=(100.,200.); PUMP=(130.,120.,124.); HOLE=65.                     # sock across x long; pump: the size used in the model before, NOT a maker's
-PIPE=(43.,39.4,90.,-256.)                                             # drain pipe: outside, inside, top (inside the base), bottom (15 over the lid)
+SOCK=(101.6,250.); PUMP=(130.,120.,124.); HOLE=65.                   # sock: 4 in ring, 25 cm (Amazon B0CR46M975); pump: an old placeholder, NOT a maker's size
+PIPE=(41.,37.,90.,-256.)                                               # drain pipe: outside, inside, top (inside the base), bottom (15 over the lid)
 PATH=[CB,(165.,520.),(400.,475.),(600.,430.),(800.,430.)]
 U=tuple((CB[k]-DRAIN[k])/math.dist(CB,DRAIN) for k in(0,1))           # from the drain through the bucket's centre: sock on one side, pump on the other
 PC=tuple(CB[k]+U[k]*58. for k in(0,1))
@@ -44,15 +44,15 @@ def run(_c):
     pump=T.createBox(adsk.core.OrientedBoundingBox3D.create(P(*PC,ZS+W+PUMP[2]/2),V(*U,0),V(-U[1],U[0],0),PUMP[0]/10,PUMP[1]/10,PUMP[2]/10))
     B=[('S10 Coolant bucket 20 L, 320 top 285 base 315 high (B07NY2GQ1P)',bucket(CB),'Black'),
        ('S10 Lid, two 65 holes: drain, pump hose and lead',cut(lid(CB),rod(*DRAIN,ZL-1,ZL+LID+1,HOLE),rod(*PC,ZL-1,ZL+LID+1,HOLE)),'Black'),
-       ('S10 Filter sock 150 um, 100 x 200',cut(rod(*DRAIN,*SZ,SOCK[0]),rod(*DRAIN,SZ[0]+1,SZ[1]+1,SOCK[0]-2)),'Clear'),
+       ('S10 Filter sock 150 um, 4 in ring, 250 long',cut(rod(*DRAIN,*SZ,SOCK[0]),rod(*DRAIN,SZ[0]+1,SZ[1]+1,SOCK[0]-2)),'Clear'),
        ('S10 Coolant pump, placeholder %g x %g x %g'%PUMP,pump,'Black'),
-       ('S10 Drain pipe 43 outside, from 90 to -256',cut(rod(*DRAIN,PIPE[3],PIPE[2],PIPE[0]),rod(*DRAIN,PIPE[3]-1,PIPE[2]+1,PIPE[1])),'Clear'),
+       ('S10 Drain pipe 41 outside, from 90 to -256',cut(rod(*DRAIN,PIPE[3],PIPE[2],PIPE[0]),rod(*DRAIN,PIPE[3]-1,PIPE[2]+1,PIPE[1])),'Clear'),
        ('S10 Drain strainer, printed PETG',strainer,'Blue'),
        ('S05 Spindle water bucket 20 L, same bucket',bucket(SB),'Blue'),('S05 Lid',lid(SB),'Blue')]
     print('\n'.join(paper()))
     C=next(o.component for o in root.occurrences if o.component.name==COMP); AP={k:next(b.appearance for b in C.bRepBodies if k in b.appearance.name) for k in('Black','Blue','Clear')}
     # solid overlap, new bodies against each other and against every other body
-    n=0; others=[(o,b) for o in root.allOccurrences if o.component.name!=COMP for b in o.bRepBodies if b.isSolid]; near=lambda p,q,m=0:all(getattr(p.minPoint,a)-m<getattr(q.maxPoint,a) and getattr(q.minPoint,a)-m<getattr(p.maxPoint,a) for a in 'xyz')
+    n=bad=0; others=[(o,b) for o in root.allOccurrences if o.component.name!=COMP for b in o.bRepBodies if b.isSolid]; near=lambda p,q,m=0:all(getattr(p.minPoint,a)-m<getattr(q.maxPoint,a) and getattr(q.minPoint,a)-m<getattr(p.maxPoint,a) for a in 'xyz')
     def vol(a,b):
         t=T.copy(a)
         try: T.booleanOperation(t,T.copy(b),BT.IntersectionBooleanType); return t.volume*1000
@@ -60,10 +60,10 @@ def run(_c):
     for i,(na,a,_) in enumerate(B):
         for nb,b,_ in B[i+1:]:
             n+=1
-            if near(a.boundingBox,b.boundingBox) and vol(a,b)>1: print('OVERLAP',na,'/',nb,round(vol(a,b)))
+            if near(a.boundingBox,b.boundingBox) and vol(a,b)>1: print('OVERLAP',na,'/',nb,round(vol(a,b))); bad+=1
         for o,b in others:
             n+=1
-            if near(a.boundingBox,b.boundingBox) and vol(a,b)>1: print('OVERLAP',na,'/',o.component.name,b.name,round(vol(a,b)))
+            if near(a.boundingBox,b.boundingBox) and vol(a,b)>1: print('OVERLAP',na,'/',o.component.name,b.name,round(vol(a,b))); bad+=1
     # the coolant bucket's way out, as a RIM circle against bounding boxes (the open door and its pull are left out)
     boxes=[(b.name,b.boundingBox) for o,b in others if not b.name.startswith(('Sump door','Pull side'))]+[('S05 bucket',None)]; best=(9e9,'')
     for a,b in zip(PATH,PATH[1:]):
@@ -75,7 +75,7 @@ def run(_c):
                 else: continue
                 best=min(best,(d,nm+' at bucket (%.0f, %.0f)'%(x,y)))
     print('checked',n,'pairs; way out, smallest gap %.1f: %s'%best)
-    if not WRITE: return
+    if not WRITE or bad or best[0]<5 or any('FAIL' in l for l in paper()): print('nothing written'); return
     for b in list(C.bRepBodies): b.deleteMe()
     for nm,t,ap in B:
         b=C.bRepBodies.add(t); b.name=nm; b.appearance=AP[ap]
