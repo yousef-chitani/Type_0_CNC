@@ -31,17 +31,17 @@ cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (83 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (68 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (259 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (261 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (56 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (58 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (87 files)  # calc scripts, BOM generators, hook
+tools/  (88 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (38 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
@@ -233,6 +233,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/gen_tube_grinding_drawing.py` (41) Drawing for a grinding quote: the three V6 tubes that carry rails. Sizes from docs/bom.csv G16 and
 - `tools/gen_wave1_sheet.py` (120) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
   wave1_ids(), vendor(link), cell(s), main()
+- `tools/nameplate_sketch.py` (114) Sketch: two brass plates for the Type 0 with no shared information (25 Dec 2026, proposal): an oval works plat  
+  glyphs(s, cap, fp), line(ax, s, x, y, cap, fp, col, ha), arc(ax, s, a, b, cap, fp, col, gap, top), boss(ax, x, y, r, hole), works(ax), data(ax), fields(draw), opened(m...
 - `tools/open_links.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
   firefox_cmd(), open_tabs(ff, urls, batch), main()
 - `tools/open_links_template.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
