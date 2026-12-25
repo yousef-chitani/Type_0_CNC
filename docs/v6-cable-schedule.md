@@ -10,6 +10,7 @@
 | Point | X, Y, Z |
 |---|---|
 | Electronics backplate (upper bay, right) | X 367 to 517, Y -50 to 770, Z 542 to 872 |
+| Motor cable entry box (D-500, not in the model yet) | sockets on its rear face, Y 118; encoder X 542, motor X 570.5; Z 96 (X), 124 (Y1), 152 (Y2), 180 (Z); plugs reach Y 164; bench holes 42 at (547, 44) and (547, 94) |
 | Bulkhead connectors, on the bay floor | stepper plugs X 625; signal plugs X 698; plate Z 532; plugs hang to about Z 500, PowerCON plugs to Z 449 |
 | Spindle EMC gland | 660, 695, 532 |
 | Y chain, right side (X 405 to 505) | fixed end Y 626 to 758, Z 130; moving end on the gantry Y 526 to 570, Z 287 (gantry at home), 400 of travel |
@@ -21,7 +22,7 @@
 ## Runs
 Screens are joined at the cabinet end only. Every screened cable's screen goes to its connector's metal shell, not to a pin.
 
-**Motor plugs (maker's drawings, 24 Dec, D-490).** X, Y1, Y2 and Z all have 300 mm leads: motor on a 4-pin GX16 female plug (1 A+, 2 A-, 3 B+, 4 B-), encoder on a 15-pin DB male plug (1 EA+, 2 VCC, 3 GND, 11 EB+, 12 EB-, 13 EA-). The Z brake is two bare wires, 180 long (red +, black -). The GX20-4 and GX16-6 entries in C12 to C15 and C50 to C53 do not mate with these: to be changed with the cable entry.
+**Motor plugs (maker's drawings, 24 Dec, D-490).** X, Y1, Y2 and Z all have 300 mm leads: motor on a 4-pin GX16 female plug (1 A+, 2 A-, 3 B+, 4 B-), encoder on a 15-pin DB male plug (1 EA+, 2 VCC, 3 GND, 11 EB+, 12 EB-, 13 EA-). The Z brake is two bare wires, 180 long (red +, black -). The GX20-4 and GX16-6 entries in C12 to C15 and C50 to C53 do not mate with these. **Since D-492 and D-500 these eight go through the entry box beside the Y chain:** 4 x GX16-4 and 4 x 15-pin DB.
 
 | ID | From | To | Bulkhead | Cable (cores used) | Zone | Colour | BOM |
 |---|---|---|---|---|---|---|---|
@@ -39,10 +40,10 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | C10 | VFD U, V, W, PE | spindle plug | M20 EMC gland | 4 x 1.5 screened (4) | XY | red | `S04` |
 | **48 V and motor phases** | | | | | | | |
 | C11 | 48 V PSU | 4 x CL57T | - | one pair each | A | orange | not in BOM (`E13` has 1.5 mm² for mains and 18 AWG for 24 V) |
-| C12 | drive X | X motor, right end of the gantry | GX20-4 | motor cable (4) | Y | orange | `E14`, not priced |
-| C13 | drive Y1 | Y1 motor, front left | GX20-4 | motor cable (4) | B, C | orange | `E14`, not priced |
-| C14 | drive Y2 | Y2 motor, front right | GX20-4 | motor cable (4) | B | orange | `E14`, not priced |
-| C15 | drive Z | Z motor, top of the Z axis | GX20-4 | motor cable (4) | XY | orange | `E14`, not priced |
+| C12 | drive X | X motor, right end of the gantry | GX16-4, entry box (D-500) | motor cable (4) | Y | orange | `E14`, not priced |
+| C13 | drive Y1 | Y1 motor, front left | GX16-4, entry box (D-500) | motor cable (4) | B, C | orange | `E14`, not priced |
+| C14 | drive Y2 | Y2 motor, front right | GX16-4, entry box (D-500) | motor cable (4) | B | orange | `E14`, not priced |
+| C15 | drive Z | Z motor, top of the Z axis | GX16-4, entry box (D-500) | motor cable (4) | XY | orange | `E14`, not priced |
 | **24 V** | | | | | | | |
 | C20 | 24 V PSU | Wago rail, Mesa TB1 (2 A fuse) and TB3, relay, contactor coil | - | 18 AWG | A | dark blue | `E13` |
 | C21 | Mesa OUT1 through the safety contact (question 1) | Z brake, TVS `E25` across the coil | GX16-8 (2) | 2-core | XY | dark blue | not in BOM |
@@ -56,7 +57,7 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | C41 | PE terminal | base bottom plate, Y frame, enclosure frame, bulkhead plate | not shown | green-yellow | B | green | not in BOM |
 | C42 | Y frame | gantry (the rollers and blocks are not a reliable earth) | - | green-yellow, flexible | Y | green | not in BOM |
 | **Encoders, sensors, step/dir** | | | | | | | |
-| C50 to C53 | drives X, Y1, Y2, Z | encoders, same routes as C12 to C15 | 4 x GX16-6 | encoder cable (6: A+, A-, B+, B-, 5 V, 0 V) | as motors | violet | `E14`, not priced |
+| C50 to C53 | drives X, Y1, Y2, Z | encoders, same routes as C12 to C15 | 4 x DB 15-pin, entry box (D-500) | encoder cable (6: A+, A-, B+, B-, 5 V, 0 V) | as motors | violet | `E14`, not priced |
 | C54 | Mesa TB2 | 4 drives, PUL and DIR | - | 4 screened twisted pairs x 2 | A | violet | not in BOM |
 | C55 | Mesa TB6, TB5 | 4 drives, ENA and ALM | - | 18 AWG or thinner | A | violet | `E13` |
 | C56 | Mesa IN0 | X home, on the X roller (-200, 684, 495) | GX20-12 (1) | sensor lead (3) | XY | violet | `E10` |
@@ -163,8 +164,8 @@ Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 
 
 | Connector | Needs | Has | Result |
 |---|---|---|---|
-| 4 x GX20-4, motors | 4 each | 4 | fits |
-| 4 x GX16-6, encoders | 6 each | 6 | fits, none spare |
+| 4 x GX16-4, motors (D-492) | 4 each | 4 | fits |
+| 4 x DB 15-pin, encoders (D-492) | 6 each | 15 | fits |
 | GX16-8, valves and Z brake | 5 coils + their 0 V + brake + and - = 8 | 8 | fits, none spare |
 | GX20-12 | 4 home + flow + setter + 24 V + 0 V + door 4 = 12 | 12 | fits, none spare |
 | GX16-6, HMI console | e-stop 4 + start 2 + stop 2 = 8, more if the lamp is wired | 6 | **2 short** |

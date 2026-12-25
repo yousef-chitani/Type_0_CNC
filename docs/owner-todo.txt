@@ -29,7 +29,8 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 
 
 === BEFORE MON 1 MARCH: ORDER WAVE 3 (GBP 622.87) ===
-1. Cable entry of the cabinet under the bench. E28, E29 and E25 wait for it.
+1. Cable entry: the motors' is settled (D-500). The other cables (spindle,
+   sensors, console, valves) still need theirs. E28, E29 and E25 wait for it.
 2. Rack stop, (a) or (b). (b) moves a hole in the casting, so it must be
    settled before the mould drawing. Suggested: (a).
 3. When the frame tubes arrive: measure them (straightness, and the corner

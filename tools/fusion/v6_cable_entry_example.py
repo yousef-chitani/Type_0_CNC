@@ -1,4 +1,4 @@
-"""EXAMPLE for the owner (25 Dec 2026, not approved): cable entry box for the 8 motor sockets (D-492), beside the Y cable chain.
+"""EXAMPLE for the owner (25 Dec 2026, position approved, D-500): cable entry box for the 8 motor sockets (D-492), beside the Y cable chain.
 Only reads Type_0_v6.1 (never activates it): the example goes into a new, unsaved document with copies of the bodies round it.
 The chain is the draft in v6_cable_chain.py (X 423 to 519), at the front of the travel; its whole sweep, with its supports, is part of the check.
 GX16 sizes are from Olimex's dimension drawing; the DB15 plug and socket sizes are ROUGH (no model or drawing yet)."""

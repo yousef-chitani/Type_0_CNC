@@ -178,7 +178,7 @@ The old 600 x 400 x 200 box is gone. The parts sit on the open 820 x 330 steel b
 - Three zones on the plate (D-411 to D-413): mains and VFD, motor drives, 24 V and signals, with the 2 mm steel divider beside the VFD.
 - On DIN rail: `E17` breakers, `E05` 24 V supply, `E07` contactors, `E23` pump relay, terminals. On the plate: VFD, `E04` 48 V supply, 4 CL57T drives, 7I76EU.
 - Keep mains and spindle wiring on one side, signal wiring on the other. Cross at right angles.
-- **Not settled:** the cable entry (D-492) and the air path. Closed up, the bay would run an estimated 26 K above the room, or 46 K at full spindle power, and the VFD is rated to 40 °C: it needs an inlet and an outlet at opposite ends (`E18` is one fan).
+- **Not settled:** the entry of every cable except the motors' (theirs: D-500) and the air path. Closed up, the bay would run an estimated 26 K above the room, or 46 K at full spindle power, and the VFD is rated to 40 °C: it needs an inlet and an outlet at opposite ends (`E18` is one fan).
 
 ## 8. Earthing and screens
 - PE from the plug to a PE terminal block, then to the backplate and its divider, VFD, PSUs, spindle (via its cable), the base plate, the Y frame, the enclosure frame, and **the gantry by its own flexible wire** (the rollers and blocks are not a reliable earth). Green-yellow wire is for earth only.
