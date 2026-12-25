@@ -15,10 +15,10 @@
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
 
 ## 25 Dec 2026 (112th session): the owner's eight jobs
-- **Written, not run:** LinuxCNC (Z 400 steps/mm, home inputs inverted, second Y motor, D-496); keyboard firmware `firmware/keyboard/type0_60/` (never compiled). **Drawn, not approved:** both cable chains, their 8 printed supports and the mini PC's two screws, in the Fusion file `Type_0_v6.1 cable chains DRAFT`.
+- **Written, not run:** LinuxCNC (Z 400 steps/mm, home inputs inverted, second Y motor, D-496); keyboard firmware `firmware/keyboard/type0_60/` (never compiled). **In the model (D-503, `Type_0_v6.1` version 10):** both cable chains, their 8 printed supports, the mini PC's two screws, the X home sensor and chain bracket swapped, 6 gantry tube holes moved. No solid overlap; full travel checked with bounding boxes, smallest gap 5.
 - **Parts list (D-497, D-499):** `E35` plug, flex, earth, network lead; `E36` Z motor cables; `E37` fuses; `X21` with the Z axis screws, `X25` new, `X03` dropped; `N01`, `N02` for the smaller enclosure; `E12` text. Later the same day (D-502): `E38` gantry earth, `S13` four 6 mm collets, `X26` to `X28` consumables and reamer. Phase 1 £5,796.75. Waves 4 to 6 are about £157 over the April payment, £244 with JLCCNC delivery.
 - **`docs/electrical.md`** matches the parts list; spindle current 6.0 A; 5 open e-stop points at the end of its section 2, reported and not changed. `docs/owner-todo.txt` rewritten, old 28-week plan removed.
-- **Found:** the Z motor `M10` (15 Jan order) is out of stock. The X chain fits only if its bracket and the X home sensor swap places on the roller (`docs/v6-cable-schedule.md`).
+- **Found:** the Z motor `M10` (15 Jan order) is out of stock. Not known until the chain arrives: link pitch and end connectors, so the supports have no connector holes yet (`docs/v6-cable-schedule.md`).
 - `Type_0_v6.1`: the unsaved changes were the owner's, saved as version 8.
 - **Left:** interlock bracket (the model's `E15` is a plain box and no drawing was found); shim stock, a 7.8 mm drill and the Z brake cable are in no line. The answer lands in the Antigravity `outbox/`: the task "Interlock size, chain pitch, Z brake motor stock".
 - **Exact next step:** `.claude/NEXT_PROMPT.md`.

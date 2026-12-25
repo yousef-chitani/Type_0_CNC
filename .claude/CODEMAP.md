@@ -174,7 +174,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
-- `tools/fusion/v6_cable_chain.py` (85) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws. DRAFT, 25  
+- `tools/fusion/v6_cable_chain.py` (126) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws (D-503, 25  
   box(x0, x1, y0, y1, z0, z1), cyl(p, q, d), cut(b, *t), add(b, *t), swap(b), chain(af, am, c, w0, zl, ax), centre(af, am, L), support(u0, u1, uh, face, out, ztop, zh, a...
 - `tools/fusion/v6_cable_entry.py` (61) Motor cable entry box (D-500) into the live Type_0_v6.1: box, screw-on lid, 4 GX16-4 and 4 real 15-pin DB sock  
   run(_c)
@@ -275,7 +275,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), draw_2020(ax, x0, z0, label, fc, ec), build()
 - `tools/v6_cabinet_wiring_sketch.py` (248) True-scale 500x500 mm Electronics Cabinet Layout with STRICT 3-Zone Isolation:  
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), wire(ax, pts, color, lw, ls, label, zorder), build()
-- `tools/v6_chain_clearance.py` (87) Clearance of the cable chain E14 (MHTNC 25 x 77, R75) and its printed supports over full X and Y travel (460 e  
+- `tools/v6_chain_clearance.py` (88) Clearance of the cable chain E14 (MHTNC 25 x 77, R75) and its printed supports over full X and Y travel (460 e  
   rr(a, b), rect_arc(q, c, zc, ro, ri), gap(q, w, xf, xm, c, zlow, w0, w1), centre(xf, xm, L), sweep(ax, xf, xm0, sgn, travel, L, zlow, w0, w1, groups, N)
 - `tools/v6_chain_size_sketch.py` (78) Why the 25 x 38, R55 cable chain does not work for the X axis (sizes: docs/v6-cable-schedule.md).  
   chain(ax, x, w_in, w_out, y), ring(ax, x, y, d, colour, ec, ls), dim(ax, x0, x1, y, text, colour), small(ax, x, y), main(out)

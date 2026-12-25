@@ -2,14 +2,14 @@
 
 ## Context (≤5 lines)
 112th session (25 Dec 2026) did the owner's eight jobs; two small ends are left. Orders go out 15 Jan (Wave 1) and 25 Jan (Wave 2).
-CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box. Drafts sit in `Type_0_v6.1 cable chains DRAFT`.
+CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503).
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
-## Do this bundle: ends of the eight jobs, then the chain into the model
+## Do this bundle: ends of the eight jobs
 - [ ] **1. Z motor `M10` is out of stock** (15 Jan order). Read Antigravity's answer to "Interlock size, chain pitch, Z brake motor stock" in its `outbox/`; put the choice to the owner with links. A different motor must fit LiMo's HM10-60 and the 145 body length.
 - [ ] **2. Consumables and collets: done 25 Dec (D-502), five things left to price.** Not in any line: shim stock, 7.8 mm drill (before the reamer `X28`), Z brake 2-core (C21, about 3.5 m), 48 V wiring (C11), step/dir pairs (C54).
 - [ ] **3. Interlock bracket (`E15`, CZ-93B).** Needs the switch's real size: same Antigravity answer. If it is not there, ask the owner to fetch or measure it. No stand-in. It hangs under the front top rail (X -325 to 325, Y -100 to -80, Z 874 to 894).
-- [ ] **4. After the owner approves the chain sketch:** set `TARGET = 'Type_0_v6.1'` in `tools/fusion/v6_cable_chain.py` and run it, hide the 10 old supports, move the X home sensor 100 left and its target to X 170, then the gantry tube's 6 holes.
+- [x] **4. Cable chains in the model (D-503, version 10).** Left for when the real chain arrives: measure pitch and end connectors, add the connector holes to the 8 supports in `tools/fusion/v6_cable_chain.py`, then export and print them.
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
 ## Owner answers waiting (113th session)

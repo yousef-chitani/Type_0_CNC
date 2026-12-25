@@ -20,7 +20,7 @@ Every BOM line was checked (2026-11-08). Printed where the part carries little l
 **Kept as bought:**
 - Motor mounts (M13): stiffness and stepper heat (motors run at 50–80 °C).
 - Couplings, rails, screws, plates, feet: metal parts under load.
-- Cable chain (E14): owner's choice; bought chain stands up better to coolant and chips.
+- Cable chain (E14; its 8 PETG supports are drawn in `Type_0_v6.1`, D-503, and wait for the chain's end connector holes before printing): owner's choice; bought chain stands up better to coolant and chips.
 - Cabinet fan grille (E18): it has to match the IP-rated filter fan.
 - Belt pulleys (A08): cheap, and the 60T needs a keyed bore.
 - Phase 2 ATC wheel discs (A06): possible in print (Ø200 fits the bed), but the wheel must index repeatably under 8 tool holders. Decide in Phase 2.

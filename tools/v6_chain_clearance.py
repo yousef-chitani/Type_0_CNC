@@ -2,6 +2,7 @@
 
 Works from the bounding boxes of every body in Type_0_v6.1 (cad/v6/v61_boxes_2026-12-25.json, read from Fusion 25 Dec 2026),
 so a gap is never larger than the real one. Same numbers as tools/fusion/v6_cable_chain.py. Runs in a second, no Fusion needed.
+The boxes are from version 9, before the X sensor swap (D-503): the script shifts those bodies itself, so do not refresh the file from version 10.
 Not covered: cables inside the chain, sag, the end connectors (no drawing), the wires behind the isolator E34.
 """
 import json,math,os,sys

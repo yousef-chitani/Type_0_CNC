@@ -1,16 +1,17 @@
-"""Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws. DRAFT, 25 Dec 2026, not approved.
+"""Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws (D-503, 25 Dec 2026).
 
-Run inside Fusion (fusion_mcp_execute). TARGET = None draws in a new empty document, in Type_0_v6.1's coordinates
-(gantry at the back, spindle X -235). To put it into the live model set TARGET = 'Type_0_v6.1', then hide the 10 old
-support bodies and move the home sensor and its target by hand (see NOTES). Clearances over full travel: tools/v6_chain_clearance.py.
+Run inside Fusion (fusion_mcp_execute). TARGET = 'Type_0_v6.1' puts it into the live model and changes the real parts to
+match (install(), safe to run again); it does not save. TARGET = None draws in a new empty document, in Type_0_v6.1's
+coordinates (gantry at the back, spindle X -235). Clearances over full travel: tools/v6_chain_clearance.py.
 
 Chain sizes are the seller's table (docs/v6-cable-schedule.md): 40 x 96 outside, 25 x 77 inside, R75. Link pitch and end
 connectors are not known, so the links are not drawn and the 4.7 connector holes are left out: drill them from the real chain.
-NOTES: the X chain bracket takes the roller holes at X -185 and the home sensor those at X -285; the sensor's target moves
-from X 270 to 170; new M6 tube holes at X 285 (was 300) and X -190 (was -300), Z 372.5 and 387.5.
+install(): the X chain bracket takes the roller holes at X -185 and the home sensor those at X -285; the sensor's target moves
+from X 270 to 170; 6 M6 tube holes move: X 300 to 285 and -300 to -190 (Z 372.5, 387.5), 270 to 170 (Z 402.5, 417.5);
+2 holes 3.4 in the arm mounting plate; the 8 old supports and 4 old chain end plates are hidden, not deleted.
 """
 import adsk.core,adsk.fusion,math
-TARGET=None
+TARGET='Type_0_v6.1'
 P=adsk.core.Point3D.create; V=adsk.core.Vector3D.create
 T=adsk.fusion.TemporaryBRepManager.get(); BT=adsk.fusion.BooleanTypes
 R,H,W=75.0,40.0,96.0
@@ -64,8 +65,46 @@ def parts():
     A('Arm mounting plate, 12 mm ply 284x221, 2 more holes 3.4',ply,'ply')
     for i,z in enumerate((365.5,450.5)): A('M3x20 pan head + 9 mm washer, mini PC %d'%(i+1),add(cyl((445,-80.8,z),(445,-60.8,z),3),cyl((445,-83.2,z),(445,-80.8,z),5.6),cut(cyl((445,-80.8,z),(445,-80,z),9),cyl((445,-81,z),(445,-79,z),3))),'steel')
     return out
+OLD=['Body1 (%d)'%i for i in range(7,17)]+['Body26','Body18']
+SENSOR=['M8 NPN-NC Inductive Sensor (1)','Body2 (4)','Body3 (2)','Body1 (17)']; SENSOR_TARGET='Body1 (18)'
+def install(root):
+    """Change the real parts to match. Every step looks at the model first, so a second run changes nothing."""
+    mm=lambda b:[round(v*10,2) for v in(b.boundingBox.minPoint.x,b.boundingBox.maxPoint.x,b.boundingBox.minPoint.y,b.boundingBox.maxPoint.y,b.boundingBox.minPoint.z,b.boundingBox.maxPoint.z)]
+    comp=lambda s:[o for o in root.occurrences if o.component.name.startswith(s)][0].component
+    def one(c,n): x=[b for b in c.bRepBodies if b.name==n]; assert len(x)==1,(n,len(x)); return x[0]
+    def coll(x):
+        c=adsk.core.ObjectCollection.create()
+        for i in x: c.add(i)
+        return c
+    def move(c,names,x0):   # 100 to the left, only if the first body is still at its old place
+        b=[one(c,n) for n in names]
+        if abs((mm(b[0])[0]+mm(b[0])[1])/2-x0)>.1: return print('already moved:',names[0],mm(b[0]))
+        f=c.features.moveFeatures; k=f.createInput2(coll(b)); v=adsk.core.ValueInput.createByReal
+        k.defineAsTranslateXYZ(v(-10),v(0),v(0),True); f.add(k); print('moved',[(n,mm(one(c,n))[:2]) for n in names])
+    def holes(c,name,axis,d0,want):   # centres of the holes of about d0 along an axis: {(u,z): face}
+        out={}
+        for f in one(c,name).faces:
+            s=adsk.core.Cylinder.cast(f.geometry)
+            if s and abs(s.radius*20-d0)<.03 and abs(getattr(s.axis,axis))>.99: out[(round(s.origin.x*10,1),round(s.origin.z*10,1))]=f
+        return {k:out[k] for k in want if k in out}
+    def drill(c,name,cyls):
+        b=one(c,name); v=b.volume; tools=[c.bRepBodies.add(x) for x in cyls]
+        k=c.features.combineFeatures.createInput(b,coll(tools)); k.operation=adsk.fusion.FeatureOperations.CutFeatureOperation; c.features.combineFeatures.add(k)
+        print('drilled',name,len(cyls),'holes, mm3 %.1f'%((one(c,name).volume-v)*1000),'lumps',one(c,name).lumps.count)
+    m=comp('Machine'); con=comp('Console A')
+    for n in OLD: one(m,n).isLightBulbOn=False
+    move(m,SENSOR,-200); move(m,[SENSOR_TARGET],270)
+    G='XGantry Tubing'; zs=lambda x,z:[(float(x),z),(float(x),z+15)]
+    old=holes(m,G,'y',5.04,zs(300,372.5)+zs(-300,372.5)+zs(270,402.5)); new=zs(285,372.5)+zs(-190,372.5)+zs(170,402.5)
+    if old:
+        v=one(m,G).volume; assert len(old)==6,sorted(old); m.features.deleteFaceFeatures.add(coll(old.values())); print('filled',len(old),'old holes, mm3 +%.1f'%((one(m,G).volume-v)*1000))
+    todo=[k for k in new if k not in holes(m,G,'y',5.04,new)]
+    if todo: drill(m,G,[cyl((x,667.5,z),(x,677.5,z),5.04) for x,z in todo])
+    PL='Arm mounting plate, 12 mm ply 284x221'; want=[(445.0,365.5),(445.0,450.5)]; todo=[k for k in want if k not in holes(con,PL,'y',3.4,want)]
+    if todo: drill(con,PL,[cyl((x,-81,z),(x,-67,z),3.4) for x,z in todo])
+    print('tube holes now',sorted(holes(m,G,'y',5.04,new+[(-185.0,402.5),(-185.0,417.5),(0.0,372.5),(0.0,387.5)]+zs(300,372.5)+zs(-300,372.5)+zs(270,402.5))))
 def run(_c):
-    app=adsk.core.Application.get(); before=app.activeDocument; NAME='Cable chains and mini PC mount (DRAFT)'
+    app=adsk.core.Application.get(); before=app.activeDocument; NAME='Cable chains and mini PC mount (D-503)' if TARGET else 'Cable chains and mini PC mount (DRAFT)'
     doc=None
     for d in app.documents:
         g=adsk.fusion.Design.cast(d.products.itemByProductType('DesignProductType'))
@@ -79,7 +118,9 @@ def run(_c):
         for o in old: o.deleteMe()   # only this script's own component
         comp=root.occurrences.addNewComponent(adsk.core.Matrix3D.create()).component; comp.name=NAME
         for n,b,k in parts():
+            if TARGET and k=='ply': continue   # the real plate is drilled instead
             x=comp.bRepBodies.add(b); x.name=n; q=x.boundingBox
             print(n,'| solid',x.isSolid,'lumps',x.lumps.count,'cm3 %.1f'%x.volume,[round(v*10,1) for v in(q.minPoint.x,q.maxPoint.x,q.minPoint.y,q.maxPoint.y,q.minPoint.z,q.maxPoint.z)])
-        print('in',doc.name,'saved',doc.isSaved)
+        if TARGET: install(root)
+        print('in',doc.name,'modified',doc.isModified)
     finally: before.activate(); print('active again:',app.activeDocument.name)
