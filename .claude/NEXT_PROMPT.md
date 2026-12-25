@@ -1,14 +1,19 @@
 # Next session
 
 ## Context (≤5 lines)
-114th session (25 Dec 2026) made the coolant tank a 20 L bucket (D-509, version 18). The 112th did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
+116th session (25 Dec 2026) designed part 1 of the digital twin and stopped on the token rule: nothing simulated. The 114th made the coolant tank a 20 L bucket (D-509, version 18). The 112th did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
 CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 to 19 one simple hood for signal, separate power routes, long runs in slotted trunking and the cable holes cut (D-507, D-508, D-510); 20 is the same, only the view saved. Version 21: trunking at the real size from the maker's data sheet, the piece under the Y chain 37.5 x 25; 22 is the same, only the view saved.
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
 ## Do this bundle first: digital twin, part 1 (D-511, task 40)
-**The owner left the way of building to Claude (D-512).** Write the short design for part 1 in `docs/superpowers/specs/`, the plan, then build it.
+**Design and plan are written: `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Read that and it alone first;** it holds the facts from `electrical.md`, the parts list, the audit and the cable files. **Do one step per session:** a session starts at about 70,000 tokens here, and reading all the sources again passes the 130,000 stop.
 How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or fail against the line numbers of `docs/must-verify.md`. The real LinuxCNC setup drives the 3D machine. Not one big Simulink model, no Simscape Multibody. MATLAB does the physics, run without its window (`matlab -batch`). **MATLAB's service takes Fusion's port 27182:** never plan both at once, or use Fusion's own port (below). PDE Toolbox (parts 3 and 4): the owner installs it; check before relying on it.
-- [ ] **1. Electronics, before 18 Jan** (lines 1.1 to 1.4, 2.1 to 2.5): safety circuit in every fault state; the LinuxCNC setup against simulated hardware; supply, plug, heat, motor torque. LinuxCNC needs Debian 12: ask before installing WSL, or use a cloud session as on 8 Nov.
+- [ ] **1. Electronics, before 18 Jan** (lines 1.1 to 1.4, 2.1 to 2.5), in this order:
+  - [ ] **Safety circuit (1.1, 1.2): next.** `tools/twin/hal_sim.py` runs the real `machine.hal`; `tools/twin/safety_circuit.py` runs every fault against the six rules, for fixes A and B. Then one question to the owner. Do not change e-stop or brake logic before the answer.
+  - [ ] **LinuxCNC setup (1.3):** ask the owner first if not answered: cloud session or WSL.
+  - [ ] **Motor torque (1.4, 2.1):** find the maker's curve; if there is none, say so.
+  - [ ] **Supply with braking, plug, heat (2.2 to 2.4)** in MATLAB.
+  - [ ] **Wire list (2.5),** last: the safety fix changes it.
 - [ ] **2. Assembly:** check the 9 reported clashes (steps 9, 20, 27, 35, 39, 45, 49, 50, 55; older notes say 8) on `Type_0_v6.1`, then the order of assembly (72 steps in the December draft; reorder it, covers last) with screw and tool access. Whatever touches the casting first (3.1).
   - **Engine: Runout** (`Axial-Compute/runout`, Apache-2.0, 0.1.0, project three weeks old), already in Gemini's `scratch/runout-venv` beside `assembly-viewer/`; 58 steps in 16 s. Use it to find problems; confirm each on Fusion's solids. Start from Gemini's `steps_config.json` and `verify_assembly.py`; copy what is kept into `tools/`.
   - **Fix first:** its "TESS_ERROR" group is Gemini's own rule (up to 0.45 mm deep = harmless), and 6 of those 27 steps hid bolts in tubes with no hole. Drop that rule: list every overlap, and match holes to bolts from the Fusion model. Then plant known faults (a shifted hole, a missing hole, a bolt 0.3 too long) and check that it finds them.
@@ -31,12 +36,13 @@ How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or
 - [ ] **JLCCNC $2 special:** 10 of 12 files priced, $76.36 for one of each (`docs/HANDOVER.md`, 113th session). Left: threads to None on three rows, the last two `M17` files, two orders in two months; then `M17`, `M18` and the totals. Ask the owner before taking the screen; never press Submit Order.
 
 ## Files to load (exact paths + line ranges)
-- `docs/must-verify.md`: whole file. `docs/electrical.md:26-52`; `linuxcnc/type0/` for part 1.
+- Safety step: the design page above; `docs/electrical.md:26-52`; `linuxcnc/type0/machine.hal`; `linuxcnc/type0/hm2.hal:88-145`. `docs/must-verify.md`: only the lines of the step.
 - `.claude/CODEMAP.md:1-20`; `docs/HANDOVER.md`: the top entry only.
 - `docs/bom.csv`: single rows with Python's `csv`, never the whole file.
 - `docs/v6-cable-schedule.md`: search "Chain drawn and checked".
 
 ## Already known (don't re-investigate)
+- stepperonline.co.uk gave 503 on both Z motor pages on 25 Dec, late evening: retry slowly.
 - Fusion's own connection when the MathWorks service holds port 27182: find the port with `Get-NetTCPConnection -State Listen` for the Fusion360 process, then POST to `http://127.0.0.1:<port>/mcp` (57921 on 25 Dec). Big sweeps in Fusion block it for minutes: export bounding boxes once and calculate outside (`tools/v6_chain_clearance.py`).
 - Works with curl: TLC-Direct, stepperonline.co.uk, Westfield Fasteners' price calculator, Motedis, MDP Supplies, Amazon `/dp/` pages. Blocked: omc-stepperonline.com, Toolstation, CPC, RS, Amazon search.
 - `docs/bom.csv` is CRLF; run Python with `-X utf8`; after a script edit run the 5 generators by hand.
