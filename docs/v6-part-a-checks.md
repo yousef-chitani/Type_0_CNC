@@ -151,6 +151,21 @@ Half the force gives half the movement. Ranges are glued to screws-only.
 ## Brake motor
 Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flange (maker's drawing A4717, `cad/vendor/24hs34_brake_motor.pdf`). With the 8 mm screw end the coupling is **8 x 10**. HM10-60 foot holes: **LiMo's page has one photo and no sizes** (checked 14 Dec), so the drawing must come from LiMo.
 
+### In stock instead: StepperOnline `24E1KBK20-30`, 25 Dec 2026, not chosen by the owner yet
+Both read from the maker's pages and dimension drawings by curl ([new](https://www.stepperonline.co.uk/p-series-nema-24-closed-loop-stepper-motor-3nm-424-92oz-in-with-electromagnetic-brake-24e1kbk20-30.html), [old](https://www.stepperonline.co.uk/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280.html)).
+| | `24HS34-5004D-E1000-B280` (now `M10`) | `24E1KBK20-30` |
+|---|---|---|
+| Stock | 0, backorder, no date | China 11, Germany 1 |
+| Price before UK VAT and shipping | £59.22 | £83.94 China, £99.37 Germany |
+| Shaft, flat, holes, pilot | 10 x 21, 15, 4 x 5.1 on 50, 36 | 10 x 21, 15, 4 x 5 on 50, 36 |
+| Body length | 146 | 145.8 |
+| Torque, current, encoder | 3 Nm, 5 A, 1000 lines differential | the same |
+| Plugs and pins | GX16-4 female, DB15 male | the same |
+| Brake | 2.8 Nm, 24 V | 2.0 Nm, 24 V: holds about 3,100 N on the 4 mm lead, before friction |
+| Leads | 300 | 270 |
+- **Cost with the 24 V supply `E05`:** Germany about £119 with 20 % import VAT, in `M09`'s parcel, plus `E05` from the UK £37.74 = about £157. China about £186 for both, with the shipping and tax rate of the 2 Dec basket. In the parts list now: £155.54. Any duty, and more shipping for a heavier German parcel, are not counted.
+- Not checked: its torque at speed. The model keeps the old motor's shape, 0.2 longer.
+
 ## Smaller coolant tank: PROPOSAL, 25 Dec 2026, not approved
 Sketch: `docs/sketches/v6-coolant-smaller.png`. Same drain, hose, jacket, pump and relay `E23`; only what stands on the lower shelf changes.
 | | Now (`S10`) | Proposed |
