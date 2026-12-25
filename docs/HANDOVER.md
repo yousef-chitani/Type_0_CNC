@@ -6,12 +6,12 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 25 Dec 2026 (task 41, waves and phases): review done, stages proposed, owner to choose
+## 25 Dec 2026 (task 41, waves and phases): review done, structure 2 chosen (D-533)
 - **Branch:** `claude/waves-and-phases-d9dc6e`, pushed. Merge into `claude/hopeful-sagan-28twty` only when the owner says yes; fetch first.
-- **Done:** all 122 parts-list lines checked, faults and money in `docs/wave-review-2026-12-25.md`. Owner's answers: D-530 (memory and disk in Wave 1), D-531 (stages instead of phases), D-532 (job, else a loan, for the gap).
+- **Done:** all 122 parts-list lines checked, faults and money in `docs/wave-review-2026-12-25.md`. Owner's answers: D-530 (memory and disk in Wave 1), D-531 (stages instead of phases), D-532 (job, else a loan, for the gap), **D-533 (structure 2: one order per stage).** Next free number: D-534.
 - **Nothing is changed yet** in `docs/bom.csv`, the schedule, timeline, run-up, owner list or `docs/must-verify.md`.
 - **Files and numbers:** this task owns `docs/bom.csv` and its generated files, `phase1-schedule.md`, `commissioning-timeline.md`, `run-up-to-order.md`, `owner-todo.txt`, `requirements.md`, D-530 to D-549. The simulations session (task 40) owns `linuxcnc/`, `electrical.md`, `NEXT_PROMPT.md`, the Fusion model.
-- **Exact next step:** ask the owner which structure of the review's "Proposal" section (2 is recommended) and whether "October of 2026" means 2027. Then ask Antigravity for live prices: memory, disk, the panel's parts (SMC, or cheaper ones that do the same job), M8 studs and inserts, 48 V and step/direction wire. Then edit `docs/bom.csv` (a stage and an order for each line), the generators that read `stage` 1 and 2, and the schedule files; `docs/must-verify.md` last.
+- **Exact next step:** structure 2 is chosen, do not ask again. Ask the owner only whether "October of 2026" means 2027. Then ask Antigravity for live prices: memory, disk, the panel's parts (SMC, or cheaper ones that do the same job), M8 studs and inserts, 48 V and step/direction wire. Then edit `docs/bom.csv` (a stage and an order for each line), the generators that read `stage` 1 and 2, and the schedule files; `docs/must-verify.md` last.
 
 ## 25 Dec 2026 (113th session, retired by the owner): compressor, JLCCNC special, money
 - **State:** retired; nothing of it is running or uncommitted. Its cable box, print files and cable proposal were replaced by D-507, D-508 and D-510.

@@ -53,7 +53,7 @@ Every one of the 122 lines of `docs/bom.csv`, checked against the dates in `docs
 
 Wave 6 is £626.65. Waves 4 and 5 alone, with the JLCCNC delivery, fit the money by £37.16, before the German VAT and the missing parts. The owner has said Wave 6 stays on 6 Sep and shifts cover the gap (D-505).
 
-## Proposal: stages instead of phases (owner's idea, 25 Dec 2026; structure not chosen yet)
+## Proposal: stages instead of phases (owner's idea, 25 Dec 2026; **structure 2 chosen, D-533**)
 
 The owner's stages: benchtop, drilled, structural assembly, mechanical assembly, electronic assembly, first moves, pneumatic assembly, full system test, enclosure and commissioning ("a rough guide"). Read here as: "drilled" = the steel and plates cut and drilled. The cabinet is still built on the bench in February and March, as now, and goes on the machine in August.
 
