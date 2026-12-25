@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,669.75** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,672.57** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -8,12 +8,12 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 |---|---|
 | Frame | £666.43 |
 | Motion | £1,687.61 |
-| Spindle | £1,543.25 |
+| Spindle | £1,546.07 |
 | Electronics | £920.33 |
 | Stand | £306.88 |
 | Metrology | £442.87 |
 | Fixings | £102.38 |
-| **Total** | **£5,669.75** |
+| **Total** | **£5,672.57** |
 
 ## Frame
 
@@ -69,7 +69,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | S02 | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 |
 | S03 | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 |
 | S04 | Screened 4-core chain cable 1.5 mm², igus CF140.15.04.UL, 5 m (spindle only; steppers in E14/kits, D-416) | 1 × 5 m | £44.10 |
-| S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | £53.13 |
+| S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | £55.95 |
 | S06 | ISO20 ER16 holders with pull studs (Phase 1, D-414) | 8 pcs | £82.32 |
 | S07 | ER16 collet set (Phase 1, D-414) | 1 set | £16.06 |
 

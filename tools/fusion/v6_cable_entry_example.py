@@ -1,7 +1,8 @@
 """EXAMPLE for the owner (25 Dec 2026, position approved, D-500): cable entry box for the 8 motor sockets (D-492), beside the Y cable chain.
 Only reads Type_0_v6.1 (never activates it): the example goes into a new, unsaved document with copies of the bodies round it.
 The chain is the draft in v6_cable_chain.py (X 423 to 519), at the front of the travel; its whole sweep, with its supports, is part of the check.
-GX16 sizes are from Olimex's dimension drawing; the DB15 plug and socket sizes are ROUGH (no model or drawing yet)."""
+GX16 sizes are from Olimex's dimension drawing; the DB15 plug is ROUGH. The DB15 socket block agrees with the real model, cad/vendor/norcomp_180_m15_203l001.step (use it in the real model).
+Openings widened to 20.2 x 11.6 after measuring it (body 19.3 x 10.96); not re-run since."""
 import adsk.core, adsk.fusion, os
 REPO='D:/Repos/Type_0_CNC/'; X0,X1=524.,586.; XD,XG=542.,570.5; Y0,Y1=20.,118.; ZT=74.; ZR=198.; W=4.; ROWS=(96.,124.,152.,180.); HOLES=((547.,44.),(547.,94.)); HD=42; SWEEP=(405.,519.,-35.,672.,117.,327.)
 def run(_c):
@@ -48,7 +49,7 @@ def run(_c):
     for x in(X0+10,X1-10):
         for y in(Y0-8,Y1+8): cut(t,cyl((x,y,ZT-1),(x,y,ZT+6),5))
     for z in ROWS:
-        cut(t,cyl((XG,Y1-W-1,z),(XG,Y1+1,z),16.3)); cut(t,box(XD-10,XD+10,Y1-W-1,Y1+1,z-5.5,z+5.5))
+        cut(t,cyl((XG,Y1-W-1,z),(XG,Y1+1,z),16.3)); cut(t,box(XD-10.1,XD+10.1,Y1-W-1,Y1+1,z-5.8,z+5.8))
         for s in(-12.5,12.5): cut(t,cyl((XD+s,Y1-W-1,z),(XD+s,Y1+1,z),3.2))
     put(ex,t,'Cable entry box, PETG print',og)
     for z,ax in zip(ROWS,('X','Y1','Y2','Z')):

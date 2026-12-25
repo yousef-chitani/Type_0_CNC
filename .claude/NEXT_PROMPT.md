@@ -13,9 +13,8 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
 ## Owner answers waiting (113th session)
-- [ ] **Cable entry box: approved, D-500.** Left: real encoder socket (NorComp 180-M15 STEP, owner fetches it into `cad/vendor/`), `E29`, the box into the model, and the way in for the cables that are not motors.
+- [ ] **Cable entry box: approved, D-500.** The real encoder socket is in `cad/vendor/norcomp_180_m15_203l001.step`. Left: a solder-cup version to order, `E29`, the box into the model, and the way in for the cables that are not motors.
 - [ ] **Compressor:** read the answer to "Air compressor for the spindle" in the Antigravity `outbox/`, check it by curl, offer options with links, then add a parts-list line and correct the wave totals.
-- [ ] **Hose:** [8 x 12 braided PVC](https://siliconehoseuk.co.uk/products/pvc-polyester-reinforced-hose), 72 bend stated (Antigravity; curl gets 403), instead of D-495's 8 x 13? Then `S05`.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 
 ## Files to load (exact paths + line ranges)

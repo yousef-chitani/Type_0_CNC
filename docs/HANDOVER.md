@@ -7,11 +7,11 @@
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
 ## 25 Dec 2026 (113th session): the "waiting for you" list
-- **Decided:** contact blocks `LADN20` (D-494); hose by the metre (D-495); **one e-stop only**, on the console, `E26` dropped (D-498).
+- **Decided:** contact blocks `LADN20` (D-494); hose braided PVC 8 x 12 (D-501, replaces D-495); **one e-stop only**, on the console, `E26` dropped (D-498).
 - **Priced:** `E06` £18.90; `M17` £195.75 and `M18` £88.11 on JLCCNC, plus £87.32 DHL that no total includes. Nothing ordered or in the cart. The $2 monthly special took 10 of the 12 files (JLCONE, tab "Monthly CNC Prototyping"): no price when last seen; `M17`'s Bottom and Front still need uploading there, with file names of 50 characters at most.
 - **Approved (D-500), not in the model yet:** motor cable entry box beside the Y chain (X 524 to 586, Y 4 to 136, Z 74 to 198), `docs/sketches/v6-example-cable-entry.png`, from `tools/fusion/v6_cable_entry_example.py`. No overlap with the parts round it or the chain's whole sweep. Not checked: cable bends, reaching the plugs, the encoder plugs' real size.
 - **Found:** no compressor is in the parts list, and Jianken's sheets in the repo give no air seal flow. Antigravity is asked ("Air compressor for the spindle").
-- **Left:** compressor choice; hose 8 x 12 instead of D-495's 8 x 13 (offered, not answered); `E32` price; coolant fitting; real encoder socket model.
+- **Left:** compressor choice; `E32` price; coolant fitting; an encoder socket with solder cups (NorComp's model is in `cad/vendor/`).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
 
 ## 25 Dec 2026 (112th session): the owner's eight jobs

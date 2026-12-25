@@ -11,7 +11,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 | Wave 2: cabinet electrics, X and Y motors, drivers (£527.36) | Mon 25 Jan | `E32` priced; cabinet parts final |
 | Wave 3: base plate, mould, epoxy, sand, tent, held connectors (£622.87) | Mon 1 Mar | Mould drawing, casting final |
 | Wave 4: LiMo and JLCCNC plates (£1,100.80 with `M17`, `M18`; JLCCNC delivery about £87 extra) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
-| Wave 5: spindle set, fasteners, sensors, chain, cable (£1,623.90) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
+| Wave 5: spindle set, fasteners, sensors, chain, cable (£1,626.72) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
 | Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£577.79) | Mon 6 Sep | Prices re-checked on the day |
 
 **So only Waves 1 and 2 need settling before mid-January;** the rest have weeks to months.
@@ -29,6 +29,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 **If time runs short:** hold back `S04` and `E14` (cable and chain lengths depend on the cable runs). They are small and can follow later.
 
 ## Cheaper water tube (owner, 14 Dec)
+**Closed 25 Dec (D-495, D-501):** braided PVC 8 x 12 by the metre, treated as a part to inspect and replace. The polyurethane requirement below is dropped.
 The owner thinks £66.79 for 25 m at RS is too dear, and suggests AliExpress or Screwfix. Not checked yet. About 11 m is needed, so half of that pack would be waste: look for cut lengths too.
 Must have: 12 outside x 8 inside, polyether (not polyester) polyurethane, bend radius under 75, usable in a moving chain, water with 5 to 8 % soluble oil. A seller that does not state ether is not a match. Price the fittings with the tube, as `S05`'s barbs do not suit it. Ask Antigravity.
 Also worth pricing: cheaper hose for the parts that do not move, with the good tube only in the chain.
@@ -58,7 +59,7 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 ## Purchase order review (16 Dec 2026)
 Owner's choices: D-466 to D-470. Waves: see the just-in-time line below. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
 
-**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £1,177.03, 25 Jan £527.36, 1 Mar £622.87, 26 Apr £1,100.80, 28 Jun £1,623.90, 6 Sep £577.79 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
+**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £1,177.03, 25 Jan £527.36, 1 Mar £622.87, 26 Apr £1,100.80, 28 Jun £1,626.72, 6 Sep £577.79 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
 
 **Not to be ordered as they stand, and what each needs:**
 | Line | Wave | Needs |

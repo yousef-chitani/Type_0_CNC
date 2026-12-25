@@ -176,7 +176,7 @@ Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 
 
 **Spindle cable `S04`:** VFD to gland 0.35, to the Y chain 0.65, Y chain 0.68, to the X chain 0.43, X chain 0.76, to the spindle 0.44, Z loop 0.30 = **about 3.6 m, so 5 m is enough** (paths measured square, to be confirmed by the model).
 
-**Water hoses `S05`:** flow and return each follow the same two chains from the bench shelf, so each is at least as long as the spindle cable from the Y chain on (2.6 m) plus the drop to the shelf. **5 m for both is too short.**
+**Water hoses `S05`:** flow and return each follow the same two chains from the bench shelf, so each is at least as long as the spindle cable from the Y chain on (2.6 m) plus the drop to the shelf. **5 m for both is too short.** Since D-501: 11 m of braided PVC 8 x 12, 72 bend stated by the seller; the three runs need about 11.2 m by the square measure, so settle the length from the model before ordering.
 
 **Chain fill, the biggest open risk.** The X chain must carry C10, C15, C53, C21, C56, C59, C62, H01, H02, H03 and A02 to A05: 14 runs, of which 3 are water hoses. The Y chain carries those plus C12, C50, C57, C58 and C42. `E14` is 25 high x 38 wide inside. Cannot be judged until the outside diameters are known; three hoses in a row will probably not leave room.
 

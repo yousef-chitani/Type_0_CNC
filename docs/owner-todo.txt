@@ -46,7 +46,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    ordered in this wave. Suggested: yes.
 
 
-=== BEFORE MON 28 JUNE: ORDER WAVE 5 (GBP 1,623.90) ===
+=== BEFORE MON 28 JUNE: ORDER WAVE 5 (GBP 1,626.72) ===
 1. Do you have a compressor? What pressure and flow? Without air, Phase 1
    cannot load a tool.
 2. Drawbar release: a hand valve, or a solenoid valve that only works with the

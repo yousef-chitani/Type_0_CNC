@@ -30,7 +30,7 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | 26 Apr to 2 May | Free week. The gantry frame cannot be assembled yet: its plates are only ordered on 26 April (Wave 4) and its screws on 28 June (Wave 5). It goes with the Y axis, 19 Jul to 1 Aug. | O | Audit ORDERS-15, MOTION-8 |
 | **3 May to 4 Jul** | **ASSESSMENT PERIODS (owner, 16 Dec). No hands-on CNC work for the owner** (assumed: none at all). The cast base waits. | O | Owner |
 | 3 May to 4 Jul | Without the owner: the V6 error budget (`v6-improvements.md` E) and the pass rule for the ±0.02 check; LinuxCNC config fixes from part C; assembly notes. | C, G | Est. |
-| **Mon 28 Jun** | **Order Wave 5** (£1,623.90): **spindle** (about 21 working days, so late July), VFD, clamp, cooling loop; machine fasteners; home sensors, cable chain, spindle cable. Ordered online at the end of the assessments. | **O pays** | D-471, D-472 |
+| **Mon 28 Jun** | **Order Wave 5** (£1,626.72): **spindle** (about 21 working days, so late July), VFD, clamp, cooling loop; machine fasteners; home sensors, cable chain, spindle cable. Ordered online at the end of the assessments. | **O pays** | D-471, D-472 |
 | 5 to 18 Jul | **Rail seats** by the method chosen in February. Epoxy: each pour 48 h at 18 °C or more, then 16 h at 50 °C. Measure, then shim or scrape. Measure the LiMo parts against the CAD. **Spindle due about late July:** test it with the VFD and cooling loop (part E, about 2 h) when it comes. | O | 8 h |
 | 19 Jul to 1 Aug | Assemble the gantry frame. Y axis: rails, screws, motors, belts. Gantry on the base, squared to Y. | O | 10 h |
 | 2 to 15 Aug | X and Z axes, Z plate, brake motor, spindle clamp and spindle. | O | 10 h |
@@ -52,13 +52,13 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 **The biggest risks to the dates:**
 - A grinding turnaround if the tubes are not flat enough (A1). Buying the steel in January (D-466) gives about eight weeks before the 12 Apr pour.
 - LiMo's prices or stock changing by 26 Apr (prices last read 2 Dec), or a slow sea crossing: 45 working days lands on 28 Jun, three weeks before the Y axis. Ask LiMo when it will ship as soon as the order is in.
-- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all, against Phase 1 at £5,669.75 (with tooling and the £40 mini PC already bought) plus `E32`: **about £70 over, or £157 with JLCCNC delivery (25 Dec).** Phase 2 (£790.02) is not funded before the September payment.
+- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all, against Phase 1 at £5,672.57 (with tooling and the £40 mini PC already bought) plus `E32`: **about £70 over, or £157 with JLCCNC delivery (25 Dec).** Phase 2 (£790.02) is not funded before the September payment.
 - A shed colder than 18 °C in April. The tent and heater are bought in Wave 3; part B asks for an empty test first.
 - Semester 1 of the next year may start before 10 Oct (not checked): commissioning would then share the weeks with term.
 
 ## Owner only (nobody else can do these)
 - **16 Dec to 14 Jan:** short decisions: rack stop, A12 warehouse, hose, chain, Z motor mount; log in once so the baskets can be refreshed.
-- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £1,177.03 (then collect the steel), Wave 2 **25 Jan** £527.36, Wave 3 **1 Mar** £622.87, Wave 4 **26 Apr** £1,100.80 (LiMo, JLCCNC; delivery of about £87 not included), Wave 5 **28 Jun** £1,623.90 (spindle), Wave 6 **6 Sep** £577.79 (with tooling).
+- **Payments (just in time, D-471, D-472):** Wave 1 **15 Jan** £1,177.03 (then collect the steel), Wave 2 **25 Jan** £527.36, Wave 3 **1 Mar** £622.87, Wave 4 **26 Apr** £1,100.80 (LiMo, JLCCNC; delivery of about £87 not included), Wave 5 **28 Jun** £1,626.72 (spindle), Wave 6 **6 Sep** £577.79 (with tooling).
 - **15 to 24 Jan:** build the bench first (D-469).
 - **25 Jan to 7 Feb:** PC set-up; collect the steel, measure the tubes; choose the rail-seat method (D-455) by mid-February.
 - **8 Feb to 7 Mar:** cabinet build, bench tests.
