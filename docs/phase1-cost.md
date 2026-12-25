@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,672.57** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,796.75** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -8,12 +8,12 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 |---|---|
 | Frame | £666.43 |
 | Motion | £1,687.61 |
-| Spindle | £1,546.07 |
-| Electronics | £920.33 |
+| Spindle | £1,567.43 |
+| Electronics | £935.87 |
 | Stand | £306.88 |
-| Metrology | £442.87 |
-| Fixings | £102.38 |
-| **Total** | **£5,672.57** |
+| Metrology | £470.37 |
+| Fixings | £162.16 |
+| **Total** | **£5,796.75** |
 
 ## Frame
 
@@ -72,6 +72,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | S05 | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | £55.95 |
 | S06 | ISO20 ER16 holders with pull studs (Phase 1, D-414) | 8 pcs | £82.32 |
 | S07 | ER16 collet set (Phase 1, D-414) | 1 set | £16.06 |
+| S13 | Extra ER16 collets, 6 mm | 4 pcs | £21.36 |
 
 ## Electronics
 
@@ -105,6 +106,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E35 | Mains plug and flex, earth wire, network cable (TLC-Direct) | 1 lot | £25.34 |
 | E37 | 24 V fuse terminals and 2 A fuses | 1 lot | £12.18 |
 | E36 | Z motor extension cables, 4.7 m (motor and encoder) | 1 set | £22.00 |
+| E38 | Flexible earth wire for the gantry, 4 mm2, 5 m | 5 m | £15.54 |
 
 ## Stand
 
@@ -140,6 +142,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X09 | PPE: nitrile gloves, safety glasses, FFP3 masks | 1 set | £25.40 |
 | X22 | Digital outside micrometer 0-25 mm, 0.001 mm (KATSU 401330A) | 1 pcs | £29.99 |
 | X24 | Workholding and cutting tools: FUYUMIC QH80 bolt-down milling vise, parallels, M8 clamp kit, 8 mm dowels, carbide end mills, chamfer mill, spot drill, deburring tool (docs/tooling-list.md) | 1 lot | £198.12 |
+| X28 | 8 mm H7 machine reamer | 1 pcs | £27.50 |
 | X23 | 3D touch probe, 6 mm shank, NPN normally closed (AliExpress V6 anti-roll) | 1 pcs | £67.59 |
 
 ## Fixings
@@ -150,3 +153,5 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 needed, 50 bought, Type_0_v6) | 50 pcs | £5.38 |
 | X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £65.21 |
 | X25 | Countersunk screws, Y frame to steel base plate (20 needed, 24 bought) | 24 pcs | £3.98 |
+| X26 | Threadlocker, rail and screw grease, spindle water antifreeze | 1 lot | £51.48 |
+| X27 | Cutting oil for drilling and tapping, 400 ml | 1 pcs | £8.30 |

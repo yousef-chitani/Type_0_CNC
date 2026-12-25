@@ -9,10 +9,10 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 |---|---|---|
 | **Wave 1:** bench, frame tubes, measuring tools, Mesa, AliExpress parts, Z motor, 24 V supply (£1,177.03) | **Fri 15 Jan** | Bench cut list; steel sizes (`G16`) |
 | Wave 2: cabinet electrics, X and Y motors, drivers (£527.36) | Mon 25 Jan | `E32` priced; cabinet parts final |
-| Wave 3: base plate, mould, epoxy, sand, tent, held connectors (£622.87) | Mon 1 Mar | Mould drawing, casting final |
+| Wave 3: base plate, mould, epoxy, sand, tent, held connectors (£631.17) | Mon 1 Mar | Mould drawing, casting final |
 | Wave 4: LiMo and JLCCNC plates (£1,100.80 with `M17`, `M18`; JLCCNC delivery about £87 extra) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
-| Wave 5: spindle set, fasteners, sensors, chain, cable (£1,626.72) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
-| Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£577.79) | Mon 6 Sep | Prices re-checked on the day |
+| Wave 5: spindle set, fasteners, sensors, chain, cable (£1,693.74) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
+| Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£626.65) | Mon 6 Sep | Prices re-checked on the day |
 
 **So only Waves 1 and 2 need settling before mid-January;** the rest have weeks to months.
 
@@ -59,7 +59,7 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 ## Purchase order review (16 Dec 2026)
 Owner's choices: D-466 to D-470. Waves: see the just-in-time line below. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
 
-**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £1,177.03, 25 Jan £527.36, 1 Mar £622.87, 26 Apr £1,100.80, 28 Jun £1,626.72, 6 Sep £577.79 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
+**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £1,177.03, 25 Jan £527.36, 1 Mar £631.17, 26 Apr £1,100.80, 28 Jun £1,693.74, 6 Sep £626.65 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
 
 **Not to be ordered as they stand, and what each needs:**
 | Line | Wave | Needs |
