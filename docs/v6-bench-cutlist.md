@@ -5,7 +5,7 @@ Rewritten 24 Dec 2026 for the smaller bench; the 1220 x 1000 bench with drawers 
 If the layout changes again, redo this page before ordering. All sizes in mm.
 
 - **Top:** 1035 x 910 x 36 (2 x 18 mm ply), X -425 to 610, Y -100 to 810, Z 38 to 74. Floor at Z -711.
-- **Three 65 mm holes in the top** (D-480): drain (0, 660), cables (530, 80), hoses (535, 600). The cables' hole gets a printed 64 mm sleeve from below (D-504): drill it 65, no larger.
+- **Three 65 mm holes in the top** (D-480): drain (0, 660), cables (530, 80), hoses (535, 600). The cables' hole gets a printed hood on top (D-507): drill it 65, no larger, and varnish its edge.
 - **Zones:** the partition at Y 148 to 160 separates the electronics (front) from the sump (rear). It must close the full width.
 - The owner has no jigsaw or circular saw: sheet parts are shop-cut rectangles and openings are drilled.
 

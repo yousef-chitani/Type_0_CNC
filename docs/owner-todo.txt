@@ -28,14 +28,16 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 2. E35 plug and flex: measure from the wall socket to where the control panel
    will be. I assumed 5 m of flex.
 3. RAM and SSD for the mini PC (E02).
+   X motor: its 1.7 m cables are too short. Add the 2.7 m set (CE3-M3-20,
+   GBP 14.39) to the German order, once you say yes to D-507.
 4. E-STOP: five open problems are at the end of section 2 of
    docs/electrical.md. Nothing was changed. The first one matters most: as
    drawn, the machine cannot start.
 
 
 === WEEK OF 1 TO 7 MARCH: ORDER WAVE 3 (GBP 631.17) ===
-1. Cable entry: the motors' is settled (D-500). The other cables (spindle,
-   sensors, console, valves) still need theirs. E28, E29 and E25 wait for it.
+1. Cable entry: one printed hood for all the cables (D-507,
+   docs/sketches/v6-cable-hood.png). If you say yes, E29 and most of E28 go.
 2. Rack stop, (a) or (b). (b) moves a hole in the casting, so it must be
    settled before the mould drawing. Suggested: (a).
 3. When the frame tubes arrive: measure them (straightness, and the corner

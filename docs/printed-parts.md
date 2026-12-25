@@ -118,19 +118,11 @@ The wall jigs have 46 mm legs with a Ø5.3 check hole over one of the plate's ow
 
 **Lid** (`cad/v6/print/ModXRoller_Lid.step` + `.stl`, from `python cad/v6/mod_x_roller_lid.py`, D-431): 165 × 127.5 × 8, 2 mm skin on the wall tops and a 6 mm hollow plug into the 145 × 108 opening, 6 crush ribs (0.25 mm interference). Print skin-down, no supports, PETG, 0.2 mm layers. If it is too tight, sand the ribs; if loose, add a strip of tape on one rib. It is a chip and coolant cover, not a structural part.
 
-## Motor cable entry box and grommet (D-500, D-504)
-Files `cad/v6/print/Cable_Entry_*.stl`, exported from `Type_0_v6.1` version 12 (25 Dec 2026). 0.2 mm, 4 walls. Meshes checked: closed, same size and volume as the model. **Print none of them until the owner says yes to D-504.** Not sliced or printed yet. No supports needed.
-| File | Material | How it lies | Solid cm3 |
-|---|---|---|---|
-| `Cable_Entry_Box` | PETG | on its floor, open top up | 220 |
-| `Cable_Entry_Lid` | PETG | flat | 29 |
-| `Cable_Entry_Side_Cover` | PETG | upside down, flat top on the bed | 66 |
-| `Cable_Entry_Sleeve` | PETG | flange on the bed | 25 |
-| `Cable_Entry_Pad_TPU`, print 2 | TPU | flat | 3.5 each |
-- Lid: 4 x M3 x 10 cut their own thread in the box's 2.8 holes. Box: 6 wood screws, two of them through the side cover. Sleeve: 3 screws 3.5 x 16 from below.
-- Lay a bead of sealant in the groove under the floor and a dab under each screw head.
-- Thinnest places: dam and drip lip 2.4, sleeve 2.5, floor over the groove 3.5. Least at a hole: 2.2 at the sleeve's flange (it carries no load).
-- Try one real encoder socket in the opening before printing the whole box: only NorComp's model was measured.
+## Cable entry hood (D-507)
+File `cad/v6/print/Cable_Entry_Hood.stl`, exported from `Type_0_v6.1` version 13 (25 Dec 2026); replaces the five box files (D-504). Mesh closed, 110.4 cm3 as in the model. **Do not print until the owner says yes to D-507.** Not sliced or printed yet.
+- PETG, 0.2 mm, 4 walls. Print it on its long left side (92 high), no supports; the last wall is a 31 bridge.
+- Fit: thread the bare cable ends through the hood and the hole, tie them to the slots, then a bead of sealant under the floor and 4 wood screws (4.5 holes) with the gantry at the back. Varnish the edge of the 65 hole.
+- Thinnest places: 2.1 over the tie channels, walls 3.5. Least at a screw hole: 3.0.
 
 ## Re-generating
 ```

@@ -2,7 +2,7 @@
 
 ## Context (≤5 lines)
 112th session (25 Dec 2026) did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
-CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 11 and 12 the cable box as a grommet (D-504).
+CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 and 14 one simple cable hood with 15 cable run sections in place of the box (D-507).
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
 ## Do this bundle: ends of the eight jobs
@@ -13,8 +13,8 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
 ## Owner answers waiting (113th session)
-- [ ] **Smaller coolant tank:** yes or no to a 20 L bucket for about £44 instead of £111.40 (`docs/v6-part-a-checks.md`, "Smaller coolant tank"). On yes: change `S10`, the sump in the model, D-397 and D-400. Then read "SLA quote for coolant collar" in the Antigravity `outbox/`.
-- [ ] **Cable entry:** box, now also the grommet of its hole, in the model and STL files made (D-500, D-504). Owner to say yes to it. Owner to answer the proposal for the other cables (`docs/v6-cable-schedule.md`, "Entry of the other cables"); then `E28`, `E29`, `E32`, `S10` from the "Parts found" table below it.
+- [ ] **Smaller coolant tank:** yes or no to a 20 L bucket for about £44 instead of £111.40 (`docs/v6-part-a-checks.md`, "Smaller coolant tank"). On yes: change `S10`, the sump in the model, D-397 and D-400.
+- [ ] **Cable entry hood (D-507):** in the model, STL made. Owner to say yes. On yes: `docs/bom.csv`: drop `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), add the X motor's 2.7 m cable set (£14.39, with `E36`), price the 25 conduit; cut the two 25 holes in the lower front side panels in the model; mark D-507 as approved. All in `docs/v6-cable-schedule.md`, "Entry of all the cables".
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 

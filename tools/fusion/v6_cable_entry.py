@@ -1,81 +1,114 @@
-"""Motor cable entry box (D-500) that is also the grommet of the 65 mm cable hole at (530, 80) (D-504), into the live Type_0_v6.1.
-Run inside Fusion with Type_0_v6.1 open. WRITE = False only checks; True replaces this script's own component. Does not save.
-Box: floor over the whole hole (sealant groove under it), a 6 high dam round the opening, weep holes, 4 GX16-4 and 4 real 15-pin DB sockets, screw-on lid.
-Side cover: over the part of the hole left of the box, under the Y chain; the other cables leave to the left between two TPU pads.
-Sleeve: lines the hole from below, 3 screws 3.5 x 16. All prints lie flat without support: box on its floor, cover and lid upside down, sleeve on its flange.
-GX16: from Olimex's dimension drawing. DB15: NorComp's own model. The plugs (DB15 plug ROUGH) and the Y chain's sweep are only checked, not added."""
-import adsk.core, adsk.fusion
-WRITE=False; REPO='D:/Repos/Type_0_CNC/'; NAME='Motor cable entry (D-500)'
-X0,X1=524.,586.; XD,XG=542.,570.5; Y0,Y1=20.,118.; ZT=74.; ZL=204.; ZR=208.; W=4.; ROWS=(96.,124.,152.,180.);
-SCREWS=((534.,12.),(576.,12.),(534.,146.),(576.,146.)); LEFT=((492.,12.),(492.,146.)); XL=484.; HX,HY=530.,80.; RI=29.5; ZC=106.; POSTS=((X0+W+4,Y0+W+4),(X1-W-4,Y0+W+4),(X0+W+4,Y1-W-4),(X1-W-4,Y1-W-4)); SWEEP=(405.,519.,-35.,672.,117.,327.); ZF=ZT+5; SL,SR=44.,114.
+"""Cable entry (D-507): one printed hood over the 65 mm cable hole at (530, 80), and sections of the cable runs through it. Replaces the socket box (D-500, D-504).
+Run inside Fusion with Type_0_v6.1 open. WRITE = False only checks; True replaces this script's own components (and the old box). Does not save.
+Run with plain Python it checks only the paths: bends, cable to cable, cable to hood, bounding boxes (needs a body list, see main).
+Hood: one PETG print, on its left side (X up), no supports. Open to the front and the rear; a 10 high sill at each end keeps water on the bench out of the hole; slots for cable ties outside each sill.
+Y1 cables: one plain 25 mm conduit through the two lower front side panels (a 25 hole in each, NOT cut in the model).
+Every cable ends in bare wires at the cabinet (StepperOnline drawings CE5-M5-20, CE2M, CM2M-20): it is threaded through the hood and the hole to its terminal. No sockets.
+Cable diameters: spindle 9.5 from igus; the others ASSUMED (makers do not state them). Hoses are not drawn."""
+import math
+try: import adsk.core, adsk.fusion
+except ImportError: adsk=None
+WRITE=False; NAME='Cable entry hood (D-507)'; RUNS='Cable run sections (D-507)'; OLD='Motor cable entry (D-500)'
+HX,HY=530.,80.; X0,X1=484.,576.; W=3.5; ZT=74.; ZF=ZT+4; ZR=112.; SILL=84.; YS=(24.,136.); YE=(18.,142.); YT=(2.,158.); OPEN=68.; SW=4.
+SCREWS=((490.,10.),(570.,10.),(490.,150.),(570.,150.)); TIES=[496.5+9.5*i for i in range(8)]; SWEEP=(405.,519.,-35.,672.,117.,327.)
+TUBE=(-335.,335.,-54.,95.,25.,21.)   # plain conduit through the two lower front side panels: X from, X to, Y, Z, outside, inside (inside size ASSUMED)
+LO=lambda d:SILL+d/2+1.3; HI=lambda d:ZR-W-d/2-1; B=lambda d:ZT+d/2+.3
+def rear(xh,yh,xm,z,d,xc): b=B(d); return [(xh,yh,-60.),(xh,yh,z),(xm,165.,z),(xc,275.,b),(xc,722.,b),(xc,722.,b+68),(xc,628.,b+68)]   # out at the back, under the Y chain, back into its fixed end
+def y2(xh,yh,xm,d,ya,yb,xe): z=LO(d); return [(xh,yh,-60.),(xh,yh,z),(xm,15.,z),(xm-42,ya,B(d)),(432.,yb,B(d)+3),(xe,yb,93.),(xe,40.,93.)]
+def y1(xh,yh,xm,d,ya,yb,xe): z=LO(d); return [(xh,yh,-60.),(xh,yh,z),(xm,15.,z),(xm-42,ya,B(d)),(425.,yb,B(d)+1),(345.,yb,95.),(xe,yb,95.),(xe,40.,95.)]
+# name, diameter, colour, bend radius, points
+C=[('Spindle C10',9.5,'red',68.,[(553,76,-60),(553,76,102.5),(556,225,102.5),(577,420,80),(577,560,80),(577,760,150),(438,760,150),(438,628,150)]),
+('Sensors C56-C59, 4 cables',10.,'violet',34.,rear(505,84,500.,HI(10),10.,449.)),('Z brake and clamp sensors C21, C62',9.,'violet',34.,rear(516,84,511.5,HI(9),9.,459.5)),
+('X motor C12',7.,'orange',34.,rear(526,84,521.5,HI(7),7.,468.5)),('Z motor C15',7.,'orange',34.,rear(535.5,84,531.,HI(7),7.,476.5)),
+('Gantry earth C42',5.,'green',34.,rear(522,98,534.5,LO(5),5.,483.5)),('X encoder C50',6.,'violet',34.,rear(530,98,542.,LO(6),6.,490.)),('Z encoder C53',6.,'violet',34.,rear(538,98,549.,LO(6),6.,497.)),
+('Flow switch C60',5.,'violet',30.,[(546,97,-60),(546,97,LO(5)),(556,165,LO(5)),(556,275,77),(556,540,77)]),
+('Console C30',7.,'yellow',28.,[(507,66,-60),(507,66,LO(7)+8),(499,15,LO(7)+8),(463,-38,109)]),
+('Y2 motor C14',7.,'orange',28.,y2(515.5,59,509.,7.,-9.,-30.,370.)),('Y2 encoder C52',6.,'violet',24.,y2(524.5,57.5,518.5,6.,-17.,-38.,362.)),
+('Y1 motor C13',7.,'orange',28.,y1(533,57.5,528.,7.,-25.,-50.,-358.)),('Y1 encoder C51',6.,'violet',24.,y1(541.5,57,537.5,6.,-33.,-58.,-366.)),
+('Mains C02',8.,'brown',32.,[(550,64,-60),(550,64,LO(8)+2),(553,12,LO(8)+3),(524,-13,104)])]
+def fil(pts,R):   # polyline with round corners; also the tightest radius
+    V=lambda a,b:[b[k]-a[k] for k in range(3)]; L=lambda v:math.sqrt(sum(x*x for x in v)); out=[pts[0]]; rm=9e9
+    for a,b,c in zip(pts,pts[1:],pts[2:]):
+        u,w=V(b,a),V(b,c); lu,lw=L(u),L(w); u=[x/lu for x in u]; w=[x/lw for x in w]; th=math.acos(max(-1,min(1,sum(x*y for x,y in zip(u,w)))))
+        if math.pi-th<.02: continue
+        t=min(R/math.tan(th/2),lu*.5 if a!=pts[0] else lu,lw*.5 if c!=pts[-1] else lw); r=t*math.tan(th/2); rm=min(rm,r); bis=[x+y for x,y in zip(u,w)]; lb=L(bis); ce=[b[k]+bis[k]/lb*r/math.sin(th/2) for k in range(3)]
+        p,q=[b[k]+u[k]*t for k in range(3)],[b[k]+w[k]*t for k in range(3)]; ph=math.pi-th; n=max(2,round(ph/.2)); e1=[(p[k]-ce[k])/r for k in range(3)]; e2=[(q[k]-ce[k])/r for k in range(3)]
+        out+=[tuple(ce[k]+r*(math.sin((1-i/n)*ph)*e1[k]+math.sin(i/n*ph)*e2[k])/math.sin(ph) if abs(math.sin(ph))>1e-6 else b[k] for k in range(3)) for i in range(n+1)]
+    out.append(pts[-1]); return [out[0]]+[b for a,b in zip(out,out[1:]) if math.dist(a,b)>.05],rm
+def main(bodies=None):   # plain Python: python v6_cable_entry.py [bodies.json]
+    def samp(q,s=2.):
+        o=[]
+        for a,b in zip(q,q[1:]):
+            n=max(1,int(math.dist(a,b)/s)); o+=[tuple(a[k]+(b[k]-a[k])*i/n for k in range(3)) for i in range(n)]
+        return o+[q[-1]]
+    P=[]
+    for n,d,c,R,p in C: q,r=fil(p,R); s=samp(q); P.append((n,d,s)); print('%-36s d %4.1f  length %5.0f  tightest bend %3.0f = %.1f x d'%(n,d,sum(math.dist(a,b) for a,b in zip(q,q[1:])),r,r/d))
+    worst=[]
+    for i,(n,d,s) in enumerate(P):
+        for m,e,t in P[i+1:]:
+            g,a=min(((math.dist(a,b)-(d+e)/2,a) for a in s for b in t if abs(a[0]-b[0])<12 and abs(a[1]-b[1])<12 and abs(a[2]-b[2])<12),default=(99,None)); worst.append((g,n,m,a))
+    worst.sort(key=lambda w:w[0]); print('cable to cable, closest:'); [print('  %.1f'%g,n,'/',m,[round(v) for v in a]) for g,n,m,a in worst[:8] if a]
+    gap=lambda p,b:math.sqrt(sum(max(b[2*k]-p[k],0,p[k]-b[2*k+1])**2 for k in range(3)))
+    hood=dict(roof=(X0,X1,*YE,ZR-W,ZR),left=(X0,X0+W,*YE,ZT,ZR),right=(X1-W,X1,*YE,ZT,ZR),sill_front=(X0,X1,YS[0],YS[0]+SW,ZT,SILL),sill_rear=(X0,X1,YS[1]-SW,YS[1],ZT,SILL),floor_front=(X0,X1,YT[0],HY-OPEN/2,ZT,ZF),floor_rear=(X0,X1,HY+OPEN/2,YT[1],ZT,ZF),chain_sweep=SWEEP)
+    for h,b in hood.items(): g,n,p=min((gap(p,b)-d/2,n,p) for n,d,s in P for p in s if not(h=='chain_sweep' and p[1]>600)); print('hood %-12s smallest gap %5.1f'%(h,g),n,[round(v) for v in p])
+    print('hole: ',min((HX and 32.5-math.hypot(p[0]-HX,p[1]-HY)-d/2,n) for n,d,s in P for p in s if 38<=p[2]<=ZT)); print('bench: lowest cable underside above the top',min((p[2]-d/2-ZT,n) for n,d,s in P for p in s if math.hypot(p[0]-HX,p[1]-HY)>33 and p[2]>38))
+    q=[(n,d,p) for n,d,s in P for p in s if TUBE[0]<p[0]<TUBE[1] and n[:2]=='Y1']; print('conduit: smallest gap',min((TUBE[5]/2-math.hypot(p[1]-TUBE[2],p[2]-TUBE[3])-d/2,n) for n,d,p in q)); print('hole filled %.0f %%'%(100*sum(d*d for _,d,_ in P)/65**2))
+    for r in bodies or []:
+        b=r[4:]
+        if not r[3] or r[0].startswith(OLD[:12]) or 'Top layer' in r[1]: continue
+        for n,d,s in P:
+            g=min((gap(p,b)-d/2 for p in s if b[0]-9<p[0]<b[1]+9 and b[2]-9<p[1]<b[3]+9 and b[4]-9<p[2]<b[5]+9),default=9)
+            if g<-.3: print('  box touch',n,'/',r[0][:16],r[1][:40],[round(v) for v in b],round(g,1))
 def run(_c):
     app=adsk.core.Application.get(); doc=next(d for d in app.documents if d.name=='Type_0_v6.1' or d.name.startswith('Type_0_v6.1 v'))
     if app.activeDocument!=doc: doc.activate()
-    des=adsk.fusion.Design.cast(app.activeProduct); root=des.rootComponent; print(doc.name,'version',doc.dataFile.versionNumber,'modified',doc.isModified)
-    T=adsk.fusion.TemporaryBRepManager.get(); BT=adsk.fusion.BooleanTypes; V=adsk.core.Vector3D.create
-    P=lambda x,y,z:adsk.core.Point3D.create(x/10,y/10,z/10)
+    root=adsk.fusion.Design.cast(app.activeProduct).rootComponent; print(doc.name,'version',doc.dataFile.versionNumber,'modified',doc.isModified)
+    T=adsk.fusion.TemporaryBRepManager.get(); BT=adsk.fusion.BooleanTypes; V=adsk.core.Vector3D.create; P=lambda x,y,z:adsk.core.Point3D.create(x/10,y/10,z/10)
     box=lambda x0,x1,y0,y1,z0,z1:T.createBox(adsk.core.OrientedBoundingBox3D.create(P((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),V(1,0,0),V(0,1,0),(x1-x0)/10,(y1-y0)/10,(z1-z0)/10))
     cyl=lambda a,b,d:T.createCylinderOrCone(P(*a),d/20,P(*b),d/20)
-    cut=lambda t,u:T.booleanOperation(t,u,BT.DifferenceBooleanType); add=lambda t,u:T.booleanOperation(t,u,BT.UnionBooleanType)
+    cut=lambda a,b:T.booleanOperation(a,b,BT.DifferenceBooleanType); add=lambda a,b:T.booleanOperation(a,b,BT.UnionBooleanType)
     mm=lambda b:[v*10 for v in(b.boundingBox.minPoint.x,b.boundingBox.maxPoint.x,b.boundingBox.minPoint.y,b.boundingBox.maxPoint.y,b.boundingBox.minPoint.z,b.boundingBox.maxPoint.z)]
-    t=box(X0,X1,Y0,Y1,ZT,ZL); cut(t,box(X0+W,X1-W,Y0+W,Y1-W,ZT-1,ZL+1))
-    f=box(XL,X1,4,154,ZT,ZF); g=cyl((HX,HY,ZT-1),(HX,HY,ZF+1),2*RI); cut(g,box(X0,X0+W,0,160,ZT-2,ZF+2)); cut(f,g)   # floor; a rib carries the box wall across the opening
-    g=cyl((HX,HY,ZT-1),(HX,HY,ZT+1.5),75); cut(g,cyl((HX,HY,ZT-2),(HX,HY,ZT+2),70)); cut(f,g)                        # groove for a bead of sealant
-    g=cyl((HX,HY,ZF-.01),(HX,HY,ZF+6),2*RI+4.8); cut(g,cyl((HX,HY,ZF-1),(HX,HY,ZF+7),2*RI)); add(f,g)                 # dam
-    add(f,box(XL,XL+10,SL,SR,ZF-.01,ZF+9)); add(t,f)                                                                   # sill of the side exit
-    cut(t,cyl((XL-1,SL+5,ZF+2),(XL+11,SL+5,ZF+2),4)); cut(t,cyl((578,Y1-W-1,ZF+2),(578,Y1+1,ZF+2),4))                  # weep holes
-    for x,y in SCREWS+LEFT: cut(t,cyl((x,y,ZT-1),(x,y,ZT+6),5))
-    c=box(XL,X0-.4,4,154,ZF,ZC); cut(c,box(XL-1,X0,SL,SR,ZF-1,ZC-3))                                                   # side cover: solid 45 degree ends
-    for y0,s in((4.,1),(154.,-1)):
-        k=adsk.core.OrientedBoundingBox3D.create(P(500,y0-s*20/2**.5,ZF+20/2**.5),V(1,0,0),V(0,s,1),8,20,4); cut(c,T.createBox(k))
-    add(c,box(XL-4,XL,SL-4,SR+4,ZC-3,ZC)); add(c,box(XL-4,XL-1.6,SL-4,SR+4,ZC-7,ZC))                                   # drip lip
-    for x,y in LEFT: cut(c,cyl((x,y,ZF-1),(x,y,ZC+1),5)); cut(c,cyl((x,y,ZF+4),(x,y,ZC+1),9.5))
-    sl=cyl((HX,HY,35),(HX,HY,38),82); add(sl,cyl((HX,HY,37),(HX,HY,73.5),64)); cut(sl,cyl((HX,HY,34),(HX,HY,75),2*RI))
-    import math
-    SS=[(HX+37*math.cos(math.radians(q)),HY+37*math.sin(math.radians(q))) for q in(90,210,330)]
-    for x,y in SS: cut(sl,cyl((x,y,34),(x,y,39),3.6))
-    pads=[('Side exit pad, TPU, lower',box(XL,XL+10,SL+.3,SR-.3,ZF+9,ZF+14),'p'),('Side exit pad, TPU, upper',box(XL,XL+10,SL+.3,SR-.3,ZC-8,ZC-3),'p')]
-    for x,y in POSTS:   # 45 degree slope from the side wall under each post, so it prints without support
-        s=1 if x<(X0+X1)/2 else -1; k=box(x-4.5,x+4.5,y-4.5,y+4.5,ZL-19,ZL-9.99)
-        cut(k,T.createBox(adsk.core.OrientedBoundingBox3D.create(P(x+s*10/2**.5,y,ZL-14.5-10/2**.5),V(1,0,s),V(0,1,0),4,2,2))); add(t,k)
-    for x,y in POSTS: add(t,box(x-4.5,x+4.5,y-4.5,y+4.5,ZL-10,ZL)); cut(t,cyl((x,y,ZL-9),(x,y,ZL+1),2.8))
-    for z in ROWS:
-        cut(t,cyl((XG,Y1-W-1,z),(XG,Y1+1,z),16.3)); cut(t,box(XD-10.1,XD+10.1,Y1-W-1,Y1+1,z-5.8,z+5.8))
-        for s in(-12.5,12.5): cut(t,cyl((XD+s,Y1-W-1,z),(XD+s,Y1+1,z),3.2))
-    lid=box(X0,X1,Y0,Y1+18,ZL,ZR)
-    for x,y in POSTS: cut(lid,cyl((x,y,ZL-1),(x,y,ZR+1),3.4))
-    new=[('Cable entry box (PETG)',t,'p'),('Side cover (PETG)',c,'p'),('Hole sleeve (PETG)',sl,'p'),*pads,('Cable entry lid with drip lip (PETG)',lid,'p')]; chk=[]
-    n0=root.occurrences.count
-    app.importManager.importToTarget(app.importManager.createSTEPImportOptions(REPO+'cad/vendor/norcomp_180_m15_203l001.step'),root)
-    tmp=[root.occurrences.item(i) for i in range(n0,root.occurrences.count)]; src=[b for o in tmp for b in list(o.component.bRepBodies)+[q for s in o.component.allOccurrences for q in s.component.bRepBodies]]
-    assert len(tmp)==1 and len(src)==1,(len(tmp),len(src)); q=mm(src[0]); print('socket model',[round(v,2) for v in q]); db=T.copy(src[0]); tmp[0].deleteMe()
-    for z,ax in zip(ROWS,('X','Y1','Y2','Z')):
-        g=cyl((XG,Y1,z),(XG,Y1+1.8,z),18.8); add(g,cyl((XG,Y1-11.3,z),(XG,Y1,z),16)); new.append((ax+' motor socket GX16-4 (from drawing)',g,'m'))
-        d=T.copy(db); m=adsk.core.Matrix3D.create(); m.setWithCoordinateSystem(P(XD+15.405,Y1+.8,z-6.3),V(-1,0,0),V(0,0,1),V(0,1,0)); T.transform(d,m); new.append((ax+' encoder socket DB15 (NorComp 180-M15)',d,'m'))
-        g=cyl((XG,Y1+1.8,z),(XG,Y1+8.7,z),18.8); add(g,cyl((XG,Y1+8.7,z),(XG,Y1+32.6,z),14.7)); chk.append((ax+' motor plug',g)); chk.append((ax+' encoder plug ROUGH',box(XD-16.5,XD+16.5,Y1+6.8,Y1+46,z-8,z+8)))
-        chk.append((ax+' GX16 nut, 22 across',cyl((XG,Y1-W-3,z),(XG,Y1-W,z),22)))
-    for i,(x,y) in enumerate(SCREWS): chk.append(('driver line %d'%i,cyl((x,y,ZT+5.1),(x,y,ZR+60),9)))
-    for i,(x,y) in enumerate(LEFT): chk.append(('driver left %d (gantry back)'%i,cyl((x,y,ZF+4.1),(x,y,ZR+60),9)))
-    for i,(x,y) in enumerate(SS): chk.append(('driver below %d'%i,cyl((x,y,34.9),(x,y,-60),7)))
-    near=[(o.component.name[:18]+'/'+b.name,b,mm(b)) for o in root.occurrences for b in o.component.bRepBodies if o.component.name!=NAME]; sw=box(*SWEEP); near.append(('CHAIN SWEEP',sw,mm(sw)))
-    bad=0; cand=0; items=[(n,b) for n,b,_ in new]+chk
-    for i,(n,a) in enumerate(items):
+    h=box(X0,X1,*YE,ZT,ZR); cut(h,box(X0+W,X1-W,YE[0]-1,YE[1]+1,ZT-1,ZR-W)); add(h,box(X0,X1,*YT,ZT,ZF))
+    o=box(HX-OPEN/2,HX+OPEN/2,HY-OPEN/2,HY+OPEN/2,ZT-1,ZF+1); T.booleanOperation(o,T.createBox(adsk.core.OrientedBoundingBox3D.create(P(HX,HY,ZT),V(1,1,0),V(-1,1,0),OPEN/10,OPEN/10,4)),BT.IntersectionBooleanType); cut(h,o)   # octagon: prints without support
+    for y in(YS[0],YS[1]-SW): add(h,box(X0+1,X1-1,y,y+SW,ZF-.01,SILL))
+    for y in(YT[0]+3,YT[1]-8.5):
+        cut(h,box(TIES[0]-1.25,TIES[-1]+1.25,y,y+5.5,ZT-1,ZT+1.9))
+        for x in TIES: cut(h,box(x-1.25,x+1.25,y,y+5.5,ZT-1,ZF+1))
+    for x,y in SCREWS: cut(h,cyl((x,y,ZT-1),(x,y,ZF+1),4.5))
+    tube=cyl((TUBE[0],*TUBE[2:4]),(TUBE[1],*TUBE[2:4]),TUBE[4]); cut(tube,cyl((TUBE[0]-1,*TUBE[2:4]),(TUBE[1]+1,*TUBE[2:4]),TUBE[5]))
+    runs=[('Conduit 25 for the Y1 cables (PROPOSED)',tube,'grey')]
+    for n,d,c,R,p in C:
+        q,_=fil(p,R); b=None
+        for a,e in zip(q,q[1:]):
+            s=cyl(a,e,d); b=s if b is None else (add(b,s),b)[1]
+            if e!=q[-1]: add(b,T.createSphere(P(*e),d/20))
+        runs.append((n+' d %g'%d,b,c))
+    near=[(o.component.name[:18]+'/'+b.name,b,mm(b)) for o in root.occurrences if o.component.name not in(NAME,RUNS,OLD) for b in o.component.bRepBodies]; sw=box(*SWEEP); near.append(('CHAIN SWEEP',sw,mm(sw)))
+    items=[('Cable entry hood (PETG)',h,'pr')]+runs; drv=[('driver %d'%i,cyl((x,y,ZF+.1),(x,y,ZR+60),9),'') for i,(x,y) in enumerate(SCREWS)]; bad=cand=0
+    for i,(n,a,_) in enumerate(items+drv):
         qa=mm(a)
-        for m,b,qb in near+[(n2,b2,mm(b2)) for n2,b2 in items[i+1:]]:
-            if 'GX16 nut' in n+m and 'motor socket' in n+m and n[:2]==m[:2]: continue   # each nut on its own thread
-            if 'driver left' in n+m and 'CHAIN SWEEP' in n+m: continue   # reached with the gantry at the back
-            if n.startswith('driver') and 'plug' in m or m.startswith('driver') and 'plug' in n: continue   # plugs are out when the box is screwed down
+        for m,b,qb in near+[(n2,b2,mm(b2)) for n2,b2,_ in (items+drv)[i+1:]]:
+            if 'CHAIN SWEEP' in m and (qa[3]>600 or n.startswith('driver')) or 'driver' in m and i: continue   # chain cables end in the chain; screws go in with the gantry back and the cables pushed aside
             if all(qa[k]<qb[k+1]-.05 and qb[k]<qa[k+1]-.05 for k in(0,2,4)):
                 cand+=1; u=T.copy(a); T.booleanOperation(u,T.copy(b),BT.IntersectionBooleanType)
-                if u.volume*1000>.5: bad+=1; print('CLASH',n,'/',m,round(u.volume*1000,1),'mm3')
+                if u.volume*1000>.5:
+                    ok='Lower Front Cheek' in m; bad+=not ok; print('hole to drill' if ok else 'CLASH',n,'/',m,round(u.volume*1000,1),'mm3',[round(v) for v in mm(u)])
     print('clashes',bad,'| bodies',len(items),'against',len(near),'| solid tests',cand)
-    for n,b,k in new[:6]: print('  ',n,[round(v,1) for v in mm(b)],'solid',b.isSolid,'lumps',b.lumps.count,'cm3 %.1f'%b.volume)
+    for n,b,k in items: print('  ',n,[round(v,1) for v in mm(b)],'solid',b.isSolid,'lumps',b.lumps.count,'cm3 %.1f'%b.volume)
     if not WRITE or bad: print('nothing written, modified',doc.isModified); return
-    for o in [o for o in root.occurrences if o.component.name==NAME]: o.deleteMe()   # only this script's own component
-    occ=root.occurrences.addNewComponent(adsk.core.Matrix3D.create()); occ.component.name=NAME
-    def ap(*w): return next((b.appearance for o in root.occurrences for b in o.component.bRepBodies if any(x in b.name for x in w) and b.appearance),None)
-    pr,me=ap('PETG'),ap('Y2 Motor Belt Plate')
-    for n,b,k in new:
-        r=occ.component.bRepBodies.add(b); r.name=n; a=pr if k=='p' else me
-        if a: r.appearance=a
-    print('added',occ.component.bRepBodies.count,'bodies; root parts',root.occurrences.count)
+    for o in [o for o in root.occurrences if o.component.name in(NAME,RUNS,OLD)]: o.deleteMe()   # this script's own components and the box it replaces
+    ap=next((b.appearance for o in root.occurrences for b in o.component.bRepBodies if 'PETG' in b.name and b.appearance),None); des=adsk.fusion.Design.cast(app.activeProduct)
+    rgb=dict(red=(205,40,40),orange=(240,140,20),violet=(190,130,255),green=(40,150,60),yellow=(235,205,30),brown=(200,125,70),grey=(170,170,175))
+    def col(c):
+        a=des.appearances.itemByName('Cable '+c) or des.appearances.addByCopy(ap,'Cable '+c)
+        for q in a.appearanceProperties:
+            if q.objectType.endswith('ColorProperty'):
+                try: q.value=adsk.core.Color.create(*rgb[c],255)
+                except Exception: pass
+        return a
+    for name,L in((NAME,items[:1]),(RUNS,runs)):
+        occ=root.occurrences.addNewComponent(adsk.core.Matrix3D.create()); occ.component.name=name
+        for n,b,k in L: r=occ.component.bRepBodies.add(b); r.name=n; r.appearance=ap if k=='pr' else col(k)
+        print('added',occ.component.bRepBodies.count,'bodies to',name)
+if __name__=='__main__' and adsk is None:
+    import sys,json; main(json.load(open(sys.argv[1],encoding='utf-8')) if len(sys.argv)>1 else None)

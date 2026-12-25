@@ -21,21 +21,21 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (327 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (323 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  v6/  (90 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
+  v6/  (86 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (267 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (268 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (64 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (65 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
@@ -176,8 +176,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_cable_chain.py` (126) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws (D-503, 25  
   box(x0, x1, y0, y1, z0, z1), cyl(p, q, d), cut(b, *t), add(b, *t), swap(b), chain(af, am, c, w0, zl, ax), centre(af, am, L), support(u0, u1, uh, face, out, ztop, zh, a...
-- `tools/fusion/v6_cable_entry.py` (81) Motor cable entry box (D-500) that is also the grommet of the 65 mm cable hole at (530, 80) (D-504), into the   
-  run(_c)
+- `tools/fusion/v6_cable_entry.py` (114) Cable entry (D-507): one printed hood over the 65 mm cable hole at (530, 80), and sections of the cable runs t  
+  rear(xh, yh, xm, z, d, xc), y2(xh, yh, xm, d, ya, yb, xe), y1(xh, yh, xm, d, ya, yb, xe), fil(pts, R), main(bodies), run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
   tb(), pt(x, y, z), polar(r, a, z), cyl(p, q, r), obb(c, u, v, lu, lv, lw), box(x0, x1, y0, y1, z0, z1), add(a, b), cut(a, b), ring_occ(root), jet_point(a, aim, z), bui...
 - `tools/fusion/v6_dfu1605_check.py` (48) Read-only clash check of the 3 DFU1605 nuts in Type_0_v6 (P2 step 1a). Run through  

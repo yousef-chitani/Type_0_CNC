@@ -10,7 +10,7 @@
 | Point | X, Y, Z |
 |---|---|
 | Electronics backplate (upper bay, right) | X 367 to 517, Y -50 to 770, Z 542 to 872 |
-| Motor cable entry box, also the grommet of its hole (D-500, D-504, in `Type_0_v6.1`; this shape from version 12) | sockets on its rear face, Y 118; encoder X 542, motor X 570.5; Z 96 (X), 124 (Y1), 152 (Y2), 180 (Z); plugs reach Y 164; the cables drop through the 65 cable hole already at (530, 80) (D-480), X 528 to 562 of it opens into the box |
+| Cable entry hood (D-507, in `Type_0_v6.1` from version 13; replaces the box of D-500 and D-504) | over the 65 hole at (530, 80) (D-480): X 484 to 576, Y 2 to 158, Z 74 to 112; open front and back, sills at Y 24 and 136 up to Z 84 |
 | Bulkhead connectors, on the bay floor | stepper plugs X 625; signal plugs X 698; plate Z 532; plugs hang to about Z 500, PowerCON plugs to Z 449 |
 | Spindle EMC gland | 660, 695, 532 |
 | Y chain, right side (X 423 to 519, D-503) | fixed end Y 626.5, Z 130; moving end on the gantry Y 526.5, Z 280 (gantry at home), 460 of travel assumed |
@@ -22,7 +22,7 @@
 ## Runs
 Screens are joined at the cabinet end only. Every screened cable's screen goes to its connector's metal shell, not to a pin.
 
-**Motor plugs (maker's drawings, 24 Dec, D-490).** X, Y1, Y2 and Z all have 300 mm leads: motor on a 4-pin GX16 female plug (1 A+, 2 A-, 3 B+, 4 B-), encoder on a 15-pin DB male plug (1 EA+, 2 VCC, 3 GND, 11 EB+, 12 EB-, 13 EA-). The Z brake is two bare wires, 180 long (red +, black -). The GX20-4 and GX16-6 entries in C12 to C15 and C50 to C53 do not mate with these. **Since D-492 and D-500 these eight go through the entry box beside the Y chain:** 4 x GX16-4 and 4 x 15-pin DB.
+**Motor plugs (maker's drawings, 24 Dec, D-490).** X, Y1, Y2 and Z all have 300 mm leads: motor on a 4-pin GX16 female plug (1 A+, 2 A-, 3 B+, 4 B-), encoder on a 15-pin DB male plug (1 EA+, 2 VCC, 3 GND, 11 EB+, 12 EB-, 13 EA-). The Z brake is two bare wires, 180 long (red +, black -). The GX20-4 and GX16-6 entries in C12 to C15 and C50 to C53 do not mate with these. **Since D-507 (proposed) there are no sockets at the bench:** the extension cables have a plug at the motor end only and loose wires at the drive end (maker's drawings), so they go through the hood and the hole to the drives.
 
 | ID | From | To | Bulkhead | Cable (cores used) | Zone | Colour | BOM |
 |---|---|---|---|---|---|---|---|
@@ -40,10 +40,10 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | C10 | VFD U, V, W, PE | spindle plug | M20 EMC gland | 4 x 1.5 screened (4) | XY | red | `S04` |
 | **48 V and motor phases** | | | | | | | |
 | C11 | 48 V PSU | 4 x CL57T | - | one pair each | A | orange | not in BOM (`E13` has 1.5 mm² for mains and 18 AWG for 24 V) |
-| C12 | drive X | X motor, right end of the gantry | GX16-4, entry box (D-500) | motor cable (4) | Y | orange | `E14`, not priced |
-| C13 | drive Y1 | Y1 motor, front left | GX16-4, entry box (D-500) | motor cable (4) | B, C | orange | `E14`, not priced |
-| C14 | drive Y2 | Y2 motor, front right | GX16-4, entry box (D-500) | motor cable (4) | B | orange | `E14`, not priced |
-| C15 | drive Z | Z motor, top of the Z axis | GX16-4, entry box (D-500) | motor cable (4) | XY | orange | `E14`, not priced |
+| C12 | drive X | X motor, right end of the gantry | none: through the hood (D-507) | motor cable (4) | Y | orange | `E14`, not priced |
+| C13 | drive Y1 | Y1 motor, front left | none: through the hood (D-507) | motor cable (4) | B, C | orange | `E14`, not priced |
+| C14 | drive Y2 | Y2 motor, front right | none: through the hood (D-507) | motor cable (4) | B | orange | `E14`, not priced |
+| C15 | drive Z | Z motor, top of the Z axis | none: through the hood (D-507) | motor cable (4) | XY | orange | `E14`, not priced |
 | **24 V** | | | | | | | |
 | C20 | 24 V PSU | Wago rail, Mesa TB1 (2 A fuse) and TB3, relay, contactor coil | - | 18 AWG | A | dark blue | `E13` |
 | C21 | Mesa OUT1 through the safety contact (question 1) | Z brake, TVS `E25` across the coil | GX16-8 (2) | 2-core | XY | dark blue | not in BOM |
@@ -57,7 +57,7 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | C41 | PE terminal | base bottom plate, Y frame, enclosure frame, bulkhead plate | not shown | green-yellow | B | green | not in BOM |
 | C42 | Y frame | gantry (the rollers and blocks are not a reliable earth) | - | green-yellow, flexible | Y | green | E38 (5 m, length assumed) |
 | **Encoders, sensors, step/dir** | | | | | | | |
-| C50 to C53 | drives X, Y1, Y2, Z | encoders, same routes as C12 to C15 | 4 x DB 15-pin, entry box (D-500) | encoder cable (6: A+, A-, B+, B-, 5 V, 0 V) | as motors | violet | `E14`, not priced |
+| C50 to C53 | drives X, Y1, Y2, Z | encoders, same routes as C12 to C15 | none: through the hood (D-507) | encoder cable (6: A+, A-, B+, B-, 5 V, 0 V) | as motors | violet | `E14`, not priced |
 | C54 | Mesa TB2 | 4 drives, PUL and DIR | - | 4 screened twisted pairs x 2 | A | violet | not in BOM |
 | C55 | Mesa TB6, TB5 | 4 drives, ENA and ALM | - | 18 AWG or thinner | A | violet | `E13` |
 | C56 | Mesa IN0 | X home, on the X roller (-200, 684, 495) | GX20-12 (1) | sensor lead (3) | XY | violet | `E10` |
@@ -147,7 +147,7 @@ Sketch: `docs/sketches/v6-chain-too-small.png`.
 **Chain drawn and checked over full travel, 25 Dec 2026 (D-503, approved by the owner; in `Type_0_v6.1` from version 10).** Component "Cable chains and mini PC mount (D-503)", from `tools/fusion/v6_cable_chain.py`; no solid overlap where drawn; clearances from `tools/v6_chain_clearance.py` (bounding boxes, 460 travel on each axis); sketch `docs/sketches/v6-cable-chain-r75.png`, picture `v6-cable-chain-model.png`. The 8 old supports and 4 chain end plates are hidden, not deleted.
 - **X:** chain at Y 696.5 to 792.5, lower run on Z 360, upper run on Z 510, free length 704. Smallest gaps: 5.0 to the home sensor's mount, 5.5 to the rear panel, 7 to the left rear bellows. This replaces the Y 692 to 788 above: the posts at Y 790 are beside the chain, not behind it.
 - **What makes it fit: the X chain bracket and the X home sensor swap places on the roller** (same hole pairs, X -185 and -285, so `M18` does not change). The sensor's target moves from X 270 to 170, the fixed end from X 300 to 285, the left support from X -300 to -190: 6 M6 holes in the gantry tube, moved in the model: X 285 and -190 at Z 372.5 and 387.5, X 170 at Z 402.5 and 417.5. **Drill the fixed-end pair only after measuring the real chain.**
-- **Y:** chain at X 423 to 519 (not 405 to 505: the home sensor's target and the screw heads reach X 420), lower run on Z 130, upper run on Z 280, free length 801. Smallest gaps: 5 to the motor cable box (D-500), 9 to the sensor's target, **12 to the isolator `E34`** with the gantry fully forward, 18 to the Y2 belt cover. The isolator's wires must leave downwards or sideways, not backwards.
+- **Y:** chain at X 423 to 519 (not 405 to 505: the home sensor's target and the screw heads reach X 420), lower run on Z 130, upper run on Z 280, free length 801. Smallest gaps: 5 to the console's cable (as modelled, D-507), 9 to the sensor's target, **12 to the isolator `E34`** with the gantry fully forward, 18 to the Y2 belt cover. The isolator's wires must leave downwards or sideways, not backwards.
 - **Length:** 1,504 for both, plus end connectors. The 2 x 1 m in `E14` is enough.
 - **Not known:** the link pitch and the end connectors (so the links and connector holes are not drawn; drill from the real chain), sag, how far the cables fill it, the real Y travel (460 assumed).
 
@@ -160,21 +160,20 @@ Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 
 **Needed before routing:** the hose's real outside diameter and bend radius, the chain STEP (both asked of Antigravity, 12 Dec), STEPs of the tube fittings on the panel, and Jianken's answer on the ports.
 
 ## Checks done on paper
-**Entry of the other cables: PROPOSAL, 25 Dec 2026, not approved**
-The electronics now sit right under the machine and stay there, so the cables that are not motors run straight through the bench top to their terminals, with no plugs at the bay.
-| Way in | Cables | How |
-|---|---|---|
-| 65 hole at (530, 80), the part left of the entry box (X 497.5 to 524) | sensors C56 to C59, clamp sensors C62, Z brake C21, flow switch C60, console C30, gantry earth C42 | about 330 of the 1,270 mm2 left open, so about a quarter full (cable sizes partly assumed); the side cover of the entry box (D-504, drawn): they leave to the left under the Y chain between two TPU pads, slot 69 x 15 |
-| **New hole, 35, at (450, 90)** (the 35 Forstner bit is already on the bench tool list) | spindle cable C10, mains C01/C02 | screened gland (`E28`'s Lapp M20) for C10 at the backplate; keeps both about 50 or more from the encoder cables at the hole |
-- **Checked in version 10, bounding boxes:** at (450, 90) nothing lies between the bench top and the Y chain (56 high) or in the 185 below the bench top; 30 of plywood is left to the 65 hole. Not checked: the cables' bends, screws and wiring on the backplate.
-- **It would drop** the PowerCON set (£32.89 of `E28`) and the GX20-12, GX16-8 and 2 GX16-6 of `E29` (about £8.48), and closes the "short of pins" problem below. The price: a cable is freed at its terminals, not by a plug.
+**Entry of all the cables: one hood, one hole (D-507), 25 Dec 2026, waits for the owner's yes**
+Picture: `docs/sketches/v6-cable-hood.png`. The electronics sit right under the hole, so every cable runs straight through to its terminal, with no plugs at the bench.
+- **Modelled:** 15 runs from Z -60 under the bench to the Y chain's fixed end, the Y1 and Y2 frame tubes, the isolator and the console (component "Cable run sections (D-507)"). Not modelled: below Z -60, inside the chains, the water and air hoses.
+- **Out at the back:** spindle C10, sensors C56 to C59, brake and clamp sensors C21 and C62, X and Z motors with encoders, gantry earth C42, flow switch C60. They run under the Y chain and turn back into its fixed end. **Out at the front:** console C30, mains C02, Y1 and Y2 motors with encoders.
+- **Y1:** its two cables cross the front of the machine inside the doors, where chips and coolant fall, so they go through one 25 conduit (X -335 to 335, Y -54, Z 95). It needs a 25 hole in each lower front side panel, sealed.
+- **Checked:** 0 clashes, 17 bodies against 1,543 and the Y chain's sweep (460 of travel, as in D-503). Smallest gaps: cable to cable 0.2, cable to hood 1.0, console cable to the chain's sweep 5.0, hood to the chain's sweep 5.0, cable to conduit 2.7. Hole 18 % full. Tightest bends: spindle 68 (igus: 71 inside a chain), Y motors 21, the others 24 to 34.
+- **ASSUMED:** all outside diameters except the spindle's 9.5 (igus), and the conduit's 21 inside. **Not checked:** the makers' bend limits for the motor and encoder cables, and noise: the spindle cable is screened but its centre is about 22 from the nearest encoder cable at the hole.
+- **Lengths, from the model plus estimates below the bench and on the gantry:** Y1 about 1.5 m, so the kit's 1.7 m set is enough. **X about 2.1 m (0.96 to the chain, 0.80 in it, about 0.3 on the gantry, 0.3 under the bench, less the motor's own 0.3 lead): the kit's 1.7 m set is too short.** The 2.7 m set is [CE3-M3-20](https://www.stepperonline.co.uk/2-7m-106-awg20-motor-and-encoder-extension-cable-kit-for-nema-23-and-24-closed-loop-stepper-motors-ce3-m3-20.html), £12.01 + £2.38 from Germany = £14.39, 61 in stock (live curl 25 Dec 2026), in the same order as `E36`.
+- **It drops** all of `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), and closes the "short of pins" problem below. The Lapp M20 gland (£11.41) stays, for the spindle cable's screen at the backplate. The price: a cable is freed at its terminals, not by a plug.
 - Pump plugs C07 and C08 still need their own answer: the pumps come with 13 A plugs.
 
 **Parts found, 25 Dec 2026 (pages read by curl; nothing ordered, parts list not changed)**
 | For | Part | Price | Open |
 |---|---|---|---|
-| `E29`, 4 encoder sockets | [10 x 15-pin 3-row female, solder cups, hoods, holes 25 apart](https://www.amazon.co.uk/dp/B074SHGPWG) | £8.40, in stock | body size not stated; box opening is 20.2 x 11.6 |
-| `E29`, 4 motor sockets | [GX16 4-pin, 5 pairs](https://www.amazon.co.uk/dp/B0HTT4TCG3) | £6.69 (search page only) | product page not opened; the panel half must have the male pins |
 | `E32` duct 25 x 25 | [SES GFDINA7/5-25X25, TLA](https://tlauk.net/cables-cable-management/panel-trunking/gfdina75-25x25), the same shop as `E06` | £2.30 each inc VAT, 114 available | length per piece (1 m or 2 m, either is enough), lid and delivery not stated: ask from 4 Jan |
 | `S10` coolant inlet, G1/8 x 8 | [PrecisionGeek brass, hex 12, 41 long](https://www.amazon.co.uk/dp/B082MPDW2R) | £7.50, 2 left | replaces the £6.99 barb in `S10`; cheaper: [5 for £5.29](https://www.amazon.co.uk/dp/B07MQRVKSC), 11 wide, only 6 of thread |
 
