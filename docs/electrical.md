@@ -2,22 +2,24 @@
 
 Source for all Mesa details: **7I76EU manual** (owner-supplied PDF). Items marked **CHECK** must be confirmed against the part's own manual before wiring.
 
+> **25 Dec 2026: brought in line with the parts list** (`docs/bom.csv`), except the safety chain, where the open problems are listed at the end of section 2 for the owner. Nothing here has been wired or tested.
+
 ## 1. Power distribution
 
 ```
-13 A plug (fused 13 A) ──► 2-pole main isolator (E17)
-   ├─► MCB C16 ──► EMC filter (E09) ──► contactor pole 1 (L) + pole 2 (N) ──► VFD (S02) ──► spindle
-   ├─► MCB C6  ──► contactor pole 3 (L) ──► 48 V PSU SDR-480-48 (E04) ──► 4 × CL57T drives (X, Y1, Y2, Z; D-137, D-284)
-   └─► MCB C6  ──► 24 V PSU HDR-150-24 (E05)  [ALWAYS ON: never through the contactor]
+13 A plug (fused 13 A) ──► main isolator on the control panel (E34, 4-pole, 63 A; earth is never switched)
+   ├─► MCB C16 ──► EMC filter (E09) ──► K1 then K2, poles 1 (L) and 2 (N) (E07) ──► VFD (S02) ──► spindle
+   ├─► MCB C6  ──► K1 then K2, pole 3 (L) ──► 48 V PSU S-500-48, set to 43 to 45 V (E04, D-461) ──► 4 × CL57T drives (X, Y1, Y2, Z; D-137, D-284)
+   └─► MCB C6  ──► 24 V PSU HDR-150-24 (E05)  [ALWAYS ON: never through the contactors]
                 │   ──► cabinet filter fan 230 V (E18)
-                └─► pump relay contact (E23) ──► coolant pump 220 V (S08 kit)
-PC + monitor: own plug (or the third C6 MCB).
+                └─► pump relay contact (E23) ──► flood coolant pump 230 V (S10)
+PC + monitor (E02, E03): own plugs. Spindle cooling pump (S05): sold with a UK plug; run C08 plans a third breaker for it, but E17 has only two C6, both used above.
 ```
 
-- **24 V rail (always on):** 7I76EU field + logic power, safety relay, contactor coil, sensors, Z brake, pump relay coil, flow switch.
+- **24 V rail (always on):** 7I76EU field + logic power, both contactor coils, sensors, Z brake, pump relay coil, flow switch.
 - **The 7I76EU field power (VFIELD) must come straight from the PSU.** A fuse is OK. A switch, relay or contactor is not (manual: VFIELD ramp < 10 V/ms).
-- **13 A plug note:** a single-phase VFD draws more input current than the spindle's output power suggests. Normal cuts are fine. If sustained full-power cutting blows the plug fuse, move to a 16 A circuit (D-91).
-- 24 V budget (Phase 1): Mesa about 0.1 A, sensors 5 × 15 mA, contactor coil about 0.1 A, Z brake 0.19 A (4.5 W), fans about 0.2 A, relay coil about 20 mA, safety relay about 0.1 A ⇒ **under 1 A** of the 6.25 A available. Phase 2 solenoids add about 0.6 A.
+- **13 A plug note:** a single-phase VFD draws more input current than the spindle's output power suggests. At full spindle power the whole machine draws an estimated 13.5 to 18 A (audit SPINDLE-5), so **the plug can overheat without its fuse blowing.** Set the VFD to 6.0 A (section 6), measure the current while cutting, and fit a 16 A circuit if it stays above about 10 A (D-91).
+- 24 V budget (Phase 1): Mesa about 0.1 A, sensors 5 × 15 mA, two contactor coils about 0.1 to 0.25 A each, Z brake 0.19 A (4.5 W), relay coil about 20 mA ⇒ **under 1 A** of the 6.25 A available. Phase 2 solenoids add about 0.6 A.
 
 ## 2. Safety chain (hardwired, D-35)
 
@@ -38,6 +40,13 @@ Weld check: +24V ─ K1 own NC 21-22 ─ K2 own NC 21-22 ─ Mesa input "both dr
 - **To check:** the Mesa output can carry K1's coil (about 0.1 to 0.25 A), if not use a small relay; reset button `E21` really has 2 NO; the console needs 8 wires for e-stop and reset alone, its GX16-6 plug has 6. Never use "both dropped out" inverted as "machine power OK": it reads OK with only one contactor in (D-494).
 - Still needed in the VFD: PC.04 and PC.05 set so it stops on lost contact (A3).
 
+**Open problems, reported 25 Dec 2026, not changed (owner to decide):**
+1. **The machine cannot start as drawn.** Channel 1 needs a Mesa "PC alive" output, but none is assigned and LinuxCNC has no logic for it. The audit suggests OUT3 (spare), on whenever LinuxCNC runs, and never dependent on the drives being on (that would lock itself out).
+2. **The weld check is not in LinuxCNC yet.** IN17 is only proposed (D-494).
+3. **The second e-stop has no place in the new layout** (audit question 4), and the keyboard hides the first one from close up (D-478).
+4. **`docs/linuxcnc.md` (section 3, bench steps 3, 9) and `machine.hal`'s comments still describe the dropped safety relay.** The logic itself only reads IN3.
+5. **The isolator's terminals stay live** and sit in an unsealed bay: it needs an insulating cover (audit ELECTRICS-9).
+
 ### Before D-460 (safety relay XPSAC5121, dropped 8 Dec 2026)
 
 ```
@@ -53,7 +62,7 @@ Output 3:  33 ─ 34 spare
 - **XPSAC5121 datasheet (read 2026-11-08):** 3 NO safety outputs plus 1 solid-state signalling output; each relay output 1.5 A at 24 V DC (DC-13), minimum 10 mA at 16 V; response ≤ 100 ms; start type "unmonitored" (don't bridge the reset button). Both loads are well inside the rating (contactor coil about 0.1–0.25 A, brake 0.19 A).
 - **CHECK** the terminal names (S11/S12, S21/S22, S33/S34, 13-14, 23-24, 33-34) on the module's label or wiring sheet: the product datasheet doesn't show them. The scheme above is the usual Preventa layout.
 - **Z brake hardwired (D-93):** the brake coil is fed from Mesa OUT1 *through* safety output 23-24. It only releases when LinuxCNC asks for it *and* the safety chain is closed. Pressing an e-stop drops the brake directly, at the same moment the contactor drops the drives, whatever the PC is doing. The TVS diode (bidirectional, about 33 V) across the coil absorbs the coil's turn-off spike when the safety contact opens (the Mesa output's own clamps don't help then). A TVS lets the brake grip faster than a plain flyback diode would.
-- E-stops (E08, 2 NC each): **one at the front of the bench, one on the cabinet door** (D-91).
+- E-stops (E08, 2 NC each): **one at the front of the bench, one on the cabinet door** (D-91; since D-478 the second one is on the control panel).
 - The contactor drops the 48 V PSU (drives lose power) and the VFD supply. At the same moment safety output 23-24 opens and the Z brake engages (it is a power-off brake).
 - **Feedback to LinuxCNC:** +24 V ─ contactor aux NO (13-14) ─ Mesa IN3 "machine power OK". LinuxCNC's own e-stop chain needs IN3 true and no drive alarms.
 
@@ -105,9 +114,9 @@ Inputs are **sinking** (they read a positive voltage). The PNP sensors connect d
 
 | Pin | I/O | Function | Device |
 |---|---|---|---|
-| 1 | IN0 | X home | LJ12A3-4-Z/BY (brown +24, blue 0 V, black → IN) |
-| 2 | IN1 | Y1 home | LJ12A3 |
-| 3 | IN2 | Z home | LJ12A3 |
+| 1 | IN0 | X home | E10: LJ8A3-2-Z/AY, M8, PNP **normally closed** (D-463): 24 V when clear, 0 V on target; inverted in `hm2.hal`. Usual colours brown +24, blue 0 V, black → IN: CHECK on the sensor |
+| 2 | IN1 | Y1 home | E10, same |
+| 3 | IN2 | Z home | E10, same |
 | 4 | IN3 | Machine power OK (e-stop chain) | second NO of the K1 and K2 blocks in series, from +24 V (D-494) |
 | 5 | IN4 | X drive alarm | CL57T ALM (CHECK polarity, invert in HAL if needed) |
 | 6 | IN5 | Y1 drive alarm | CL57T ALM |
@@ -120,62 +129,61 @@ Inputs are **sinking** (they read a positive voltage). The PNP sensors connect d
 | 13 | IN12 | Tool released | *Phase 2* |
 | 14 | IN13 | ATC wheel index | *Phase 2 (A09)* |
 | 15 | IN14 | ATC wheel drive alarm | *Phase 2 (A03)* |
-| 16 | IN15 | Y2 home (D-284) | LJ12A3 |
+| 16 | IN15 | Y2 home (D-284) | E10, same |
 | 17 | OUT0 | Drive enable (X, Y1, Y2, Z ENA in parallel) | CL57T ENA (CHECK input voltage and logic) |
-| 18 | OUT1 | Z brake release | via safety relay 23-24 (D-93) to the brake coil 24 V, 0.19 A |
+| 18 | OUT1 | Z brake release | through the first NO contact of both `E06` blocks, in series, to the brake coil 24 V, 0.19 A |
 | 19 | OUT2 | Coolant pump | interface relay coil (E23) |
-| 20 | OUT3 | spare | was the radiator fans: dropped (D-135) |
+| 20 | OUT3 | spare | suggested for "PC alive" (section 2, open problem 1) |
 | 21 | OUT4 | Tool release solenoid | *Phase 2 (P02)* |
 | 22 | OUT5 | Cone-clean air | *Phase 2 (P02)* |
 | 23 | OUT6 | Mist | *Phase 2 (P04)* |
 | 24 | OUT7 | ATC wheel drive enable | *Phase 2* |
 
 ### TB5: inputs 16–31, outputs 8–15
-IN16: **Y2 drive alarm** (CL57T ALM, D-284). The rest is spare for later (probe, pendant, Phase 2 additions).
+IN16: **Y2 drive alarm** (CL57T ALM, D-284). IN17: proposed for the weld check (D-494). The rest is spare for later (probe, pendant, Phase 2 additions).
 
 ## 5. Drives (CL57T V4.1)
-- Power: 48 V from the SDR-480-48, each drive with its own pair of wires back to the PSU terminals.
-- Motor and encoder: the motor's own extension cables. Keep them separate from the spindle cable.
+- Power: from the S-500-48 (E04) turned down to 43 to 45 V before first use (D-461: 48 V is the drives' limit), each drive with its own pair of wires back to the PSU terminals.
+- Motor and encoder: extension cables that mate with the motors' own plugs, GX16 4-pin female and 15-pin DB male (D-490). The Z motor comes without any. Keep them separate from the spindle cable.
 - **From the CL57T manual (V3.0, read 2026-11-08; the V4.1 manual wasn't reachable, so confirm with the one in the box):**
   - PUL/DIR: 4.5–5 V high, 0–0.5 V low, 7–16 mA: the Mesa's 5 V differential step/dir outputs drive them directly, **no resistors**. Pulse ≥ 2.5 µs, DIR setup ≥ 5 µs, up to 200 kHz.
   - ENA: 4.5–24 V, so the 24 V Mesa output works **without a resistor**. Unconnected = enabled. With sourcing (PNP) wiring the manual says the logic is reversed: 24 V on ENA = disabled. So `output-00-invert` in `hm2.hal` will probably need to be 1 (confirmed in the bench test). With that setting, the drives are enabled whenever the Mesa output is off; that's acceptable because the contactor removes their 48 V on any e-stop.
   - ALM: open-collector output, 20 mA at 5–24 V, sinking or sourcing. Wire **ALM+ to +24 V, ALM− to the Mesa input**. Its polarity (on when healthy or on when faulted) is set in the drive's PC software and isn't stated; the bench test decides whether `hm2.hal` uses `input-0N` or `input-0N-not`.
   - DIP switches: factory setting **on off on on off off off off**. SW1–SW4 = on, off, on, on is **1,600 pulses/rev** (D-92). SW5 sets direction, SW7 off = step/dir mode.
-- With 5 mm-lead screws: 1,600 pulses/rev = **320 steps/mm** (D-92).
+- 1,600 pulses/rev gives **320 steps/mm on X, Y1 and Y2** (5 mm lead) and **400 steps/mm on Z** (1204 screw, 4 mm lead).
 
-## 6. VFD (Huanyang, from the G-Penny kit)
-- Mains in via the EMC filter and contactor. Spindle out with the screened 4-core cable; the screen and the spindle PE go to the VFD PE terminal.
-- **CHECK** these against the kit's VFD manual. These are the usual Huanyang HY settings for this spindle:
+## 6. VFD (`S02`, Huanyang GT-2R2G-2, D-417)
+- Mains in via the EMC filter and both contactors. Spindle out with the screened 4-core cable; the screen and the spindle PE go to the VFD PE terminal.
+- **The spindle is rated 6.0 A** (Jianken sheet, JGL-80/2.2R24, 220 V, 400 Hz). With the old "about 10 A" the VFD would let it run at 11.6 A for an hour; at 6.0 A it trips at about 7 A. **Set P2.05 before the first run.**
+- The GT uses its own parameter names. The old PD numbers belong to the HY drive and must not be used. **Proposed values, not tried** (from the GT manual and the LinuxCNC `hy_gt_vfd` page, worked out in `docs/knowledge/02-wiki-electrical.md` F1 and F2). **CHECK** each in the manual that comes with the drive:
 
 | Parameter | Value | Meaning |
 |---|---|---|
-| PD001 | 2 | Run commands from RS-485 |
-| PD002 | 2 | Frequency from RS-485 |
-| PD003 / PD004 / PD005 | 400 | Main / base / max frequency (Hz) |
-| PD141 | 220 | Rated motor voltage |
-| PD142 | spindle nameplate (about 10 A) | Rated motor current |
-| PD143 | 2 | Motor poles |
-| PD163 | 1 | Modbus address |
-| PD164 | **1** (9,600 baud) | Baud rate (0 = 4,800, 1 = 9,600, 2 = 19,200, 3 = 38,400). Was wrongly given as 2 |
-| PD165 | 3 (8N1 RTU) | Data format |
+| P0.01 | 2 | Run commands from Modbus |
+| P0.02 | 2 | Keypad and terminal up/down off |
+| P0.03, P0.04 | 400 | Maximum and upper limit frequency (Hz) |
+| P0.05 | 100 | Lower limit (Hz): 6,000 rpm floor (D-417) |
+| P0.07 | 7 | Frequency from Modbus |
+| P2.01 to P2.04 | 2.2, 400, 24000, 220 | Motor kW, Hz, rpm, V |
+| **P2.05** | **6.0** | **Motor current (A)** |
+| PC.00, PC.01, PC.02 | 1, 5, 0 | Address 1, 38,400 baud, 8N1 |
+| PC.04, PC.05 | not chosen | Factory setting keeps the spindle running when the link is lost: must be changed (F2) |
 
-- LinuxCNC talks to it with the `hy_vfd` driver through a USB-RS485 adapter (D-92). The classic Huanyang uses its own protocol, not standard Modbus, so the Mesa RS-485 port can't drive it. Also set PD144 = 3000 (rpm at 50 Hz for a 24,000 rpm / 400 Hz spindle). Config: `linuxcnc/type0/spindle.hal`, set-up in `docs/linuxcnc.md`.
+- LinuxCNC talks to it with the **`hy_gt_vfd`** driver through the USB-RS485 adapter (D-92, D-417). **`linuxcnc/type0/spindle.hal` still loads the old `hy_vfd` driver and `type0.ini` still says 9,600 baud:** both change in task 19. The driver has no reverse, so M4 will not work.
+- The drive has an RS-485 jumper on its control board (1.5 to 2.2 kW models): CHECK it before mounting the drive.
 
-## 7. Cabinet layout (600 × 400 × 200, top to bottom)
-1. Top: VFD (hot; vents clear above it), filter fan exhaust grille.
-2. DIN rail 1: main isolator, 3 MCBs, EMC filter, contactor, pump relay.
-3. DIN rail 2: 24 V PSU, 48 V PSU (or 48 V on the back plate), safety relay, terminal blocks (24 V, 0 V, PE).
-4. Back plate: 7I76EU on standoffs, 4 CL57T drives.
-5. Bottom: cable glands (gland plate), filter fan intake.
+## 7. Electronics bay (under the front of the bench, D-476)
+The old 600 x 400 x 200 box is gone. The parts sit on the open 820 x 330 steel backplate (`E12`) behind the two front bench doors.
+- Three zones on the plate (D-411 to D-413): mains and VFD, motor drives, 24 V and signals, with the 2 mm steel divider beside the VFD.
+- On DIN rail: `E17` breakers, `E05` 24 V supply, `E07` contactors, `E23` pump relay, terminals. On the plate: VFD, `E04` 48 V supply, 4 CL57T drives, 7I76EU.
 - Keep mains and spindle wiring on one side, signal wiring on the other. Cross at right angles.
+- **Not settled:** the cable entry (D-492) and the air path. Closed up, the bay would run an estimated 26 K above the room, or 46 K at full spindle power, and the VFD is rated to 40 °C: it needs an inlet and an outlet at opposite ends (`E18` is one fan).
 
 ## 8. Earthing and screens
-- PE from the plug to a PE terminal block, then to the cabinet body, mounting plate, VFD, PSUs, spindle (via its cable) and the machine frame (to an insert bar).
+- PE from the plug to a PE terminal block, then to the backplate and its divider, VFD, PSUs, spindle (via its cable), the base plate, the Y frame, the enclosure frame, and **the gantry by its own flexible wire** (the rollers and blocks are not a reliable earth). Green-yellow wire is for earth only.
 - Cable screens: bonded at the cabinet end only (drives, VFD and the Mesa GND).
 
 ## 9. Parts this adds or changes
-- **E24 USB-RS485 adapter** (D-92): to price.
-- **E25 TVS diode P6KE33CA** across the Z brake coil (D-93): to price.
-- **E23 DIN interface relay, 24 V DC coil, about 10 A contact** (for the 220 V pump): to price (RS).
-- **E22 5 V PSU: shelved** (not needed for Phase 1).
-- Cable glands and ferrules: already covered (basket glands, E13 crimper kit).
+- `E23` pump relay, `E24` USB-RS485 adapter and `E25` TVS diode are priced in the BOM. `E22` (5 V supply) is shelved.
+- Not in any BOM line yet: the 48 V wiring from `E04` to the drives and the screened step/dir pairs (runs C11 and C54, `docs/v6-cable-schedule.md`).
+- Ferrules and crimper: `E13`. Glands or plugs: waiting for the cable entry (`E28`, `E29`).
