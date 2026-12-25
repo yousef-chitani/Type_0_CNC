@@ -1,9 +1,9 @@
 """EXAMPLE for the owner (25 Dec 2026, not approved): cable entry box for the 8 motor sockets (D-492), beside the Y cable chain.
 Only reads Type_0_v6.1 (never activates it): the example goes into a new, unsaved document with copies of the bodies round it.
-The chain is drawn from the seller's sizes (40 x 96 outside, R75, D-475) and the drawn chain ends, at the front of the travel, and its whole sweep is part of the check.
+The chain is the draft in v6_cable_chain.py (X 423 to 519), at the front of the travel; its whole sweep, with its supports, is part of the check.
 GX16 sizes are from Olimex's dimension drawing; the DB15 plug and socket sizes are ROUGH (no model or drawing yet)."""
 import adsk.core, adsk.fusion, os
-REPO='D:/Repos/Type_0_CNC/'; X0,X1=511.,584.; XS=(529.5,565.5); Y0,Y1=20.,118.; ZT=74.; ZR=202.; W=4.; ROWS=((98.,126.),(156.,184.)); HOLES=((543.,44.),(543.,94.)); HD=44; SWEEP=(405.,505.,30.,670.,117.,327.)
+REPO='D:/Repos/Type_0_CNC/'; X0,X1=524.,586.; XD,XG=542.,570.5; Y0,Y1=20.,118.; ZT=74.; ZR=198.; W=4.; ROWS=(96.,124.,152.,180.); HOLES=((547.,44.),(547.,94.)); HD=42; SWEEP=(405.,519.,-35.,672.,117.,327.)
 def run(_c):
     app=adsk.core.Application.get(); src=next(d for d in app.documents if d.name.startswith('Type_0_v6.1'))
     first=app.activeDocument; sd=adsk.fusion.Design.cast(src.products.itemByProductType('DesignProductType')); was=src.isModified
@@ -47,20 +47,19 @@ def run(_c):
     for y0,y1 in((Y0-16,Y0+1),(Y1-1,Y1+16)): add(t,box(X0,X1,y0,y1,ZT,ZT+5))
     for x in(X0+10,X1-10):
         for y in(Y0-8,Y1+8): cut(t,cyl((x,y,ZT-1),(x,y,ZT+6),5))
-    spots=[(x,zd,zg) for zd,zg in ROWS for x in XS]
-    for x,zd,zg in spots:
-        cut(t,cyl((x,Y1-W-1,zg),(x,Y1+1,zg),16.3)); cut(t,box(x-10,x+10,Y1-W-1,Y1+1,zd-5.5,zd+5.5))
-        for s in(-12.5,12.5): cut(t,cyl((x+s,Y1-W-1,zd),(x+s,Y1+1,zd),3.2))
+    for z in ROWS:
+        cut(t,cyl((XG,Y1-W-1,z),(XG,Y1+1,z),16.3)); cut(t,box(XD-10,XD+10,Y1-W-1,Y1+1,z-5.5,z+5.5))
+        for s in(-12.5,12.5): cut(t,cyl((XD+s,Y1-W-1,z),(XD+s,Y1+1,z),3.2))
     put(ex,t,'Cable entry box, PETG print',og)
-    for (x,zd,zg),ax in zip(spots,('X','Y1','Y2','Z')):
-        g=cyl((x,Y1,zg),(x,Y1+1.8,zg),18.8); add(g,cyl((x,Y1-11.3,zg),(x,Y1,zg),16)); put(ex,g,ax+' motor socket GX16-4',me)
-        g=cyl((x,Y1+1.8,zg),(x,Y1+8.7,zg),18.8); add(g,cyl((x,Y1+8.7,zg),(x,Y1+32.6,zg),14.7)); put(ex,g,ax+' motor plug GX16-4',gr)
-        g=box(x-15.4,x+15.4,Y1,Y1+1,zd-6.3,zd+6.3); add(g,box(x-9.5,x+9.5,Y1-9,Y1,zd-5,zd+5)); put(ex,g,ax+' encoder socket DB15, ROUGH',me)
-        put(ex,box(x-16.5,x+16.5,Y1+1,Y1+46,zd-8,zd+8),ax+' encoder plug DB15, ROUGH',gr)
-    # the chain with the gantry fully forward: moving end Y 148, fixed end Y 648, lower run on Z 137
-    CY,LO=148.,137.; xa,xb=407.,503.; zc=LO+95
+    for z,ax in zip(ROWS,('X','Y1','Y2','Z')):
+        g=cyl((XG,Y1,z),(XG,Y1+1.8,z),18.8); add(g,cyl((XG,Y1-11.3,z),(XG,Y1,z),16)); put(ex,g,ax+' motor socket GX16-4',me)
+        g=cyl((XG,Y1+1.8,z),(XG,Y1+8.7,z),18.8); add(g,cyl((XG,Y1+8.7,z),(XG,Y1+32.6,z),14.7)); put(ex,g,ax+' motor plug GX16-4',gr)
+        g=box(XD-15.4,XD+15.4,Y1,Y1+1,z-6.3,z+6.3); add(g,box(XD-9.5,XD+9.5,Y1-9,Y1,z-5,z+5)); put(ex,g,ax+' encoder socket DB15, ROUGH',me)
+        put(ex,box(XD-16.5,XD+16.5,Y1+1,Y1+46,z-8,z+8),ax+' encoder plug DB15, ROUGH',gr)
+    # the chain with the gantry at the front: loop centre Y 64, lower run on Z 130, fixed end Y 626.5
+    CY,LO=64.,130.; xa,xb=423.,519.; zc=LO+95
     t=cyl((xa,CY,zc),(xb,CY,zc),190); cut(t,cyl((xa-1,CY,zc),(xb+1,CY,zc),110)); cut(t,box(xa-1,xb+1,CY,CY+200,zc-100,zc+100))
-    add(t,box(xa,xb,CY-.01,670,LO,LO+40)); add(t,box(xa,xb,CY-.01,CY+22,LO+150,LO+190)); cb=ch.bRepBodies.add(t); cb.name='Y chain 25 x 77 R75 (seller sizes), gantry fully forward'; cb.appearance=bl
+    add(t,box(xa,xb,CY-.01,626.5,LO,LO+40)); add(t,box(xa,xb,CY-.01,CY+3,LO+150,LO+190)); cb=ch.bRepBodies.add(t); cb.name='Y chain 25 x 77 R75 (seller sizes), gantry at the front'; cb.appearance=bl
     near=[(b.name,b) for n,c in comps.items() if not n.startswith('EXAMPLE') for b in c.bRepBodies]+[('CHAIN SWEEP, whole travel',box(*SWEEP))]; bad=0
     for a in new:
         qa=mm(a)
