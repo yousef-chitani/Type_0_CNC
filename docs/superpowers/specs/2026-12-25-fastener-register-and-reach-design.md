@@ -1,6 +1,6 @@
-# Fastener register and reach check (draft, 25 Dec 2026)
+# Fastener register, reach check and order of assembly (25 Dec 2026)
 
-**Status: proposed, waiting for the owner's yes.** Part 2 (assembly) of the digital twin, D-511 to D-513. Nothing is built.
+**Status: the owner read the proposal and added two rules (D-514) without objecting to the rest; taken as agreed unless they say otherwise.** Part 2 (assembly) of the digital twin, D-511 to D-514. Nothing is built.
 
 **Why.** The owner wants proof that every screw fits its hole and that a tool and a hand can really get there. The December test run could not show either.
 
@@ -38,27 +38,48 @@ One group per joint, meaning the parts held by one set of screws. The screw and 
 Tested at the step where the screw is tightened, with only the parts fitted so far.
 
 1. **Access width.** For each screw: the largest ball that can travel from open air to its head. One number in mm, from one map of free space per step. Wide ones pass at once, and only the narrow ones need steps 2 and 3.
-2. **Tool.** The owner's real tools are placed in the screw: short and long hex key, ball end, bit with extension, ratchet, spanner. Each is tried all the way round. It must go in, turn far enough to take the next bite (60 degrees for a hex key, one click for a ratchet) and come out. The simplest tool that works is written in the register.
-3. **Hand.** Where the tool's handle ends, a hand must fit and have a way out to open air, with the forearm behind it. Three shapes: fist on a handle, flat hand, two fingers. Sizes are the owner's own. A loose nut needs a second hand or spanner at the same time.
+2. **Tool.** Standard-size tools (stand-ins are fine for tools, D-514) are placed in the screw: short and long hex key, ball end, bit with extension, ratchet, spanner. Each is tried all the way round. It must go in, turn far enough to take the next bite (60 degrees for a hex key, one click for a ratchet) and come out. The simplest tool that works is written in the register.
+3. **Hand.** Where the tool's handle ends, a hand must fit and have a way out to open air, with the forearm behind it. Three shapes: fist on a handle, flat hand, two fingers. Sizes: published figures for a large hand, with their source, until the owner gives their own. A loose nut needs a second hand or spanner at the same time.
 4. **Sight.** Screws that cannot be seen are marked "blind". That is a warning, not a failure.
 
 **Result:** green, amber or red on the 3D model, with the reason and a fix to try in this order: tighten it at an earlier step, use another tool, use another screw, change the part.
 
 **Servicing:** the same check on the finished machine for what must come off again: spindle, ballscrews, Y belts, tool rack, electronics plate.
 
-## 4. Proving the checker
+## 4. Covers go on last (D-514)
+**Rule:** covers and other parts the machine does not need in order to stand or move go on at the last possible moment.
+
+- Every part is marked **structure**, **function** or **cover**.
+- For each cover the checker works out the latest step at which it still has a way in and its screws can still be reached, and puts it there.
+- If that is not at the end, it names the part in the way. First fix to consider: change the cover (split it, open a slot, turn the screws round) so that it can go on last.
+- **Holes early, covers late:** holes for a cover are drilled and tapped with the bare part, so no chips fall into rails and screws.
+- **Three deadlines** (Claude's call, the owner may change them): safety guards before that part is first powered (isolator cover, Y belt covers); seals before the first coolant (splash tub, bellows); the rest at the very end.
+- **Phase 2 parts are left out of the Phase 1 order,** then checked as an addition to the finished Phase 1 machine.
+
+**The December draft order breaks this** (`steps_config.json`, 72 steps):
+
+| Step | Part | Fitted before |
+|---|---|---|
+| 3 | Bench side door | the machine |
+| 11 to 14 | Tool rack with its way covers and top cover (Phase 2) | Y rail bolts, Y rollers, gantry |
+| 33, 45 | Tube end caps | gantry, Z axis |
+| 34, 35 | Splash shields and their bolts (panels are Phase 2, `N02`) | gantry |
+| 43 | X roller lid | X motor, Z axis |
+
+**Check first:** can the glued four-sided splash tub, and the tool rack, still go in when the gantry is on? If not, either the design changes or the gantry comes off again for Phase 2.
+
+## 5. Proving the checker
 - Plant faults: a hole moved 1 mm, a missing hole, a screw 5 mm too long, a wall 15 mm in front of a head. All must be found.
 - It must find the tight places Gemini measured on 18 Dec, such as the two centre screws of the front Y risers, with 20.2 mm above the head.
 - Try three to five amber places by hand on real parts once the bench and cabinet exist, and correct the hand sizes if the result is wrong.
 
-## 5. Limits
+## 6. Limits
 - Hands are soft and the model hand is not: amber means "try it", for example with a printed or cardboard copy.
 - It does not say whether a screw is strong enough, only that it can be fitted.
 - The bench, enclosure and console have no screws in the model yet. They must be drawn, or listed as not checked.
 
-## Needed from the owner
-- Hand sizes in mm: width of the fist, width and thickness of the flat hand, thickness of the forearm, elbow to fingertip.
-- Which hex keys, ratchet, extensions and spanners you have.
+## Optional, from the owner
+Hand sizes in mm: width of the fist, width and thickness of the flat hand, thickness of the forearm, elbow to fingertip. Nothing waits for them.
 
 ## Approaches considered
 | | For | Against |

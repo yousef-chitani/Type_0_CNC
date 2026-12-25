@@ -70,6 +70,7 @@
 | 4.9 | [ ] The parts files sent to JLCCNC are the same as the final model | SIM | Do last, on the day | - |
 | 4.10 | [ ] Every fastener and hole has a group and number; each screw has all its holes, lined up, the right size and length; counts match the parts list | SIM | 872 of 1,540 bodies are only called "Body"; no numbers exist | D-513 |
 | 4.11 | [ ] A real tool fits and turns on every screw, and a hand can get to it, at its own step and for servicing | SIM, then **TEST** the doubtful ones | About 10 tight places reported by Gemini, not checked | D-513 |
+| 4.12 | [ ] Covers can go on last, and the Phase 2 parts (tool rack, splash tub, coolant ring) can be added to the finished Phase 1 machine without taking the gantry off | SIM | Not checked. The December draft order fits the rack and the splash shields before the gantry | D-514 |
 
 ## Wave 5: 28 June to 4 July, £2,055.61 (the spindle)
 | # | Verify | How | State today | Source |
