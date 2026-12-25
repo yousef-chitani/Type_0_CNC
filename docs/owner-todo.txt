@@ -7,6 +7,9 @@ docs/commissioning-timeline.md; the orders are in docs/phase1-schedule.md.
 
 === BEFORE FRI 15 JAN: ORDER WAVE 1 (GBP 1,177.03) ===
 List to order from: docs/wave1-order-sheet.md. Read its Check column first.
+0. Z MOTOR (M10) IS OUT OF STOCK at StepperOnline (stock 0, backorder, seen
+   25 Dec). It is in this order. Ask them for a date; alternatives are being
+   looked up.
 1. 28 Dec to 14 Jan: fill the baskets. 11 to 14 Jan: check every price again.
 2. X02 level: read its sensitivity on the page. If none is stated, do not buy.
 3. T18 hinges: the Screwfix price was not confirmed on the page.

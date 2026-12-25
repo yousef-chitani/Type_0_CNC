@@ -35,7 +35,7 @@ CHECKS = {
     "E34": "Unconfirmed estimate — confirm live price/link (sole main isolator)",
     "S05": "Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes)",
     "M09": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
-    "M10": "CN warehouse low stock (2 left on 2 Dec). Same basket as E05: this line carries the shipping and tax for both",
+    "M10": "OUT OF STOCK on 25 Dec (stock 0, backorder): get a date or choose another motor first. Same basket as E05: this line carries the shipping and tax for both",
     "M14": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
     "M05": "Re-check LiMo 4-screw V6 DDP sea shipping (currently old $129 V4 Checkout7 figure); LiMo 6a answers; steel housing size; code 10OFF",
     "M08": "3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389)",

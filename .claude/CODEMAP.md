@@ -31,11 +31,11 @@ cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (83 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (68 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (261 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (262 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (58 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (59 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
@@ -174,7 +174,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
-- `tools/fusion/v6_cable_entry_example.py` (79) EXAMPLE for the owner (25 Dec 2026, not approved): cable entry box for the 8 motor sockets (D-492) and the sec  
+- `tools/fusion/v6_cable_entry_example.py` (79) EXAMPLE for the owner (25 Dec 2026, not approved): cable entry box for the 8 motor sockets (D-492), beside the  
   run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
   tb(), pt(x, y, z), polar(r, a, z), cyl(p, q, r), obb(c, u, v, lu, lv, lw), box(x0, x1, y0, y1, z0, z1), add(a, b), cut(a, b), ring_occ(root), jet_point(a, aim, z), bui...

@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,635.57** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,669.75** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,687.61 |
 | Spindle | £1,543.25 |
-| Electronics | £886.15 |
+| Electronics | £920.33 |
 | Stand | £306.88 |
 | Metrology | £442.87 |
 | Fixings | £102.38 |
-| **Total** | **£5,635.57** |
+| **Total** | **£5,669.75** |
 
 ## Frame
 
@@ -103,6 +103,8 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | to price |
 | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.98 |
 | E35 | Mains plug and flex, earth wire, network cable (TLC-Direct) | 1 lot | £25.34 |
+| E37 | 24 V fuse terminals and 2 A fuses | 1 lot | £12.18 |
+| E36 | Z motor extension cables, 4.7 m (motor and encoder) | 1 set | £22.00 |
 
 ## Stand
 
