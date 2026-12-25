@@ -6,6 +6,14 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (113th session): the "waiting for you" list
+- **Decided:** contact blocks `LADN20` (D-494); hose by the metre (D-495); **one e-stop only**, on the console, `E26` dropped (D-498).
+- **Priced:** `E06` £18.90; `M17` £195.75 and `M18` £88.11 on JLCCNC, plus £87.32 DHL that no total includes. Nothing ordered or in the cart. The $2 monthly special took 10 of the 12 files (JLCONE, tab "Monthly CNC Prototyping"): no price when last seen; `M17`'s Bottom and Front still need uploading there, with file names of 50 characters at most.
+- **Drawn, not approved:** cable entry box beside the Y chain (X 524 to 586, Y 4 to 136, Z 74 to 198), `docs/sketches/v6-example-cable-entry.png`, from `tools/fusion/v6_cable_entry_example.py`. No overlap with the parts round it or the chain's whole sweep. Not checked: cable bends, reaching the plugs, the encoder plugs' real size.
+- **Found:** no compressor is in the parts list, and Jianken's sheets in the repo give no air seal flow. Antigravity is asked ("Air compressor for the spindle").
+- **Left:** compressor choice; hose 8 x 12 instead of D-495's 8 x 13 (offered, not answered); `E32` price; coolant fitting; real encoder socket model.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
+
 ## 25 Dec 2026 (112th session): the owner's eight jobs
 - **Written, not run:** LinuxCNC (Z 400 steps/mm, home inputs inverted, second Y motor, D-496); keyboard firmware `firmware/keyboard/type0_60/` (never compiled). **Drawn, not approved:** both cable chains, their 8 printed supports and the mini PC's two screws, in the Fusion file `Type_0_v6.1 cable chains DRAFT`.
 - **Parts list (D-497, D-499):** `E35` plug, flex, earth, network lead; `E36` Z motor cables; `E37` fuses; `X21` with the Z axis screws, `X25` new, `X03` dropped; `N01`, `N02` for the smaller enclosure; `E12` text. Phase 1 £5,669.75. Waves 4 to 6 are about £30 over the April payment, £117 with JLCCNC delivery.
@@ -14,12 +22,6 @@
 - **`Type_0_v6.1` has unsaved changes that no session made.** Nobody saves, closes or reloads it until the owner says what they are.
 - **Left:** interlock bracket (the model's `E15` is a plain box and no drawing was found); consumables, extra 6 mm collets and the gantry's flexible earth in the parts list. Answers land in the Antigravity `outbox/`: `20261225095308-66e9e9` (consumables) and the task "Interlock size, chain pitch, Z brake motor stock".
 - **Exact next step:** `.claude/NEXT_PROMPT.md`.
-
-## 25 Dec 2026 (111th session): brass plates sketched, on hold (D-493)
-- **Done:** two plates sketched, no shared information: `docs/sketches/v6-nameplates.png`, from `tools/nameplate_sketch.py`. The owner wants them among the first parts milled on the machine.
-- **Checked on the drawing only:** a 1 mm cutter reaches 99.9 % of the oval's background and 99.4 % of the data plate's open background; the data plate's small lettering needs an engraving cutter. The finest serif strokes are under 0.5 mm.
-- **Left, not before commissioning:** confirm the wording ("Swansea", "001", "2027" are proposals), CAD of both parts, measured travels; price the brass and two cutters before the 6 Sep 2027 order (`docs/tooling-list.md`, end).
-- **Exact next step:** unchanged by this: `.claude/NEXT_PROMPT.md`, job 1.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

@@ -12,6 +12,12 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 - [ ] **4. After the owner approves the chain sketch:** set `TARGET = 'Type_0_v6.1'` in `tools/fusion/v6_cable_chain.py` and run it, hide the 10 old supports, move the X home sensor 100 left and its target to X 170, then the gantry tube's 6 holes.
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
+## Owner answers waiting (113th session)
+- [ ] **Cable entry box** beside the Y chain approved? Then: real encoder socket (NorComp 180-M15 STEP, owner fetches it into `cad/vendor/`), `E29`, `docs/v6-cable-schedule.md`, a D-number, and the box into the model.
+- [ ] **Compressor:** read the answer to "Air compressor for the spindle" in the Antigravity `outbox/`, check it by curl, offer options with links, then add a parts-list line and correct the wave totals.
+- [ ] **Hose:** [8 x 12 braided PVC](https://siliconehoseuk.co.uk/products/pvc-polyester-reinforced-hose), 72 bend stated (Antigravity; curl gets 403), instead of D-495's 8 x 13? Then `S05`.
+- [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
+
 ## Files to load (exact paths + line ranges)
 - `.claude/CODEMAP.md:1-20`; `docs/HANDOVER.md`: the top entry only.
 - `docs/bom.csv`: single rows with Python's `csv`, never the whole file.

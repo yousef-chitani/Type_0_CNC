@@ -2,6 +2,12 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 25 Dec 2026 (111th session): brass plates sketched, on hold (D-493)
+- **Done:** two plates sketched, no shared information: `docs/sketches/v6-nameplates.png`, from `tools/nameplate_sketch.py`. The owner wants them among the first parts milled on the machine.
+- **Checked on the drawing only:** a 1 mm cutter reaches 99.9 % of the oval's background and 99.4 % of the data plate's open background; the data plate's small lettering needs an engraving cutter. The finest serif strokes are under 0.5 mm.
+- **Left, not before commissioning:** confirm the wording ("Swansea", "001", "2027" are proposals), CAD of both parts, measured travels; price the brass and two cutters before the 6 Sep 2027 order (`docs/tooling-list.md`, end).
+- **Exact next step:** unchanged by this: `.claude/NEXT_PROMPT.md`, job 1.
+
 ## 25 Dec 2026 (110th session): the owner's eight jobs, only prices read
 - **The owner's list, in order of importance:** `.claude/NEXT_PROMPT.md`. **None of the eight jobs is finished**; no BOM line, CAD, LinuxCNC file or guide was changed. Stopped at about 194k tokens, late against the 130k rule: reading the start-up files whole took most of it.
 - **Wave 2 prices read by curl, 25 Dec, inc VAT, TLC-Direct (not in the BOM yet):** 3-core 1.5 mm2 H07RN-F flex £1.94 a metre (`/Products/CAHO7RNF1dot5slash3.html`); Masterplug heavy duty 13 A plug, TL RPT13W, £2.04 (fuse not confirmed; `/Main_Index/Wiring_Accessories_Menu_Index/Plugs_Tops/index.html`); Cat5e lead 2 m £1.38, 3 m £1.50 (`/Products/CX302R.html`, `CX303R.html`); green-yellow 4 mm2 6491X £0.72 a metre, 6 mm2 £1.03, cut to length (`/Main_Index/Cable_Index/Singles_2/index.html`, `Singles_1`). `E31` comes from the same shop, so one basket. **Not seen:** TLC's delivery charge (its page fills in by script).
