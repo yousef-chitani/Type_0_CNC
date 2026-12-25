@@ -21,7 +21,7 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (320 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (321 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
@@ -29,7 +29,7 @@ cad/  (320 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
   v6/  (84 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
-  vendor/  (68 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
+  vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
 docs/  (264 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
@@ -176,7 +176,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_cable_chain.py` (85) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws. DRAFT, 25  
   box(x0, x1, y0, y1, z0, z1), cyl(p, q, d), cut(b, *t), add(b, *t), swap(b), chain(af, am, c, w0, zl, ax), centre(af, am, L), support(u0, u1, uh, face, out, ztop, zh, a...
-- `tools/fusion/v6_cable_entry_example.py` (80) EXAMPLE for the owner (25 Dec 2026, position approved, D-500): cable entry box for the 8 motor sockets (D-492)  
+- `tools/fusion/v6_cable_entry.py` (61) Motor cable entry box (D-500) into the live Type_0_v6.1: box, screw-on lid, 4 GX16-4 and 4 real 15-pin DB sock  
   run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
   tb(), pt(x, y, z), polar(r, a, z), cyl(p, q, r), obb(c, u, v, lu, lv, lw), box(x0, x1, y0, y1, z0, z1), add(a, b), cut(a, b), ring_occ(root), jet_point(a, aim, z), bui...

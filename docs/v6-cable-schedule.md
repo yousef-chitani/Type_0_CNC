@@ -10,7 +10,7 @@
 | Point | X, Y, Z |
 |---|---|
 | Electronics backplate (upper bay, right) | X 367 to 517, Y -50 to 770, Z 542 to 872 |
-| Motor cable entry box (D-500, not in the model yet) | sockets on its rear face, Y 118; encoder X 542, motor X 570.5; Z 96 (X), 124 (Y1), 152 (Y2), 180 (Z); plugs reach Y 164; bench holes 42 at (547, 44) and (547, 94) |
+| Motor cable entry box (D-500, in `Type_0_v6.1` from version 9) | sockets on its rear face, Y 118; encoder X 542, motor X 570.5; Z 96 (X), 124 (Y1), 152 (Y2), 180 (Z); plugs reach Y 164; the cables drop through the 65 cable hole already at (530, 80) (D-480), X 528 to 562 of it opens into the box |
 | Bulkhead connectors, on the bay floor | stepper plugs X 625; signal plugs X 698; plate Z 532; plugs hang to about Z 500, PowerCON plugs to Z 449 |
 | Spindle EMC gland | 660, 695, 532 |
 | Y chain, right side (X 405 to 505) | fixed end Y 626 to 758, Z 130; moving end on the gantry Y 526 to 570, Z 287 (gantry at home), 400 of travel |
@@ -55,7 +55,7 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | **Earth** | | | | | | | |
 | C40 | PE terminal | backplate, divider, VFD, PSUs, doors | - | green-yellow | A | green | `E13` |
 | C41 | PE terminal | base bottom plate, Y frame, enclosure frame, bulkhead plate | not shown | green-yellow | B | green | not in BOM |
-| C42 | Y frame | gantry (the rollers and blocks are not a reliable earth) | - | green-yellow, flexible | Y | green | not in BOM |
+| C42 | Y frame | gantry (the rollers and blocks are not a reliable earth) | - | green-yellow, flexible | Y | green | E38 (5 m, length assumed) |
 | **Encoders, sensors, step/dir** | | | | | | | |
 | C50 to C53 | drives X, Y1, Y2, Z | encoders, same routes as C12 to C15 | 4 x DB 15-pin, entry box (D-500) | encoder cable (6: A+, A-, B+, B-, 5 V, 0 V) | as motors | violet | `E14`, not priced |
 | C54 | Mesa TB2 | 4 drives, PUL and DIR | - | 4 screened twisted pairs x 2 | A | violet | not in BOM |
