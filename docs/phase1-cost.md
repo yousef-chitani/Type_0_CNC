@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £5,342.25** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £5,355.55** (budget £4,200, D-127). Not priced yet: M17, M18, E32. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -9,11 +9,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Frame | £666.43 |
 | Motion | £1,403.75 |
 | Spindle | £1,543.25 |
-| Electronics | £864.65 |
+| Electronics | £889.99 |
 | Stand | £306.88 |
-| Metrology | £442.87 |
-| Fixings | £114.42 |
-| **Total** | **£5,342.25** |
+| Metrology | £446.85 |
+| Fixings | £98.40 |
+| **Total** | **£5,355.55** |
 
 ## Frame
 
@@ -103,6 +103,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 |
 | E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | to price |
 | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.98 |
+| E35 | Mains plug and flex, earth wire, network cable (TLC-Direct) | 1 lot | £25.34 |
 
 ## Stand
 
@@ -138,13 +139,13 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | X09 | PPE: nitrile gloves, safety glasses, FFP3 masks | 1 set | £25.40 |
 | X22 | Digital outside micrometer 0-25 mm, 0.001 mm (KATSU 401330A) | 1 pcs | £29.99 |
 | X24 | Workholding and cutting tools: FUYUMIC QH80 bolt-down milling vise, parallels, M8 clamp kit, 8 mm dowels, carbide end mills, chamfer mill, spot drill, deburring tool (docs/tooling-list.md) | 1 lot | £198.12 |
+| X25 | Countersunk screws, Y frame to steel base plate (20 needed, 24 bought) | 24 pcs | £3.98 |
 | X23 | 3D touch probe, 6 mm shank, NPN normally closed (AliExpress V6 anti-roll) | 1 pcs | £67.59 |
 
 ## Fixings
 
 | ID | Item | Qty | £ |
 |---|---|---|---|
-| X03 | Socket cap screws (M5/M6/M8/M10/M12) | 1 lot | £31.33 |
 | X18 | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring) | 1 lot | £27.81 |
-| X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 pcs, Type_0_v6) | 44 pcs | £4.96 |
-| X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £50.32 |
+| X20 | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 needed, 50 bought, Type_0_v6) | 50 pcs | £5.38 |
+| X21 | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £65.21 |
