@@ -6,8 +6,8 @@ CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (versi
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
 ## Do this bundle first: digital twin, part 1 (D-511, task 40)
-**Do not build before the owner says yes to the proposal below (asked in chat, 25 Dec).** Then write the short design in `docs/superpowers/specs/`, the plan, and start with 1.
-Proposal: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or fail against the line numbers of `docs/must-verify.md`. The real LinuxCNC setup drives the 3D machine. Not one big Simulink model.
+**The owner left the way of building to Claude (D-512).** Write the short design for part 1 in `docs/superpowers/specs/`, the plan, then build it.
+How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or fail against the line numbers of `docs/must-verify.md`. The real LinuxCNC setup drives the 3D machine. Not one big Simulink model, no Simscape Multibody. MATLAB does the physics, run without its window (`matlab -batch`). **MATLAB's service takes Fusion's port 27182:** never plan both at once, or use Fusion's own port (below). PDE Toolbox (parts 3 and 4): the owner installs it; check before relying on it.
 - [ ] **1. Electronics, before 18 Jan** (lines 1.1 to 1.4, 2.1 to 2.5): safety circuit in every fault state; the LinuxCNC setup against simulated hardware; supply, plug, heat, motor torque. LinuxCNC needs Debian 12: ask before installing WSL, or use a cloud session as on 8 Nov.
 - [ ] **2. Assembly:** check the 8 reported clashes on `Type_0_v6.1`, then the 69-step order with screw and tool access. Whatever touches the casting first (3.1).
 - [ ] **3. Motion:** the whole machine swept over its travel, driven by LinuxCNC; tool change; bending and ringing.
