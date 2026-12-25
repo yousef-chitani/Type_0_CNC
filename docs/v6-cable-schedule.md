@@ -50,7 +50,6 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 | C23 | 24 V, switch not decided | LED bar `N03`, roof | none free | 2-core | A or B, roof | dark blue | Phase 2, not in BOM |
 | **E-stop and door** | | | | | | | |
 | C30 | safety circuit | e-stop, start, stop, HMI console | GX16-6 | see pin check: 8 needed | B | yellow | `E08`, `E21`, `E34` |
-| C31 | console e-stop (in series) | bench-front e-stop `E26` | - | 4-core | B, C | yellow | not in BOM |
 | C32 | safety circuit | door interlock `E15`, roof front (0, -64, 856) | GX20-12 (4) | 4-core | B, roof | yellow | Phase 2, not in BOM |
 | **Earth** | | | | | | | |
 | C40 | PE terminal | backplate, divider, VFD, PSUs, doors | - | green-yellow | A | green | `E13` |

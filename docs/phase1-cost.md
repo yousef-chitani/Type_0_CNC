@@ -85,7 +85,6 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E23 | Coolant pump relay (DIN interface relay, 24 V DC coil) | 1 pcs | £11.12 |
 | E24 | USB-RS485 adapter for the VFD link | 1 pcs | £16.31 |
 | E25 | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.57 |
-| E26 | Bench-front e-stop box (3D printed) | 1 pcs | £0.00 |
 | E27 | Homing sensor brackets + trigger flags (3D printed, design pending) | 4 sets | £0.00 |
 | E28 | D-413 bulkhead power & EMC gland (Neutrik PowerCON True1 + Lapp M20 EMC gland) | 1 lot | £44.30 |
 | E29 | D-413 bulkhead aviation connectors: 4× GX20-4, 6× GX16-6, 1× GX16-8, 1× GX20-12 (replaces Deutsch DT, D-415) | 12 pairs | £28.12 |

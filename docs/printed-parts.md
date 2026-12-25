@@ -10,7 +10,6 @@ Every BOM line was checked (2026-11-08). Printed where the part carries little l
 |---|---|---|---|
 | T14 | 120 mm fan grills × 2 | **Dropped** (no radiator fans, D-135) | £6.81 AliExpress |
 | T15 | Bench-top cable grommet (frame + TPU membrane + clamp ring) | **Ready to print** | £11.04 B&Q marketplace |
-| E26 | Bench-front e-stop box (yellow) | **Ready to print** | nothing: was missing from the BOM |
 | E27 | Homing sensor brackets + flags × 4 | Design with the axis detailing | nothing: was missing |
 | F19 | Mould helpers (sleeve/dowel locators, jig spacers, lifting-point formers, fillets, test-brick mould) | Design in task 5 (moulds) | nothing: was missing |
 | T16 | Bench fit-out (PC holder, tool rack, cable clips) | Design when those parts arrive | nothing: was missing |
@@ -46,8 +45,6 @@ Saving on the BOM: **£17.85**, plus 3 parts that would otherwise need buying. P
 | T15_grommet_frame | PETG | 1 | Flange down, sleeve up | 0.2 mm, 4 walls, 30% infill, no supports | 75 |
 | T15_grommet_ring | PETG | 1 | Flat | 0.2 mm, 3 walls, 100% | 14 |
 | T15_grommet_membrane | TPU 95A | 1 | Flat | 0.2 mm, slow (about 30 mm/s), 100% | 12 |
-| E26_estop_box_body | PETG, yellow | 1 | Back face down, open side up | 0.2 mm, 4 walls, 25% infill; the M20 cable hole bridges without supports | 100 |
-| E26_estop_box_lid | PETG, yellow | 1 | Flat | 0.2 mm, 4 walls, 100% (the button nut clamps on it) | 22 |
 
 Total about 270 g PETG + 12 g TPU.
 

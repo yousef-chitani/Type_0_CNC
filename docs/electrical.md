@@ -28,12 +28,13 @@ K1 and K2 are the two `E07` contactors, each with one LADN20 block, 2 NO (`E06`,
 
 ```
 Mains:     L, N ─ K1 poles 1, 2 ─ K2 poles 1, 2 ─ VFD          L ─ K1 pole 3 ─ K2 pole 3 ─ 48 V PSU
-Channel 1: Mesa "PC alive" output ─ [E-stop 1 NC-a] ─ [E-stop 2 NC-a] ─ [reset NO-a, or K1's own NO 13-14] ─ K1 coil ─ 0V
-Channel 2: +24V (fused)           ─ [E-stop 1 NC-b] ─ [E-stop 2 NC-b] ─ [reset NO-b, or K2's own NO 13-14] ─ K2 coil ─ 0V
+Channel 1: Mesa "PC alive" output ─ [E-stop NC-a] ─ [reset NO-a, or K1's own NO 13-14] ─ K1 coil ─ 0V
+Channel 2: +24V (fused)           ─ [E-stop NC-b] ─ [reset NO-b, or K2's own NO 13-14] ─ K2 coil ─ 0V
 Z brake:   Mesa OUT1 ─ K1 block NO 1 ─ K2 block NO 1 ─ brake coil (TVS E25 across it) ─ 0V
 Power OK:  +24V ─ K1 block NO 2 ─ K2 block NO 2 ─ Mesa IN3 "machine power OK" (both in)
 Weld check: +24V ─ K1 own NC 21-22 ─ K2 own NC 21-22 ─ Mesa input "both dropped out" (IN17 proposed)
 ```
+- **One e-stop (`E08`, 2 NC), on the console (D-498).**
 - **E-stop pressed:** both coils lose power, the drives and the VFD lose mains, and the brake grips. If one contactor has welded, the other still does all of it.
 - **PC, Mesa or link dies:** the Mesa's watchdog drops its outputs, K1 drops, so the mains goes off and the brake grips. It does not come back until reset is pressed.
 - **Finding a weld:** LinuxCNC must see "both dropped out" before it allows a new start. This is a software check, less than a safety relay gives.
@@ -43,7 +44,7 @@ Weld check: +24V ─ K1 own NC 21-22 ─ K2 own NC 21-22 ─ Mesa input "both dr
 **Open problems, reported 25 Dec 2026, not changed (owner to decide):**
 1. **The machine cannot start as drawn.** Channel 1 needs a Mesa "PC alive" output, but none is assigned and LinuxCNC has no logic for it. The audit suggests OUT3 (spare), on whenever LinuxCNC runs, and never dependent on the drives being on (that would lock itself out).
 2. **The weld check is not in LinuxCNC yet.** IN17 is only proposed (D-494).
-3. **The second e-stop has no place in the new layout** (audit question 4), and the keyboard hides the first one from close up (D-478).
+3. **There is one e-stop, on the console (D-498), and the keyboard hides it from close up** (D-478). Check that it can be seen and reached before the console is built.
 4. **`docs/linuxcnc.md` (section 3, bench steps 3, 9) and `machine.hal`'s comments still describe the dropped safety relay.** The logic itself only reads IN3.
 5. **The isolator's terminals stay live** and sit in an unsealed bay: it needs an insulating cover (audit ELECTRICS-9).
 

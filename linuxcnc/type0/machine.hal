@@ -24,7 +24,7 @@ addf vfd-comm-bad        servo-thread
 addf pump-or             servo-thread
 
 # ---------------------------------------------------------------------------
-# E-stop. The hardwired chain (2 e-stops -> XPSAC5121 -> contactor) does the stopping;
+# E-stop. The hardwired chain (one e-stop -> two contactors in series, D-498, D-460) does the stopping;
 # LinuxCNC only reads it (D-35). LinuxCNC can't be enabled unless the contactor is in
 # (machine-power-ok) and there is no fault. A fault latches until "e-stop reset" in AXIS.
 # ---------------------------------------------------------------------------

@@ -23,8 +23,6 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 4. E-STOP: five open problems are at the end of section 2 of
    docs/electrical.md. Nothing was changed. The first one matters most: as
    drawn, the machine cannot start.
-5. Second e-stop: the new layout has no place for it. Keep it at the front of
-   the bench, and where?
 
 
 === BEFORE MON 1 MARCH: ORDER WAVE 3 (GBP 622.87) ===

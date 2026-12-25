@@ -39,7 +39,7 @@ Only `hm2.hal` knows about the Mesa board and only `spindle.hal` knows about the
 
 ## 3. How the safety logic works
 
-The hardwired chain (2 e-stops → XPSAC5121 → contactor) does the actual stopping (D-35). LinuxCNC only reads it and adds software interlocks on top:
+The hardwired chain (one e-stop, D-498 → two contactors in series, D-460) does the actual stopping (D-35). LinuxCNC only reads it and adds software interlocks on top:
 
 - **Can't enable** unless IN3 "machine power OK" (contactor aux) is on.
 - **E-stop (latched until you press e-stop reset in AXIS)** on any of: X/Y1/Y2/Z drive alarm, Mesa watchdog, coolant fault, VFD link fault.
