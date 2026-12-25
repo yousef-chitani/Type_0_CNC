@@ -35,8 +35,8 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    radius of the gantry tube; it is drawn as 10 mm).
 
 
-=== BEFORE MON 26 APRIL: ORDER WAVE 4 (GBP 816.94 + M17, M18) ===
-1. M17 and M18: JLCCNC quotes.
+=== BEFORE MON 26 APRIL: ORDER WAVE 4 (GBP 1,100.80 + JLCCNC delivery, about 87) ===
+1. M17 and M18: quoted 25 Dec, GBP 283.85 + 87.32 DHL (JLCONE). Re-quote on the day.
 2. LiMo: M13 motor mounts, class H rails, and sea shipping for the four screws.
    Look on the site and in the basket first.
 3. S03 spindle clamp (GBP 21.99): buy it early and measure it? It holds the

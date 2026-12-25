@@ -10,7 +10,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 | **Wave 1:** bench, frame tubes, measuring tools, Mesa, AliExpress parts, Z motor, 24 V supply (£1,177.03) | **Fri 15 Jan** | Bench cut list; steel sizes (`G16`) |
 | Wave 2: cabinet electrics, X and Y motors, drivers (£497.02) | Mon 25 Jan | `E32` priced; cabinet parts final |
 | Wave 3: base plate, mould, epoxy, sand, tent, held connectors (£622.87) | Mon 1 Mar | Mould drawing, casting final |
-| Wave 4: LiMo and JLCCNC plates (£816.94 + `M17`, `M18`) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
+| Wave 4: LiMo and JLCCNC plates (£1,100.80 with `M17`, `M18`; JLCCNC delivery about £87 extra) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
 | Wave 5: spindle set, fasteners, sensors, chain, cable (£1,623.90) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
 | Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£577.79) | Mon 6 Sep | Prices re-checked on the day |
 
