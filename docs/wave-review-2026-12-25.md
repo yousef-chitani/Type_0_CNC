@@ -53,6 +53,41 @@ Every one of the 122 lines of `docs/bom.csv`, checked against the dates in `docs
 
 Wave 6 is £626.65. Waves 4 and 5 alone, with the JLCCNC delivery, fit the money by £37.16, before the German VAT and the missing parts. The owner has said Wave 6 stays on 6 Sep and shifts cover the gap (D-505).
 
+## Proposal: stages instead of phases (owner's idea, 25 Dec 2026; structure not chosen yet)
+
+The owner's stages: benchtop, drilled, structural assembly, mechanical assembly, electronic assembly, first moves, pneumatic assembly, full system test, enclosure and commissioning ("a rough guide"). Read here as: "drilled" = the steel and plates cut and drilled. The cabinet is still built on the bench in February and March, as now, and goes on the machine in August.
+
+**The air panel (owner: "we might have enough on the panel").** As designed, yes. The D-410 panel has the shutoff, the 6 bar regulator and filter, the fine filter, the 1.0 bar seal regulator, the pressure switch and four 3/2 valves. The spindle needs release, return and dust-removal air through valves, plus the seal (`v6-part-a-checks.md`, reported by Antigravity; nobody has opened Jianken's manual). That is three valves and one spare. **As priced, no:** `P01` (£10.09) is one generic filter regulator, so the shutoff, fine filter and 1.0 bar regulator are not in the money; `P02` and `P03` are also stand-in prices; `P06`'s threads are swapped against the SMC ports; about 10.4 m of 6 x 4 tube is needed before the panel leg, 10 m is bought. `P07` already holds a filter regulator and a fine filter (£56.97) that do the same jobs as two parts of the panel: buy one set, not both. All of `P01`, `P02`, `P03`, `P05`, `P06` therefore goes with the compressor.
+
+**Orders by stage** (structure 2; prices from `docs/bom.csv`, none looked up again)
+| Order | Week | Stage | Lines | £ | Money left |
+|---|---|---|---|---|---|
+| 1 | 18 to 24 Jan | Benchtop; steel to drill | Wave 1 without `M15`, `M16`; plus `E10`, memory and disk (**not priced**) | 1,170.19 | 1,329.81 |
+| 2 | 25 to 31 Jan | Electronics | Wave 2 plus `E25`, wire (**not priced**), about £54 import VAT | 628.61 | 701.20 |
+| 3 | 1 to 7 Mar | Structure | Wave 3 without `E25`; plus `S03`, cast-in parts and mould board (**not priced**) | 589.58 | 111.62 |
+| 4 | 26 Apr to 2 May | Mechanics | Wave 4 plus `M15`, `M16`, JLCCNC delivery £87.32 | 1,216.41 | 1,995.33 |
+| 5 | 28 Jun to 4 Jul | Mechanics, first moves | `X20`, `X21`, `E14`, `X26`, `E38`; rail seat epoxy (**not priced**) | 196.79 | 1,798.54 |
+| 6 | 16 to 22 Aug | Pneumatics and spindle | `S01`, `S02`, `S04`, `S05`, `P07`, `P01`, `P02`, `P03`, `P05`, `P06` | 1,880.17 | -81.63 |
+| 7 | Sep or Oct | System test, commissioning | `M11`, `S06`, `S07`, `S13`, `X22`, `X23`, `X24`, `X28`, `A05`, `A12`, `X18` | 847.00 | -928.63 |
+| 8 | Oct | Enclosure and coolant | `N01`, `N02`, `N03`, `E15`, `S10` | 453.14 | -1,381.77 |
+
+Not in the table: the £40 mini PC (bought) and the £0 lines. The sum, £6,981.89, is the parts list without the mini PC, plus the delivery and the VAT. "Money left" counts £2,500 from January and £3,100.12 from April.
+
+**Three structures**
+| | 1. New names, same dates | 2. An order per stage (recommended) | 3. Stop at first moves |
+|---|---|---|---|
+| Spindle and air ordered | 28 Jun | 16 to 22 Aug, once the frame and axes are together | when the October loan comes |
+| First moves | about 12 Sep | about 12 Sep | about 12 Sep |
+| Everything finished (estimate, 5 h a week) | about late Nov | about late Nov | about Jan or Feb 2028 |
+| Extra money needed | £82 by 4 Jul, £708 by 12 Sep, £1,382 in all | £82 by 22 Aug, £1,382 in all by Oct | none before October, then £1,382 |
+| Main risk | £1,880 is spent on the spindle and air before the machine is known to go together; the spindle waits for weeks untested | the spindle arrives about 14 Sep, so a delay moves the system test | longest wait; a spindle ordered in early October meets the Chinese holiday (1 to 7 Oct) |
+
+All sums are before the unpriced parts. January has only £111.62 for the memory, disk, cast-in parts, wire and mould board.
+
+**Finishing in October does not fit the present hours.** Commissioning is four weeks in the timeline and came straight after first moves; air, the system test, the rack and the enclosure now come in between (two weeks each, estimated).
+
+**Open:** can the splash tub (`N02`) and rack (`A12`) go in with the gantry on (4.12)? If not, they move to order 4 or 5, about £365 at most. `A12`'s sheet metal is priced with its delivery shared with `M12` (order 4); ordered later it pays its own.
+
 ## Every line
 
 ### Wave 1: 31 lines, £1,177.03

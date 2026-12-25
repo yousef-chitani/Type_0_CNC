@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (task 41, waves and phases): review done, stages proposed, owner to choose
+- **Branch:** `claude/waves-and-phases-d9dc6e`, pushed. Merge into `claude/hopeful-sagan-28twty` only when the owner says yes; fetch first.
+- **Done:** all 122 parts-list lines checked, faults and money in `docs/wave-review-2026-12-25.md`. Owner's answers: D-530 (memory and disk in Wave 1), D-531 (stages instead of phases), D-532 (job, else a loan, for the gap).
+- **Nothing is changed yet** in `docs/bom.csv`, the schedule, timeline, run-up, owner list or `docs/must-verify.md`.
+- **Files and numbers:** this task owns `docs/bom.csv` and its generated files, `phase1-schedule.md`, `commissioning-timeline.md`, `run-up-to-order.md`, `owner-todo.txt`, `requirements.md`, D-530 to D-549. The simulations session (task 40) owns `linuxcnc/`, `electrical.md`, `NEXT_PROMPT.md`, the Fusion model.
+- **Exact next step:** ask the owner which structure of the review's "Proposal" section (2 is recommended) and whether "October of 2026" means 2027. Then ask Antigravity for live prices: memory, disk, the panel's parts (SMC, or cheaper ones that do the same job), M8 studs and inserts, 48 V and step/direction wire. Then edit `docs/bom.csv` (a stage and an order for each line), the generators that read `stage` 1 and 2, and the schedule files; `docs/must-verify.md` last.
+
 ## 25 Dec 2026 (113th session, retired by the owner): compressor, JLCCNC special, money
 - **State:** retired; nothing of it is running or uncommitted. Its cable box, print files and cable proposal were replaced by D-507, D-508 and D-510.
 - **Compressor (D-505, `P07`, £361.87, Wave 5):** budget line, no model chosen. Seal air flow is not in Jianken's papers; HSD states about 48 L/min for a bigger spindle. Einhell TE-AC 270/50 £288.95 (10 bar, back in stock 22 Jan, rated to run half the time); Hyundai HY27550X £298.99 is 7 bar maximum with no restart pressure stated, too low to be sure of the 6 to 7 bar tool release. Links and catches: the `P07` row. The full comparison is only in `C:/Users/FQN/claude-antigravity/outbox/20261225101455-00e825.json`.
@@ -15,23 +22,6 @@
 - **Owner to do, after the exams (7 and 14 Jan):** one message to Jianken: seal air flow and pressure, is glycol allowed, which pull stud (`docs/owner-todo.txt`).
 - **Left open:** Fusion may still hold an unsaved document with "EXAMPLE cables": close it without saving. Pump plugs `C07`, `C08`.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting"; the digital twin bundle there comes first.
-
-## 25 Dec 2026 (115th session): MUST VERIFY list before ordering (D-511)
-- **Done:** `docs/must-verify.md`: one table per order wave, each line marked simulate, ask, measure, test or decide, with today's state and source. The owner's rule: no wave is paid until its lines are ticked. Built from the repo's audits; **nothing was simulated or measured this session**, and no BOM, CAD or config was changed.
-- **Fails already on paper:** the safety circuit cannot start (1.1), no vent in the electronics bay (2.4), no V6 mould drawing and no studs or inserts in the casting (3.1, 3.2), Z plate too short for its motor mount (4.2), X home switch too late (4.6).
-- **Found again:** Gemini's clash report of 18 Dec (`C:/Users/FQN/claude-antigravity/outbox/20261217235209-9d3390.json`) was never checked. Its 69-step assembly order and viewer are only in `C:/Users/FQN/.gemini/antigravity/brain/9a698444-1355-4204-b897-12fbaf9fef2c/scratch/assembly-viewer/`, not in git.
-- **On this PC:** MATLAB R2026b with Simulink, Stateflow and Simscape Electrical (no Multibody, no PDE toolbox), KiCad with ngspice, Blender, cadquery, gmsh, scipy. No Docker and no WSL, so LinuxCNC cannot run here yet.
-- **Way of simulating chosen (D-512; the owner left it to Claude):** four linked checks, MATLAB for the physics only, no Simscape Multibody. The owner can add MATLAB toolboxes from the university licence: PDE Toolbox is the only one wanted, for parts 3 and 4.
-- **Also decided:** every fastener and hole numbered, tool and hand reach checked, covers last (D-513, D-514).
-- **Two sessions from here (owner, 25 Dec), independent of each other:**
-
-| | Task 40, simulations | Task 41, waves and phases |
-|---|---|---|
-| Branch | `claude/hopeful-sagan-28twty` | its own, merged here only on the owner's yes |
-| Only this one edits | `linuxcnc/`, `docs/electrical.md`, new scripts, results in `docs/must-verify.md`, `.claude/NEXT_PROMPT.md`, Fusion | `docs/bom.csv` and its generated files, `docs/phase1-schedule.md`, `docs/commissioning-timeline.md`, `docs/run-up-to-order.md`, `docs/owner-todo.txt`, `docs/requirements.md` |
-| D-numbers | D-515 to D-529 | D-530 to D-549 |
-
-- **Exact next step:** task 40: `.claude/NEXT_PROMPT.md`, part 1 (electronics). Task 41: review first, then the owner's choices.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
