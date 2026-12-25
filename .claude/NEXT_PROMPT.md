@@ -5,7 +5,15 @@
 CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 to 19 one simple hood for signal, separate power routes, long runs in slotted trunking and the cable holes cut (D-507, D-508, D-510); 20 is the same, only the view saved. Version 21: trunking at the real size from the maker's data sheet, the piece under the Y chain 37.5 x 25; 22 is the same, only the view saved.
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
-## Do this bundle: ends of the eight jobs
+## Do this bundle first: digital twin, part 1 (D-511, task 40)
+**Do not build before the owner says yes to the proposal below (asked in chat, 25 Dec).** Then write the short design in `docs/superpowers/specs/`, the plan, and start with 1.
+Proposal: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or fail against the line numbers of `docs/must-verify.md`. The real LinuxCNC setup drives the 3D machine. Not one big Simulink model.
+- [ ] **1. Electronics, before 18 Jan** (lines 1.1 to 1.4, 2.1 to 2.5): safety circuit in every fault state; the LinuxCNC setup against simulated hardware; supply, plug, heat, motor torque. LinuxCNC needs Debian 12: ask before installing WSL, or use a cloud session as on 8 Nov.
+- [ ] **2. Assembly:** check the 8 reported clashes on `Type_0_v6.1`, then the 69-step order with screw and tool access. Whatever touches the casting first (3.1).
+- [ ] **3. Motion:** the whole machine swept over its travel, driven by LinuxCNC; tool change; bending and ringing.
+- [ ] **4. Mould, before 1 March:** drawing and board cuts, build and demould order, wall pressure, curing heat, plate bow as a range.
+
+## Then this bundle: ends of the eight jobs
 - [ ] **1. Z motor `M10` is out of stock** (Wave 1). Owner, 25 Dec: keep it and `E05` as they are and look again close to ordering. If it is not back by the week of 18 Jan: `24E1KBK20-30` fits (`docs/v6-part-a-checks.md`, "In stock instead"). **Also:** UK import VAT on the German order (`M09`, `M14`, `E36`) is in no total: about £54.
 - [ ] **2. Consumables and collets: done 25 Dec (D-502), six things left to price.** Not in any line: plain M20 gland for the 11.9 mm mains flex (rear panel, D-508), shim stock, 7.8 mm drill (before the reamer `X28`), Z brake 2-core (C21, about 3.5 m), 48 V wiring (C11), step/dir pairs (C54).
 - [ ] **3. Interlock bracket (`E15`, CZ-93B).** Antigravity found sizes only on a reseller's drawing that is not CNTD's own (31 x 92.5 x 31.5, 2 x M4 on 20). CNTD's own PDF is linked on https://www.cntd.com/limit-switch/safety-door-switch/cz-93-series/cz-93cpm , not opened yet: ask the owner before downloading it. No stand-in. It hangs under the front top rail (X -325 to 325, Y -100 to -80, Z 874 to 894).
@@ -19,6 +27,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 
 ## Files to load (exact paths + line ranges)
+- `docs/must-verify.md`: whole file. `docs/electrical.md:26-52`; `linuxcnc/type0/` for part 1.
 - `.claude/CODEMAP.md:1-20`; `docs/HANDOVER.md`: the top entry only.
 - `docs/bom.csv`: single rows with Python's `csv`, never the whole file.
 - `docs/v6-cable-schedule.md`: search "Chain drawn and checked".

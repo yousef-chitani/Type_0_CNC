@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (115th session): MUST VERIFY list before ordering (D-511)
+- **Done:** `docs/must-verify.md`: one table per order wave, each line marked simulate, ask, measure, test or decide, with today's state and source. The owner's rule: no wave is paid until its lines are ticked. Built from the repo's audits; **nothing was simulated or measured this session**, and no BOM, CAD or config was changed.
+- **Fails already on paper:** the safety circuit cannot start (1.1), no vent in the electronics bay (2.4), no V6 mould drawing and no studs or inserts in the casting (3.1, 3.2), Z plate too short for its motor mount (4.2), X home switch too late (4.6).
+- **Found again:** Gemini's clash report of 18 Dec (`C:/Users/FQN/claude-antigravity/outbox/20261217235209-9d3390.json`) was never checked. Its 69-step assembly order and viewer are only in `C:/Users/FQN/.gemini/antigravity/brain/9a698444-1355-4204-b897-12fbaf9fef2c/scratch/assembly-viewer/`, not in git.
+- **On this PC:** MATLAB R2026b with Simulink, Stateflow and Simscape Electrical (no Multibody, no PDE toolbox), KiCad with ngspice, Blender, cadquery, gmsh, scipy. No Docker and no WSL, so LinuxCNC cannot run here yet.
+- **Exact next step:** the owner's yes to the way of simulating, then `.claude/NEXT_PROMPT.md`.
+
 ## 25 Dec 2026 (112th session, last part): cable routes final, long runs in trunking (D-510)
 - **Done:** the owner approved D-507 and D-508 and asked for perforated channel on every long run. `Type_0_v6.1` version 21 (22 is the same, only the view saved): 5 pieces of slotted trunking at the real size from the maker's data sheet, the 7 cable holes cut in the bench, base plate, Y tubes and rear panel. 0 clashes. `docs/sketches/v6-cable-routes.png`; sizes and places: `docs/v6-cable-schedule.md`, "Entry of all the cables".
 - **Parts list:** `E29` and the PowerCON set out, `E36` 2 sets, `E32` 4 x 2 m (£22.68). Wave 2 £572.04, Wave 3 £570.16, Phase 1 £6,142.29. Nothing ordered.
@@ -13,14 +20,6 @@
 - **Not checked:** drive cooling under the trunking; hoses in the Y chain.
 - **Left:** a plain M20 gland for the mains flex, in no line yet; pump plugs C07 and C08.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Do this bundle".
-
-## 25 Dec 2026 (114th session): the coolant tank is a bucket (D-509)
-- **Done:** `S10` £59.66 with a £14 coolant oil budget, was £111.40 without oil; Phase 2 £738.28, Phase 1 unchanged at £6,158.62. In the model (`Type_0_v6.1` version 18, `tools/fusion/v6_coolant_bucket.py`): coolant bucket under the drain, spindle's bucket at the left front, printed drain strainer (`cad/v6/print/Drain_Strainer.stl`). `docs/sketches/v6-coolant-bucket.png`. Nothing ordered or printed.
-- **Changed from the proposal:** the spindle's bucket moved, because it blocked the coolant bucket's way to the side door. The hoses now need about 12.4 m: order 15 m in one piece with `S05` in Wave 5; the extra £2.50 is in `S10`.
-- **Checked:** no solid overlap with any body; the way out to the door against bounding boxes, smallest gap 22. **Not checked:** the pump's real size (the model has an old placeholder), the bucket's rim and lid, the real flow (about 4 L/min is calculated), hose routes.
-- **Pump size not found:** eBay blocks curl and Antigravity. `S05` buys the same pump in Wave 5: measure it, put the size in `PUMP` in the script and run it again, before `S10` is ordered (Phase 2). Socks (250 long) and pipe (41 outside) are real sizes now.
-- **Left:** choose the coolant oil before ordering `S10` (Phase 2): the £14 is a budget (owner, 25 Dec); take one that names aluminium.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

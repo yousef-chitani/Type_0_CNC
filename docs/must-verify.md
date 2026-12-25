@@ -1,0 +1,95 @@
+# MUST VERIFY before ordering (25 Dec 2026)
+
+**Rule (owner, 25 Dec 2026, D-511): a wave is not paid for until every line in its table is ticked.** Everything that can be simulated is simulated first.
+
+**How each line is settled**
+- **SIM**: simulated or calculated on this PC, no parts needed.
+- **ASK**: only the seller or the maker's drawing can answer.
+- **MEASURE**: a cheap part already here is measured before a dearer one is ordered.
+- **TEST**: a small physical test. No simulation can replace it.
+- **OWNER**: a decision.
+
+**Where this comes from.** The repo's own audits and notes, named in the last column. Nothing was measured again for this list. "Reported" means Gemini found it in `Type_0_v6` on 18 Dec; nobody has checked it, or looked at whether `Type_0_v6.1` still has it.
+
+## The seven most expensive ones
+| # | What could go wrong | Money at risk |
+|---|---|---|
+| 1 | The safety circuit cannot start the machine as drawn (1.1) | Contactors, e-stop and reset button are in Wave 1 |
+| 2 | The casting is poured without its studs, inserts or tapped strips (3.1) | The whole pour, £570.16 of Wave 3, and weeks |
+| 3 | There is no V6 mould drawing, and less than half of the assumed board is bought (3.2) | As above |
+| 4 | Rail seats lift the rails by about 3, and every riser is then too low (4.1) | JLCCNC plates and risers, £229.31 |
+| 5 | Plates are made with holes in the wrong place (4.2, 4.3) | £229.31 + £195.75 + £88.11 |
+| 6 | The machine is finished but does not hold ±0.02 (4.7) | Everything |
+| 7 | The spindle arrives and cannot be used: air, pull stud, drive settings (5.1 to 5.4) | £1,154.36 + £171.29 |
+
+## Wave 1: 18 to 24 January, £1,177.03
+| # | Verify | How | State today | Source |
+|---|---|---|---|---|
+| 1.1 | [ ] E-stop, reset, both contactors, Z brake and "PC alive" work together, also with one contactor welded, a broken wire, or the PC dead | SIM, OWNER | **Fails:** "PC alive" has no output and no logic, so it cannot start. The weld check is not in LinuxCNC | `electrical.md` §2 |
+| 1.2 | [ ] The Mesa output can hold K1's coil (0.1 to 0.25 A); `E21` has 2 NO contacts; 8 wires fit a console plug that has 6 pins | ASK, SIM | Open. The parts list says 2 NO | `electrical.md` §2 |
+| 1.3 | [ ] The LinuxCNC setup runs, with the second Y motor and the inverted home switches | SIM | **Never run** since the change on 25 Dec. Travel limits are still the old machine's (570 x 250 x 150) | `linuxcnc.md` §4, task 19 |
+| 1.4 | [ ] Z motor: in stock, or `24E1KBK20-30` instead. Enough torque at Z speed, and it bolts to the real mount (holes on 50 against 49.5) | SIM, ASK | Out of stock on 25 Dec | `v6-part-a-checks.md` |
+| 1.5 | [ ] Belt pulleys `M15`: the option in the basket is bore 10, to suit the shafts | ASK | The parts list says 10. The model is reported to show 6 | `M15`; Gemini, 18 Dec |
+| 1.6 | [ ] The frame tubes are still right with rail seats, and all their holes are in the model | SIM | Reported: about 30 M6 holes missing. Order lengths checked | Gemini, 18 Dec; audit §6 |
+| 1.7 | [ ] The level `X02` states its sensitivity | ASK | Open | `owner-todo.txt` |
+
+## Wave 2: 25 to 31 January, £572.04
+| # | Verify | How | State today | Source |
+|---|---|---|---|---|
+| 2.1 | [ ] X and Y motors have the torque at cutting and rapid speed, with the real moving weight | SIM, ASK | No torque curve from StepperOnline yet; cutting planned at 2.5 to 3.5 m/min until then | `v6-improvements.md` C7 |
+| 2.2 | [ ] The 48 V supply carries 4 drives, and braking does not push it past the drives' 48 V limit | SIM | Size recalculated and right. No calculation of the braking found | audit §6, D-461 |
+| 2.3 | [ ] The 13 A plug and flex: 13.5 to 18 A estimated at full spindle power | SIM, OWNER | Open: 6.0 A drive limit, then measure, or a 16 A circuit | audit §4 |
+| 2.4 | [ ] The electronics bay stays under 40 °C | SIM | **Fails on the estimate:** 26 K over the room, 46 K at full power, with no vent drawn | `electrical.md` §7 |
+| 2.5 | [ ] Every wire has two ends, a pin, a size and a length | SIM | 53 runs listed on 18 Dec; the 48 V and step/dir wires are in no parts line | `v6-cable-runs.csv` |
+| 2.6 | [ ] `LADN20` blocks fit the contactors that arrived from Wave 1 | MEASURE | Wait for the parts if they come in time | D-494 |
+
+## Wave 3: 1 to 7 March, £570.16 (the mould and the casting)
+| # | Verify | How | State today | Source |
+|---|---|---|---|---|
+| 3.1 | [ ] Everything that touches the casting is final: 12 studs, 8 M8 inserts, 10 M4 rack fixings, 2 rack strips, 8 cylinder mount fixings, the drain, rack stop (a) or (b) | SIM, OWNER | **Not in the model.** Studs 1 and 4 clash with plate screws: move to Y 120. Two front corner blocks must go | audit §3; Gemini, 18 Dec |
+| 3.2 | [ ] The mould is drawn board by board and fits the boards bought | SIM | **No V6 mould drawing.** 1.28 m² bought, 2.98 m² assumed | audit §3, `F10` |
+| 3.3 | [ ] The boards go together, the slope can be made from straight cuts, and the casting comes out | SIM | The drain former has no way out yet; the pockets have no taper | `knowledge/07` §7 |
+| 3.4 | [ ] The walls do not bulge or leak, and the formers do not float or move while tamping | SIM | Not calculated | - |
+| 3.5 | [ ] Air can get out from under the steel plate | SIM, TEST | No vent holes drawn | `knowledge/07` §4 |
+| 3.6 | [ ] The steel plate stays flat enough once bonded | SIM for the range, **TEST** for the answer | Estimate 0.04 to 0.75 mm | `knowledge/07` §4 |
+| 3.7 | [ ] The tent holds 20 °C, then 50 °C for 16 h, in a 5 °C shed; the thick parts do not overheat | SIM, then **TEST** it empty | The 500 W heater is short: about 540 W is lost | `v6-improvements.md` B |
+| 3.8 | [ ] It can be lifted: about 44 kg of casting plus about 27 kg of steel plate | SIM, OWNER | No hoist or lifting point in the parts list | `knowledge/07` §7 |
+| 3.9 | [ ] Coolant runs to the drain, and the one silicone seam holds | SIM, then **TEST** on a brick | Slope never checked | `knowledge/07` |
+
+## Wave 4: 26 April to 2 May, £1,100.80 (rails, screws, plates)
+| # | Verify | How | State today | Source |
+|---|---|---|---|---|
+| 4.1 | [ ] The rail seat method and height, then every riser, screw length and home sensor at that height | **MEASURE** the tubes, then SIM | The model has no seats | `v6-improvements.md` A1 |
+| 4.2 | [ ] The Z plate fits the real `HM10-60` mount | SIM | **Fails:** the plate is about 40 too short | `M13` |
+| 4.3 | [ ] The reported clashes: Z plate rail holes 5 low, BF12 riser holes 0.75 off, three M6 x 30 misplaced, BK12 insides 3.5 low, spindle clamp screws, rack bolts | SIM | Reported, not checked | Gemini, 18 Dec |
+| 4.4 | [ ] The real spindle clamp's holes and height | **MEASURE:** buy `S03` (£21.99) early | It sits 5 closer than the model | audit §1, 7 |
+| 4.5 | [ ] The whole machine can be put together: each part has a way in, each screw a straight path and room for a key | SIM | A 69-step draft exists. It leaves out the bench, enclosure, electronics, tool access and servicing | `handover-archive.md`, 107th |
+| 4.6 | [ ] Nothing touches over the full X, Y and Z travel with chains, hoses, bellows and doors; all 14 tools change; home switches trip before the hard stops | SIM | Checked in parts. **X fails:** at most 0.5 of warning before the block hits the riser. The tool change has not been checked with the coolant fitting and hose | audit §4, §8 |
+| 4.7 | [ ] How far the tool moves under load, with the tram plate, clamp and joints included, and at what speeds it may ring | SIM | At 200 N it is over 20 µm in X and Y. **±0.02 is not shown.** Only the beam's ringing is estimated | `v6-part-a-checks.md` A6 |
+| 4.8 | [ ] LiMo: hole spacing of the motor mounts, end machining, class H, delivery | ASK | Look on the site and in the basket first | `owner-todo.txt` |
+| 4.9 | [ ] The parts files sent to JLCCNC are the same as the final model | SIM | Do last, on the day | - |
+
+## Wave 5: 28 June to 4 July, £2,055.61 (the spindle)
+| # | Verify | How | State today | Source |
+|---|---|---|---|---|
+| 5.1 | [ ] How much air the seal uses, then the compressor `P07` (£361.87 budget) | ASK Jianken | Not asked yet | `owner-todo.txt` |
+| 5.2 | [ ] The spindle cannot start unclamped, and the drawbar cannot open while it turns | SIM, OWNER | No interlock drawn: hand valve or solenoid valve | audit §4 |
+| 5.3 | [ ] LinuxCNC drives this spindle drive, and the spindle stops when the link is lost | SIM the logic, **TEST** the drive | The setup still loads the driver for a different model | `electrical.md` §6 |
+| 5.4 | [ ] The pull stud type; antifreeze allowed in the spindle | ASK Jianken | Pull stud asked 12 Dec, no answer | `owner-todo.txt` |
+| 5.5 | [ ] The water loop keeps the spindle cool for a normal job | SIM | Accepted: about 1 to 2 hours of hard cutting | D-135 |
+| 5.6 | [ ] Screw counts from the assembly steps match the parts list | SIM | Needs 4.5 | plan Task 6 |
+
+## Wave 6: 6 to 12 September, £626.65
+| # | Verify | How | State today | Source |
+|---|---|---|---|---|
+| 6.1 | [ ] The vise bolts to the plate's hole grid | SIM, ASK | Vise hole spacing not known | `tooling-list.md` |
+| 6.2 | [ ] The touch probe's signal can be read by the Mesa | SIM | It is the opposite type (NPN) and needs a resistor; no input chosen | `X23` |
+| 6.3 | [ ] The holder and pull stud fit the spindle that arrived | **MEASURE** | Needs the spindle | `owner-todo.txt` |
+
+## What a simulation cannot prove
+A pass on screen does not settle these. They need the part or a test:
+1. How straight and flat the real tubes are (measure them in February).
+2. Whether this epoxy and stone mix fills and bonds (bricks, 22 March).
+3. How much the plate bows. The answer depends on shrinkage nobody has measured, so the simulation only gives a range.
+4. Whether sellers send what they drew: hole spacing, sensor type, contacts.
+5. Whether the finished machine holds ±0.02. The simulation can show that it cannot; only cutting and measuring shows that it can.
