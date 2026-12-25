@@ -21,21 +21,21 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (319 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (320 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  v6/  (83 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
+  v6/  (84 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (68 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (262 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (264 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (59 files)  # SVG sketches from tools/task28_sketches.py
+  sketches/  (61 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (15 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
@@ -43,9 +43,9 @@ firmware/  (4 files)
 linuxcnc/  (14 files)
   type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (5 files)  # simulator ini builder + checks
-tools/  (89 files)  # calc scripts, BOM generators, hook
+tools/  (91 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (39 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (40 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
 ```
 <!-- /AUTO:tree -->
@@ -174,6 +174,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_cabinet_3zone_layout.py` (303) Rearrange Type_0_v6 Electronics Cabinet into Strict 3-Zone Isolation (D-409).  
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
+- `tools/fusion/v6_cable_chain.py` (85) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws. DRAFT, 25  
+  box(x0, x1, y0, y1, z0, z1), cyl(p, q, d), cut(b, *t), add(b, *t), swap(b), chain(af, am, c, w0, zl, ax), centre(af, am, L), support(u0, u1, uh, face, out, ztop, zh, a...
 - `tools/fusion/v6_cable_entry_example.py` (79) EXAMPLE for the owner (25 Dec 2026, not approved): cable entry box for the 8 motor sockets (D-492), beside the  
   run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
@@ -273,6 +275,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), draw_2020(ax, x0, z0, label, fc, ec), build()
 - `tools/v6_cabinet_wiring_sketch.py` (248) True-scale 500x500 mm Electronics Cabinet Layout with STRICT 3-Zone Isolation:  
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, zorder), wire(ax, pts, color, lw, ls, label, zorder), build()
+- `tools/v6_chain_clearance.py` (87) Clearance of the cable chain E14 (MHTNC 25 x 77, R75) and its printed supports over full X and Y travel (460 e  
+  rr(a, b), rect_arc(q, c, zc, ro, ri), gap(q, w, xf, xm, c, zlow, w0, w1), centre(xf, xm, L), sweep(ax, xf, xm0, sgn, travel, L, zlow, w0, w1, groups, N)
 - `tools/v6_chain_size_sketch.py` (78) Why the 25 x 38, R55 cable chain does not work for the X axis (sizes: docs/v6-cable-schedule.md).  
   chain(ax, x, w_in, w_out, y), ring(ax, x, y, d, colour, ec, ls), dim(ax, x0, x1, y, text, colour), small(ax, x, y), main(out)
 - `tools/v6_error_budget.py` (92) V6 error budget (A6, part E of docs/v6-improvements.md): tool movement at 200 N, term by term.  

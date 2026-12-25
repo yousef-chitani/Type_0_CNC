@@ -6,18 +6,20 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (112th session): the owner's eight jobs
+- **Written, not run:** LinuxCNC (Z 400 steps/mm, home inputs inverted, second Y motor, D-496); keyboard firmware `firmware/keyboard/type0_60/` (never compiled). **Drawn, not approved:** both cable chains, their 8 printed supports and the mini PC's two screws, in the Fusion file `Type_0_v6.1 cable chains DRAFT`.
+- **Parts list (D-497, D-499):** `E35` plug, flex, earth, network lead; `E36` Z motor cables; `E37` fuses; `X21` with the Z axis screws, `X25` new, `X03` dropped; `N01`, `N02` for the smaller enclosure; `E12` text. Phase 1 £5,669.75. Waves 4 to 6 are about £30 over the April payment, £117 with JLCCNC delivery.
+- **`docs/electrical.md`** matches the parts list; spindle current 6.0 A; 5 open e-stop points at the end of its section 2, reported and not changed. `docs/owner-todo.txt` rewritten, old 28-week plan removed.
+- **Found:** the Z motor `M10` (15 Jan order) is out of stock. The X chain fits only if its bracket and the X home sensor swap places on the roller (`docs/v6-cable-schedule.md`).
+- **`Type_0_v6.1` has unsaved changes that no session made.** Nobody saves, closes or reloads it until the owner says what they are.
+- **Left:** interlock bracket (the model's `E15` is a plain box and no drawing was found); consumables, extra 6 mm collets and the gantry's flexible earth in the parts list. Answers land in the Antigravity `outbox/`: `20261225095308-66e9e9` (consumables) and the task "Interlock size, chain pitch, Z brake motor stock".
+- **Exact next step:** `.claude/NEXT_PROMPT.md`.
+
 ## 25 Dec 2026 (111th session): brass plates sketched, on hold (D-493)
 - **Done:** two plates sketched, no shared information: `docs/sketches/v6-nameplates.png`, from `tools/nameplate_sketch.py`. The owner wants them among the first parts milled on the machine.
 - **Checked on the drawing only:** a 1 mm cutter reaches 99.9 % of the oval's background and 99.4 % of the data plate's open background; the data plate's small lettering needs an engraving cutter. The finest serif strokes are under 0.5 mm.
 - **Left, not before commissioning:** confirm the wording ("Swansea", "001", "2027" are proposals), CAD of both parts, measured travels; price the brass and two cutters before the 6 Sep 2027 order (`docs/tooling-list.md`, end).
 - **Exact next step:** unchanged by this: `.claude/NEXT_PROMPT.md`, job 1.
-
-## 25 Dec 2026 (110th session): the owner's eight jobs, only prices read
-- **The owner's list, in order of importance:** `.claude/NEXT_PROMPT.md`. **None of the eight jobs is finished**; no BOM line, CAD, LinuxCNC file or guide was changed. Stopped at about 194k tokens, late against the 130k rule: reading the start-up files whole took most of it.
-- **Wave 2 prices read by curl, 25 Dec, inc VAT, TLC-Direct (not in the BOM yet):** 3-core 1.5 mm2 H07RN-F flex £1.94 a metre (`/Products/CAHO7RNF1dot5slash3.html`); Masterplug heavy duty 13 A plug, TL RPT13W, £2.04 (fuse not confirmed; `/Main_Index/Wiring_Accessories_Menu_Index/Plugs_Tops/index.html`); Cat5e lead 2 m £1.38, 3 m £1.50 (`/Products/CX302R.html`, `CX303R.html`); green-yellow 4 mm2 6491X £0.72 a metre, 6 mm2 £1.03, cut to length (`/Main_Index/Cable_Index/Singles_2/index.html`, `Singles_1`). `E31` comes from the same shop, so one basket. **Not seen:** TLC's delivery charge (its page fills in by script).
-- **Still to find:** a flexible earth for the gantry (run C42; 6491X is not flexible, and TLC's tri-rated page shows 100 m reels only), DIN fuse terminals and 2 A fuses, the Z motor cable set, the colour of `E13`'s mains wire. Runs C11 (48 V) and C54 (step/dir twisted pairs) are in no BOM line either.
-- **Blocked to curl:** StepperOnline, Toolstation, CPC, Amazon search. Sent to Antigravity as task `20261225094416-27f63a` (motor cables, fuse terminals, plug and flex); it was queued behind another session's task. Answer: `C:/Users/FQN/claude-antigravity/outbox/20261225094416-27f63a.json`.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, job 1.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
@@ -32,7 +34,7 @@
 ## 8. Key files
 | File | What |
 |---|---|
-| `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6`** (V6, D-383 on; `Type_0_v5` and `Type_0_v4` are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
+| `docs/assembly.md`, `cad/v2/assembly.py`, `cad/v2/out/assembly/` | **Old** CadQuery assembly of the fixed-gantry design: superseded by the Fusion 360 models (D-137, D-183); **the live CAD is `Type_0_v6.1`** (D-488; `Type_0_v6` and older are prior versions). `cad/v2/out/assembly/cast_in_features.md` has a section for the old EG tub |
 | `cad/vendor/` | Manufacturer STEP files (and the Z motor PDF) used by the assembly |
 | `docs/decisions.md` | Decision log D-01 … D-463 |
 | `docs/open-questions.md` | What's still open, in priority order |
@@ -50,12 +52,12 @@
 | `docs/v4-pour.md` | V4 lean EG fill quantities (`23.5 L`) and pour/tamping order (`D-315`, `D-336`) |
 | `docs/eg-moulds.md`, `aggregates.md`, `epoxy-options.md` | Casting notes (partly v1 sizes: use the assembly for sizes) |
 | `docs/bom.csv` + generated `bom.md`, `phase1-bom.xlsx`, `phase1-cost.md` | Parts and costs |
-| `docs/phase1-schedule.md` | Timeline and order waves |
+| `docs/phase1-schedule.md` | Order waves (the dated plan is `docs/commissioning-timeline.md`) |
 | `docs/price-check-task-*.md`, `docs/cad-download-task.md`, `docs/supplier-messages.md` | Task files for the owner's local session, message drafts |
 | `docs/review-task-eg-design.md`, `docs/review-eg-design-report.md` | EG design review: brief and report |
 
 ## 9. Working notes for the next session
-- **Fusion 360 MCP:** configured in Antigravity via plugin `fusion-mcp` (`http://127.0.0.1:27182/mcp`). `Type_0_v6` is the live V6 design (`Type_0_v5` and `Type_0_v4` are prior versions); do not save Fusion documents unless asked by the owner.
+- **Fusion 360 MCP:** configured in Antigravity via plugin `fusion-mcp` (`http://127.0.0.1:27182/mcp`). `Type_0_v6.1` is the live design (D-488). Saving is allowed if the model is not broken (D-453), with a version note.
 - **CadQuery** isn't preinstalled in the cloud container: `pip install cadquery` (about 1 minute). `python cad/v2/assembly.py` takes about 2–3 minutes (vendor STEP import + clash check at 3 positions); `--envelopes` skips the vendor models.
 - After changing the assembly, also run `cad/v2/enclosure.py`, `cad/v2/bench.py` and `cad/v2/base_cores_sketch.py` (they read `cad/v2/out/assembly/assembly_data.json` or the assembly numbers), and regenerate `cast_in_features.md` from the `features` list in `assembly_data.json` (one table per casting; no script in the repo).
 - **Views:** `python cad/v2/render_views.py` re-renders the PNG views in `cad/v2/out/assembly/` (about 3 minutes; run it after `assembly.py`).

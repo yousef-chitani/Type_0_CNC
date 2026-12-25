@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 25 Dec 2026 (110th session): the owner's eight jobs, only prices read
+- **The owner's list, in order of importance:** `.claude/NEXT_PROMPT.md`. **None of the eight jobs is finished**; no BOM line, CAD, LinuxCNC file or guide was changed. Stopped at about 194k tokens, late against the 130k rule: reading the start-up files whole took most of it.
+- **Wave 2 prices read by curl, 25 Dec, inc VAT, TLC-Direct (not in the BOM yet):** 3-core 1.5 mm2 H07RN-F flex £1.94 a metre (`/Products/CAHO7RNF1dot5slash3.html`); Masterplug heavy duty 13 A plug, TL RPT13W, £2.04 (fuse not confirmed; `/Main_Index/Wiring_Accessories_Menu_Index/Plugs_Tops/index.html`); Cat5e lead 2 m £1.38, 3 m £1.50 (`/Products/CX302R.html`, `CX303R.html`); green-yellow 4 mm2 6491X £0.72 a metre, 6 mm2 £1.03, cut to length (`/Main_Index/Cable_Index/Singles_2/index.html`, `Singles_1`). `E31` comes from the same shop, so one basket. **Not seen:** TLC's delivery charge (its page fills in by script).
+- **Still to find:** a flexible earth for the gantry (run C42; 6491X is not flexible, and TLC's tri-rated page shows 100 m reels only), DIN fuse terminals and 2 A fuses, the Z motor cable set, the colour of `E13`'s mains wire. Runs C11 (48 V) and C54 (step/dir twisted pairs) are in no BOM line either.
+- **Blocked to curl:** StepperOnline, Toolstation, CPC, Amazon search. Sent to Antigravity as task `20261225094416-27f63a` (motor cables, fuse terminals, plug and flex); it was queued behind another session's task. Answer: `C:/Users/FQN/claude-antigravity/outbox/20261225094416-27f63a.json`.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`, job 1.
+
 ## 24 Dec 2026 (109th session): pre-order audit
 - **Done:** agents checked every area, and others tried to disprove each finding: 110 findings, 69 upheld, 39 corrected, 1 rejected, 1 unproven. Report: **`docs/pre-order-audit-2026-12-24.md`**. The audit itself changed no BOM, CAD, decision or order.
 - **Worst:** Wave 1: `T03` needs 7 lengths, the bench partition is 76 short (sump open to the 230 V bay), `T18` still buys drawers. Wave 4: Z screw 300 too short (order 350), 650 rails do not fit (order 625), X screw 742.5. LinuxCNC: Home All would drive Z down; Z scale must be 400. Phase 1 has no air for the spindle.
