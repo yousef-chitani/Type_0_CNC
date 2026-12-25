@@ -1,6 +1,6 @@
 # Digital twin, part 1: electronics (design and plan, 25 Dec 2026)
 
-**Status: built and run on 25 Dec 2026, results next; the LinuxCNC test (1.3) runs in a cloud session.** Task 40, D-511, D-512 (the owner left the way of building to Claude). Settles lines 1.1 to 1.4 and 2.1 to 2.5 of `docs/must-verify.md`.
+**Status: built and run on 25 Dec 2026, results next; the LinuxCNC test (1.3) ran in a cloud session.** Task 40, D-511, D-512 (the owner left the way of building to Claude). Settles lines 1.1 to 1.4 and 2.1 to 2.5 of `docs/must-verify.md`.
 This page holds the facts already dug out of the long files, so a session does not have to read them again. "Read" means read in a file, not tested.
 
 ## Results, 25 Dec 2026
@@ -10,7 +10,7 @@ Run each with `python -X utf8 tools/twin/<name>.py`. Everything here is simulate
 |---|---|---|
 | 1.1 | `safety_circuit.py` (1,059 runs, the real `machine.hal` and `hm2.hal`) | **FAIL as drawn:** it cannot start. **Fix B passes** together with the two drive settings below. **Fix A fails:** with K1 welded, reset brings the mains back |
 | 1.2 | the same | PASS: a coil takes 0.225 A (5.4 W, Schneider LC1D09BD sheet) of the 0.5 A a Mesa output gives. Both coils straight from one output would take 0.45 A: too close, hence the relay |
-| 1.3 | `hal_sim.py` | PASS for the four inverted home inputs only. The 26 checks: cloud session |
+| 1.3 | `hal_sim.py` | PASS for the four inverted home inputs. **The simulator test passes, 33 of 33 in three runs** (the 26 old checks and 7 new). It found two risks, below. Report: `docs/linuxcnc-sim-test-2026-12.md` on branch `claude/admiring-pasteur-e2ncuv`, not merged |
 | 1.4, 2.1 | `motors.py`, with the maker's torque curves from stepperonline.co.uk | PASS. X and Y have 2.6 times what a 300 N cut at 3.5 m/min needs, and 2 times up to about 4.5 m/min. Both Z motors pass; the one in stock (`24E1KBK20-30`) has 3.1 times what drilling needs. Moving weights: Z 12.6, X 29.2, Y 71.3 kg |
 | 2.2 | `power.py` | PASS: 286 W of 452 W with all axes cutting at 3.5 m/min. Braking stays under 48 V if each motor still carries 1.1 to 1.8 A of its 5 A while stopping. That current is not published: set 43 V, not 45, and read the peak on the bench |
 | 2.3 | `power.py` | **FAIL:** 13.9 to 19.2 A at the drive's 6.0 A limit. The plug can pass 10 A from about 900 W at the spindle, 13 A from about 1,500 W |
@@ -18,6 +18,11 @@ Run each with `python -X utf8 tools/twin/<name>.py`. Everything here is simulate
 | 2.5 | `wires.py` on the new `docs/v6-wire-list.csv` (one row per core) | **Pins PASS:** 13 inputs and outputs and 4 step channels go where LinuxCNC expects them. **Safety wiring PASS:** wire for wire the circuit that passed 1.1 with fix B. **Parts FAIL:** see below |
 
 Plug and heat were calculated a second time in MATLAB (`power_check.m`): the same to 0.1 A and 1 K. Both use the same assumed values, so this checks the sums, not the assumptions. Motors and supply are simple sums and were done in Python only, not in MATLAB as D-512 says.
+
+**Two homing risks from the LinuxCNC test, for the owner (fixes tried in copies only):**
+- **A stuck or unplugged Y home sensor racks the gantry:** one Y motor stops, the other drives on for 500 mm at 10 mm/s with no e-stop. Fix in `machine.hal`: e-stop when Y1 and Y2 are more than 5 mm apart (it stopped them about 6 mm apart, and all 33 checks still pass).
+- **After an e-stop the axes still count as homed,** though the motors lost power, and a fast move is accepted. Fix in `type0.ini`: `VOLATILE_HOME = 1` on all four joints. Cost: homing after every e-stop, and five checks to turn round.
+- Fix B and these two change the same files and have **not been tried together**: put all in at once, then run `safety_circuit.py` here and the 33 checks in the cloud again.
 
 **Wires, what is missing (for the owner or task 41):**
 - **In no parts line:** 48 V wire 1.5 mm² 4.0 m (C11); 6-core 0.5 mm² 1.8 m for the console (C30); 2-core 0.5 mm² 4.5 m for the Z brake, for moving chains (C21; the 3.5 m noted in `E36` is too short); 2 screened pairs 2.4 m for step and direction (C54); 3-core 0.25 mm² 10.8 m to lengthen the four home sensors, for moving chains; 2-core 2.0 m for the flow switch (C60); screened pair 1.2 m to the spindle drive (C71); HDMI lead (C72). Lengths are net: add some.
