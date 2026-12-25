@@ -6,22 +6,20 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (118th session, task 41): prices asked, orders checked, stopped at the context limit
+- **Branch:** `claude/build-stages-336518`, pushed. Cut from `claude/waves-and-phases-d9dc6e`, which it contains. Merge into `claude/hopeful-sagan-28twty` only when the owner says yes; fetch first.
+- **Done:** the eight orders checked by script (104 lines, each once). Two price tasks sent to Antigravity; the answers were not in when this was written. Cast-in parts, new lines and generator changes worked out: `docs/wave-review-2026-12-25.md`, "Ready for the change to stages".
+- **Found:** the fixture plate's M8 x 45 screws (`X21`) are too long for the inserts chosen in November; the "about £54" import VAT could not be worked out again.
+- **Not changed:** `docs/bom.csv`, the generators, the schedule files, `docs/must-verify.md`. No new D-number; the next free one is D-534.
+- **Waiting for the owner:** does "October of 2026" mean 2027 (D-532)? The cast-in parts (table in that section).
+- **Exact next step:** read that section, then the two answers in `C:/Users/FQN/claude-antigravity/outbox/`. Check them by curl, propose one air set instead of `P07`'s filters and the panel's, and show the owner the final orders with totals. After the yes: generators, `docs/bom.csv`, the schedule files, `docs/must-verify.md` last. This is not in `.claude/NEXT_PROMPT.md`: the simulations session owns that file.
+
 ## 25 Dec 2026 (task 41, waves and phases): review done, structure 2 chosen (D-533)
 - **Branch:** `claude/waves-and-phases-d9dc6e`, pushed. Merge into `claude/hopeful-sagan-28twty` only when the owner says yes; fetch first.
 - **Done:** all 122 parts-list lines checked, faults and money in `docs/wave-review-2026-12-25.md`. Owner's answers: D-530 (memory and disk in Wave 1), D-531 (stages instead of phases), D-532 (job, else a loan, for the gap), **D-533 (structure 2: one order per stage).** Next free number: D-534.
 - **Nothing is changed yet** in `docs/bom.csv`, the schedule, timeline, run-up, owner list or `docs/must-verify.md`.
 - **Files and numbers:** this task owns `docs/bom.csv` and its generated files, `phase1-schedule.md`, `commissioning-timeline.md`, `run-up-to-order.md`, `owner-todo.txt`, `requirements.md`, D-530 to D-549. The simulations session (task 40) owns `linuxcnc/`, `electrical.md`, `NEXT_PROMPT.md`, the Fusion model.
 - **Exact next step:** structure 2 is chosen, do not ask again. Ask the owner only whether "October of 2026" means 2027. Then ask Antigravity for live prices: memory, disk, the panel's parts (SMC, or cheaper ones that do the same job), M8 studs and inserts, 48 V and step/direction wire. Then edit `docs/bom.csv` (a stage and an order for each line), the generators that read `stage` 1 and 2, and the schedule files; `docs/must-verify.md` last.
-
-## 25 Dec 2026 (113th session, retired by the owner): compressor, JLCCNC special, money
-- **State:** retired; nothing of it is running or uncommitted. Its cable box, print files and cable proposal were replaced by D-507, D-508 and D-510.
-- **Compressor (D-505, `P07`, £361.87, Wave 5):** budget line, no model chosen. Seal air flow is not in Jianken's papers; HSD states about 48 L/min for a bigger spindle. Einhell TE-AC 270/50 £288.95 (10 bar, back in stock 22 Jan, rated to run half the time); Hyundai HY27550X £298.99 is 7 bar maximum with no restart pressure stated, too low to be sure of the 6 to 7 bar tool release. Links and catches: the `P07` row. The full comparison is only in `C:/Users/FQN/claude-antigravity/outbox/20261225101455-00e825.json`.
-- **JLCCNC $2 special (JLCONE, tab "Monthly CNC Prototyping", read 25 Dec):** all 10 uploaded plates priced, **$76.36 for one of each**, 6 days, DHL £19.92 at 0.96 kg. Read: ModX Back Wall £2.96, Front Wall £2.12, both Ends £4.94 each, Floor £8.32; one ModY sideplate £8.04, ModY Back £2.96; three rows below the view not read. Compare `M17` + `M18`: £283.85 + £87.32 DHL. **Not in the parts list:** three rows still say "Threads: Please select" (must be None), and `M17`'s Bottom and Front are not uploaded.
-- **To finish it:** the page holds 10 files, so take some off first; upload `cad/v6/jlc-step/special-deal/ModYRoller_Bottom_Plate...` and `...Front_Plate...` as copies with names of 50 characters at most. That needs the owner's OK for screen control. 15 pieces are needed (ModY Bottom, Front and Back are 2 each) and the limit is 10 a month, so two orders in two months. Never press Submit Order.
-- **Money (owner covers the gap with paid shifts, Wave 6 stays):** Waves 4 to 6 about £502 over, £589 with JLCCNC delivery. Testing the tool rack also needs Phase 2 lines `A12`, `P01`, `P02`, `P03`, `P05`, `P06`, £268.65, partly old placeholder prices: **about £858 by the week of 6 Sep.** UK import VAT on the German order (about £54) is on top.
-- **Owner to do, after the exams (7 and 14 Jan):** one message to Jianken: seal air flow and pressure, is glycol allowed, which pull stud (`docs/owner-todo.txt`).
-- **Left open:** Fusion may still hold an unsaved document with "EXAMPLE cables": close it without saving. Pump plugs `C07`, `C08`.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting"; the digital twin bundle there comes first.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

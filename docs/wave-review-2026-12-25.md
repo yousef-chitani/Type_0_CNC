@@ -88,6 +88,50 @@ All sums are before the unpriced parts. January has only £111.62 for the memory
 
 **Open:** can the splash tub (`N02`) and rack (`A12`) go in with the gantry on (4.12)? If not, they move to order 4 or 5, about £365 at most. `A12`'s sheet metal is priced with its delivery shared with `M12` (order 4); ordered later it pays its own.
 
+## Ready for the change to stages (118th session, 25 Dec 2026)
+
+Nothing here is in `docs/bom.csv` yet, and the owner has not yet said yes to the final orders.
+
+**The eight orders, checked by script against `docs/bom.csv`:** 104 lines, each in one order; the sums equal the table above before its extras (order 2 without the VAT, order 4 without the delivery). The other 18 lines cost nothing or are bought (`E02`).
+```
+1: T02 T03 T04 T05 T06 T07 T09 T10 T11 T12 T13 T18 T19 G16 X01 X02 X05 X06 X10 E01 E05 E07 E08 E09 E13 E17 E18 E21 M10 E10   = 1,170.19
+2: E04 E06 E12 E23 E24 E31 E32 E34 M09 M14 E35 E36 E37 E25   = 574.61
+3: G17 F10 F17 F18 F01 F02 F12 F03 F04 F06 F22 F23 F24 X09 X25 X27 E28 S03   = 589.58
+4: M01 M02 M03 M05 M08 M13 M12 M17 M18 M15 M16   = 1,129.09
+5: X20 X21 E14 X26 E38   = 196.79
+6: S01 S02 S04 S05 P07 P01 P02 P03 P05 P06   = 1,880.17
+7: M11 S06 S07 S13 X22 X23 X24 X28 A05 A12 X18   = 847.00
+8: N01 N02 N03 E15 S10   = 453.14
+```
+
+**New lines to propose with the final orders** (the last IDs used are `E38`, `F34`, `X28`): memory and disk, order 1; 48 V wire and screened signal wire (runs C11, C54, C71), order 2; M20 gland for the mains flex and a 14 mm HSS bit (`owner-todo.txt`), order 2 or 3; cast-in parts and more mould board, order 3; Z brake cable (C21, about 3.5 m, moving), rail seat epoxy and the missing screws, order 5. Lines whose size is not decided go in without a price, so they show as "to price". Also to propose: `X09` (glasses, masks) moves to order 1, because sawing starts on 18 Jan; `E22` is deleted (D-91); the JLCCNC delivery (£87.32) and the import VAT become lines, so the totals are true.
+
+**The import VAT of "about £54" could not be worked out again.** 20 % of `M09` + `M14` is £49.38, with `E36` £58.18, with `E04` too £68.99. Read it in the basket.
+
+**Cast-in parts: what the repo already holds, to put to the owner**
+| Part | Found | Suggestion (not decided) |
+|---|---|---|
+| 8 M8 inserts, fixture plate | D-237, D-239: M8 x 24 hex connector nuts, A2 (£7.52 for 10, Nov) with M8 x 8 screws as back plugs (£10.45 for 10, Nov) | The same parts |
+| Their screws, in `X21` | **M8 x 45 is too long for that insert.** `v6_fasteners.py` line 171 puts the head at Z 156; the plinth top is at Z 140 (`v61_boxes_2026-12-25.json`), so the screw reaches 29 into an insert that is 24 long and plugged | M8 x 30, which reaches 14 in, as D-238 had it |
+| 12 M8 studs, base plate | Only "M8 upward studs" (D-383). Studs 1 and 4 must move to Y 120 | Countersunk screws from below with a nut each, flush like `X25`. The length waits for the mould drawing: the floor is only 30 thick beside the plinths |
+| 10 M4, rack rails | The two 20 x 6 strips are in `G16`; ten M4 x 20 screws are in `X18` | Tap the strips M4; no other part |
+| 8 M5, cylinder mounts | Nothing bought or modelled | M5 hex connector nuts, the same kind as the M8 |
+
+**Weeks for orders 7 and 8, to propose:** order 7 on 6 to 12 Sep (the old Wave 6 week), order 8 on 27 Sep to 3 Oct. Both depend on the job or the loan (D-532).
+
+**Generators: what must change.** Keep `stage` as the stage's name and add a column `order` (1 to 8, empty for what is not bought).
+- `gen_bom_md.py`: sums by `stage` 1 and 2; its budget and warning text is old. It opens files without an encoding, so on Windows it needs `PYTHONUTF8=1`.
+- `gen_phase1_xlsx.py`, `gen_phase1_cost.py`: keep only `stage` 1. Both must take all lines, grouped by order.
+- `build_open_links.py` and `open_links_template.py`: `phase` and `--phase` become the order.
+- `gen_wave1_sheet.py`: finds the schedule row starting `| 1 | 1 |` and the title says Wave 1. It could read `order` from the CSV instead and still compare its total with the schedule.
+- `bom_hook.py` runs all five after an edit of `docs/bom.csv` with the Edit tool only, not after a script.
+
+**Prices asked of Antigravity on 25 Dec, 23:33** (check the answers by curl before use; do not ask again):
+- `20261225233252-6380b0`: memory, disk, 48 V wire, signal wire, Z brake cable.
+- `20261225233303-bbb87d`: air panel, SMC against cheaper parts, fittings and tube; `P07`'s two Clarke filters.
+- Answers: `C:/Users/FQN/claude-antigravity/outbox/<id>.json`. If one is missing: `node C:/Users/FQN/claude-antigravity/ask.mjs --wait <id>`.
+- Before these, no live price for the real SMC parts was in the repo or found in the old chats searched. eBay blocked the memory search of 23 Dec.
+
 ## Every line
 
 ### Wave 1: 31 lines, £1,177.03
