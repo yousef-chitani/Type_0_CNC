@@ -14,7 +14,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 
 ## Owner answers waiting (113th session)
 - [ ] **Smaller coolant tank:** yes or no to a 20 L bucket for about £44 instead of £111.40 (`docs/v6-part-a-checks.md`, "Smaller coolant tank"). On yes: change `S10`, the sump in the model, D-397 and D-400.
-- [ ] **Cable entry hood (D-507):** in the model, STL made. Owner to say yes. On yes: `docs/bom.csv`: drop `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), add the X motor's 2.7 m cable set (£14.39, with `E36`), price the 25 conduit; cut the two 25 holes in the lower front side panels in the model; mark D-507 as approved. All in `docs/v6-cable-schedule.md`, "Entry of all the cables".
+- [ ] **Cable entry hood (D-507):** in the model, STL made. Owner to say yes. On yes: `docs/bom.csv`: drop `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), add the X motor's 2.7 m cable set (£14.39, with `E36`), price the 25 conduit; cut the two 25 holes in the lower front side panels in the model; mark D-507 as approved; re-order the cables ("What one hood loses"). All in `docs/v6-cable-schedule.md`, "Entry of all the cables".
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 
