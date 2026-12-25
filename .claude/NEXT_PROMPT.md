@@ -13,7 +13,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
 ## Owner answers waiting (113th session)
-- [ ] **Cable entry box: in the model, D-500 (version 9, `tools/fusion/v6_cable_entry.py`).** The real encoder socket is in `cad/vendor/norcomp_180_m15_203l001.step`. Left: a solder-cup version to order, `E29`, the STL files, and the way in for the cables that are not motors.
+- [ ] **Cable entry:** box in the model and STL files made (D-500). Owner to answer the proposal for the other cables (`docs/v6-cable-schedule.md`, "Entry of the other cables"); then `E28`, `E29`, `E32`, `S10` from the "Parts found" table below it.
 - [ ] **Compressor:** read the answer to "Air compressor for the spindle" in the Antigravity `outbox/`, check it by curl, offer options with links, then add a parts-list line and correct the wave totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 

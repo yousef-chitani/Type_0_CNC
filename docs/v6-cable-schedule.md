@@ -160,6 +160,24 @@ Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 
 **Needed before routing:** the hose's real outside diameter and bend radius, the chain STEP (both asked of Antigravity, 12 Dec), STEPs of the tube fittings on the panel, and Jianken's answer on the ports.
 
 ## Checks done on paper
+**Entry of the other cables: PROPOSAL, 25 Dec 2026, not approved**
+The electronics now sit right under the machine and stay there, so the cables that are not motors run straight through the bench top to their terminals, with no plugs at the bay.
+| Way in | Cables | How |
+|---|---|---|
+| 65 hole at (530, 80), the part left of the entry box (X 497.5 to 524) | sensors C56 to C59, clamp sensors C62, Z brake C21, flow switch C60, console C30, gantry earth C42 | about 330 of the 1,270 mm2 left open, so about a quarter full (cable sizes partly assumed); printed cover with a slot and a clamp to take the pull |
+| **New hole, 35, at (450, 90)** (the 35 Forstner bit is already on the bench tool list) | spindle cable C10, mains C01/C02 | screened gland (`E28`'s Lapp M20) for C10 at the backplate; keeps both about 50 or more from the encoder cables at the hole |
+- **Checked in version 10, bounding boxes:** at (450, 90) nothing lies between the bench top and the Y chain (56 high) or in the 185 below the bench top; 30 of plywood is left to the 65 hole. Not checked: the cables' bends, screws and wiring on the backplate.
+- **It would drop** the PowerCON set (£32.89 of `E28`) and the GX20-12, GX16-8 and 2 GX16-6 of `E29` (about £8.48), and closes the "short of pins" problem below. The price: a cable is freed at its terminals, not by a plug.
+- Pump plugs C07 and C08 still need their own answer: the pumps come with 13 A plugs.
+
+**Parts found, 25 Dec 2026 (pages read by curl; nothing ordered, parts list not changed)**
+| For | Part | Price | Open |
+|---|---|---|---|
+| `E29`, 4 encoder sockets | [10 x 15-pin 3-row female, solder cups, hoods, holes 25 apart](https://www.amazon.co.uk/dp/B074SHGPWG) | £8.40, in stock | body size not stated; box opening is 20.2 x 11.6 |
+| `E29`, 4 motor sockets | [GX16 4-pin, 5 pairs](https://www.amazon.co.uk/dp/B0HTT4TCG3) | £6.69 (search page only) | product page not opened; the panel half must have the male pins |
+| `E32` duct 25 x 25 | [SES GFDINA7/5-25X25, TLA](https://tlauk.net/cables-cable-management/panel-trunking/gfdina75-25x25), the same shop as `E06` | £2.30 each inc VAT, 114 available | length per piece (1 m or 2 m, either is enough), lid and delivery not stated: ask from 4 Jan |
+| `S10` coolant inlet, G1/8 x 8 | [PrecisionGeek brass, hex 12, 41 long](https://www.amazon.co.uk/dp/B082MPDW2R) | £7.50, 2 left | replaces the £6.99 barb in `S10`; cheaper: [5 for £5.29](https://www.amazon.co.uk/dp/B07MQRVKSC), 11 wide, only 6 of thread |
+
 **Pins at the bulkhead**
 
 | Connector | Needs | Has | Result |

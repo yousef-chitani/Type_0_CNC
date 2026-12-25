@@ -118,6 +118,12 @@ The wall jigs have 46 mm legs with a Ø5.3 check hole over one of the plate's ow
 
 **Lid** (`cad/v6/print/ModXRoller_Lid.step` + `.stl`, from `python cad/v6/mod_x_roller_lid.py`, D-431): 165 × 127.5 × 8, 2 mm skin on the wall tops and a 6 mm hollow plug into the 145 × 108 opening, 6 crush ribs (0.25 mm interference). Print skin-down, no supports, PETG, 0.2 mm layers. If it is too tight, sand the ribs; if loose, add a strip of tape on one rib. It is a chip and coolant cover, not a structural part.
 
+## Motor cable entry box (D-500)
+Files `cad/v6/print/Cable_Entry_Box.stl` and `Cable_Entry_Lid.stl`, exported from `Type_0_v6.1` version 10 (25 Dec 2026). PETG, 0.2 mm, 4 walls; volume 169 and 29 cm3 solid. Meshes checked: closed, one-to-one with the model's size and volume. Not sliced or printed yet.
+- **Box:** upside down, open top on the bed (the lid posts then need no support), supports under the two flanges only.
+- **Lid:** flat. 4 x M3 x 10 cut their own thread in the box's 2.8 holes.
+- Try one real encoder socket in the opening before printing the whole box: only NorComp's model was measured.
+
 ## Re-generating
 ```
 python cad/v2/printed_parts.py

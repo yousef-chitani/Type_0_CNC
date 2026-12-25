@@ -11,7 +11,7 @@
 - **Priced:** `E06` £18.90; `M17` £195.75 and `M18` £88.11 on JLCCNC, plus £87.32 DHL that no total includes. Nothing ordered or in the cart. The $2 monthly special took 10 of the 12 files (JLCONE, tab "Monthly CNC Prototyping"): no price when last seen; `M17`'s Bottom and Front still need uploading there, with file names of 50 characters at most.
 - **In the model (D-500, `Type_0_v6.1` version 9):** motor cable entry box beside the Y chain, with the real encoder sockets: `tools/fusion/v6_cable_entry.py`, `docs/sketches/v6-cable-entry.png`. No overlap with any body or the chain's whole sweep. Not checked: cable bends, reaching the plugs through the side door, the encoder plugs' real size.
 - **Found:** no compressor is in the parts list, and Jianken's sheets in the repo give no air seal flow. Antigravity is asked ("Air compressor for the spindle").
-- **Left:** compressor choice; `E32` price; coolant fitting; an encoder socket with solder cups (NorComp's model is in `cad/vendor/`).
+- **Left:** compressor choice; entry of the cables that are not motors (proposal and parts found: `docs/v6-cable-schedule.md`).
 - **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting".
 
 ## 25 Dec 2026 (112th session): the owner's eight jobs
