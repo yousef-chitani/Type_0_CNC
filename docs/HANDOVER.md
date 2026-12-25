@@ -6,6 +6,12 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 25 Dec 2026 (117th session): what to lift from the TRAK 2OP and similar mills
+- **Research only: no decision, no BOM, CAD, LinuxCNC or e-stop change.** Findings: `docs/market-2op-mills.md` (7 free ideas, 5 small parts, 5 for later, what we already have, what to leave).
+- **Best three:** a known zero on the plate's dowel holes; the keyboard's feed knob driving the program for a first run (LinuxCNC `motion.adaptive-feed`); two low coolant jets at the tool rack's mouth.
+- **Left:** the owner chooses which ideas to take; each one taken gets a D-number (last used D-514). Antigravity's wider search (Robodrill, Tormach, SYIL, Kira, Sugino, Kern) was still running: task `20261225231858-03a73f`, answer in `C:/Users/FQN/claude-antigravity/outbox/`. Check it and add only what is new.
+- **Exact next step:** unchanged, `.claude/NEXT_PROMPT.md` (digital twin part 1, safety circuit).
+
 ## 25 Dec 2026 (116th session, task 40): part 1 designed, nothing simulated yet
 - **Stopped early on the 130,000 token rule:** reading the sources for part 1 used it all. **No check was built or run, no line is ticked, nothing was ordered.** No BOM, CAD, LinuxCNC or e-stop change.
 - **Done:** design and plan for part 1 with the facts from the long files gathered in one page: `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Five steps, one session each.
@@ -18,16 +24,6 @@
 - **For task 41 (it owns the parts list):** nothing to change yet. Likely later: one more relay like `E23`, and cable for C11, C21, C30, C54.
 - **Split with task 41 still holds:** task 40 edits `linuxcnc/`, `docs/electrical.md`, new scripts, `docs/must-verify.md`, `.claude/NEXT_PROMPT.md` and Fusion, with D-515 to D-529 (none used yet). Task 41 edits the parts list and its generated files, the schedules, `docs/owner-todo.txt` and `docs/requirements.md`, with D-530 to D-549. Full table: 115th session, `docs/handover-archive.md`.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: step 1 of the plan, the safety circuit check. Part 2 (assembly) follows when part 1 is done.
-
-## 25 Dec 2026 (113th session, retired by the owner): compressor, JLCCNC special, money
-- **State:** retired; nothing of it is running or uncommitted. Its cable box, print files and cable proposal were replaced by D-507, D-508 and D-510.
-- **Compressor (D-505, `P07`, £361.87, Wave 5):** budget line, no model chosen. Seal air flow is not in Jianken's papers; HSD states about 48 L/min for a bigger spindle. Einhell TE-AC 270/50 £288.95 (10 bar, back in stock 22 Jan, rated to run half the time); Hyundai HY27550X £298.99 is 7 bar maximum with no restart pressure stated, too low to be sure of the 6 to 7 bar tool release. Links and catches: the `P07` row. The full comparison is only in `C:/Users/FQN/claude-antigravity/outbox/20261225101455-00e825.json`.
-- **JLCCNC $2 special (JLCONE, tab "Monthly CNC Prototyping", read 25 Dec):** all 10 uploaded plates priced, **$76.36 for one of each**, 6 days, DHL £19.92 at 0.96 kg. Read: ModX Back Wall £2.96, Front Wall £2.12, both Ends £4.94 each, Floor £8.32; one ModY sideplate £8.04, ModY Back £2.96; three rows below the view not read. Compare `M17` + `M18`: £283.85 + £87.32 DHL. **Not in the parts list:** three rows still say "Threads: Please select" (must be None), and `M17`'s Bottom and Front are not uploaded.
-- **To finish it:** the page holds 10 files, so take some off first; upload `cad/v6/jlc-step/special-deal/ModYRoller_Bottom_Plate...` and `...Front_Plate...` as copies with names of 50 characters at most. That needs the owner's OK for screen control. 15 pieces are needed (ModY Bottom, Front and Back are 2 each) and the limit is 10 a month, so two orders in two months. Never press Submit Order.
-- **Money (owner covers the gap with paid shifts, Wave 6 stays):** Waves 4 to 6 about £502 over, £589 with JLCCNC delivery. Testing the tool rack also needs Phase 2 lines `A12`, `P01`, `P02`, `P03`, `P05`, `P06`, £268.65, partly old placeholder prices: **about £858 by the week of 6 Sep.** UK import VAT on the German order (about £54) is on top.
-- **Owner to do, after the exams (7 and 14 Jan):** one message to Jianken: seal air flow and pressure, is glycol allowed, which pull stud (`docs/owner-todo.txt`).
-- **Left open:** Fusion may still hold an unsaved document with "EXAMPLE cables": close it without saving. Pump plugs `C07`, `C08`.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`, "Owner answers waiting"; the digital twin bundle there comes first.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

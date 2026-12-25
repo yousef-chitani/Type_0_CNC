@@ -30,6 +30,7 @@ How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or
 - [ ] **5. Task 19, LinuxCNC:** what is left is listed in `docs/tasks/19-linuxcnc-config-after-the-bench-tests.md` (VFD driver `hy_gt_vfd`, "PC alive" output, weld check, travel limits, `VOLATILE_HOME`).
 
 ## Owner answers waiting (since the 113th session)
+- [ ] **Ideas from the TRAK 2OP and similar mills:** which to take? `docs/market-2op-mills.md` (117th session). Antigravity task `20261225231858-03a73f` may hold more.
 - [x] **Smaller coolant tank: done (D-509, 114th session).** The pump's size could not be read anywhere: measure `S05`'s when it arrives (Wave 5), do not search again. Coolant oil: £14 budget is in `S10` (owner, 25 Dec); choose the oil before ordering, one that names aluminium.
 - [x] **Cable routes: done (D-507, D-508, D-510, version 21).** One small end: `E32` at TLA, read in the basket whether the price is per metre and the delivery (shop opens 4 Jan). The maker's data sheet is read; the trunking is at its real size.
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
