@@ -4,7 +4,7 @@
 
 ## Order waves (just in time, D-471, D-472; replaces the four waves of D-94)
 
-Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves 1 to 3, £2,335.56) and all of the 12 Apr 2027 payment, £3,100.12 (Waves 4 to 6, £3,783.06 with `M17`, `M18`; with £164 carried from January that is about £502 short, and about £589 short with JLCCNC delivery of about £87). The owner's balance stays above £500.
+Paid from the Student Finance payments: £2,500 of the 4 Jan 2027 payment (Waves 1 to 3, £2,319.23) and all of the 12 Apr 2027 payment, £3,100.12 (Waves 4 to 6, £3,783.06 with `M17`, `M18`; with £181 carried from January that is about £502 short, and about £589 short with JLCCNC delivery of about £87). The owner's balance stays above £500.
 
 **Each wave has a whole week, not a day (owner, 25 Dec 2026, D-506),** so a part that is out of stock or has gone up can be swapped inside the week. In each order week: from the Monday, check stock and price of every line and order what comes from abroad or is short; local shops last; anything not solved by the Sunday goes to the owner.
 
