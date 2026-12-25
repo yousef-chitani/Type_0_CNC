@@ -121,6 +121,7 @@ The wall jigs have 46 mm legs with a Ø5.3 check hole over one of the plate's ow
 ## Cable entry hood (D-507)
 File `cad/v6/print/Cable_Entry_Hood.stl`, exported from `Type_0_v6.1` version 13 (25 Dec 2026); replaces the five box files (D-504). Mesh closed, 110.4 cm3 as in the model. **Do not print until the owner says yes to D-507.** Not sliced or printed yet.
 - PETG, 0.2 mm, 4 walls. Print it on its long left side (92 high), no supports; the last wall is a 31 bridge.
+- Signal cables only (D-508).
 - Fit: thread the bare cable ends through the hood and the hole, tie them to the slots, then a bead of sealant under the floor and 4 wood screws (4.5 holes) with the gantry at the back. Varnish the edge of the 65 hole.
 - Thinnest places: 2.1 over the tie channels, walls 3.5. Least at a screw hole: 3.0.
 

@@ -21,6 +21,8 @@ PC + monitor (E02, E03): own plugs. Spindle cooling pump (S05): sold with a UK p
 - **13 A plug note:** a single-phase VFD draws more input current than the spindle's output power suggests. At full spindle power the whole machine draws an estimated 13.5 to 18 A (audit SPINDLE-5), so **the plug can overheat without its fuse blowing.** Set the VFD to 6.0 A (section 6), measure the current while cutting, and fit a 16 A circuit if it stays above about 10 A (D-91).
 - 24 V budget (Phase 1): Mesa about 0.1 A, sensors 5 × 15 mA, two contactor coils about 0.1 to 0.25 A each, Z brake 0.19 A (4.5 W), relay coil about 20 mA ⇒ **under 1 A** of the 6.25 A available. Phase 2 solenoids add about 0.6 A.
 
+- **Cable routes (D-508):** power (mains, spindle, motors, earth) enters at the rear and runs along the back of the cabinet; signal goes through the front hood and along the front. Routes and holes: `docs/v6-cable-schedule.md`, "Entry of all the cables".
+
 ## 2. Safety chain (hardwired, D-35)
 
 ### Two contactors (D-460, 14 Dec 2026): this is the design; draft, check on the bench before mains

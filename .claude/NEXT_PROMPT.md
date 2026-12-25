@@ -2,7 +2,7 @@
 
 ## Context (≤5 lines)
 112th session (25 Dec 2026) did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
-CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 and 14 one simple cable hood with 15 cable run sections in place of the box (D-507).
+CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 to 16 one simple hood for signal and separate power routes in place of the box (D-507, D-508).
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
 ## Do this bundle: ends of the eight jobs
@@ -14,7 +14,7 @@ Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_
 
 ## Owner answers waiting (113th session)
 - [ ] **Smaller coolant tank:** yes or no to a 20 L bucket for about £44 instead of £111.40 (`docs/v6-part-a-checks.md`, "Smaller coolant tank"). On yes: change `S10`, the sump in the model, D-397 and D-400.
-- [ ] **Cable entry hood (D-507):** in the model, STL made. Owner to say yes. On yes: `docs/bom.csv`: drop `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), add the X motor's 2.7 m cable set (£14.39, with `E36`), price the 25 conduit; cut the two 25 holes in the lower front side panels in the model; mark D-507 as approved; re-order the cables ("What one hood loses"). All in `docs/v6-cable-schedule.md`, "Entry of all the cables".
+- [ ] **Cable routes (D-507, D-508):** in the model, hood STL made. Owner to say yes. On yes: `docs/bom.csv`: drop `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), `E36` to 2 sets (+£22.00, Wave 2), then the 5 generators and the wave totals; cut the 7 holes in the model (`HOLES` in `tools/fusion/v6_cable_entry.py`); mark D-507 and D-508 as approved. All in `docs/v6-cable-schedule.md`, "Entry of all the cables".
 - [ ] **Compressor (D-505):** `P07`, £361.87 budget line in Wave 5. Owner asks Jianken the air seal flow (`docs/owner-todo.txt`); then choose the model and correct `P07` and the totals.
 - [ ] **JLCCNC $2 special:** read the prices in JLCONE; never press Submit Order.
 

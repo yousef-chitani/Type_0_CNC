@@ -176,8 +176,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_cable_chain.py` (126) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws (D-503, 25  
   box(x0, x1, y0, y1, z0, z1), cyl(p, q, d), cut(b, *t), add(b, *t), swap(b), chain(af, am, c, w0, zl, ax), centre(af, am, L), support(u0, u1, uh, face, out, ztop, zh, a...
-- `tools/fusion/v6_cable_entry.py` (114) Cable entry (D-507): one printed hood over the 65 mm cable hole at (530, 80), and sections of the cable runs t  
-  rear(xh, yh, xm, z, d, xc), y2(xh, yh, xm, d, ya, yb, xe), y1(xh, yh, xm, d, ya, yb, xe), fil(pts, R), main(bodies), run(_c)
+- `tools/fusion/v6_cable_entry.py` (138) Cable entry (D-507, D-508): signal through one printed hood over the 65 mm hole at (530, 80); power apart from  
+  back(xh, yh, z0, xm, zm, x, zb, ym, zt, end), up(x, y0, z0, end), fil(pts, R), main(bodies), run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
   tb(), pt(x, y, z), polar(r, a, z), cyl(p, q, r), obb(c, u, v, lu, lv, lw), box(x0, x1, y0, y1, z0, z1), add(a, b), cut(a, b), ring_occ(root), jet_point(a, aim, z), bui...
 - `tools/fusion/v6_dfu1605_check.py` (48) Read-only clash check of the 3 DFU1605 nuts in Type_0_v6 (P2 step 1a). Run through  
