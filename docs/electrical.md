@@ -21,7 +21,7 @@ PC + monitor (E02, E03): own plugs. Spindle cooling pump (S05): sold with a UK p
 - **13 A plug note:** a single-phase VFD draws more input current than the spindle's output power suggests. At full spindle power the whole machine draws an estimated 13.5 to 18 A (audit SPINDLE-5), so **the plug can overheat without its fuse blowing.** Set the VFD to 6.0 A (section 6), measure the current while cutting, and fit a 16 A circuit if it stays above about 10 A (D-91).
 - 24 V budget (Phase 1): Mesa about 0.1 A, sensors 5 × 15 mA, two contactor coils about 0.1 to 0.25 A each, Z brake 0.19 A (4.5 W), relay coil about 20 mA ⇒ **under 1 A** of the 6.25 A available. Phase 2 solenoids add about 0.6 A.
 
-- **Cable routes (D-508):** power (mains, spindle, motors, earth) enters at the rear and runs along the back of the cabinet; signal goes through the front hood and along the front. Routes and holes: `docs/v6-cable-schedule.md`, "Entry of all the cables".
+- **Cable routes (D-508, D-510, long runs in slotted trunking):** power (mains, spindle, motors, earth) enters at the rear and runs along the back of the cabinet; signal goes through the front hood and along the front. Routes and holes: `docs/v6-cable-schedule.md`, "Entry of all the cables".
 
 ## 2. Safety chain (hardwired, D-35)
 
@@ -189,4 +189,4 @@ The old 600 x 400 x 200 box is gone. The parts sit on the open 820 x 330 steel b
 ## 9. Parts this adds or changes
 - `E23` pump relay, `E24` USB-RS485 adapter and `E25` TVS diode are priced in the BOM. `E22` (5 V supply) is shelved.
 - Not in any BOM line yet: the 48 V wiring from `E04` to the drives and the screened step/dir pairs (runs C11 and C54, `docs/v6-cable-schedule.md`).
-- Ferrules and crimper: `E13`. Glands or plugs: waiting for the cable entry (`E28`, `E29`).
+- Ferrules and crimper: `E13`. Glands: `E28` for the spindle screen; a plain M20 for the mains flex in the rear panel is still to buy. No plugs at the bench (D-507).

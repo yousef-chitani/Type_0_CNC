@@ -24,12 +24,14 @@ Screens are joined at the cabinet end only. Every screened cable's screen goes t
 
 **Motor plugs (maker's drawings, 24 Dec, D-490).** X, Y1, Y2 and Z all have 300 mm leads: motor on a 4-pin GX16 female plug (1 A+, 2 A-, 3 B+, 4 B-), encoder on a 15-pin DB male plug (1 EA+, 2 VCC, 3 GND, 11 EB+, 12 EB-, 13 EA-). The Z brake is two bare wires, 180 long (red +, black -). The GX20-4 and GX16-6 entries in C12 to C15 and C50 to C53 do not mate with these. **Since D-507 (proposed) there are no sockets at the bench:** the extension cables have a plug at the motor end only and loose wires at the drive end (maker's drawings), so they run straight to the drives (D-508).
 
+**GX16, GX20 and PowerCON in this table are history (D-507):** no plugs are bought, every cable runs straight to its terminal.
+
 | ID | From | To | Bulkhead | Cable (cores used) | Zone | Colour | BOM |
 |---|---|---|---|---|---|---|---|
 | **Mains, 230 V** | | | | | | | |
-| C01 | 13 A plug | rotary isolator, HMI console | - | 3-core flex | B | brown | not in BOM |
-| C02 | isolator | PowerCON inlet | PowerCON IN | 3-core flex | B | brown | plug `E28`, cable not in BOM |
-| C03 | PowerCON inlet | MCBs C16, C6, C6 | - | 1.5 mm² singles | A | brown | `E13` |
+| C01 | 13 A plug | rotary isolator, HMI console | none: rear bay panel (D-508) | 3-core flex, 11.9 | B | brown | `E35` |
+| C02 | isolator | MCBs C16, C6, C6 | none: rear, with the power (D-508) | 3-core flex, 11.9 | B | brown | `E35` |
+| C03 | C02 at the cabinet | MCBs C16, C6, C6 | - | 1.5 mm² singles | A | brown | `E13` |
 | C04 | C16 | EMC filter `E09`, contactor `E07` poles 1 and 2, VFD | - | 1.5 mm² | A | brown | `E13` |
 | C05 | C6 | contactor pole 3, 48 V PSU `E04` | - | 1.5 mm² | A | brown | `E13` |
 | C06 | C6 | 24 V PSU `E05`; exhaust fan `E18` | - | 1.5 mm² | A | brown | `E13` |
@@ -161,30 +163,40 @@ Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 
 **Needed before routing:** the hose's real outside diameter and bend radius, the chain STEP (both asked of Antigravity, 12 Dec), STEPs of the tube fittings on the panel, and Jianken's answer on the ports.
 
 ## Checks done on paper
-**Entry of all the cables: signal and power apart (D-507, D-508), 25 Dec 2026, routes wait for the owner's yes**
-Picture: `docs/sketches/v6-cable-routes.png`. Script and paths: `tools/fusion/v6_cable_entry.py`. Every cable runs straight to its terminal, with no plugs at the bench.
+**Entry of all the cables: signal and power apart, long runs in trunking (D-507, D-508, D-510), approved by the owner 25 Dec 2026**
+Picture: `docs/sketches/v6-cable-routes.png`. Script and paths: `tools/fusion/v6_cable_entry.py`. In `Type_0_v6.1` version 19. Every cable runs straight to its terminal, with no plugs at the bench.
 | Group | Cables | Way |
 |---|---|---|
-| Signal | sensors C56 to C59, brake and clamp C21 and C62, X and Z encoders, flow switch C60, console C30 | hood at (530, 80), then left along the front of the cabinet (Y -12 to -33, Z -62 and -74); out at the back of the hood, under the Y chain, back into the machine side of its fixed end |
-| Power | spindle C10, X and Z motors, gantry earth C42, isolator to cabinet C02 | from the cabinet through the partition block at (435, Z -9), clipped under the bench top, up at (488, 738), into the outer side of the Y chain |
-| Mains lead C01 | wall to isolator | rear bay panel at (565, Z 100), along the right edge of the bench at X 594; C02 comes back beside it at X 584 |
-| Y1, Y2 | motor and encoder each | straight up from the cabinet into the frame tube, below and behind the motor |
+| Signal | sensors C56 to C59, brake and clamp C21 and C62, X and Z encoders, flow switch C60, console C30 | trunking 1 to the right, up through the hood at (530, 80), out at its back, trunking 4, back into the machine side of the Y chain's fixed end |
+| Power | spindle C10, X and Z motors, gantry earth C42, isolator to cabinet C02 | trunking 2 to the right (the spindle straight up from the VFD), through the partition block, trunking 3, up behind the chain into its outer side |
+| Mains lead C01 | wall to isolator | rear bay panel at (565, Z 100), trunking 5; C02 comes back in the same trunking |
+| Y1, Y2 | motor and encoder each | trunking 2 and 1, then straight up into the frame tube, below and behind the motor |
 
-**Holes to drill (red in the model, not cut yet):** bench top 35 at (488, 738); partition block 35 at X 435, Z -9; rear bay panel 20 at X 565, Z 100 (gland); and four of 14 through timber, base plate `G17` and tube floor: (-360, 35), (-360, 112), (360, 35), (360, 112). Y 35 is the encoder, Y 112 the motor. The two at X 360 also go through the 76 wide joist. Seal the partition block; grommets in the steel; varnish the timber. The hole at (488, 738) opens above the sump bay, so it needs no hood.
-- **Checked:** 0 clashes, 17 bodies against 1,543 parts and the Y chain's sweep. Power to signal: 40 at the chain for the spindle, 18 for the earth, 24 for the motors; in the cabinet 20 or more. Only inside each Y tube do a motor and its own encoder cable come to 9. Spindle bend 68; the others 24 to 32. Fullest hole 25 %. Smallest gaps: 0.8 between the mains cable and the hood's floor, 5.0 from the console cable to the chain's sweep.
-- **ASSUMED:** all outside diameters except the spindle's 9.5 (igus); where each cable ends inside the cabinet. **Not checked:** the makers' bend limits, noise in use, the water and air hoses (not drawn; they share the Y chain and may not all fit beside these), and the pump leads C07 and C08 (there is room for them in the partition block hole).
-- **Correction:** the first version took the VFD under the hood for the stepper drives, so its lengths were too short. The drives are at X -104 to 31, the Mesa board at X -303 to -198.
-- **Lengths from the model, with 0.8 in the Y chain and about 0.3 on the gantry, less the motor's 0.3 lead:** X encoder about 2.55 m, X motor 2.3 m: the kit's 1.7 m set is too short and the 2.7 m set (£14.39) leaves 0.15. **Use a second 4.7 m set, as `E36` (CE5-M5-20, £22.00 from Germany).** Y1 and Y2 need under 1 m: their 1.7 m sets are enough. Z about 3.8 m: `E36` is enough. Spindle about 3.7 m of the 5 m.
-- **It drops** all of `E29` (£28.12) and the PowerCON set (£32.89 of `E28`), and closes the "short of pins" problem below. The Lapp M20 gland (£11.41) stays, for the spindle cable's screen at the backplate. The price: a cable is freed at its terminals, not by a plug.
+| Trunking (`E32`) | Size H x W | Cut | Place | Fixed to | Full |
+|---|---|---:|---|---|---:|
+| 1 Signal, front of cabinet | 50 x 25 | 755 | X -300 to 455, Y -55 to -30, Z -101 to -51, lid down | both joists, and a 60 long offcut of 38 x 89 on the front apron (X 0 to 60) | 30 % |
+| 2 Power, top of backplate | 50 x 25 | 680 | X -285 to 395, Y 76 to 126, Z -83.5 to -58.5, lid to the front | backplate; the standoff bolts at X -48 and 223 go through it | 28 % |
+| 3 Power, under the bench top | 50 x 37.5 | 470 | X 458 to 495.5, Y 180 to 650, Z -12 to 38, lid down | bench top | 17 % |
+| 4 Signal, under the Y chain | 25 x 25 | 405 | X 432.5 to 457.5, Y 285 to 690, Z 74 to 99, lid up | bench top | 45 % |
+| 5 Mains, right bench edge | 50 x 25 | 500 | X 579 to 604, Y 170 to 670, Z 74 to 124, lid up | bench top | 22 % |
+
+From three 2 m pieces: 50 x 25 gives 755 + 680 + 500 (65 left); 25 x 25 gives 405 and the 4 x 180 on the backplate; 50 x 37.5 gives 470. Fix with `T11` 4 x 30 screws and washers. Cables enter and leave through the slotted sides or the ends; break out a finger where a thick one leaves.
+
+**Holes (cut in the model; positions for the workshop in `docs/v6-bench-cutlist.md`):** bench top 35 at (489, 740); partition block 35 at X 473.5, Z 1.5; rear bay panel 20 at X 565, Z 100 (gland); four of 14 through timber, base plate `G17` and tube floor at (-360, 35), (-360, 112), (360, 35), (360, 112). Y 35 is the encoder, Y 112 the motor. Seal the partition block; grommets in the steel; varnish the timber. The hole at (489, 740) opens above the sump bay, so it needs no hood.
+- **Checked:** 0 clashes, 23 bodies against 1,544 parts and the Y chain's sweep; every hole removed exactly its own volume and nothing else changed. Power to signal at the chain: 40 for the spindle, 24 for the motors, 18 for the earth; in the cabinet 22 for the spindle, 35 or more for the rest. Only inside each Y tube do a motor and its own encoder cable come to 9. Bends: spindle 68, mains 39, the others 24 to 32. Smallest gaps: trunking 5 to the bay's side door 2, trunking 1 to the earth divider 6, trunking 2 to the drives 18, trunking 4 to the chain's sweep 18.
+- **ASSUMED:** outside diameters except the spindle's 9.5 (igus) and the mains flex's 11.9 (TLC-Direct); trunking walls 1.5; where each cable ends inside the cabinet. "Full" counts outside diameters, bundles as one circle.
+- **Not checked:** the trunking's slot width and real height with the lid on (only in the shop's PDF), so check trunking 5 against the door first; cooling of the drives under trunking 2; the makers' bend limits; noise in use; the water and air hoses (not drawn; they share the Y chain and may not all fit beside these).
+- **Lengths from the model, with 0.8 in the Y chain and about 0.3 on the gantry, less the motor's 0.3 lead:** X encoder about 2.6 m, X motor 2.3 m: a second 4.7 m set (`E36`, now 2 sets). Y1 and Y2 need under 1 m: their 1.7 m sets are enough. Z about 3.7 m: `E36` is enough. Spindle about 3.7 m of the 5 m. **Mains flex: C01 and C02 use about 3.2 m of the 5 m in `E35`, so the wall socket must be within about 1.8 m of the rear panel, or order more.**
+- **Off the parts list:** all of `E29` (£28.12) and the PowerCON set (£32.89 of `E28`). The Lapp M20 gland (£11.41) stays, for the spindle cable's screen at the backplate. The price: a cable is freed at its terminals, not by a plug. Still to buy: a plain M20 gland for the 11.9 flex in the rear panel.
 - Pump plugs C07 and C08 still need their own answer: the pumps come with 13 A plugs.
 
 **Parts found, 25 Dec 2026 (pages read by curl; nothing ordered, parts list not changed)**
 | For | Part | Price | Open |
 |---|---|---|---|
-| `E32` duct 25 x 25 | [SES GFDINA7/5-25X25, TLA](https://tlauk.net/cables-cable-management/panel-trunking/gfdina75-25x25), the same shop as `E06` | £2.30 each inc VAT, 114 available | length per piece (1 m or 2 m, either is enough), lid and delivery not stated: ask from 4 Jan |
+| `E32` duct 25 x 25: now in the parts list with two more sizes (D-510) | [SES GFDINA7/5-25X25, TLA](https://tlauk.net/cables-cable-management/panel-trunking/gfdina75-25x25), the same shop as `E06` | £2.30 each inc VAT, 114 available | length per piece (1 m or 2 m, either is enough), lid and delivery not stated: ask from 4 Jan |
 | `S10` coolant inlet, G1/8 x 8 | [PrecisionGeek brass, hex 12, 41 long](https://www.amazon.co.uk/dp/B082MPDW2R) | £7.50, 2 left | replaces the £6.99 barb in `S10`; cheaper: [5 for £5.29](https://www.amazon.co.uk/dp/B07MQRVKSC), 11 wide, only 6 of thread |
 
-**Pins at the bulkhead**
+**Pins at the bulkhead** (history: no plugs since D-507)
 
 | Connector | Needs | Has | Result |
 |---|---|---|---|

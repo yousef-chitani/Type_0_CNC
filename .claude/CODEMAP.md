@@ -176,8 +176,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   mm(v), set_world_transform(occ, target_world), translate_world(occ, dx_mm, dy_mm, dz_mm), align_bbox_world(occ, target_min_x, target_min_y, target_min_z, target_cx, ta...
 - `tools/fusion/v6_cable_chain.py` (126) Cable chain E14 (MHTNC 25 x 77, R75) on X and Y, its printed supports, and the mini PC's two screws (D-503, 25  
   box(x0, x1, y0, y1, z0, z1), cyl(p, q, d), cut(b, *t), add(b, *t), swap(b), chain(af, am, c, w0, zl, ax), centre(af, am, L), support(u0, u1, uh, face, out, ztop, zh, a...
-- `tools/fusion/v6_cable_entry.py` (138) Cable entry (D-507, D-508): signal through one printed hood over the 65 mm hole at (530, 80); power apart from  
-  back(xh, yh, z0, xm, zm, x, zb, ym, zt, end), up(x, y0, z0, end), fil(pts, R), main(bodies), run(_c)
+- `tools/fusion/v6_cable_entry.py` (174) Cable routes (D-507, D-508, D-510): signal through one printed hood over the 65 mm hole at (530, 80); power ap  
+  sig(xs, ys, zs, zl, yl, xt, xh, yh, xm, zm, x, zb, ym, zt), pw(end, xe, a, x, yc, z, h, y, zt), fil(pts, R), main(bodies), run(_c)
 - `tools/fusion/v6_coolant_bucket.py` (84) Coolant tank as a 20 L lidded bucket (D-509): replaces the 600 x 400 box, its baffles, sock, pump and drain pi  
   paper(), run(_c)
 - `tools/fusion/v6_coolant_collar.py` (172) Coolant collar for Type_0_v6 (D-434; high-priority fixes plan, Task 2 steps 4 and 4a). Run inside Fusion.  
@@ -240,7 +240,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/gen_phase1_xlsx.py` (60) Regenerate docs/phase1-bom.xlsx from docs/bom.csv. Run from the repo root: python tools/gen_phase1_xlsx.py (th  
   label(u), put(r, c, v, bold, fmt, col)
 - `tools/gen_tube_grinding_drawing.py` (41) Drawing for a grinding quote: the three V6 tubes that carry rails. Sizes from docs/bom.csv G16 and
-- `tools/gen_wave1_sheet.py` (120) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
+- `tools/gen_wave1_sheet.py` (118) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
   wave1_ids(), vendor(link), cell(s), main()
 - `tools/nameplate_sketch.py` (114) Sketch: two brass plates for the Type 0 with no shared information (25 Dec 2026, proposal): an oval works plat  
   glyphs(s, cap, fp), line(ax, s, x, y, cap, fp, col, ha), arc(ax, s, a, b, cap, fp, col, gap, top), boss(ax, x, y, r, hole), works(ax), data(ax), fields(draw), opened(m...

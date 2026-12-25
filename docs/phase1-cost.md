@@ -1,6 +1,6 @@
 # Phase 1 cost (generated from bom.csv)
 
-**Phase 1 priced total: £6,158.62** (budget £4,200, D-127). Not priced yet: E32. eBay allowed for new items only (no second-hand).
+**Phase 1 priced total: £6,137.07** (budget £4,200, D-127). Every line priced. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`.
 
@@ -10,11 +10,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | Motion | £1,687.61 |
 | Spindle | £1,567.43 |
 | Pneumatics | £361.87 |
-| Electronics | £935.87 |
+| Electronics | £914.32 |
 | Stand | £306.88 |
 | Metrology | £470.37 |
 | Fixings | £162.16 |
-| **Total** | **£6,158.62** |
+| **Total** | **£6,137.07** |
 
 ## Frame
 
@@ -94,8 +94,7 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E24 | USB-RS485 adapter for the VFD link | 1 pcs | £16.31 |
 | E25 | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.57 |
 | E27 | Homing sensor brackets + trigger flags (3D printed, design pending) | 4 sets | £0.00 |
-| E28 | D-413 bulkhead power & EMC gland (Neutrik PowerCON True1 + Lapp M20 EMC gland) | 1 lot | £44.30 |
-| E29 | D-413 bulkhead aviation connectors: 4× GX20-4, 6× GX16-6, 1× GX16-8, 1× GX20-12 (replaces Deutsch DT, D-415) | 12 pairs | £28.12 |
+| E28 | EMC gland M20 for the spindle cable screen (Lapp) | 1 set | £11.41 |
 | E06 | E-stop contact blocks (clip on the two E07 contactors; no separate safety relay) | 2 pcs | £18.90 |
 | E07 | Contactors with 24 V coil, two in series | 2 pcs | £54.38 |
 | E08 | E-stop buttons 2 NC (×5) | 1 set | £11.80 |
@@ -108,11 +107,11 @@ Regenerate with `python tools/gen_phase1_cost.py`.
 | E18 | Cabinet filter fan 120 mm (9803 series; exhaust grille dropped D-412/D-416) | 1 set | £17.97 |
 | E21 | Reset button 22 mm green (in your basket) | 1 pcs | £4.51 |
 | E31 | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 |
-| E32 | Slotted PVC DIN cable duct 25 × 25 mm (1 m; covers 4 × 180 mm backplate runs) | 1 m | to price |
+| E32 | Slotted PVC trunking with lid, 3 pieces of 2 m (cabinet and every long cable run) | 3 × 2 m | £17.46 |
 | E34 | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.98 |
 | E35 | Mains plug and flex, earth wire, network cable (TLC-Direct) | 1 lot | £25.34 |
 | E37 | 24 V fuse terminals and 2 A fuses | 1 lot | £12.18 |
-| E36 | Z motor extension cables, 4.7 m (motor and encoder) | 1 set | £22.00 |
+| E36 | X and Z motor extension cables, 4.7 m (motor and encoder) | 2 sets | £44.00 |
 | E38 | Flexible earth wire for the gantry, 4 mm2, 5 m | 5 m | £15.54 |
 
 ## Stand

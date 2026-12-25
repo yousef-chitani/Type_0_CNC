@@ -6,7 +6,8 @@ If the layout changes again, redo this page before ordering. All sizes in mm.
 
 - **Top:** 1035 x 910 x 36 (2 x 18 mm ply), X -425 to 610, Y -100 to 810, Z 38 to 74. Floor at Z -711.
 - **Three 65 mm holes in the top** (D-480): drain (0, 660), cables (530, 80), hoses (535, 600). The cables' hole gets a printed hood on top (D-507): drill it 65, no larger, and varnish its edge.
-- **Holes for the power cables (D-508, wait for the owner's yes):** top 35 at (488, 738); the short partition block (X 403 to 572) 35 at X 435, 47 below the underside of the top; top 14 at (-360, 35), (-360, 112), (360, 35), (360, 112), the last two on down through the right joist. Drill the four 14 holes through the base plate's holes, so they line up.
+- **Holes for the power cables (D-508, D-510):** top 35 at (489, 740), measured X, Y as above: 121 from the right edge, 70 from the rear edge. Top 14 at (-360, 35), (-360, 112), (360, 35), (360, 112); the last two go on down through the right joist. Drill the four 14 holes through the base plate's holes, so they line up. Rear bay panel 20 at X 565, 26 above the bench top.
+- **The 169 long partition block** gets one 35 hole through its 38 thickness, before fitting: 70.5 from its left end, 36.5 down from its top.
 - **Zones:** the partition at Y 148 to 160 separates the electronics (front) from the sump (rear). It must close the full width.
 - The owner has no jigsaw or circular saw: sheet parts are shop-cut rectangles and openings are drilled.
 
@@ -20,11 +21,12 @@ If the layout changes again, redo this page before ordering. All sizes in mm.
 | Side aprons | 2 | 720 | Y -11 to 709, top at Z 38 |
 | Joist halves | 4 | 822 | Glued in pairs, Y -62 to 760, under the two Y tubes |
 | Side infill uprights | 2 | 558 | Right side, X 572 to 610, Y -11 to 78 and 78 to 167 |
+| Trunking block | 1 | 60 | On the back of the front apron, X 0 to 60, ends level with the joists' undersides: holds the front trunking (D-510). Grain and fixing do not matter |
 | Partition blocks | 3 | 588, 169, **38** | Between the joists above the partition; the 38 closes the gap at the left (X -375 to -337) |
 
 | Bar | Cuts | Left (5 mm per cut) |
 |---|---|---:|
-| 1 | 871, 558, 558, 169, 38 | 181 |
+| 1 | 871, 558, 558, 169, 60, 38 | 116 |
 | 2 | 871 | 1524 |
 | 3 | 822, 720, 588 | 255 |
 | 4 | 822, 725, 720 | 118 |
@@ -77,7 +79,7 @@ It keeps coolant away from the 230 V side, so check it for gaps with a torch bef
 12. **Doors:** two 35 mm hinges each, 90 from the door ends; stops from `T19` (15 x 15), 101 (front) and 558 (side). Drill the cups to the hinge maker's sheet: the drawing uses Blum's sizes.
 13. **Level** both ways with the feet (`X02`).
 
-**Tools needed, not in the BOM:** a 65 mm hole saw, a 35 mm Forstner bit and a 22 to 25 mm flat or Forstner bit.
+**Tools needed, not in the BOM:** a 65 mm hole saw, a 35 mm Forstner bit, a 14 mm HSS bit (6 mm steel and timber), a 20 mm bit for the rear panel and a 22 to 25 mm flat or Forstner bit.
 **Not calculated:** the stiffness of the frame against racking; it was judged by structure.
 
 ## 5. EG Base Pouring Mould Stock (`F10`, D-397 — Sloped Single-Drain Base)

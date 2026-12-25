@@ -22,23 +22,23 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    cut. Ask at the desk.
 
 
-=== WEEK OF 25 TO 31 JAN: ORDER WAVE 2 (GBP 527.36 + E32) ===
-1. E32 trunking: read the RS price in your basket (25 x 25 slotted with lid,
-   301-1924 or 136-9146), unless Antigravity has found it by then.
+=== WEEK OF 25 TO 31 JAN: ORDER WAVE 2 (GBP 566.82) ===
+1. E32 trunking: 3 pieces of 2 m from TLA, in one order with E06 (shop closed
+   until 4 Jan). I took the price as per metre (GBP 17.46); if the basket says
+   per piece it is GBP 8.73. Read the delivery there too.
 2. E35 plug and flex: measure from the wall socket to where the control panel
-   will be. I assumed 5 m of flex.
+   will be. I assumed 5 m of flex; about 3.2 m of it is used inside the machine,
+   so the socket must be within about 1.8 m of the rear panel, or buy more.
 3. RAM and SSD for the mini PC (E02).
-   X motor: its 1.7 m cables are too short. Add a second 4.7 m set (E36,
-   GBP 22.00) to the German order, once you say yes to D-508.
 4. E-STOP: five open problems are at the end of section 2 of
    docs/electrical.md. Nothing was changed. The first one matters most: as
    drawn, the machine cannot start.
 
 
-=== WEEK OF 1 TO 7 MARCH: ORDER WAVE 3 (GBP 631.17) ===
-1. Cable routes: signal through one printed hood, power in at the rear (D-508,
-   docs/sketches/v6-cable-routes.png). If you say yes, E29 and most of E28 go.
-   Base plate G17 then needs four 14 mm holes (docs/v6-cable-schedule.md).
+=== WEEK OF 1 TO 7 MARCH: ORDER WAVE 3 (GBP 570.16) ===
+1. Base plate G17 and the two Y tubes: four 14 mm holes for the Y motor cables
+   (docs/v6-bench-cutlist.md). You need a 14 mm HSS bit. Also buy one M20 gland
+   for the mains flex (11.9 mm) in the rear panel; it is in no line yet.
 2. Rack stop, (a) or (b). (b) moves a hole in the casting, so it must be
    settled before the mould drawing. Suggested: (a).
 3. When the frame tubes arrive: measure them (straightness, and the corner

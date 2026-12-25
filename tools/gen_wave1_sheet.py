@@ -29,8 +29,6 @@ CHECKS = {
     "E13": "DIN rail low stock (3 left); verify ferrule/crimper/wire basket quantities",
     "E14": "Chain length to fix (1 m priced)",
     "E24": "Photos must show A+/B-/GND screw terminals (open question 1)",
-    "E28": "RS Wave 1 total (£46.87) is under £60 free-delivery threshold after E04 moved to StepperOnline",
-    "E32": "Unconfirmed estimate — confirm live UK price and link",
     "E33": "Unconfirmed estimate — include in Express Metals Swansea / local metal quote",
     "E34": "Unconfirmed estimate — confirm live price/link (sole main isolator)",
     "S05": "Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes)",
