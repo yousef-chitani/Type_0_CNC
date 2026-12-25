@@ -7,12 +7,12 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 ## What each order needs (just in time, D-472)
 | Order | Date | Needs finished first |
 |---|---|---|
-| **Wave 1:** bench, frame tubes, measuring tools, Mesa, AliExpress parts, Z motor, 24 V supply (£1,177.03) | **Fri 15 Jan** | Bench cut list; steel sizes (`G16`) |
-| Wave 2: cabinet electrics, X and Y motors, drivers (£527.36) | Mon 25 Jan | `E32` priced; cabinet parts final |
-| Wave 3: base plate, mould, epoxy, sand, tent, held connectors (£631.17) | Mon 1 Mar | Mould drawing, casting final |
-| Wave 4: LiMo and JLCCNC plates (£1,100.80 with `M17`, `M18`; JLCCNC delivery about £87 extra) | Mon 26 Apr | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
-| Wave 5: spindle set, fasteners, sensors, chain, cable, compressor (£2,055.61) | Mon 28 Jun | Rehearsal (fastener counts), chain and hose choice, cable lengths |
-| Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£626.65) | Mon 6 Sep | Prices re-checked on the day |
+| **Wave 1:** bench, frame tubes, measuring tools, Mesa, AliExpress parts, Z motor, 24 V supply (£1,177.03) | **18 to 24 Jan** (D-506) | Bench cut list; steel sizes (`G16`) |
+| Wave 2: cabinet electrics, X and Y motors, drivers (£527.36) | 25 to 31 Jan | `E32` priced; cabinet parts final |
+| Wave 3: base plate, mould, epoxy, sand, tent, held connectors (£631.17) | 1 to 7 Mar | Mould drawing, casting final |
+| Wave 4: LiMo and JLCCNC plates (£1,100.80 with `M17`, `M18`; JLCCNC delivery about £87 extra) | 26 Apr to 2 May | Rail-seat method (riser height), `M13` bolt-up, LiMo answers, CAD final for the plates |
+| Wave 5: spindle set, fasteners, sensors, chain, cable, compressor (£2,055.61) | 28 Jun to 4 Jul | Rehearsal (fastener counts), chain and hose choice, cable lengths |
+| Wave 6: fixture plate, holders, collets, micrometer, probe, tooling (£626.65) | 6 to 12 Sep | Prices re-checked on the day |
 
 **So only Waves 1 and 2 need settling before mid-January;** the rest have weeks to months.
 
@@ -22,8 +22,8 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 3. **Dress rehearsal, mechanical parts** (plan Task 6, without cables). Log each failure, fix it, repeat that step. It must also give the fastener counts.
 4. **BOM complete for Wave 1.** Every line: exact part, live price, link, date. Known gaps: `E32`, `E14`, `S04`, `E10`, `M14`, German import VAT (£60.19), tube and its fittings (`M08` and `M13` are now Wave 2, D-467). `X20` (Wave 2) must change to 12.9.
 5. **Cost pass,** after the CAD is fixed. Phase 1 stood at £4,927.35 on 12 Dec and Phase 1+2 was £189.52 over £5,500, before `M17`, `M18`, `E32` and the VAT.
-6. **Baskets (28 Dec to 14 Jan; re-check 11 to 14 Jan).** Fill each seller's basket, then check line by line against the BOM: part number, quantity, shipping, VAT. The owner logs in and pays.
-7. **15 Jan: the owner orders Wave 1** (D-465; was 4 Jan, moved after the 14 Jan exam).
+6. **Baskets (28 Dec to 17 Jan; re-check 11 to 17 Jan).** Fill each seller's basket, then check line by line against the BOM: part number, quantity, shipping, VAT. The owner logs in and pays.
+7. **18 to 24 Jan: the owner orders Wave 1 during the week** (D-506; was 15 Jan, D-465).
 8. **After that:** cable runs, casting changes (part B of `docs/v6-improvements.md`), mould drawing, then Waves 2 to 4.
 
 **If time runs short:** hold back `S04` and `E14` (cable and chain lengths depend on the cable runs). They are small and can follow later.
@@ -59,7 +59,7 @@ The owner has roughly five times more weekly quota on Gemini than on Claude, and
 ## Purchase order review (16 Dec 2026)
 Owner's choices: D-466 to D-470. Waves: see the just-in-time line below. Phase 1 £5,104.15; Phase 1+2 £5,880.16, £380.16 over £5,500.
 
-**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): 15 Jan £1,177.03, 25 Jan £527.36, 1 Mar £631.17, 26 Apr £1,100.80, 28 Jun £2,055.61, 6 Sep £626.65 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
+**Just in time (D-471, D-472):** six waves paid from the Student Finance payments (£2,500 of 4 Jan, all of 12 Apr): in the weeks of 18 Jan £1,177.03, 25 Jan £527.36, 1 Mar £631.17, 26 Apr £1,100.80, 28 Jun £2,055.61, 6 Sep £626.65 with the tooling (D-473, D-474). The wave table in `phase1-schedule.md` is the list; the waves in the table above are the old four.
 
 **Not to be ordered as they stand, and what each needs:**
 | Line | Wave | Needs |

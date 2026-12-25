@@ -35,7 +35,7 @@ CHECKS = {
     "E34": "Unconfirmed estimate — confirm live price/link (sole main isolator)",
     "S05": "Flow switch contact rating not stated; multi-vendor (Amazon + eBay UK new + AliExpress, see bom.csv notes)",
     "M09": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
-    "M10": "OUT OF STOCK on 25 Dec (stock 0, backorder). 24E1KBK20-30 fits in its place and is in stock (docs/v6-part-a-checks.md): owner to choose. Same basket as E05: this line carries the shipping and tax for both",
+    "M10": "OUT OF STOCK on 25 Dec (stock 0, backorder). Look again in the order week; if not back, 24E1KBK20-30 fits (docs/v6-part-a-checks.md). Same basket as E05: this line carries the shipping and tax for both",
     "M14": "DE warehouse price ex UK import VAT/duty on delivery (or switch to CN DDP)",
     "M05": "Re-check LiMo 4-screw V6 DDP sea shipping (currently old $129 V4 Checkout7 figure); LiMo 6a answers; steel housing size; code 10OFF",
     "M08": "3 pcs (X + Z + 1 spare; Y1/Y2 are belt-driven, D-389)",
@@ -82,7 +82,7 @@ def main():
         groups.setdefault(vendor(rows[i]["link"]), []).append(rows[i])
 
     out = [
-        "# Wave 1 order sheet (order 15 Jan 2027, D-465)",
+        "# Wave 1 order sheet (order during 18 to 24 Jan 2027, D-506)",
         "",
         "Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not this file. "
         "Tick each line when ordered. Prices are the last ones seen (date per line): check them on the day. "

@@ -151,7 +151,7 @@ Half the force gives half the movement. Ranges are glued to screws-only.
 ## Brake motor
 Shaft **10** x 21, flat 15; holes 50 ± 0.2; pilot 36; 146 long behind the flange (maker's drawing A4717, `cad/vendor/24hs34_brake_motor.pdf`). With the 8 mm screw end the coupling is **8 x 10**. HM10-60 foot holes: **LiMo's page has one photo and no sizes** (checked 14 Dec), so the drawing must come from LiMo.
 
-### In stock instead: StepperOnline `24E1KBK20-30`, 25 Dec 2026, not chosen by the owner yet
+### In stock instead: StepperOnline `24E1KBK20-30`, 25 Dec 2026. Owner, same day: keep `M10` for now and look again in the order week
 Both read from the maker's pages and dimension drawings by curl ([new](https://www.stepperonline.co.uk/p-series-nema-24-closed-loop-stepper-motor-3nm-424-92oz-in-with-electromagnetic-brake-24e1kbk20-30.html), [old](https://www.stepperonline.co.uk/s-series-nema-24-closed-loop-stepper-motor-3-0nm-424-92oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-24hs34-5004d-e1000-b280.html)).
 | | `24HS34-5004D-E1000-B280` (now `M10`) | `24E1KBK20-30` |
 |---|---|---|

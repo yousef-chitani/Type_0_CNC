@@ -1,12 +1,12 @@
 # Next session
 
 ## Context (≤5 lines)
-112th session (25 Dec 2026) did the owner's eight jobs; two small ends are left. Orders go out 15 Jan (Wave 1) and 25 Jan (Wave 2).
+112th session (25 Dec 2026) did the owner's eight jobs; two small ends are left. Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
 CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 11 and 12 the cable box as a grommet (D-504).
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
 ## Do this bundle: ends of the eight jobs
-- [ ] **1. Z motor `M10` is out of stock** (15 Jan order). **A drop-in one is in stock: `24E1KBK20-30`** (`docs/v6-part-a-checks.md`, "In stock instead"). The owner was asked on 25 Dec: Germany (1 left, with `M09`, then `E05` from the UK) or China (11). On the answer: change `M10`, `E05`, D-41, D-488 and the wave totals. **Also:** UK import VAT on the German order (`M09`, `M14`, `E36`) is in no total: about £54.
+- [ ] **1. Z motor `M10` is out of stock** (Wave 1). Owner, 25 Dec: keep it and `E05` as they are and look again close to ordering. If it is not back by the week of 18 Jan: `24E1KBK20-30` fits (`docs/v6-part-a-checks.md`, "In stock instead"). **Also:** UK import VAT on the German order (`M09`, `M14`, `E36`) is in no total: about £54.
 - [ ] **2. Consumables and collets: done 25 Dec (D-502), five things left to price.** Not in any line: shim stock, 7.8 mm drill (before the reamer `X28`), Z brake 2-core (C21, about 3.5 m), 48 V wiring (C11), step/dir pairs (C54).
 - [ ] **3. Interlock bracket (`E15`, CZ-93B).** Antigravity found sizes only on a reseller's drawing that is not CNTD's own (31 x 92.5 x 31.5, 2 x M4 on 20). CNTD's own PDF is linked on https://www.cntd.com/limit-switch/safety-door-switch/cz-93-series/cz-93cpm , not opened yet: ask the owner before downloading it. No stand-in. It hangs under the front top rail (X -325 to 325, Y -100 to -80, Z 874 to 894).
 - [x] **4. Cable chains in the model (D-503, version 10).** Left for when the real chain arrives: measure pitch and end connectors, add the connector holes to the 8 supports in `tools/fusion/v6_cable_chain.py`, then export and print them.

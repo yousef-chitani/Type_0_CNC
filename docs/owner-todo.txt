@@ -5,20 +5,24 @@ The CAD is Type_0_v6.1 in Fusion. The dated plan is
 docs/commissioning-timeline.md; the orders are in docs/phase1-schedule.md.
 
 
-=== BEFORE FRI 15 JAN: ORDER WAVE 1 (GBP 1,177.03) ===
+Each order has a whole week (D-506), so there is time to fix a part that is out
+of stock or dearer.
+
+
+=== WEEK OF 18 TO 24 JAN: ORDER WAVE 1 (GBP 1,177.03) ===
 List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 0. Z MOTOR (M10) IS OUT OF STOCK at StepperOnline (stock 0, backorder, seen
-   25 Dec). It is in this order. 24E1KBK20-30 fits in its place and is in
-   stock: choose Germany (1 left) or China (11).
-   See docs/v6-part-a-checks.md, "In stock instead".
-1. 28 Dec to 14 Jan: fill the baskets. 11 to 14 Jan: check every price again.
+   25 Dec). Look again in this week: it may be back after the holidays. If not,
+   24E1KBK20-30 fits: docs/v6-part-a-checks.md, "In stock instead".
+1. 28 Dec to 17 Jan: fill the baskets. 11 to 17 Jan: check every price again.
+   Mon 18 Jan: AliExpress and StepperOnline first (Chinese New Year is 6 Feb).
 2. X02 level: read its sensitivity on the page. If none is stated, do not buy.
 3. T18 hinges: the Screwfix price was not confirmed on the page.
 4. T05 / T06 plywood: one waste strip is narrower than B&Q's 230 mm minimum
    cut. Ask at the desk.
 
 
-=== BEFORE MON 25 JAN: ORDER WAVE 2 (GBP 527.36 + E32) ===
+=== WEEK OF 25 TO 31 JAN: ORDER WAVE 2 (GBP 527.36 + E32) ===
 1. E32 trunking: read the RS price in your basket (25 x 25 slotted with lid,
    301-1924 or 136-9146), unless Antigravity has found it by then.
 2. E35 plug and flex: measure from the wall socket to where the control panel
@@ -29,7 +33,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    drawn, the machine cannot start.
 
 
-=== BEFORE MON 1 MARCH: ORDER WAVE 3 (GBP 631.17) ===
+=== WEEK OF 1 TO 7 MARCH: ORDER WAVE 3 (GBP 631.17) ===
 1. Cable entry: the motors' is settled (D-500). The other cables (spindle,
    sensors, console, valves) still need theirs. E28, E29 and E25 wait for it.
 2. Rack stop, (a) or (b). (b) moves a hole in the casting, so it must be
@@ -38,7 +42,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    radius of the gantry tube; it is drawn as 10 mm).
 
 
-=== BEFORE MON 26 APRIL: ORDER WAVE 4 (GBP 1,100.80 + JLCCNC delivery, about 87) ===
+=== WEEK OF 26 APRIL TO 2 MAY: ORDER WAVE 4 (GBP 1,100.80 + JLCCNC delivery, about 87) ===
 1. M17 and M18: quoted 25 Dec, GBP 283.85 + 87.32 DHL (JLCONE). Re-quote on the day.
 2. LiMo: M13 motor mounts, class H rails, and sea shipping for the four screws.
    Look on the site and in the basket first.
@@ -47,7 +51,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    ordered in this wave. Suggested: yes.
 
 
-=== BEFORE MON 28 JUNE: ORDER WAVE 5 (GBP 2,055.61) ===
+=== WEEK OF 28 JUNE TO 4 JULY: ORDER WAVE 5 (GBP 2,055.61) ===
 1. Ask Jianken: "How many litres of air per minute does the JGL-80 2.2 kW seal
    use, and at what pressure?" The answer picks the compressor (P07).
 2. Drawbar release: a hand valve, or a solenoid valve that only works with the

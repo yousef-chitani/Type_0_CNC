@@ -1,5 +1,7 @@
 # Pre-order audit (24 Dec 2026)
 
+**Since 25 Dec (D-506) each wave has a whole order week: Wave 1 is 18 to 24 Jan, not 15 Jan; the other dates below are the Mondays of their weeks.**
+
 Every part of the machine was checked on paper before the first order (Wave 1, 15 Jan 2027). Eleven agents each audited one area, then separate
 agents tried to disprove every finding. **110 findings: 69 held up, 39 held up with corrections, 1 was thrown out and 1 could not be proved.** Several are the same fault found twice, so the
 tables below are shorter than that.
