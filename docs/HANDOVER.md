@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (124th session): cost pass and missing screws checked a second time
+- **Done:** every line of the cost pass with a readable page, and the short screws, read again by curl and in the app's built-in browser: `docs/price-check-2026-12-26.md`. The cost pass holds; the sum is right (£6,829.16). Prices moved by +£1.77 in all, the screws add £3.36.
+- **Owner's new rule (in `CLAUDE.md`):** Claude double-checks in the built-in browser any price only Antigravity could see. AliExpress opens there too.
+- **Found:** `F03` is sold out; `E36` has no UK import VAT in the list (about £8.80 plus delivery); the tape of `F22` is marked not heat resistant; `E28` holds 6 to 12 mm, so the 9.5 mm cable fits.
+- **Not changed:** `docs/bom.csv` waits for the owner's yes. Not checked: the list at the end of the note.
+- **Exact next step (parts list):** on the owner's yes, put the screws, the moved prices and the `E36` VAT in `docs/bom.csv`. The lengths of the last `X29` screws come from the model (task 40, `.claude/NEXT_PROMPT.md`, not changed).
+
 ## 26 Dec 2026 (123rd session): Y cables as a hanging loop, X keeps its chain (D-547)
 - **Done, on the owner's yes:** a maintenance fitter advised hanging loops instead of cable chains. Calculated for this machine: Y fits (about 20 clear, tightest bend 75 to 90), X does not (needs 655, has 620). Recorded in D-547, `docs/v6-cable-schedule.md` ("Y axis as a hanging loop"), line 5.8 of `docs/must-verify.md` and the note of `E14`. Script `tools/v6_hanging_loop.py`, sketch `docs/sketches/v6-y-hanging-loop.png`.
 - **Not changed:** `Type_0_v6.1` still shows the Y chain and its four supports; `E14` stays 2 m, £59.18.
@@ -13,17 +20,6 @@
 - **Order of buying:** the chain is in order 5 (28 June), the spindle hose in order 6 (August). Test with a similar hose, or order one metre of chain first.
 - **Commits:** the loop's files came in with `3c5a425` ("three delivery fixes"), because two sessions worked in one folder at the same moment.
 - **Exact next step:** the hose test (method and pass marks in `docs/v6-cable-schedule.md`), any time before 28 June. The next task for a new session stays the one in `.claude/NEXT_PROMPT.md`.
-
-## 26 Dec 2026 (122nd session, tasks 41 and 42): cost pass done, whole list £6,829.16, merged into main
-- **Merged into main** (`claude/hopeful-sagan-28twty`) on the owner's yes, 26 Dec: tasks 41 and 42, from `claude/build-stages-336518` and `claude/exciting-bhaskara-ade2a4`. Six notes files clashed; both sides are kept.
-- **Done:** air set (D-540), then two batches of savings, all approved by the owner on 26 Dec: D-541, D-542 (orders 1 and 2) and D-543 to D-545 (orders 3 to 8), and three delivery fixes (D-546, +£6.21). **£7,262.97 to £6,829.16, £433.81 less.** Orders 1 to 3 leave £122.17 of January (the fixture plate `M11` moved from order 7 to 2); order 6 is £151.62 short, all eight £1,189.04. Every line that costs money has a result in `docs/bom-cost-cut.md`.
-- **Checks run on the merged files:** `python tools/bom_orders.py`, the safety circuit, HAL and `hm2` scripts pass. `fastener_counts.py` and `wires.py` still report the gaps they reported before the merge. Also run: the five generators, `python tools/codemap.py --check`. Prices read live on 26 Dec by curl. Read by Antigravity only: `M11`, `E12`, `N02`'s foam and doors, `M14`, and the 8 bar maximum of `P07`.
-- **Still over the target:** £1,329.16 above £5,500 (D-468), with `F37`, `F39`, `X29` not priced.
-- **Costs not in the sum** (`docs/bom-cost-cut.md`, "Costs that are missing"): delivery of `G16` from Birmingham, UK VAT on the JLCCNC plates (about £103 if the quotes leave it out), TLA delivery.
-- **For the CAD session:** `M11` is 25.4 thick, not 25; the `F35` nuts are 30 long, not 25, with M8 x 10 plugs; an adapter from the pump outlet (21 or 24 inside) to the 8 mm hose, twice; pulls `T18` and stops `T19` to be printed; `E34` has no red button (hole in the console plate); `E23`'s pump relay is wider; the mould floor is wider than the 600 mm boards of `F10`, so it needs a sealed joint. The clamp range of the `E28` gland is not known (9.5 mm cable).
-- **For task 40:** `docs/electrical.md` line 53 still names the red button; `docs/v6-wire-list.csv` (`tools/twin/wires.py`) still takes the mains wire from `E13`, it comes from `E35` now.
-- **For the parts list, from main's screw count and mould review, not done here:** `X18` needs 12 M4 x 20, not 10; the short and missing screws of `2026-12-26-fastener-counts.md`; the 3 M8 x 45 of the spindle clamp, in no line since D-534 (the plate screws are M8 x 30 now); the `X25` note says to screw the Y tubes on before the pour, the review says after; the tent fails as bought (`F22`) and needs a second cut-out.
-- **Exact next step (parts list):** price the screws above and `X29` together, and show the owner. For the machine: the 121st entry below. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
