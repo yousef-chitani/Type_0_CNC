@@ -8,7 +8,7 @@
 #   PD003/PD004/PD005 = 400, PD141 = 220, PD142 = nameplate amps, PD143 = 2, PD144 = 3000
 #
 # hy_vfd waits (retrying) until the VFD answers, so it is fine to start LinuxCNC before the
-# safety relay is reset and the VFD has power.
+# two contactors are in and the VFD has power.
 
 loadusr -Wn vfd hy_vfd -n vfd -d [TYPE0]VFD_PORT -r [TYPE0]VFD_BAUD -p none -s 1 -t [TYPE0]VFD_ADDRESS
 setp vfd.enable 1

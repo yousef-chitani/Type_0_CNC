@@ -13,9 +13,9 @@ for r in csv.DictReader(open(ROOT/'docs'/'bom.csv', encoding='utf-8')):
     if not r['link'] or 'ebay.' in r['link'] or 'google.com/search' in r['link']:
         continue
     extra = [u.rstrip('.') for u in URL.findall(r['notes']) + URL.findall(r['price_listed']) if 'ebay.' not in u and 'google.com' not in u]
-    data.append(dict(id=r['id'], phase=r['stage'], item=r['item'], qty=f"{r['qty']} {r['unit']}", price=r['price_gbp'],
+    data.append(dict(id=r['id'], order=r['order'], item=r['item'], qty=f"{r['qty']} {r['unit']}", price=r['price_gbp'],
                      vendor=vendor(r['link']), url=r['link'], extra=[u for u in dict.fromkeys(extra) if u != r['link']]))
-missing = [dict(id=r['id'], phase=r['stage'], item=r['item']) for r in csv.DictReader(open(ROOT/'docs'/'bom.csv', encoding='utf-8'))
+missing = [dict(id=r['id'], order=r['order'], item=r['item']) for r in csv.DictReader(open(ROOT/'docs'/'bom.csv', encoding='utf-8'))
            if r['link'] and ('ebay.' in r['link'])]
 tpl = (ROOT/'tools'/'open_links_template.py').read_text(encoding='utf-8')
 out = tpl.replace('__DATA__', json.dumps(data, ensure_ascii=False)).replace('__NOLINK__', json.dumps(missing, ensure_ascii=False))

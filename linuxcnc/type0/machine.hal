@@ -2,12 +2,15 @@
 # Uses only the signals named in hm2.hal, so it runs the same on the real board and the simulator.
 
 loadrt estop_latch
-# 7-input OR: anything that should stop the machine
-loadrt logic names=fault-or personality=0x207
-loadrt timedelay names=brake-delay,drive-off-delay,flow-stable,flow-fault-delay,vfd-comm-delay
-loadrt not names=not-flow,not-vfd-comm
-loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad
+# fault-or: 8-input OR, anything that should stop the machine. xy-homing: 3-input OR
+loadrt logic names=fault-or,xy-homing personality=0x208,0x203
+loadrt timedelay names=brake-delay,drive-off-delay,flow-stable,flow-fault-delay,vfd-comm-delay,contactor-check
+loadrt not names=not-flow,not-vfd-comm,y-skew-bad,z-not-home,homing-allowed
+loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad,home-block
 loadrt or2 names=pump-or
+loadrt xor2 names=contactors-agree
+loadrt sum2 names=y-skew
+loadrt wcomp names=y-skew-ok
 
 addf estop-latch.0       servo-thread
 addf fault-or            servo-thread
@@ -22,6 +25,15 @@ addf spindle-run-ok      servo-thread
 addf flow-block          servo-thread
 addf vfd-comm-bad        servo-thread
 addf pump-or             servo-thread
+addf contactors-agree    servo-thread
+addf contactor-check     servo-thread
+addf y-skew              servo-thread
+addf y-skew-ok           servo-thread
+addf y-skew-bad          servo-thread
+addf z-not-home          servo-thread
+addf xy-homing           servo-thread
+addf home-block          servo-thread
+addf homing-allowed      servo-thread
 
 # ---------------------------------------------------------------------------
 # E-stop. The hardwired chain (one e-stop -> two contactors in series, D-498, D-460) does the stopping;
@@ -35,6 +47,7 @@ net flow-fault       => fault-or.in-03
 net vfd-comm-fault   => fault-or.in-04
 net board-fault      => fault-or.in-05
 net alarm-y2         => fault-or.in-06
+net y-skew-fault     => fault-or.in-07
 net any-fault        fault-or.or => estop-latch.0.fault-in
 
 net machine-power-ok => estop-latch.0.ok-in
@@ -42,11 +55,39 @@ net estop-reset      iocontrol.0.user-request-enable => estop-latch.0.reset
 net estop-ok         estop-latch.0.ok-out => iocontrol.0.emc-enable-in
 
 # ---------------------------------------------------------------------------
+# "PC alive" and the weld check (D-515). OUT3 holds a small relay that feeds BOTH contactor
+# channels. It is on while exactly one of these is on: both contactors in (IN3), both dropped
+# out (IN17). A welded contactor or a broken sensing wire makes them disagree: OUT3 goes off and
+# reset cannot bring the mains back. A dead PC or link drops OUT3 too (board watchdog).
+# Do NOT make this depend on estop-ok: the machine could then never start.
+# ---------------------------------------------------------------------------
+net machine-power-ok => contactors-agree.in0
+net both-dropped-out => contactors-agree.in1
+net contactors-ok    contactors-agree.out => contactor-check.in
+setp contactor-check.on-delay  1.0
+setp contactor-check.off-delay 0.5
+net pc-alive         contactor-check.out
+
+# ---------------------------------------------------------------------------
+# Y1 and Y2 more than 5 mm apart -> e-stop (D-516). While homing, a stuck or unplugged Y sensor
+# stops one motor and lets the other drive on, which racks the gantry. After a trip the fault
+# stays: switch off, square the gantry by hand, restart LinuxCNC.
+# ---------------------------------------------------------------------------
+net y-pos-cmd        => y-skew.in0
+net y2-pos-cmd       => y-skew.in1
+setp y-skew.gain1    -1
+setp y-skew-ok.min   -5
+setp y-skew-ok.max   5
+net y-skew-mm        y-skew.out => y-skew-ok.in
+net y-skew-in        y-skew-ok.out => y-skew-bad.in
+net y-skew-fault     y-skew-bad.out
+
+# ---------------------------------------------------------------------------
 # Drive enable and Z brake.
 # On:  drives enable, then the brake releases after BRAKE_RELEASE_DELAY.
 # Off: the brake engages at once, the drives stay enabled for DRIVE_OFF_DELAY so Z
-#      doesn't drop while the brake grips. An e-stop button cuts both at once in hardware:
-#      the contactor drops the drives and safety output 23-24 drops the brake (D-93).
+#      doesn't drop while the brake grips. The e-stop button cuts both at once in hardware:
+#      the two contactors drop the drives, and their contact blocks drop the brake (D-460).
 # ---------------------------------------------------------------------------
 # x-enable is joint.0.amp-enable-out (all joints enable together)
 net x-enable         => brake-delay.in drive-off-delay.in
@@ -97,6 +138,18 @@ net home-x => joint.0.home-sw-in
 net home-y => joint.1.home-sw-in
 net home-z => joint.2.home-sw-in
 net home-y2 => joint.3.home-sw-in
+
+# The tool goes up first, or nothing moves (D-517). LinuxCNC carries on with X and Y even when Z
+# did not home, which would drag the tool through the work. So X or Y homing while Z is not home
+# switches the machine off at once. HOME_IS_SHARED on Z (type0.ini) stops Z itself going down.
+net z-homed          joint.2.homed  => z-not-home.in
+net z-is-not-home    z-not-home.out => home-block.in0
+net x-homing         joint.0.homing => xy-homing.in-00
+net y-homing         joint.1.homing => xy-homing.in-01
+net y2-homing        joint.3.homing => xy-homing.in-02
+net xy-is-homing     xy-homing.or   => home-block.in1
+net homing-blocked   home-block.out => homing-allowed.in
+net motion-allowed   homing-allowed.out => motion.enable
 
 # ---------------------------------------------------------------------------
 # Manual tool change (Phase 1, ER20): M6 opens a dialog and waits.

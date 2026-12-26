@@ -20,6 +20,10 @@ def sig(name):
     return {"TRUE": True, "FALSE": False}.get(v, v)
 
 
+def pin(name):
+    return float(hal(f"getp {name}"))
+
+
 def check(label, ok):
     global fails
     print(("PASS " if ok else "FAIL ") + label)
@@ -43,6 +47,14 @@ def machine_on():
     return wait(lambda: s.task_state == linuxcnc.STATE_ON, 3)
 
 
+def home(joint=-1, timeout=120):
+    """Ask for homing (-1 = all) and wait until all are homed or the time is up."""
+    c.mode(linuxcnc.MODE_MANUAL); c.wait_complete()
+    c.teleop_enable(0); c.wait_complete()
+    c.home(joint)
+    return wait(lambda: all(s.homed[:4]), timeout)
+
+
 def mdi(cmd, timeout=60):
     c.mode(linuxcnc.MODE_MDI)
     c.wait_complete()
@@ -59,6 +71,8 @@ time.sleep(0.5); s.poll()
 check("cannot leave e-stop while machine-power-ok is false", s.task_state == linuxcnc.STATE_ESTOP)
 hal("sets machine-power-ok 1")
 check("machine turns on when power is OK", machine_on())
+time.sleep(1.2)
+check("PC alive output on (contactors agree)", sig("pc-alive") is True)
 
 # 2. Drive enable and brake timing
 check("drive-enable-out on", sig("drive-enable-out") is True)
@@ -67,22 +81,33 @@ check("Z brake released after the delay", sig("z-brake-release") is True)
 check("pump and fans on with the machine", sig("pump-on") is True)
 
 # 3. Homing: Z first, then X, then Y1 and Y2 together
-c.mode(linuxcnc.MODE_MANUAL); c.wait_complete()
-c.teleop_enable(0); c.wait_complete()
-c.home(-1)
-ok = wait(lambda: all(s.homed[:4]), 120)
-check("all axes homed", ok)
+check("all axes homed", home())
 s.poll()
 pos = s.actual_position
 check(f"after homing at X565 Y245 Z-2 (got {pos[0]:.2f} {pos[1]:.2f} {pos[2]:.2f})",
       abs(pos[0] - 565) < 0.01 and abs(pos[1] - 245) < 0.01 and abs(pos[2] + 2) < 0.01)
 jp = s.joint_actual_position
 check(f"Y1 and Y2 joints level after homing (got {jp[1]:.3f} {jp[3]:.3f})", abs(jp[1] - jp[3]) < 0.01)
+# The check above passes even if both joints used the same switch. So also compare, in motor travel
+# since start-up, where each simulated switch is and where LinuxCNC says that joint found it.
+# (home-pos - hysteresis is where the switch lets go: the slow HOME_LATCH_VEL pass uses that edge.)
+ini = linuxcnc.ini(s.ini_filename)
+zero = {}  # motor travel at joint position 0, worked out from the switch and HOME_OFFSET
+for name, j, sw in (("Y1", 1, "sim-home-y"), ("Y2", 3, "sim-home-y2")):
+    edge = pin(f"{sw}.home-pos") - pin(f"{sw}.hysteresis")
+    home_offset = float(ini.find(f"JOINT_{j}", "HOME_OFFSET"))
+    found = home_offset + pin(f"joint.{j}.motor-offset")
+    zero[j] = edge - home_offset
+    check(f"{name} homed on its own switch (switch at {edge:.3f}, found at {found:.3f})", abs(found - edge) < 0.01)
+gap = float(sig("y2-pos-cmd")) - float(sig("y-pos-cmd"))
+check(f"Y2 motor ends as far past Y1 as its switch is (got {gap:.3f} mm): gantry pulled square",
+      abs(gap - (zero[3] - zero[1])) < 0.01)
 
 # 4. Moves and soft limits
 mdi("G21 G90 G53 G0 X100 Y100 Z-50")
 s.poll()
-check("G0 to X100 Y100 Z-50", abs(s.actual_position[0] - 100) < 0.01 and abs(s.actual_position[2] + 50) < 0.01)
+check("G0 to X100 Y100 Z-50", abs(s.actual_position[0] - 100) < 0.01 and abs(s.actual_position[1] - 100) < 0.01
+      and abs(s.actual_position[2] + 50) < 0.01)
 c.mode(linuxcnc.MODE_MDI); c.wait_complete()
 c.mdi("G53 G0 X600")
 time.sleep(1); s.poll()
@@ -125,6 +150,7 @@ hal("sets alarm-y2 0")
 check("reset after Y2 alarm clears", machine_on())
 
 # 7. VFD link lost while spindle on -> e-stop
+check("homed again after the e-stops", home())
 mdi("M3 S10000")
 time.sleep(1.2)
 hal("sets vfd-comm-ok 0")
@@ -139,6 +165,71 @@ hal("sets vfd-comm-ok 0")
 time.sleep(3); s.poll()
 check("VFD link lost with spindle off: no e-stop", s.task_state == linuxcnc.STATE_ON)
 hal("sets vfd-comm-ok 1")
+
+# 9. E-stop during a move: the position is no longer trusted (VOLATILE_HOME, D-517)
+check("homed again before the e-stop test", home())
+mdi("G53 G0 X100 Y100 Z-50")
+c.mode(linuxcnc.MODE_MDI); c.wait_complete()
+c.mdi("G53 G0 X400")
+moving = wait(lambda: s.current_vel > 20, 3)
+hal("sets machine-power-ok 0")
+ok = wait(lambda: s.task_state == linuxcnc.STATE_ESTOP, 3)
+time.sleep(0.5); s.poll()
+x_stop = s.actual_position[0]
+check(f"e-stop pressed during a move: stops on the way (at X{x_stop:.1f} of X400)", moving and ok and 100 < x_stop < 399)
+check("no axis counts as homed after the e-stop", not any(s.homed[:4]))
+check("PC alive stays on through an e-stop, so reset can work", sig("pc-alive") is True)
+hal("sets machine-power-ok 1")
+ok = machine_on()
+
+
+def motors():
+    return [float(hal(f"getp joint.{j}.motor-pos-cmd")) for j in range(4)]
+
+
+before = motors()
+mdi("G53 G0 X200")
+check("G0 refused until homed again", ok and motors() == before)
+
+# 10. The tool goes up first, or nothing moves (D-517). Z is at -50 here, as if in the work.
+z_switch = pin("sim-home-z.home-pos")
+hal("setp sim-home-z.home-pos -1000")          # reads "on target" for good: broken wire
+time.sleep(0.2)
+check("the Z sensor fault is really set", sig("home-z") is True)
+home(timeout=8)
+moved = [abs(a - b) for a, b in zip(motors(), before)]
+check(f"broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved {' '.join(f'{m:.3f}' for m in moved)} mm)", max(moved) < 0.1)
+hal(f"setp sim-home-z.home-pos {z_switch}")
+for j, name in ((0, "X"), (1, "Y1 and Y2")):
+    machine_on(); before = motors()
+    home(j, timeout=4)
+    moved = max(abs(a - b) for a, b in zip(motors(), before))
+    check(f"{name} alone does not home while Z is not home (moved {moved:.3f} mm)", moved < 0.1 and not s.homed[j])
+machine_on(); before = motors()
+c.mode(linuxcnc.MODE_MANUAL); c.wait_complete(); c.teleop_enable(0); c.wait_complete(); c.home(-1)
+low = 0.0; side_first = False
+end = time.time() + 120
+while time.time() < end:
+    s.poll(); now = motors()
+    low = min(low, now[2] - before[2])
+    side_first |= not s.homed[2] and max(abs(now[j] - before[j]) for j in (0, 1, 3)) > 0.01
+    if all(s.homed[:4]): break
+    time.sleep(0.02)
+check(f"homing after an e-stop: Z never below where it was (lowest {low:.3f} mm)", all(s.homed[:4]) and low > -0.01)
+check("homing after an e-stop: X and Y wait until Z is home", not side_first)
+mdi("G53 G0 X200")
+s.poll()
+check("G0 runs again after homing", abs(s.actual_position[0] - 200) < 0.01)
+
+# 11. A stuck Y sensor must not rack the gantry (D-516). Last: LinuxCNC has to be restarted after it.
+hal("setp sim-home-y2.home-pos -1000")
+gap0 = motors()[3] - motors()[1]
+home(timeout=20)
+time.sleep(0.5); s.poll()
+gap = motors()[3] - motors()[1]
+check(f"stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got {abs(gap):.1f}, before {gap0:.1f})",
+      s.task_state == linuxcnc.STATE_ESTOP and abs(gap) < 8)
+check("and it cannot be reset before the gantry is squared", not machine_on())
 
 print(f"\n{fails} failure(s)")
 sys.exit(1 if fails else 0)

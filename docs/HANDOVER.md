@@ -6,7 +6,7 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 25 Dec 2026 (118th session, task 41): prices asked, orders checked, stopped at the context limit
+## 25 Dec 2026 (119th session, task 41): prices asked, orders checked, stopped at the context limit
 - **Branch:** `claude/build-stages-336518`, pushed. Cut from `claude/waves-and-phases-d9dc6e`, which it contains. Merge into `claude/hopeful-sagan-28twty` only when the owner says yes; fetch first.
 - **Done:** the eight orders checked by script (104 lines, each once). Two price tasks sent to Antigravity; the answers were not in when this was written. Cast-in parts, new lines and generator changes worked out: `docs/wave-review-2026-12-25.md`, "Ready for the change to stages".
 - **Found:** the fixture plate's M8 x 45 screws (`X21`) are too long for the inserts chosen in November; the "about £54" import VAT could not be worked out again.
@@ -14,12 +14,20 @@
 - **Waiting for the owner:** does "October of 2026" mean 2027 (D-532)? The cast-in parts (table in that section).
 - **Exact next step:** read that section, then the two answers in `C:/Users/FQN/claude-antigravity/outbox/`. Check them by curl, propose one air set instead of `P07`'s filters and the panel's, and show the owner the final orders with totals. After the yes: generators, `docs/bom.csv`, the schedule files, `docs/must-verify.md` last. This is not in `.claude/NEXT_PROMPT.md`: the simulations session owns that file.
 
-## 25 Dec 2026 (task 41, waves and phases): review done, structure 2 chosen (D-533)
-- **Branch:** `claude/waves-and-phases-d9dc6e`, pushed. Merge into `claude/hopeful-sagan-28twty` only when the owner says yes; fetch first.
-- **Done:** all 122 parts-list lines checked, faults and money in `docs/wave-review-2026-12-25.md`. Owner's answers: D-530 (memory and disk in Wave 1), D-531 (stages instead of phases), D-532 (job, else a loan, for the gap), **D-533 (structure 2: one order per stage).** Next free number: D-534.
-- **Nothing is changed yet** in `docs/bom.csv`, the schedule, timeline, run-up, owner list or `docs/must-verify.md`.
-- **Files and numbers:** this task owns `docs/bom.csv` and its generated files, `phase1-schedule.md`, `commissioning-timeline.md`, `run-up-to-order.md`, `owner-todo.txt`, `requirements.md`, D-530 to D-549. The simulations session (task 40) owns `linuxcnc/`, `electrical.md`, `NEXT_PROMPT.md`, the Fusion model.
-- **Exact next step:** structure 2 is chosen, do not ask again. Ask the owner only whether "October of 2026" means 2027. Then ask Antigravity for live prices: memory, disk, the panel's parts (SMC, or cheaper ones that do the same job), M8 studs and inserts, 48 V and step/direction wire. Then edit `docs/bom.csv` (a stage and an order for each line), the generators that read `stage` 1 and 2, and the schedule files; `docs/must-verify.md` last.
+## 25 Dec 2026 (118th session, task 40): electronics simulated; fixes wait for the owner
+- **Done:** every line of part 1 has a result, in `docs/must-verify.md` (1.1 to 1.4, 2.1 to 2.5). Details, limits and assumed values: top of `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Checks: `tools/twin/` (all together under a minute). Simulated or calculated only: nothing is wired or measured, nothing was ordered, no e-stop, brake, BOM or CAD change. No D-number used.
+- **Pass:** motor torque on all axes with the maker's curves, also for the Z motor that is in stock (`24E1KBK20-30`); size of the 48 V supply; Mesa pins against LinuxCNC.
+- **Fail, with a fix each, for the owner:**
+  1. **Safety circuit (1.1):** cannot start as drawn. Fix B passes: Mesa OUT3 switches a small relay that feeds both contactors, plus two drive settings.
+  2. **Plug (2.3):** up to 19 A at full spindle power. Keep the plug and hold the spindle to about 900 W, or a 16 A circuit.
+  3. **Bay heat (2.4):** 18 to 39 K over the shed when closed. An inlet and an outlet, about 141 cm² each.
+  4. **Red stop button:** in no circuit. Leave it out.
+  5. **LinuxCNC (1.3) passes, 33 of 33 in three runs,** but shows two risks: a stuck Y home sensor lets one Y motor drive on for 500 mm; after an e-stop the axes still count as homed. Tested fixes: e-stop at 5 mm between Y1 and Y2 (`machine.hal`), `VOLATILE_HOME = 1` (`type0.ini`). Not tried together with fix B.
+- **Branch to merge, only on the owner's yes:** `claude/admiring-pasteur-e2ncuv` (8a3dccf: the LinuxCNC report, its output, 7 new checks). It conflicts only in `.claude/CODEMAP.md`: run `tools/codemap.py`.
+- **For task 41 (parts list, not changed here):** one more `E23`-type relay (fix B); 8 cables in no line; 10 m more 18 AWG; about 3 m of 2.5 mm² for the spindle circuit; a joint for the console's earth. Lengths: the design page, "Wires".
+- **Not verified:** `hm2.hal` with the real board, Z at 400 steps/mm. The CL57T V4.1 manual (the maker's site refuses automated readers). The current the drives keep while braking. `E21` is 2 NO (basket). Flow of fan `E18`.
+- **Found for part 2:** the second contactor, the fuse terminals and the small relay are not in `Type_0_v6.1`; ways in for the pump leads, the network lead and the spindle drive's data cable are not drawn.
+- **Exact next step:** the owner's yes or no on the three safety fixes (fix B, 5 mm Y check, `VOLATILE_HOME`), then put them in together (D-515) and test again. Then part 2, assembly: `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

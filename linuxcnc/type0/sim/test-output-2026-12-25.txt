@@ -1,0 +1,342 @@
+Full output behind docs/linuxcnc-sim-test-2026-12.md. LinuxCNC 1:2.9.10 (linuxcnc-uspace), Debian 12.15, 25 Dec 2026 (UTC).
+
+===== A1. Test as it was (26 checks), run 1, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS machine turns on when power is OK
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+
+0 failure(s)
+exit code 0, 43 s
+
+===== A2. Test as it was (26 checks), run 2, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS machine turns on when power is OK
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+
+0 failure(s)
+exit code 0, 43 s
+
+===== A3. Test as it was (26 checks), run 3, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS machine turns on when power is OK
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+
+0 failure(s)
+exit code 0, 43 s
+
+===== B1. Test with the new checks (33 checks), run 1, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS machine turns on when power is OK
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS e-stop pressed during a move: stops on the way (at X124.1 of X400)
+PASS axes still count as homed in e-stop
+PASS axes still count as homed after reset and machine on
+PASS G0 runs after the e-stop without homing again
+
+0 failure(s)
+exit code 0, 47 s
+
+===== B2. Test with the new checks (33 checks), run 2, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS machine turns on when power is OK
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS e-stop pressed during a move: stops on the way (at X124.3 of X400)
+PASS axes still count as homed in e-stop
+PASS axes still count as homed after reset and machine on
+PASS G0 runs after the e-stop without homing again
+
+0 failure(s)
+exit code 0, 47 s
+
+===== B3. Test with the new checks (33 checks), run 3, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS machine turns on when power is OK
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS e-stop pressed during a move: stops on the way (at X124.2 of X400)
+PASS axes still count as homed in e-stop
+PASS axes still count as homed after reset and machine on
+PASS G0 runs after the e-stop without homing again
+
+0 failure(s)
+exit code 0, 47 s
+
+===== C. One-off: 1 kHz trace of both Y motors while homing (sample = 1 ms) =====
+
+homed (1, 1, 1, 1) 7.4 s -235.1
+ -234.1
+ overruns 0
+
+7964 y1=15.0050 y2=15.0050 Y1 switch 0->1
+7965 y1=15.0148 y2=15.0150 Y1 offset -234.9950
+8064 y1=15.2500 y2=16.0050 Y2 switch 0->1
+8065 y1=15.2500 y2=16.0148 Y2 offset -233.9950
+8467 y1=14.9000 y2=16.0000 Y1 switch 1->0
+8468 y1=14.8992 y2=15.9990 Y1 offset -235.1000
+8567 y1=14.8980 y2=15.9000 Y2 switch 1->0
+8568 y1=14.8980 y2=15.8992 Y2 offset -234.1000
+final move: samples 687 y2-y1 min/max 1.0 1.1000000000000014 end (9.9, 10.9)
+Y1 final move first/last sample 8570 8921
+Y2 final move first/last sample 8570 8926
+largest y2-y1 seen during homing 1.1000000000000014
+(Note: Y2 is still slowing down from the slow pass at sample 8570. Its final move really starts at 8574, Y1's at 8569: 5 ms apart.)
+exit code 0, 9 s
+
+===== D. One-off: jog one joint before homing, HOME_SEQUENCE = -2 (as in type0.ini) =====
+jog joint 0 1 mm before homing: 0 -> 1
+jog joint 1 1 mm before homing: 0 -> 0
+jog joint 3 1 mm before homing: 0 -> 0
+jog joint 2 1 mm before homing: 0 -> 1
+Cannot jog joint 1 because home_sequence is synchronized (-2)
+Cannot jog joint 3 because home_sequence is synchronized (-2)
+
+===== E. One-off: the same with HOME_SEQUENCE = 2 on joints 1 and 3 (scratch copy) =====
+jog joint 0 1 mm before homing: 0 -> 1
+jog joint 1 1 mm before homing: 0 -> 1
+jog joint 3 1 mm before homing: 0 -> 1
+jog joint 2 1 mm before homing: 0 -> 1
+
+===== F. One-off: Y2 home switch stuck, type0.ini and machine.hal as they are (mm of motor travel) =====
+joint 3 home switch stuck at TRUE
+  t= 0.0s Y1 +0.0 Y2 +0.0 state 4 homing [1, 1]
+  t= 4.0s Y1 +14.9 Y2 -38.0 state 4 homing [1, 1]
+  t= 8.0s Y1 +14.9 Y2 -78.1 state 4 homing [1, 1]
+  t=12.0s Y1 +14.9 Y2 -118.2 state 4 homing [1, 1]
+  t=16.0s Y1 +14.9 Y2 -158.2 state 4 homing [1, 1]
+  t=20.0s Y1 +14.9 Y2 -198.3 state 4 homing [1, 1]
+  t=24.0s Y1 +14.9 Y2 -238.4 state 4 homing [1, 1]
+  t=28.1s Y1 +14.9 Y2 -278.5 state 4 homing [1, 1]
+  t=32.1s Y1 +14.9 Y2 -318.5 state 4 homing [1, 1]
+  t=36.1s Y1 +14.9 Y2 -358.6 state 4 homing [1, 1]
+  t=40.1s Y1 +14.9 Y2 -398.7 state 4 homing [1, 1]
+  t=44.1s Y1 +14.9 Y2 -438.7 state 4 homing [1, 1]
+  t=48.1s Y1 +14.9 Y2 -478.8 state 4 homing [1, 1]
+  t=52.1s Y1 +9.9 Y2 -500.0 state 4 homing [0, 0]
+exit code 0, 54 s
+joint 3 home switch stuck at FALSE
+  t= 0.0s Y1 +0.0 Y2 +0.0 state 4 homing [1, 1]
+  t= 4.0s Y1 +14.9 Y2 +39.0 state 4 homing [1, 1]
+  t= 8.0s Y1 +14.9 Y2 +79.1 state 4 homing [1, 1]
+  t=12.0s Y1 +14.9 Y2 +119.2 state 4 homing [1, 1]
+  t=16.0s Y1 +14.9 Y2 +159.2 state 4 homing [1, 1]
+  t=20.0s Y1 +14.9 Y2 +199.3 state 4 homing [1, 1]
+  t=24.0s Y1 +14.9 Y2 +239.3 state 4 homing [1, 1]
+  t=28.1s Y1 +14.9 Y2 +279.4 state 4 homing [1, 1]
+  t=32.1s Y1 +14.9 Y2 +319.5 state 4 homing [1, 1]
+  t=36.1s Y1 +14.9 Y2 +359.5 state 4 homing [1, 1]
+  t=40.1s Y1 +14.9 Y2 +399.6 state 4 homing [1, 1]
+  t=44.1s Y1 +14.9 Y2 +439.7 state 4 homing [1, 1]
+  t=48.1s Y1 +14.9 Y2 +479.7 state 4 homing [1, 1]
+  t=52.1s Y1 +9.9 Y2 +500.0 state 4 homing [0, 0]
+exit code 0, 54 s
+
+===== G. One-off: the same with the suggested Y1/Y2 drift e-stop (scratch copy; state 1 = e-stop) =====
+joint 3 home switch stuck at TRUE
+  t= 0.0s Y1 +0.0 Y2 +0.0 state 4 homing [1, 1]
+  t= 4.0s Y1 +3.5 Y2 -2.5 state 1 homing [1, 1]
+  t= 8.0s Y1 +3.5 Y2 -2.5 state 1 homing [1, 1]
+  (no change after this)
+joint 3 home switch stuck at FALSE
+  t= 0.0s Y1 +0.0 Y2 +0.0 state 4 homing [1, 1]
+  t= 4.0s Y1 +14.9 Y2 +20.5 state 1 homing [1, 1]
+  t= 8.0s Y1 +14.9 Y2 +20.5 state 1 homing [1, 1]
+  (no change after this)
+33-check test with this patch: 33 pass, 0 fail
+
+The patch tested (y-pos and y2-pos are the simulator signal names; hm2.hal calls them y-pos-cmd and y2-pos-cmd):
+-loadrt logic names=fault-or personality=0x207
++loadrt logic names=fault-or personality=0x208
+-loadrt not names=not-flow,not-vfd-comm
++loadrt not names=not-flow,not-vfd-comm,y-skew-bad
++loadrt sum2 names=y-skew
++loadrt wcomp names=y-skew-ok
++addf y-skew servo-thread
++addf y-skew-ok servo-thread
++addf y-skew-bad servo-thread
++net y-pos => y-skew.in0
++net y2-pos => y-skew.in1
++setp y-skew.gain1 -1
++setp y-skew-ok.min -5
++setp y-skew-ok.max 5
++net y-skew-mm y-skew.out => y-skew-ok.in
++net y-skew-in y-skew-ok.out => y-skew-bad.in
++net y-skew-fault y-skew-bad.out => fault-or.in-07
+
+===== H. One-off: e-stop during a move, as it is =====
+on True homed in 7.1 s [565.0, 245.0, -2.0]
+moving, at [548.814, 221.344, -6.482] vel 33.3
+e-stop pressed during the move: task_state 1 (1=estop) homed (1, 1, 1, 1) at [547.105, 218.845, -6.956]
+reset+on: True homed (1, 1, 1, 1)
+G0 without homing again: [547.105, 218.845, -6.956] -> [480.0, 140.0, -20.0] accepted 1
+rehome: 26.6 s (1, 1, 1, 1)
+[565.0, 245.0, -2.0] -235.1 -234.1
+exit code 0, 43 s
+
+===== I. One-off: the same with VOLATILE_HOME = 1 in all four joints (scratch copy) =====
+on True homed in 7.1 s [565.0, 245.0, -2.0]
+moving, at [548.833, 221.371, -6.477] vel 33.3
+e-stop pressed during the move: task_state 1 (1=estop) homed (0, 0, 0, 0) at [547.123, 218.873, -6.95]
+reset+on: True homed (0, 0, 0, 0)
+G0 without homing again: [547.123, 218.873, -6.95] -> [547.123, 218.873, -6.95] REFUSED 3
+rehome: 9.4 s (1, 1, 1, 1)
+[565.0, 245.0, -2.0] -235.1004 -234.1004
+exit code 0, 22 s
+
+===== J. Do the new checks notice faults? Broken on purpose (scratch copies) =====
+Y2 wired to the Y1 switch: 31 pass, 2 fail
+FAIL Y2 homed on its own switch (switch at 15.900, found at 14.900)
+FAIL Y2 motor ends as far past Y1 as its switch is (got 0.000 mm): gantry pulled square
+Joint 3 HOME_OFFSET tuned to 250.4 (allowed, so must still pass): 33 pass, 0 fail
+VOLATILE_HOME = 1: 28 pass, 5 fail
+FAIL VFD link lost with spindle on: e-stop
+FAIL e-stop pressed during a move: stops on the way (at X120.0 of X400)
+FAIL axes still count as homed in e-stop
+FAIL axes still count as homed after reset and machine on
+FAIL G0 runs after the e-stop without homing again
+LinuxCNC message: Can't issue MDI command when not homed

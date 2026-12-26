@@ -1,15 +1,10 @@
 """Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).
 
-Wave 1 IDs come from the wave table in docs/phase1-schedule.md. Lines are
-grouped by the vendor of their main link. Re-run after editing bom.csv.
+The lines are those with `order` 1. The total is checked against the order table in
+docs/phase1-schedule.md. Grouped by the vendor of the main link. Re-run after editing bom.csv.
 """
-import csv
-import re
-from pathlib import Path
+from bom_orders import ORDERS, ROOT, SCHED, in_order, load
 
-ROOT = Path(__file__).resolve().parent.parent
-BOM = ROOT / "docs" / "bom.csv"
-SCHED = ROOT / "docs" / "phase1-schedule.md"
 OUT = ROOT / "docs" / "wave1-order-sheet.md"
 
 VENDORS = [  # (domain fragment, vendor name), in the order to place the orders
@@ -49,13 +44,10 @@ CHECKS = {
 }
 
 
-def wave1_ids():
-    text = SCHED.read_text(encoding="utf8")
-    row = next(l for l in text.splitlines() if l.startswith("| 1 | 1 |"))
-    cells = row.split("|")
-    ids = re.findall(r"\b[A-Z]\d{2}\b", cells[4])
-    total = float(re.search(r"£([\d,]+\.\d\d)", cells[5]).group(1).replace(",", ""))
-    return ids, total
+def sched_total():
+    """The sum the schedule's order table gives for order 1."""
+    row = next(l for l in SCHED.read_text(encoding="utf8").splitlines() if l.startswith("| 1 | ") and "£" in l)
+    return float(row.split("|")[-2].split()[0].lstrip("£").replace(",", ""))
 
 
 def vendor(link):
@@ -70,17 +62,14 @@ def cell(s):
 
 
 def main():
-    ids, sched_total = wave1_ids()
-    rows = {r["id"]: r for r in csv.DictReader(BOM.open(encoding="utf8"))}
-    missing = [i for i in ids if i not in rows]
-    if missing:
-        raise SystemExit(f"Not in bom.csv: {missing}")
+    want = sched_total()
+    part = in_order(load(), "1")
     groups = {}
-    for i in ids:
-        groups.setdefault(vendor(rows[i]["link"]), []).append(rows[i])
+    for r in part:
+        groups.setdefault(vendor(r["link"]), []).append(r)
 
     out = [
-        "# Wave 1 order sheet (order during 18 to 24 Jan 2027, D-506)",
+        f"# Order 1 sheet (order during {ORDERS['1'][0]}, D-506, D-533)",
         "",
         "Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not this file. "
         "Tick each line when ordered. Prices are the last ones seen (date per line): check them on the day. "
@@ -106,11 +95,11 @@ def main():
                 r["id"], cell(r["item"]), qty, cell(r["price_listed"]), r["price_gbp"] or "to price",
                 r["date_checked"], link_cell, CHECKS.get(r["id"], "")))
         out.append("")
-    out += [f"**Wave 1 total: £{total:,.2f}** ({len(ids)} lines, {unpriced} not priced; "
-            f"phase1-schedule.md says £{sched_total:,.2f})", ""]
+    out += [f"**Order 1 total: £{total:,.2f}** ({len(part)} lines, {unpriced} not priced; "
+            f"phase1-schedule.md says £{want:,.2f})", ""]
     OUT.write_text("\n".join(out), encoding="utf8")
-    print(f"{OUT.name}: {len(ids)} lines, £{total:.2f} (schedule £{sched_total:.2f})")
-    if abs(total - sched_total) > 0.005:
+    print(f"{OUT.name}: {len(part)} lines, £{total:.2f} (schedule £{want:.2f})")
+    if abs(total - want) > 0.005:
         raise SystemExit("Totals differ")
 
 

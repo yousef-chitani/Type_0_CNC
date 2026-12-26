@@ -88,7 +88,7 @@ All sums are before the unpriced parts. January has only £111.62 for the memory
 
 **Open:** can the splash tub (`N02`) and rack (`A12`) go in with the gantry on (4.12)? If not, they move to order 4 or 5, about £365 at most. `A12`'s sheet metal is priced with its delivery shared with `M12` (order 4); ordered later it pays its own.
 
-## Ready for the change to stages (118th session, 25 Dec 2026)
+## Ready for the change to stages (119th session, 25 Dec 2026)
 
 Nothing here is in `docs/bom.csv` yet, and the owner has not yet said yes to the final orders.
 

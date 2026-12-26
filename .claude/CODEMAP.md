@@ -20,7 +20,7 @@ because they grow every session.
 ## Directory tree
 <!-- AUTO:tree -->
 ```
-.claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
+.claude/  (6 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
 cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
@@ -31,22 +31,23 @@ cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (272 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (284 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (66 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (16 files)  # specs/ and plans/ (design docs and step plans, dated)
-  tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
+  superpowers/  (17 files)  # specs/ and plans/ (design docs and step plans, dated)
+  tasks/  (29 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
   keyboard/  (4 files)
-linuxcnc/  (14 files)
-  type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
-    sim/  (5 files)  # simulator ini builder + checks
-tools/  (92 files)  # calc scripts, BOM generators, hook
+linuxcnc/  (15 files)
+  type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
+    sim/  (6 files)  # simulator ini builder + checks
+tools/  (98 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (41 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
+  twin/  (6 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -128,8 +129,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (144) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
-  hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
+- `linuxcnc/type0/sim/test_sim.py` (235) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), home(joint, timeout), mdi(cmd, timeout), motors()
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
@@ -234,14 +235,14 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_zplate_15.py` (197) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
   design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink(), pocket()
-- `tools/gen_bom_md.py` (62) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
+- `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
-- `tools/gen_phase1_cost.py` (29) Regenerate docs/phase1-cost.md from docs/bom.csv (Phase 1 lines only).
-- `tools/gen_phase1_xlsx.py` (60) Regenerate docs/phase1-bom.xlsx from docs/bom.csv. Run from the repo root: python tools/gen_phase1_xlsx.py (th  
+- `tools/gen_phase1_cost.py` (27) Regenerate docs/phase1-cost.md from docs/bom.csv: cost by order (all lines, D-533).
+- `tools/gen_phase1_xlsx.py` (61) Regenerate docs/phase1-bom.xlsx from docs/bom.csv. Run from the repo root: python tools/gen_phase1_xlsx.py (th  
   label(u), put(r, c, v, bold, fmt, col)
 - `tools/gen_tube_grinding_drawing.py` (41) Drawing for a grinding quote: the three V6 tubes that carry rails. Sizes from docs/bom.csv G16 and
-- `tools/gen_wave1_sheet.py` (118) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
-  wave1_ids(), vendor(link), cell(s), main()
+- `tools/gen_wave1_sheet.py` (107) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
+  sched_total(), vendor(link), cell(s), main()
 - `tools/nameplate_sketch.py` (114) Sketch: two brass plates for the Type 0 with no shared information (25 Dec 2026, proposal): an oval works plat  
   glyphs(s, cap, fp), line(ax, s, x, y, cap, fp, col, ha), arc(ax, s, a, b, cap, fp, col, gap, top), boss(ax, x, y, r, hole), works(ax), data(ax), fields(draw), opened(m...
 - `tools/open_links.py` (87) Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).  
@@ -257,6 +258,16 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
+- `tools/twin/hal_sim.py` (156) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
+  read_ini(path), parse(text, ini), class Hal, board_pins(text)
+- `tools/twin/motors.py` (78) Motor torque against speed for X, Y and Z (docs/must-verify.md 1.4 and 2.1). Run: python -X utf8 tools/twin/mo  
+  need(m, lead, force, j, up), at(name, rpm), main()
+- `tools/twin/power.py` (85) 48 V supply with braking, 13 A plug, heat in the electronics bay (docs/must-verify.md 2.2 to 2.4).  
+  supply(), rectifier(p, r, l, c, cycles, dt), plug(), heat()
+- `tools/twin/safety_circuit.py` (299) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
+  hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
+- `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
+  say(ok, text, bad), groups(pairs, ends), main()
 - `tools/v4_frame_stiffness.py` (549) V4 frame options (Task 2): mass and hand stiffness of the base tray and upright choices.  
   hollow_rect(b, d, t, ro, ri, step), rect(b, d), steel(sec), kjn_pieces(layout), part(E, G, b, d, y, z, I_own, J, A, As, eg), composite(parts, bonded, block), tray(layo...
 - `tools/v4_joint_sweep.py` (40) V4 upright joints as rotation springs (task 28, D-321): how much the nose loses when the  
@@ -334,10 +345,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Mod X-Roller plates/holes/fasteners data → `cad/v6/mod_x_roller.py:49`
 - Mod X-Roller edge jigs: per-jig table → `cad/v6/mod_x_roller_jigs.py:56`
 - Mod X-Roller port into Type_0_v6: kept/hidden lists → `tools/fusion/v6_mod_x_roller_port.py:27`
-- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:117`
+- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:120`
 - LinuxCNC HAL file list → `linuxcnc/type0/type0.ini:63`
 - LinuxCNC Mesa board config → `linuxcnc/type0/type0.ini:53`
-- Sim checks → `linuxcnc/type0/sim/test_sim.py:23`
+- Sim checks → `linuxcnc/type0/sim/test_sim.py:27`
 <!-- /AUTO:where -->
 - A decision → `docs/decisions.md`, search `D-NNN` (one line each; last used: see tasks README)
 - Task state, budget line, branch → `docs/tasks/README.md` (rules at top, table under `## Tasks`)
@@ -346,7 +357,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - V5 numbers → `docs/v5-sizes.md`; beam/price → `docs/price-check-v5.md`
 - A price or vendor → `docs/bom.csv` columns `price_gbp,date_checked,link` (CRLF, `""` quotes)
 - Phase 1 total → `docs/phase1-cost.md` (generated)
-- Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
+- Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; every wire with pins, size, length → `docs/v6-wire-list.csv` (check: `tools/twin/wires.py`); wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
 - LinkedIn post drafts and screenshots → `docs/linkedin-post.md` (intro), `docs/linkedin-post-2026-12-02.md` (D-413 update), `docs/linkedin-post-2026-12-04-atc.md` (ATC update), `docs/linkedin-post-2026-12-08-atc-splash.md` (splash guards), `docs/linkedin-post-2026-12-12-renders.md` (film and renders), `docs/img/linkedin/`
@@ -363,7 +374,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - **Price checks for the owner's browser:** `price-check-task-11..19.md` (one per run; the first ten are in `docs/archive/price-checks/`), `cad-download-task.md`.
 - **History (fixed gantry, V3 tub, ATC wheel):** `v2-design.md`, `assembly*.md`, `layout.md`,
   `eg-*.md`, `aggregates.md`, `epoxy-options.md`, `atc-wheel.md`, `rear-atc-reach.md`,
-  `machine-assessment.md`, `beam-*.md`, `steel-*.md`, `moving-gantry-sketch.md`, `task22-*.md`,
+  `market-2op-mills.md` (ideas from the TRAK 2OP, Haas, Brother, Datron; nothing decided), `machine-assessment.md`, `beam-*.md`, `steel-*.md`, `moving-gantry-sketch.md`, `task22-*.md`,
   `z-*.md`, `portal-relocation.md`, `simplification-options.md`, `scale-down-options.md`,
   `review-*.md`, `video-notes-eg-base.md`, `cad-cleanup-owner-items.md`, `open-items-sketch.md`.
 

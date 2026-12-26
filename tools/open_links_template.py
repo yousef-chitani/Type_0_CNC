@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Shop the Type 0 CNC parts list one vendor at a time (standalone: the links are built in).
 
-    py open_links.py               # Phase 1, vendor by vendor
-    py open_links.py --phase 2     # or 1,2 or all
+    py open_links.py               # order 1, vendor by vendor
+    py open_links.py --order 2     # or 1,2 or all (orders 1 to 8)
     py open_links.py --with-alts   # also open alternative-supplier links
     py open_links.py --list        # print the shopping list, open nothing
 
@@ -44,18 +44,18 @@ def open_tabs(ff, urls, batch=10):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", default="1")
+    ap.add_argument("--order", default="1")
     ap.add_argument("--with-alts", action="store_true")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
-    phases = {"1", "2", "3"} if a.phase == "all" else set(a.phase.split(","))
-    parts = [p for p in PARTS if p["phase"] in phases]
+    orders = set("12345678") if a.order == "all" else set(a.order.split(","))
+    parts = [p for p in PARTS if p["order"] in orders]
     vendors = {}
     for p in parts:
         vendors.setdefault(p["vendor"], []).append(p)
     order = sorted(vendors, key=lambda v: -len(vendors[v]))
-    print(f"Phase {a.phase}: {len(parts)} parts from {len(order)} vendors: " + ", ".join(order))
-    need = [f"{m['id']} {m['item']}" for m in NEEDS_VENDOR if m["phase"] in phases]
+    print(f"Order {a.order}: {len(parts)} parts from {len(order)} vendors: " + ", ".join(order))
+    need = [f"{m['id']} {m['item']}" for m in NEEDS_VENDOR if m["order"] in orders]
     if need:
         print("Still need a non-eBay source (not opened): " + "; ".join(need))
     ff = firefox_cmd()

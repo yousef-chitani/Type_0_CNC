@@ -25,30 +25,33 @@ PC + monitor (E02, E03): own plugs. Spindle cooling pump (S05): sold with a UK p
 
 ## 2. Safety chain (hardwired, D-35)
 
-### Two contactors (D-460, 14 Dec 2026): this is the design; draft, check on the bench before mains
+### Two contactors (D-460, D-515): this is the design; simulated, check on the bench before mains
 K1 and K2 are the two `E07` contactors, each with one LADN20 block, 2 NO (`E06`, D-494). Their main poles are in series: both must be in.
 
 ```
 Mains:     L, N ─ K1 poles 1, 2 ─ K2 poles 1, 2 ─ VFD          L ─ K1 pole 3 ─ K2 pole 3 ─ 48 V PSU
-Channel 1: Mesa "PC alive" output ─ [E-stop NC-a] ─ [reset NO-a, or K1's own NO 13-14] ─ K1 coil ─ 0V
-Channel 2: +24V (fused)           ─ [E-stop NC-b] ─ [reset NO-b, or K2's own NO 13-14] ─ K2 coil ─ 0V
+PC alive:  Mesa OUT3 ─ K3 coil ─ 0V                 (K3: small relay, same type as E23)
+Feed:      +24V (fused) ─ K3 contact 11-14 ─ both channels
+Channel 1: feed ─ [E-stop NC-a] ─ [reset NO-a, or K1's own NO 13-14] ─ K1 coil ─ 0V
+Channel 2: feed ─ [E-stop NC-b] ─ [reset NO-b, or K2's own NO 13-14] ─ K2 coil ─ 0V
 Z brake:   Mesa OUT1 ─ K1 block NO 1 ─ K2 block NO 1 ─ brake coil (TVS E25 across it) ─ 0V
 Power OK:  +24V ─ K1 block NO 2 ─ K2 block NO 2 ─ Mesa IN3 "machine power OK" (both in)
-Weld check: +24V ─ K1 own NC 21-22 ─ K2 own NC 21-22 ─ Mesa input "both dropped out" (IN17 proposed)
+Weld check: +24V ─ K1 own NC 21-22 ─ K2 own NC 21-22 ─ Mesa IN17 "both dropped out"
 ```
 - **One e-stop (`E08`, 2 NC), on the console (D-498).**
 - **E-stop pressed:** both coils lose power, the drives and the VFD lose mains, and the brake grips. If one contactor has welded, the other still does all of it.
-- **PC, Mesa or link dies:** the Mesa's watchdog drops its outputs, K1 drops, so the mains goes off and the brake grips. It does not come back until reset is pressed.
-- **Finding a weld:** LinuxCNC must see "both dropped out" before it allows a new start. This is a software check, less than a safety relay gives.
-- **To check:** the Mesa output can carry K1's coil (about 0.1 to 0.25 A), if not use a small relay; reset button `E21` really has 2 NO; the console needs 8 wires for e-stop and reset alone, its GX16-6 plug has 6. Never use "both dropped out" inverted as "machine power OK": it reads OK with only one contactor in (D-494).
+- **PC, Mesa or link dies:** the Mesa's watchdog drops its outputs, K3 opens, both contactors drop, so the mains goes off and the brake grips. It does not come back until reset is pressed.
+- **Finding a weld:** OUT3 is on only while exactly one of IN3 ("both in") and IN17 ("both dropped out") is on. With a welded contactor or a broken sensing wire neither or both are on, OUT3 goes off after 0.5 s, and reset cannot bring the mains back. This is a software check, less than a safety relay gives.
+- **After a repair:** wait 1 s before pressing reset.
+- **To check:** the reset button `E21` really has 2 NO. Settled: OUT3 only carries K3's small coil (one contactor coil is 0.225 A, both would be 0.45 A of the 0.5 A allowed); the console needs 5 of its 6 cores, because e-stop and reset are linked there (D-507: no plug). Never use "both dropped out" inverted as "machine power OK": it reads OK with only one contactor in (D-494).
 - Still needed in the VFD: PC.04 and PC.05 set so it stops on lost contact (A3).
 
-**Open problems, reported 25 Dec 2026, not changed (owner to decide):**
-1. **The machine cannot start as drawn.** Channel 1 needs a Mesa "PC alive" output, but none is assigned and LinuxCNC has no logic for it. The audit suggests OUT3 (spare), on whenever LinuxCNC runs, and never dependent on the drives being on (that would lock itself out).
-2. **The weld check is not in LinuxCNC yet.** IN17 is only proposed (D-494).
-3. **There is one e-stop, on the console (D-498), and the keyboard hides it from close up** (D-478). Check that it can be seen and reached before the console is built.
-4. **`docs/linuxcnc.md` (section 3, bench steps 3, 9) and `machine.hal`'s comments still describe the dropped safety relay.** The logic itself only reads IN3.
-5. **The isolator's terminals stay live** and sit in an unsealed bay: it needs an insulating cover (audit ELECTRICS-9).
+**Simulated 25 and 26 Dec 2026 (`tools/twin/safety_circuit.py`, 1,059 runs with the real LinuxCNC files): passes.** Not cured, known limits: a jammed reset button brings the mains back when the e-stop is released (nothing moves until the screen reset); a failed OUT1 frees the brake while the machine is only off on screen; a failed OUT3 or K3 means a dead PC no longer cuts the mains; a broken enable wire leaves the drives holding, unnoticed. The e-stop works in all of these.
+
+**Open problems:**
+1. **There is one e-stop, on the console (D-498), and the keyboard hides it from close up** (D-478). Check that it can be seen and reached before the console is built.
+2. **The red stop button (`E34`) is in no circuit.** Proposal: leave it out.
+3. **The isolator's terminals stay live** and sit in an unsealed bay: it needs an insulating cover (audit ELECTRICS-9).
 
 ### Before D-460 (safety relay XPSAC5121, dropped 8 Dec 2026)
 
@@ -121,9 +124,9 @@ Inputs are **sinking** (they read a positive voltage). The PNP sensors connect d
 | 2 | IN1 | Y1 home | E10, same |
 | 3 | IN2 | Z home | E10, same |
 | 4 | IN3 | Machine power OK (e-stop chain) | second NO of the K1 and K2 blocks in series, from +24 V (D-494) |
-| 5 | IN4 | X drive alarm | CL57T ALM (CHECK polarity, invert in HAL if needed) |
-| 6 | IN5 | Y1 drive alarm | CL57T ALM |
-| 7 | IN6 | Z drive alarm | CL57T ALM |
+| 5 | IN4 | X drive alarm | CL57T ALM, set to on when healthy; inverted in `hm2.hal` (D-515) |
+| 6 | IN5 | Y1 drive alarm | CL57T ALM, set to on when healthy; inverted in `hm2.hal` (D-515) |
+| 7 | IN6 | Z drive alarm | CL57T ALM, set to on when healthy; inverted in `hm2.hal` (D-515) |
 | 8 | IN7 | Coolant flow OK | flow switch from +24 V (CHECK contact rating) |
 | 9 | IN8 | Tool length setter | *Phase 2 (A05)* |
 | 10 | IN9 | Enclosure door closed | *Phase 2 (E15)* |
@@ -133,25 +136,25 @@ Inputs are **sinking** (they read a positive voltage). The PNP sensors connect d
 | 14 | IN13 | ATC wheel index | *Phase 2 (A09)* |
 | 15 | IN14 | ATC wheel drive alarm | *Phase 2 (A03)* |
 | 16 | IN15 | Y2 home (D-284) | E10, same |
-| 17 | OUT0 | Drive enable (X, Y1, Y2, Z ENA in parallel) | CL57T ENA (CHECK input voltage and logic) |
+| 17 | OUT0 | Drive enable (X, Y1, Y2, Z ENA in parallel) | CL57T ENA, inverted in `hm2.hal` (24 V = off, D-515; CHECK on the V4.1) |
 | 18 | OUT1 | Z brake release | through the first NO contact of both `E06` blocks, in series, to the brake coil 24 V, 0.19 A |
 | 19 | OUT2 | Coolant pump | interface relay coil (E23) |
-| 20 | OUT3 | spare | suggested for "PC alive" (section 2, open problem 1) |
+| 20 | OUT3 | PC alive (D-515) | coil of K3, small relay (one more `E23`), feeds both contactor channels |
 | 21 | OUT4 | Tool release solenoid | *Phase 2 (P02)* |
 | 22 | OUT5 | Cone-clean air | *Phase 2 (P02)* |
 | 23 | OUT6 | Mist | *Phase 2 (P04)* |
 | 24 | OUT7 | ATC wheel drive enable | *Phase 2* |
 
 ### TB5: inputs 16–31, outputs 8–15
-IN16: **Y2 drive alarm** (CL57T ALM, D-284). IN17: proposed for the weld check (D-494). The rest is spare for later (probe, pendant, Phase 2 additions).
+IN16: **Y2 drive alarm** (CL57T ALM, D-284; inverted like the others). IN17: both contactors dropped out, for the weld check (D-515). The rest is spare for later (probe, pendant, Phase 2 additions).
 
 ## 5. Drives (CL57T V4.1)
 - Power: from the S-500-48 (E04) turned down to 43 to 45 V before first use (D-461: 48 V is the drives' limit), each drive with its own pair of wires back to the PSU terminals.
 - Motor and encoder: extension cables that mate with the motors' own plugs, GX16 4-pin female and 15-pin DB male (D-490). The Z motor comes without any. Keep them separate from the spindle cable.
 - **From the CL57T manual (V3.0, read 2026-11-08; the V4.1 manual wasn't reachable, so confirm with the one in the box):**
   - PUL/DIR: 4.5–5 V high, 0–0.5 V low, 7–16 mA: the Mesa's 5 V differential step/dir outputs drive them directly, **no resistors**. Pulse ≥ 2.5 µs, DIR setup ≥ 5 µs, up to 200 kHz.
-  - ENA: 4.5–24 V, so the 24 V Mesa output works **without a resistor**. Unconnected = enabled. With sourcing (PNP) wiring the manual says the logic is reversed: 24 V on ENA = disabled. So `output-00-invert` in `hm2.hal` will probably need to be 1 (confirmed in the bench test). With that setting, the drives are enabled whenever the Mesa output is off; that's acceptable because the contactor removes their 48 V on any e-stop.
-  - ALM: open-collector output, 20 mA at 5–24 V, sinking or sourcing. Wire **ALM+ to +24 V, ALM− to the Mesa input**. Its polarity (on when healthy or on when faulted) is set in the drive's PC software and isn't stated; the bench test decides whether `hm2.hal` uses `input-0N` or `input-0N-not`.
+  - ENA: 4.5–24 V, so the 24 V Mesa output works **without a resistor**. Unconnected = enabled. With sourcing (PNP) wiring the manual says the logic is reversed: 24 V on ENA = disabled. So `output-00-invert` in `hm2.hal` is 1 (D-515; bench test step 8 confirms it). With that setting, the drives are enabled whenever the Mesa output is off; that's acceptable because the contactor removes their 48 V on any e-stop.
+  - ALM: open-collector output, 20 mA at 5–24 V, sinking or sourcing. Wire **ALM+ to +24 V, ALM− to the Mesa input**. Its polarity is set in the drive's PC software: **set it to on when healthy** (D-515), so a broken wire or a dead 48 V supply also reads as an alarm. CHECK that the V4.1 can be set so.
   - DIP switches: factory setting **on off on on off off off off**. SW1–SW4 = on, off, on, on is **1,600 pulses/rev** (D-92). SW5 sets direction, SW7 off = step/dir mode.
 - 1,600 pulses/rev gives **320 steps/mm on X, Y1 and Y2** (5 mm lead) and **400 steps/mm on Z** (1204 screw, 4 mm lead).
 
@@ -188,5 +191,5 @@ The old 600 x 400 x 200 box is gone. The parts sit on the open 820 x 330 steel b
 
 ## 9. Parts this adds or changes
 - `E23` pump relay, `E24` USB-RS485 adapter and `E25` TVS diode are priced in the BOM. `E22` (5 V supply) is shelved.
-- Not in any BOM line yet: the 48 V wiring from `E04` to the drives and the screened step/dir pairs (runs C11 and C54, `docs/v6-cable-schedule.md`).
+- Not in any BOM line yet: 8 cables, listed by `tools/twin/wires.py` from `docs/v6-wire-list.csv` (every core with its pins, size and length).
 - Ferrules and crimper: `E13`. Glands: `E28` for the spindle screen; a plain M20 for the mains flex in the rear panel is still to buy. No plugs at the bench (D-507).
