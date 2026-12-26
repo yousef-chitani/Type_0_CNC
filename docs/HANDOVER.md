@@ -9,7 +9,7 @@
 ## 26 Dec 2026 (126th session, task 43): v7C designed and priced, £5,499.04, CAD not started (D-549)
 - **Branch `claude/v7c`, worktree `.claude/worktrees/v7c`.** `docs/bom.csv` and `Type_0_v6.1` are not changed: v7C's prices are in `docs/v7c/budget.csv`.
 - **Done:** design, budget, bed calculation, CAD steps. The casting, base plate, machined rollers and JLCCNC plates are replaced by bolted stock steel; everything that moves stays as v6.1.
-- **Money:** £0.96 under the hard £5,500, so no real room; £247 of it is estimated. £5,000 is not reached. Held back, each with a loss: C7 screws £209, cheaper spindle drive £44, louder compressor £39.
+- **Money:** £0.96 under the hard £5,500, so no real room; £247 of it is estimated. £5,000 is not reached. Held back, each with a loss: C7 screws £209, cheaper spindle drive £44, louder compressor £39. **Owner, 26 Dec: C7 is the fallback, only if the total passes £5,500; C5 stays for now (D-550).**
 - **Not proved:** LiMo's nut housing size, the spindle's seal air, VAT in the UK motor shop's basket (£46), spanner access in the tubes, bolted joints. Table in section 7 of the design.
 - **Exact next step:** tasks 1 to 3 of `docs/superpowers/plans/2026-12-26-v7c-cad.md`, in a new session on this branch: see `.claude/NEXT_PROMPT.md`. Before it, or beside it: ask LiMo for the DFU1605 housing drawing.
 

@@ -22,6 +22,7 @@ Gemini makes its own v7: do not read or copy its plan, and stay out of its files
 - `Type_0_v6.1` still has holes that do not fit their screws (D-520). They come along in the copy: task 8, not now.
 - **Never move hole faces with `moveFeatures`: it crashed Fusion.** Save after every stage. Big sweeps in Fusion block it: export boxes and calculate outside.
 - Fusion was not connected in the planning session. If the MathWorks service holds port 27182, find Fusion's own port with `Get-NetTCPConnection -State Listen` for the Fusion360 process and POST to `http://127.0.0.1:<port>/mcp`.
+- Screws: C5. C7 only if the total passes £5,500 (owner, D-550); the CAD is the same for both.
 - Do not search prices again: section 5 of the design. Refused ideas: section 4.
 - `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the owner's `*.step` files or `.superpowers/`.
 - The task 40 prompt for v6.1 is on `claude/hopeful-sagan-28twty`: leave it there.
