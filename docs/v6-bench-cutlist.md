@@ -76,7 +76,7 @@ It keeps coolant away from the 230 V side, so check it for gaps with a torch bef
 9. **Shelf** on its rails and ledges, then the partition (section 3).
 10. **Top:** glue and screw the two layers (4 x 30 from below, 150 grid), drill the three 65 holes, fix with 8 corner braces.
 11. **Varnish** (`T13`, 3 coats): top, shelf, partition, sump door and the inside faces of the sump bay.
-12. **Doors:** two 35 mm hinges each, 90 from the door ends; stops from `T19` (15 x 15), 101 (front) and 558 (side). Drill the cups to the hinge maker's sheet: the drawing uses Blum's sizes.
+12. **Doors:** two 35 mm hinges each, 90 from the door ends; stops `T19` (15 x 15, printed or ply offcut, D-541), 101 (front) and 558 (side). Drill the cups to the hinge maker's sheet: the drawing uses Blum's sizes.
 13. **Level** both ways with the feet (`X02`).
 
 **Tools needed, not in the BOM:** a 65 mm hole saw, a 35 mm Forstner bit, a 14 mm HSS bit (6 mm steel and timber), a 20 mm bit for the rear panel and a 22 to 25 mm flat or Forstner bit.

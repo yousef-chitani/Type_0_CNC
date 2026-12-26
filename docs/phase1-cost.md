@@ -1,21 +1,21 @@
 # Cost by order (generated from bom.csv)
 
-**Priced total: £7,262.97** (target £5,500, D-468). Not priced yet: F37, F38, F39, X29. eBay allowed for new items only (no second-hand).
+**Priced total: £7,073.49** (target £5,500, D-468). Not priced yet: F37, F38, F39, X29. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name so that links to it still work.
 
 | Order | £ |
 |---|---|
-| Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027) | £1,269.62 |
-| Order 2: Electronics and motors (25 to 31 Jan 2027) | £632.18 |
+| Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027) | £1,155.13 |
+| Order 2: Electronics and motors (25 to 31 Jan 2027) | £572.73 |
 | Order 3: Structure: base plate, mould, casting (1 to 7 Mar 2027) | £580.93 |
 | Order 4: Mechanics: rails, screws, plates (26 Apr to 2 May 2027) | £1,216.41 |
-| Order 5: Mechanics: screws, chains, rail seats (28 Jun to 4 Jul 2027) | £283.73 |
+| Order 5: Mechanics: screws, chains, rail seats (28 Jun to 4 Jul 2027) | £268.19 |
 | Order 6: Pneumatics and spindle (16 to 22 Aug 2027) | £1,939.96 |
 | Order 7: System test: tool rack, holders, tooling (6 to 12 Sep 2027) | £847.00 |
 | Order 8: Enclosure and coolant (27 Sep to 3 Oct 2027) | £453.14 |
 | Bought already | £40.00 |
-| **Total** | **£7,262.97** |
+| **Total** | **£7,073.49** |
 
 ## Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027)
 
@@ -29,20 +29,19 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | E07 | electronic | Contactors with 24 V coil, two in series | 2 pcs | £54.38 |
 | E08 | electronic | E-stop buttons 2 NC (×5) | 1 set | £11.80 |
 | E10 | electronic | Inductive proximity switches M8, PNP normally closed, 24 V | 5 pcs | £21.45 |
-| E13 | electronic | DIN rail, terminals, end stops, ferrules + crimper, wire | 1 lot | £51.51 |
-| E17 | electronic | MCBs (C16 + 3× C6; main rotary isolator in E34) | 1 set | £16.26 |
+| E13 | electronic | Terminals, end stops, ferrules + crimper, 24 V wire | 1 lot | £25.12 |
 | E18 | electronic | Cabinet filter fan 120 mm (9803 series; exhaust grille dropped D-412/D-416) | 1 set | £17.97 |
 | E21 | electronic | Reset button 22 mm green (in your basket) | 1 pcs | £4.51 |
-| T02 | benchtop | Anti-vibration feet | 4 pcs | £12.19 |
-| T03 | benchtop | CLS timber 38 x 89 x 2.4 m (bench frame) | 7 lengths | £46.55 |
+| T02 | benchtop | Anti-vibration feet | 4 pcs | £8.29 |
+| T03 | benchtop | CLS timber 38 x 89 x 2.4 m (bench frame) | 7 lengths | £40.25 |
 | T04 | benchtop | CLS timber 38 x 63 x 2.4 m (bench rails) | 2 lengths | £7.50 |
 | T05 | benchtop | Hardwood plywood 18 mm 2440 x 1220 (bench top 1035 x 910, shelf, doors) | 2 sheets | £77.10 |
 | T06 | benchtop | Hardwood plywood 12 mm 2440 x 1220 (bench panels + watertight sump partition) | 1 sheet | £27.65 |
-| T07 | benchtop | M8 x 120 bolts + nuts, washers, M8 barrel nuts | 20 sets | £32.02 |
+| T07 | benchtop | M8 x 120 bolts + nuts, washers, M8 barrel nuts | 20 sets | £26.17 |
 | T09 | benchtop | M10 × 25 hex-drive threaded wood inserts, zinc-plated carbon steel (20-pack) | 20 pcs (1 pack) | £6.99 |
-| T10 | benchtop | Steel corner braces + angle brackets | 10 pcs | £7.48 |
-| T11 | benchtop | Wood screws 5 x 70, 4 x 30, 4 x 40, 6 x 150 | 4 boxes | £25.87 |
-| T12 | benchtop | PVA wood glue D3/D4, 1 L | 1 pcs | £11.99 |
+| T10 | benchtop | Steel corner braces + angle brackets | 10 pcs | £4.49 |
+| T11 | benchtop | Wood screws 5 x 70, 4 x 30, 4 x 40, 6 x 150 | 4 boxes | £24.36 |
+| T12 | benchtop | PVA wood glue D3, 1 L | 1 pcs | £7.97 |
 | T13 | benchtop | Yacht varnish 750 ml | 2 pcs | £23.98 |
 | X01 | drilled | Dial test indicator + magnetic base | 1 set | £21.09 |
 | X02 | drilled | Precision level 200 mm (AliExpress) | 1 pcs | £35.94 |
@@ -50,30 +49,30 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | X10 | drilled | Engineer's square 300 mm | 1 pcs | £9.58 |
 | X06 | drilled | Feeler gauge set | 1 pcs | £5.19 |
 | G16 | drilled | Type_0_v6 frame hollow sections & 20×6 flat bar (K I Metals) | 1 lot | £147.93 |
-| T18 | benchtop | Bench door hardware: inset hinges and pulls | 1 lot | £23.96 |
-| T19 | benchtop | Door stops: pine stripwood 15 x 15 x 900 | 1 length | £3.60 |
-| E39 | electronic | Memory for the mini PC, 8 GB DDR4-2400 SODIMM | 1 pcs | £49.95 |
-| E40 | electronic | Disk for the mini PC, 250 GB M.2 2280 NVMe | 1 pcs | £37.95 |
+| T18 | benchtop | Bench door hardware: inset hinges (pulls printed) | 1 lot | £14.97 |
+| E39 | electronic | Memory for the mini PC, 4 GB DDR4-2400 SODIMM | 1 pcs | £31.55 |
+| E40 | electronic | Disk for the mini PC, 128 GB M.2 2280 NVMe | 1 pcs | £21.67 |
 
 ## Order 2: Electronics and motors (25 to 31 Jan 2027)
 
 | ID | Stage | Item | Qty | £ |
 |---|---|---|---|---|
-| M09 | electronic | NEMA 24 closed-loop stepper + driver about 4 Nm (X, Y1, Y2 — Type_0_v6) | 3 sets | £212.68 |
-| M14 | electronic | CL57T V4.1 closed-loop driver | 1 pcs | £34.21 |
-| E04 | electronic | 48 V PSU StepperOnline S-500-48 (500 W, 48 V, 10.5 A, panel-mount; replaces RS SDR-480-48) | 1 pcs | £54.04 |
-| E23 | electronic | Small relays: coolant pump, and K3 in the safety circuit (DIN interface relay, 24 V DC coil) | 2 pcs | £22.24 |
+| M09 | electronic | NEMA 24 closed-loop kit: 3 motors 4 Nm, 3 drivers, 48 V supply (X, Y1, Y2) | 1 kit | £247.73 |
+| M14 | electronic | CL57T V4.1 closed-loop driver | 1 pcs | £34.22 |
+| E23 | electronic | Small relays: coolant pump, and K3 in the safety circuit (DIN interface relay, 24 V DC coil) | 2 pcs | £15.39 |
 | E06 | electronic | E-stop contact blocks (clip on the two E07 contactors; no separate safety relay) | 2 pcs | £18.90 |
-| E12 | electronic | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | £83.20 |
-| E31 | electronic | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £14.40 |
+| E12 | electronic | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | £60.63 |
+| E17 | electronic | MCBs (C16 + 3× C6; main rotary isolator in E34) | 1 set | £9.12 |
+| E31 | electronic | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £9.72 |
 | E32 | electronic | Slotted PVC trunking with lid, 4 pieces of 2 m (cabinet and every long cable run) | 4 × 2 m | £22.68 |
-| E34 | electronic | HMI console controls: 63 A panel-mount rotary isolator + 22 mm Red Stop pushbutton (V6 HMI Console) | 1 set | £22.98 |
-| E35 | electronic | Mains plug and flex, earth wire, network cable (TLC-Direct) | 1 lot | £25.34 |
+| E34 | electronic | Main isolator: 63 A panel-mount rotary (V6 HMI Console) | 1 pcs | £14.99 |
+| E35 | electronic | Mains plug and flex, earth wire, network cable, DIN rail (TLC-Direct) | 1 lot | £33.66 |
 | E37 | electronic | 24 V fuse terminals and 2 A fuses | 1 lot | £12.18 |
-| E41 | electronic | 48 V wire, 1.5 mm2 H07V-K, 5 m red and 25 m black (run C11) | 1 lot | £18.28 |
-| E42 | electronic | Screened signal cable, 2 twisted pairs, 10 m (runs C54, C71) | 1 pcs | £15.99 |
-| E44 | electronic | M20 gland for the mains flex, 9 to 14 mm | 1 pack of 5 | £8.39 |
-| E45 | electronic | UK import VAT on the German motor order (E04, M09, M14) | 1 lot | £60.19 |
+| E38 | electronic | Flexible earth wire for the gantry, 4 mm2, 5 m | 5 m | £4.55 |
+| E41 | electronic | 48 V wire, 1.5 mm2 tri-rated, 3 m red and 3 m black (run C11) | 1 lot | £11.46 |
+| E42 | electronic | Screened signal cable, 2 twisted pairs, 10 m (runs C54, C71) | 1 pcs | £10.07 |
+| E44 | electronic | M20 gland for the mains flex, 8.5 to 14 mm | 1 pcs | £4.56 |
+| E45 | electronic | UK import VAT on the German motor order (M09, M14) | 1 lot | £56.39 |
 | E46 | electronic | Thicker wire for the spindle circuit, 2 m of 3 x 2.5 mm2 rubber flex to strip (run C04) | 2 m | £6.48 |
 
 ## Order 3: Structure: base plate, mould, casting (1 to 7 Mar 2027)
@@ -127,7 +126,6 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | X20 | mechanical | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 needed, 50 bought, Type_0_v6) | 50 pcs | £5.38 |
 | X21 | mechanical | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £64.35 |
 | E36 | electronic | X and Z motor extension cables, 4.7 m (motor and encoder) | 2 sets | £44.00 |
-| E38 | electronic | Flexible earth wire for the gantry, 4 mm2, 5 m | 5 m | £15.54 |
 | X26 | mechanical | Threadlocker, rail and screw grease, spindle water antifreeze | 1 lot | £51.48 |
 | E43 | electronic | Cables for the moving chains and the console, igus (runs C21, C30, C56 to C60) | 1 lot | £43.80 |
 | F39 | mechanical | Rail seats: levelling epoxy, or grinding | 1 lot | to price |
@@ -194,6 +192,7 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | M07 | mechanical | Steel nut housings (in the screw sets) | 3 pcs | £0.00 |
 | A01 | system test | ISO20 tool forks (3D printed) | 8 pcs | £0.00 |
 | E03 | electronic | Monitor + keyboard + mouse (owner already has) | 1 set | £0.00 |
+| E04 | electronic | 48 V PSU StepperOnline S-500-48 (500 W, 48 V, 10.5 A, panel-mount; replaces RS SDR-480-48) | 1 pcs | £0.00 |
 | E27 | electronic | Homing sensor brackets + trigger flags (3D printed, design pending) | 4 sets | £0.00 |
 | N04 | enclosure and commissioning | Enclosure fit-out parts (3D printed, design pending) | 1 set | £0.00 |
 | T01 | benchtop | Bench (owner-built timber) | 1 lot | £0.00 |
@@ -203,3 +202,4 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | X09 | benchtop | PPE: nitrile gloves, safety glasses, FFP3 masks | 1 set | £0.00 |
 | F34 | mechanical | Y1/Y2 PETG belt covers (2x, Type_0_v6) | 2 pcs | £0.00 |
 | S11 | enclosure and commissioning | KSS 80mm Coolant Ring (3D-printed PETG, Type_0_v6) | 1 pcs | £0.00 |
+| T19 | benchtop | Door stops, 2 pieces | 1 length | £0.00 |

@@ -9,7 +9,7 @@ Each order has a whole week (D-506), so there is time to fix a part that is out
 of stock or dearer.
 
 
-=== WEEK OF 18 TO 24 JAN: ORDER 1 (GBP 1,269.62) ===
+=== WEEK OF 18 TO 24 JAN: ORDER 1 (GBP 1,155.13) ===
 List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 0. Z MOTOR (M10) IS OUT OF STOCK at StepperOnline (stock 0, backorder, seen
    25 Dec). Look again in this week: it may be back after the holidays. If not,
@@ -20,17 +20,17 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 3. T18 hinges: the Screwfix price was not confirmed on the page.
 4. T05 / T06 plywood: one waste strip is narrower than B&Q's 230 mm minimum
    cut. Ask at the desk.
-5. Memory (E39): pick the NEW offer; the same page also shows a used one.
+5. T18 pulls and T19 door stops are printed: I still have to draw them.
 
 
-=== WEEK OF 25 TO 31 JAN: ORDER 2 (GBP 632.18) ===
+=== WEEK OF 25 TO 31 JAN: ORDER 2 (GBP 572.73) ===
 1. E32 trunking: 4 pieces of 2 m from TLA, in one order with E06 (shop closed
    until 4 Jan). I took the price as per metre (GBP 22.68); if the basket says
    per piece it is GBP 11.34. Read the delivery there too.
 2. E35 plug and flex: measure from the wall socket to where the control panel
    will be. I assumed 5 m of flex; about 3.2 m of it is used inside the machine,
    so the socket must be within about 1.8 m of the rear panel, or buy more.
-3. The German motor order: about GBP 60 of UK import VAT is asked on delivery
+3. The German motor order: about GBP 56 of UK import VAT is asked on delivery
    (E45, already in the sum).
 
 
@@ -43,7 +43,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    radius of the gantry tube; it is drawn as 10 mm).
 4. When the spindle clamp S03 arrives: measure its holes and its height, before
    the plates of order 4 are ordered.
-5. JANUARY MONEY: GBP 17.27 left after this order, before the studs (F37) and
+5. JANUARY MONEY: GBP 191.21 left after this order, before the studs (F37) and
    more mould board (F38), which have no price yet.
 
 
@@ -54,13 +54,13 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    Look on the site and in the basket first.
 
 
-=== WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 283.73) ===
+=== WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 268.19) ===
 Nothing for you to settle now. Two lines have no price yet: the rail seats (F39)
 and a few screws (X29).
 
 
 === WEEK OF 16 TO 22 AUGUST: ORDER 6, SPINDLE AND AIR (GBP 1,939.96) ===
-MONEY: this order goes GBP 322.71 past what you have. All eight orders: GBP 1,622.85
+MONEY: this order goes GBP 133.23 past what you have. All eight orders: GBP 1,433.37
 past it. A job, or else another loan (D-532).
 1. Ask Jianken: "How many litres of air per minute does the JGL-80 2.2 kW seal
    use, and at what pressure?" The answer picks the compressor (P07).

@@ -2,7 +2,7 @@
 
 Owner: "overhaul the BOM to get the price over everything down as low as humanly possible". Rules: the bom.csv changes only after the owner's yes; prices only from a live page; no eBay (D-85); worse accuracy, safety or life is listed apart. D-541 to D-549 are free.
 
-**Start:** £7,229.68. With the air set (D-540): **£7,262.97**. No saving is approved yet.
+**Start:** £7,229.68. With the air set (D-540): **£7,262.97**. Batch 1 (D-541, D-542): **£7,073.49**.
 
 ## Price checks sent to Antigravity, 26 Dec 2026, 00:54
 They run one after another. Answers land in `C:/Users/FQN/claude-antigravity/outbox/<task id>.json` (field `reply`). To wait for one: `node C:/Users/FQN/claude-antigravity/ask.mjs --wait <task id>`. **Do not send them again.** Order they run in = order of this table.
@@ -42,8 +42,8 @@ Prompts and two price readers (`amz.py` for Amazon items and searches, `page.sh`
 **Two faults to look at:** the wire in `E13` (B0CKLL45P3) is titled green-yellow earth cable, but the line uses it as mains wire. The barrel nuts in `T07` (B09W9YJ3RL) are titled 8 mm x 18 mm, the line says 12 mm diameter.
 **Unchanged today:** X05, X10, E39, E40, E23, E34, E37, E41, E42, E44, F12, F17, S03, F36, X30, S05's bucket, S07, X22, X24's vise, T03, T05, T06, T18's pulls.
 
-## Batch 1: orders 1 and 2, waits for the owner's yes (26 Dec 2026, about 02:40 UTC)
-Six answers read (01 to 06). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. **Nothing here is in bom.csv.**
+## Batch 1: orders 1 and 2, approved and in the list (D-541, D-542, 26 Dec 2026)
+Six answers read (01 to 06). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. £189.48 saved.
 
 **A. Same job (£119.11)**
 | Line | Now | Proposed | £ | Saves | Note |
