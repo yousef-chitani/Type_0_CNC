@@ -1,4 +1,496 @@
-Full output behind docs/linuxcnc-sim-test-2026-12.md. LinuxCNC 1:2.9.10 (linuxcnc-uspace), Debian 12.15, 25 Dec 2026 (UTC).
+Full output behind docs/linuxcnc-sim-test-2026-12.md. LinuxCNC 1:2.9.10 (linuxcnc-uspace), Debian 12.15.
+Part 1: 26 Dec 2026 (UTC), type0.ini and machine.hal of commit 29101f3. Part 2 (below): 25 Dec 2026, before the safety fixes.
+
+################ PART 1: 26 December 2026 ################
+
+===== K1. Files as they are in 29101f3, run 1, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+FAIL e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 1, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X537.4 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+FAIL machine switches on again after homing was refused
+FAIL X alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 1.0, before 1.0) [NOT RUN: the machine does not switch on]
+FAIL and it cannot be reset before the gantry is squared [NOT RUN: the machine does not switch on]
+
+6 failure(s)
+exit code 1, 120 s
+
+===== K2. Files as they are in 29101f3, run 2, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+FAIL e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 1, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X535.4 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+FAIL machine switches on again after homing was refused
+FAIL X alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 1.0, before 1.0) [NOT RUN: the machine does not switch on]
+FAIL and it cannot be reset before the gantry is squared [NOT RUN: the machine does not switch on]
+
+6 failure(s)
+exit code 1, 121 s
+
+===== K3. Files as they are in 29101f3, run 3, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+FAIL e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 1, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X534.8 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+FAIL machine switches on again after homing was refused
+FAIL X alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 1.0, before 1.0) [NOT RUN: the machine does not switch on]
+FAIL and it cannot be reset before the gantry is squared [NOT RUN: the machine does not switch on]
+
+6 failure(s)
+exit code 1, 121 s
+
+===== L1. With the suggested machine.hal lines (section Q), run 1, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 0, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X536.8 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+PASS machine switches on again after homing was refused
+PASS X alone: no homing while Z is not home (moved 0.000 mm)
+PASS Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm)
+PASS stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 7.0, before 1.0)
+PASS and it cannot be reset before the gantry is squared
+
+0 failure(s)
+exit code 0, 151 s
+
+===== L2. With the suggested machine.hal lines (section Q), run 2, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 0, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X536.3 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+PASS machine switches on again after homing was refused
+PASS X alone: no homing while Z is not home (moved 0.000 mm)
+PASS Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm)
+PASS stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 6.1, before 1.0)
+PASS and it cannot be reset before the gantry is squared
+
+0 failure(s)
+exit code 0, 151 s
+
+===== L3. With the suggested machine.hal lines (section Q), run 3, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 0, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X536.6 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+PASS machine switches on again after homing was refused
+PASS X alone: no homing while Z is not home (moved 0.000 mm)
+PASS Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm)
+PASS stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 7.0, before 1.0)
+PASS and it cannot be reset before the gantry is squared
+
+0 failure(s)
+exit code 0, 151 s
+
+===== M. Question a: Z sensor stuck "on target", Z low, Home All (1 kHz trace). Then the sensor is mended =====
+on True home True
+on True
+[before: Z low, after an e-stop] task_state 4 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['FALSE', 'FALSE', 'FALSE', 'FALSE'] motion.enable TRUE motor mm [-10.101, -5.1, -45.1, -4.1]
+  trace zstuck_homeall: 8238 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+0.0000, y1 +0.0000/+0.0000, z +0.0000/+0.0000, y2 +0.0000/+0.0000
+         3 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  homez 0->1
+       207 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  xhoming 0->1; allowed 1->0
+       208 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  on 1->0
+[8 s after Home All with the Z sensor stuck on target] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [-10.101, -5.1, -45.1, -4.1]
+[sensor mended] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [-10.101, -5.1, -45.1, -4.1]
+machine on: False
+[after machine on] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [-10.101, -5.1, -45.1, -4.1]
+  trace recover: 12297 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+0.0000, y1 +0.0000/+0.0000, z +0.0000/+0.0000, y2 +0.0000/+0.0000
+Home All after the repair: False
+[end] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [-10.101, -5.1, -45.1, -4.1]
+exit code 0, 36 s
+Cannot home while shared home switch is closed j=2
+motion stopped by enable input
+can't enable motion, enable input is false
+
+===== M2. X, Y1, X, Y2 homed alone while Z is not home, files as they are (the machine stays off after the first) =====
+on True
+  trace alone_0: 1746 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+0.0000, y1 +0.0000/+0.0000, z +0.0000/+0.0000, y2 +0.0000/+0.0000
+       205 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  xhoming 0->1; allowed 1->0
+       206 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  on 1->0
+[home joint 0 alone, Z not home] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [0.0, 0.0, 0.0, 0.0]
+   on again, first try: False second try: False
+  trace alone_1: 1724 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+0.0000, y1 +0.0000/+0.0000, z +0.0000/+0.0000, y2 +0.0000/+0.0000
+[home joint 1 alone, Z not home] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [0.0, 0.0, 0.0, 0.0]
+   on again, first try: False second try: False
+  trace alone_0: 1724 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+0.0000, y1 +0.0000/+0.0000, z +0.0000/+0.0000, y2 +0.0000/+0.0000
+[home joint 0 alone, Z not home] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [0.0, 0.0, 0.0, 0.0]
+   on again, first try: False second try: False
+  trace alone_3: 1725 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+0.0000, y1 +0.0000/+0.0000, z +0.0000/+0.0000, y2 +0.0000/+0.0000
+[home joint 3 alone, Z not home] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['TRUE', 'FALSE', 'FALSE', 'FALSE'] motion.enable FALSE motor mm [0.0, 0.0, 0.0, 0.0]
+   on again, first try: False second try: False
+Home All: False
+
+===== N. Question b: the same without the motion.enable guard (scratch copy) =====
+on True home True
+on True
+[before: Z low, after an e-stop] task_state 4 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['FALSE', 'FALSE', 'FALSE', 'FALSE'] motion.enable TRUE motor mm [-10.101, -5.1, -45.1, -4.1]
+  trace zstuck_homeall: 8227 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+30.3500, y1 +0.0000/+20.3500, z +0.0000/+0.0000, y2 +0.0000/+20.3500
+         3 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  homez 0->1
+       213 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  xhoming 0->1; allowed 1->0
+      4210 ms  x +25.0010 y1 +0.0000 z +0.0000 y2 +0.0000 |  xhoming 1->0; allowed 0->1
+      4212 ms  x +25.0010 y1 +0.0000 z +0.0000 y2 +0.0000 |  y1homing 0->1; y2homing 0->1; allowed 1->0
+      6346 ms  x +25.0010 y1 +20.1050 z +0.0000 y2 +20.1050 |  homey2 0->1
+      6849 ms  x +25.0010 y1 +20.0000 z +0.0000 y2 +20.0000 |  homey2 1->0
+      7210 ms  x +25.0010 y1 +15.0000 z +0.0000 y2 +15.0000 |  y1homing 1->0; y2homing 1->0; allowed 0->1
+[8 s after Home All with the Z sensor stuck on target] task_state 4 (1 estop, 2 reset, 4 on) homed (1, 1, 0, 1) homing ['FALSE', 'FALSE', 'FALSE', 'FALSE'] motion.enable TRUE motor mm [14.9, 9.9, -45.1, 10.9]
+[sensor mended] task_state 4 (1 estop, 2 reset, 4 on) homed (1, 1, 0, 1) homing ['FALSE', 'FALSE', 'FALSE', 'FALSE'] motion.enable TRUE motor mm [14.9, 9.9, -45.1, 10.9]
+machine on: True
+
+===== O. Question c: a Y sensor stuck, Home All (files as they are, 1 kHz trace, 3 runs each) =====
+stuck-on = always "on target" (broken wire), stuck-clear = never "on target"; y = Y1
+RESULT sensor y2 stuck-on: Y1 ends +3.715, Y2 ends -2.715, apart 6.430, worst 6.430 mm; from 5 mm to motion off 72 ms; task_state 1
+RESULT sensor y2 stuck-on: Y1 ends +3.795, Y2 ends -2.795, apart 6.590, worst 6.590 mm; from 5 mm to motion off 80 ms; task_state 1
+RESULT sensor y2 stuck-on: Y1 ends +3.665, Y2 ends -2.665, apart 6.330, worst 6.330 mm; from 5 mm to motion off 67 ms; task_state 1
+RESULT sensor y2 stuck-clear: Y1 ends +14.898, Y2 ends +20.475, apart 5.577, worst 5.577 mm; from 5 mm to motion off 57 ms; task_state 1
+RESULT sensor y2 stuck-clear: Y1 ends +14.898, Y2 ends +20.555, apart 5.657, worst 5.657 mm; from 5 mm to motion off 65 ms; task_state 1
+RESULT sensor y2 stuck-clear: Y1 ends +14.898, Y2 ends +20.745, apart 5.847, worst 5.847 mm; from 5 mm to motion off 84 ms; task_state 1
+RESULT sensor y stuck-on: Y1 ends -2.745, Y2 ends +3.745, apart 6.490, worst 6.490 mm; from 5 mm to motion off 75 ms; task_state 1
+RESULT sensor y stuck-on: Y1 ends -2.795, Y2 ends +3.795, apart 6.590, worst 6.590 mm; from 5 mm to motion off 80 ms; task_state 1
+RESULT sensor y stuck-on: Y1 ends -2.845, Y2 ends +3.845, apart 6.690, worst 6.690 mm; from 5 mm to motion off 85 ms; task_state 1
+RESULT sensor y stuck-clear: Y1 ends +21.625, Y2 ends +15.898, apart 5.727, worst 5.727 mm; from 5 mm to motion off 72 ms; task_state 1
+RESULT sensor y stuck-clear: Y1 ends +21.875, Y2 ends +15.898, apart 5.977, worst 5.977 mm; from 5 mm to motion off 97 ms; task_state 1
+RESULT sensor y stuck-clear: Y1 ends +21.765, Y2 ends +15.898, apart 5.867, worst 5.867 mm; from 5 mm to motion off 86 ms; task_state 1
+Reset possible afterwards:      12 reset possible: False
+
+===== P. E-stop while Y is homing, then only Y homed again: files as they are =====
+on True home True
+Home All again when already home (Z must go first):
+  trace again: 9375 ms, overruns 0. Furthest each motor moved from its start (min/max mm): x +0.0000/+30.3500, y1 +0.0000/+1.9050, z +0.0000/+20.1650, y2 +0.0000/+1.9050
+       213 ms  x +0.0000 y1 +0.0000 z +0.0000 y2 +0.0000 |  zhomed 1->0
+      4345 ms  x +0.0000 y1 +0.0000 z +20.1050 y2 +0.0000 |  homez 0->1
+      4801 ms  x +0.0000 y1 +0.0000 z +19.9999 y2 +0.0000 |  homez 1->0
+      5059 ms  x +0.0000 y1 +0.0000 z +17.9999 y2 +0.0000 |  zhomed 0->1
+      5061 ms  x +0.0000 y1 +0.0000 z +17.9999 y2 +0.0000 |  xhoming 0->1
+      9058 ms  x +25.0010 y1 +0.0000 z +17.9999 y2 +0.0000 |  xhoming 1->0
+      9060 ms  x +25.0010 y1 +0.0000 z +17.9999 y2 +0.0000 |  y1homing 0->1; y2homing 0->1
+[Y is homing now] task_state 4 (1 estop, 2 reset, 4 on) homed (1, 0, 1, 0) homing ['FALSE', 'TRUE', 'FALSE', 'TRUE'] motion.enable TRUE motor mm [14.9, -9.675, 2.9, -8.615]
+[e-stop pressed while Y homes] task_state 1 (1 estop, 2 reset, 4 on) homed (1, 0, 1, 0) homing ['FALSE', 'TRUE', 'FALSE', 'TRUE'] motion.enable TRUE motor mm [14.9, -9.175, 2.9, -8.175]
+on True
+[on again] task_state 4 (1 estop, 2 reset, 4 on) homed (1, 0, 1, 0) homing ['FALSE', 'FALSE', 'FALSE', 'FALSE'] motion.enable TRUE motor mm [14.9, -9.175, 2.9, -8.175]
+[only Y homed after that] task_state 4 (1 estop, 2 reset, 4 on) homed (1, 1, 1, 1) homing ['FALSE', 'FALSE', 'FALSE', 'FALSE'] motion.enable TRUE motor mm [14.9, 9.9, 2.9, 10.9]
+RESULT G0 without homing X and Z again: [565.0, 245.0, -2.0] -> [500.0, 200.0, -30.0] ACCEPTED
+exit code 0, 29 s
+Cannot unhome while homing, joint 1
+
+----- the same with the suggested lines -----
+on True home True
+[Y is homing now] task_state 4 (1 estop, 2 reset, 4 on) homed (1, 0, 1, 0) homing ['FALSE', 'TRUE', 'FALSE', 'TRUE'] motion.enable TRUE motor mm [14.9, -9.575, 2.9, -8.525]
+[e-stop pressed while Y homes] task_state 1 (1 estop, 2 reset, 4 on) homed (1, 0, 1, 0) homing ['FALSE', 'TRUE', 'FALSE', 'TRUE'] motion.enable TRUE motor mm [14.9, -9.195, 2.9, -8.195]
+on True
+[on again] task_state 4 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['FALSE', 'FALSE', 'FALSE', 'FALSE'] motion.enable TRUE motor mm [14.9, -9.195, 2.9, -8.195]
+[only Y homed after that] task_state 2 (1 estop, 2 reset, 4 on) homed (0, 0, 0, 0) homing ['FALSE', 'TRUE', 'FALSE', 'TRUE'] motion.enable TRUE motor mm [14.9, -9.195, 2.9, -8.195]
+RESULT G0 without homing X and Z again: [540.0, 220.0, -20.0] -> [540.0, 220.0, -20.0] refused
+
+===== Q. The suggested change to machine.hal (used in L) =====
+--- machine.hal
++++ machine.hal (suggested)
+@@ -8,3 +8,3 @@
+ loadrt not names=not-flow,not-vfd-comm,y-skew-bad,z-not-home,homing-allowed
+-loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad,home-block
++loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad,home-block,home-block-on
+ loadrt or2 names=pump-or
+@@ -13,2 +13,3 @@
+ loadrt wcomp names=y-skew-ok
++loadrt oneshot names=unhome-pulse
+ 
+@@ -35,3 +36,5 @@
+ addf home-block          servo-thread
++addf home-block-on       servo-thread
+ addf homing-allowed      servo-thread
++addf unhome-pulse        servo-thread
+ 
+@@ -150,5 +153,15 @@
+ net xy-is-homing     xy-homing.or   => home-block.in1
+-net homing-blocked   home-block.out => homing-allowed.in
++# Only while the machine is on: LinuxCNC leaves "homing" on after the switch-off, and without
++# this the guard would hold itself on until LinuxCNC is restarted.
++net homing-blocked   home-block.out => home-block-on.in0
++net machine-is-on    => home-block-on.in1
++net homing-cut       home-block-on.out => homing-allowed.in
+ net motion-allowed   homing-allowed.out => motion.enable
+ 
++# Every switch-on starts not homed. VOLATILE_HOME alone is not enough: LinuxCNC skips it when the
++# e-stop comes while any joint is homing ("Cannot unhome while homing").
++setp unhome-pulse.width 0.3
++net machine-is-on    => unhome-pulse.in
++net unhome-all       unhome-pulse.out => halui.joint.0.unhome halui.joint.1.unhome halui.joint.2.unhome halui.joint.3.unhome
++
+ # ---------------------------------------------------------------------------
+
+===== R. Can the checks fail? One thing taken out at a time (scratch copies, with the suggested lines unless noted) =====
+VOLATILE_HOME out: 45 pass, 4 fail
+FAIL no axis counts as homed after the e-stop
+FAIL G0 refused until homed again
+FAIL homing after an e-stop: X and Y wait until Z is home
+FAIL the Z sensor fault is really set
+VOLATILE_HOME out, without the suggested lines (6 of these 9 failed anyway, see K): 40 pass, 9 fail
+FAIL e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 1, 0))
+FAIL no axis counts as homed after the e-stop
+FAIL G0 refused until homed again
+FAIL the Z sensor fault is really set
+FAIL machine switches on again after homing was refused
+FAIL X alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm) [NOT RUN: the machine does not switch on]
+FAIL stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 1.0, before 1.0) [NOT RUN: the machine does not switch on]
+FAIL and it cannot be reset before the gantry is squared [NOT RUN: the machine does not switch on]
+HOME_IS_SHARED out: 48 pass, 1 fail
+FAIL broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 39.160 0.000 mm)
+5 mm check out: 47 pass, 2 fail
+FAIL stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 179.6, before 1.0)
+FAIL and it cannot be reset before the gantry is squared
+motion.enable guard out: 46 pass, 3 fail
+FAIL broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 15.000 10.000 0.000 10.000 mm)
+FAIL X alone: no homing while Z is not home (moved 0.000 mm)
+FAIL Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm)
+weld check never lets PC alive go off: 48 pass, 1 fail
+FAIL welded contactor (power off, but not both dropped out): PC alive off
+
+################ PART 2: 25 December 2026 ################
 
 ===== A1. Test as it was (26 checks), run 1, fresh LinuxCNC start =====
 PASS cannot leave e-stop while machine-power-ok is false

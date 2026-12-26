@@ -6,7 +6,8 @@ loadrt estop_latch
 loadrt logic names=fault-or,xy-homing personality=0x208,0x203
 loadrt timedelay names=brake-delay,drive-off-delay,flow-stable,flow-fault-delay,vfd-comm-delay,contactor-check
 loadrt not names=not-flow,not-vfd-comm,y-skew-bad,z-not-home,homing-allowed
-loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad,home-block
+loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad,home-block,home-block-on
+loadrt oneshot names=unhome-pulse
 loadrt or2 names=pump-or
 loadrt xor2 names=contactors-agree
 loadrt sum2 names=y-skew
@@ -33,7 +34,9 @@ addf y-skew-bad          servo-thread
 addf z-not-home          servo-thread
 addf xy-homing           servo-thread
 addf home-block          servo-thread
+addf home-block-on       servo-thread
 addf homing-allowed      servo-thread
+addf unhome-pulse        servo-thread
 
 # ---------------------------------------------------------------------------
 # E-stop. The hardwired chain (one e-stop -> two contactors in series, D-498, D-460) does the stopping;
@@ -148,8 +151,16 @@ net x-homing         joint.0.homing => xy-homing.in-00
 net y-homing         joint.1.homing => xy-homing.in-01
 net y2-homing        joint.3.homing => xy-homing.in-02
 net xy-is-homing     xy-homing.or   => home-block.in1
-net homing-blocked   home-block.out => homing-allowed.in
+# Only while the machine is on: LinuxCNC leaves "homing" set after a switch-off, which would keep it off.
+net homing-blocked   home-block.out => home-block-on.in0
+net machine-is-on    => home-block-on.in1
+net homing-cut       home-block-on.out => homing-allowed.in
 net motion-allowed   homing-allowed.out => motion.enable
+# Every switch-on forgets the position of all axes. VOLATILE_HOME alone is not enough: LinuxCNC skips
+# it when the e-stop comes while an axis is homing.
+setp unhome-pulse.width 0.3
+net machine-is-on    => unhome-pulse.in
+net unhome-all       unhome-pulse.out => halui.joint.0.unhome halui.joint.1.unhome halui.joint.2.unhome halui.joint.3.unhome
 
 # ---------------------------------------------------------------------------
 # Manual tool change (Phase 1, ER20): M6 opens a dialog and waits.

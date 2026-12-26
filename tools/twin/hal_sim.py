@@ -115,6 +115,11 @@ class Hal:
             elif kind == "wcomp":
                 x, a, b = (self._num(f"{n}.{k}") for k in ("in", "min", "max"))
                 o(n + ".out", a < x < b); o(n + ".under", x <= a); o(n + ".over", x >= b)
+            elif kind == "oneshot":      # LinuxCNC's default: starts on the rising edge, a new edge starts it again
+                was, left = getattr(self, "_shot", {}).get(n, (False, 0.0)); now = bool(self._num(n + ".in"))
+                left = self._num(n + ".width") if now and not was else left - self.dt
+                if not hasattr(self, "_shot"): self._shot = {}
+                self._shot[n] = (now, left); o(n + ".out", left > 0)
             else: raise NotImplementedError(kind)
 
 

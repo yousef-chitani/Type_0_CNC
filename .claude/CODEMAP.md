@@ -129,8 +129,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (235) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
-  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), home(joint, timeout), mdi(cmd, timeout), motors()
+- `linuxcnc/type0/sim/test_sim.py` (266) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), home(joint, timeout), mdi(cmd, timeout), motors(), check_on(label, on, ok)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
@@ -266,7 +266,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   off_axis(p, o, a), class Cyl, columns(b, hole, tol), nominal(d), recognise(b), load(path)
 - `tools/twin/fusion_export.py` (101) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
   class Fusion, main()
-- `tools/twin/hal_sim.py` (156) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
+- `tools/twin/hal_sim.py` (161) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
   read_ini(path), parse(text, ini), class Hal, board_pins(text)
 - `tools/twin/motors.py` (78) Motor torque against speed for X, Y and Z (docs/must-verify.md 1.4 and 2.1). Run: python -X utf8 tools/twin/mo  
   need(m, lead, force, j, up), at(name, rpm), main()
