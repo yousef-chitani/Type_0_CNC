@@ -41,3 +41,46 @@ Prompts and two price readers (`amz.py` for Amazon items and searches, `page.sh`
 **Prices that rose since they were listed (bom.csv not changed):** F24 +5.10, E13's 1.5 mm2 wire +2.02 (12.82, was 10.80), F06 +1.50 (34.25), T09 +0.60 (7.59), E24 +0.48 (16.79). S02 fell by 0.21 (171.08). `F03` shows no price: probably out of stock.
 **Two faults to look at:** the wire in `E13` (B0CKLL45P3) is titled green-yellow earth cable, but the line uses it as mains wire. The barrel nuts in `T07` (B09W9YJ3RL) are titled 8 mm x 18 mm, the line says 12 mm diameter.
 **Unchanged today:** X05, X10, E39, E40, E23, E34, E37, E41, E42, E44, F12, F17, S03, F36, X30, S05's bucket, S07, X22, X24's vise, T03, T05, T06, T18's pulls.
+
+## Batch 1: orders 1 and 2, waits for the owner's yes (26 Dec 2026, about 02:40 UTC)
+Six answers read (01 to 06). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. **Nothing here is in bom.csv.**
+
+**A. Same job (£119.11)**
+| Line | Now | Proposed | £ | Saves | Note |
+|---|---|---|---|---|---|
+| M09 M14 E04 E45 | 361.12 | [kit 3-CLTS40-V41](https://www.stepperonline.co.uk/ts-series-3-axis-4-0nm-566-56oz-in-nema-24-closed-loop-stepper-kit-w-power-supply-3-clts40-v41.html) 209.51 + CL57T-V41 34.22 (A), Germany | 338.34 | 22.78 | same 3 motors, 3 drives, S-500-48 and cables; shipping kept at the old 38.22, VAT 20 % of all; 12 in stock |
+| E13 + E35 | 76.85 | [1 m DIN rail, TLC](https://www.tlc-direct.co.uk/Products/CGDIN1.html) 2.46 for 11.10; no 1.5 mm2 wire (15.29); 3 m more [flex](https://www.tlc-direct.co.uk/Products/CAHO7RNF1dot5slash3.html) to strip (5.83) | 58.75 | 18.10 | the old wire is green-yellow, wrong for live and neutral; runs need 3.8 m brown, 1.9 blue, 2.8 green-yellow; the rail must be cut in two |
+| E41 + E38 | 33.82 | [Chorley](https://www.chorleyelectrical.com/product/tri-rated-cable-single-core-150mm2-red-pvc-cut-length-sold-by-the-metre): 3 m red, 3 m black, 5 m 4 mm2 earth | 16.01 | 17.81 | delivery 9.00 on its delivery page, 11.94 in its terms (A); buy E38 in order 2; the wire list needs 2 m of each 48 V colour |
+| T18 | 23.96 | print the 3 pulls (D-100) | 14.97 | 8.99 | hinge price still not confirmed; reserve [3 pairs 16.50](https://www.amazon.co.uk/dp/B07WPB31S3) |
+| E34 | 22.98 | no red stop button | 14.99 | 7.99 | in no circuit, `docs/electrical.md` line 53 |
+| E17 | 16.26 | [FuseBox C16](https://www.tlc-direct.co.uk/Products/FBMT06C161.html) + 3 x C6 | 9.12 | 7.14 | EN 60898-1 (A); with the TLC order of order 2 |
+| E42 | 15.99 | [Cat7 S/FTP lead 10 m](https://www.amazon.co.uk/dp/B08HDGGG76) | 10.07 | 5.92 | copper, each pair screened; wire size not stated |
+| T07 | 32.02 | [20 bolts, nuts, washers](https://www.amazon.co.uk/dp/B0F7QXZ2JY) 14.19 + the same barrel nuts | 26.17 | 5.85 | stainless, no grade stated: grease them. Barrel nuts are 12 mm outside (A): no fault |
+| E31 | 14.40 | [3 packs of 5](https://www.tlc-direct.co.uk/Products/WA415C.html) | 9.72 | 4.68 | 15, 12 needed |
+| T12 | 11.99 | [DUO D3 1 L](https://www.amazon.co.uk/dp/B0CDWP4PDH) | 7.97 | 4.02 | D3, not D4 |
+| T02 | 12.19 | [Uni-Fine M10 x 50](https://www.amazon.co.uk/dp/B0B5D9ZVSN) | 8.29 | 3.90 | 450 kg, 40 mm base |
+| E44 | 8.39 | [one gland 8.5 to 14 mm](https://www.amazon.co.uk/dp/B0HX1CWVLH) | 4.56 | 3.83 | no reviews |
+| T19 | 3.60 | print the stops | 0.00 | 3.60 | |
+| T10 | 7.48 | [Toolstation 88945](https://www.toolstation.com/light-duty-corner-bracket/p88945) 2.49 + 2 x [Wickes 152724](https://www.wickes.co.uk/Angle-Bracket-90-x-90-x-60-mm/p/152724) 1.00 | 4.49 | 2.99 | Wickes price is a sale |
+| T11 | 25.87 | [Toolstation, 4 boxes](https://www.toolstation.com/ff-single-thread-double-countersunk-wood-screws/p12001) | 24.36 | 1.51 | |
+
+**B. Something changes (£70.40)**
+| Line | Now | Proposed | £ | Saves | What changes |
+|---|---|---|---|---|---|
+| E12 | 83.20 | [Click Metal, 2 cut pieces](https://www.clickmetal.co.uk/products/galvanised-steel-sheet-cut-to-size) (A) | 60.63 | 22.57 | curl blocked; check no "Dyfed" surcharge for SA2. Express Metals may be cheaper: owner asks |
+| E39 | 49.95 | [Crucial 4 GB](https://www.amazon.co.uk/dp/B019FRDKWI) | 31.55 | 18.40 | half the memory; LinuxCNC's page asks "4 GB with GUI" |
+| E40 | 37.95 | [Ediloca 128 GB](https://www.amazon.co.uk/dp/B0GLGJZMPW) | 21.67 | 16.28 | half the disk; LinuxCNC asks 8 GB or more |
+| E23 | 22.24 | keep Phoenix for K3, [generic relay](https://www.amazon.co.uk/dp/B0HD7SX4SN) for the pump | 15.39 | 6.85 | no-name, wider, no reviews |
+| T03 | 46.55 | Travis Perkins 7 x 5.75 (A) | 40.25 | 6.30 | one more shop; 2.8/5 reviews |
+
+**C. Needs a StepperOnline basket (shipping shows only there)**
+- Everything from China in one parcel (kit, CL57T, M10, E05, E36): goods 334.89 + shipping, + about 24.7 % tax. Beats today's £560.66 if shipping is under about £114.
+- UK stock kit [3-CLYS40-V20](https://www.stepperonline.co.uk/ys-series-3-axis-4-00nm-566-45oz-in-nema-24-closed-loop-stepper-kit-v2-0-w-power-supply-3-clys40-v20.html) £199.06, 3 left, no customs: same motors, CL57Y drives (7 A peak) and three 250 W supplies instead of one 500 W. Changes D-461, the wiring and the backplate layout.
+
+**Kept, nothing cheaper found:** E06 E08 (the cheaper one has 1 star) E10 E15 E18 E21 E32 E37 E46 T04 T05 T06 T13 X05 X10 N03 A05. E07: no cheaper one. E01: Mesa's own shop asks $219 before shipping (A). E25 and E28: cheaper elsewhere only because RS adds delivery under £60 (not in the list). E09: 0.19. T09: 4.99, 2 left, softer zinc.
+**Not readable (AliExpress asks for a robot check):** E07 E08 E10 E13 E17 E18 E21 E15 N03 E09 A05 X01 X02 X23 S06 E14, dowels and cutters of X24; their prices stay those of 8 to 18 Dec, read logged in.
+
+**Order 3 and later, first finds:** F24 [DoRight -40 to 120 C](https://www.amazon.co.uk/dp/B0CMCM4HG5) 15.99 (saves 12.90); F10 [Wickes 18 x 500 x 2790](https://www.wickes.co.uk/MFC-White-Furniture-Panel---18-x-500-x-2790mm/p/236235) 26.00 + MDF 16.50 = 42.50 (saves 23.88, and is under half the price per m2, which helps F38); F35 [10 nuts M8 x 30](https://www.amazon.co.uk/dp/B07QDRMFPB) 3.79 for 9.37 (30 long, not 25: check the mould); X30 [14 mm bit](https://www.amazon.co.uk/dp/B0D4Z78NMQ) 4.68 (saves 3.30); E24 [CH340](https://www.amazon.co.uk/dp/B0DKDJ7X2F) 5.99 (saves 10.32, less proven against noise); X28 sourcing map 9.39 (A) for 27.50.
+**Westfield:** free delivery over £40 before VAT, else from £3.50. X20 + X21 are over it; X18 alone (order 7) and X25 + F35 (order 3) are not: move X18 to order 5. No cheaper packs found on Amazon in a short search.
+
+**Left:** read 07, 08, 09, 10 from the outbox; check them; batch 2; then apply what is approved.

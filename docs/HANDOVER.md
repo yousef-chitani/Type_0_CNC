@@ -10,9 +10,9 @@
 - **Branch:** `claude/exciting-bhaskara-ade2a4`, pushed; it holds `claude/build-stages-336518`. Merge into main only on the owner's yes; fetch first.
 - **Done:** D-540, the £182.86 air set, is in `docs/bom.csv`. Old total £7,229.68, **new total £7,262.97**; order 6 £1,939.96, short by £322.71 there and £1,622.85 in all. Every total and the five generators follow it. `python tools/bom_orders.py` and `python tools/codemap.py --check` pass.
 - **Sent:** ten price checks to Antigravity, £6,942.57 of the list, queued one after another. Task ids, first finds and price rises: `docs/bom-cost-cut.md`.
-- **Not done:** no saving is approved or in the list. No Antigravity answer is read or checked yet. `X18`, `X20`, `X21` are not checked. The full figures of the first finds are not checked.
+- **Not done:** no saving is approved or in the list. Answers 01 to 06 are read and checked; 07 to 10 are not.
 - **Waits for the owner:** ten chats at once needs a change to the bridge (one at a time, 10 an hour now).
-- **Exact next step:** new session, read `docs/bom-cost-cut.md`, read the answers in the outbox in that order, check each figure used with curl, then show the savings in batches, orders 1 and 2 first. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
+- **Exact next step:** the owner's yes or no to batch 1 (orders 1 and 2) in `docs/bom-cost-cut.md`: £119.11 with nothing lost, £70.40 with a change. Then read answers 07 to 10 in the outbox, check them with curl, show batch 2, and put what is approved in the list. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
 
 ## 26 Dec 2026 (119th session, task 41): stages and eight orders are in every file
 - **Branch:** `claude/build-stages-336518`, pushed; main (`claude/hopeful-sagan-28twty`) is merged into it. Merge back only when the owner says yes; fetch first.
