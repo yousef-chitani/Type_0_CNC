@@ -31,7 +31,7 @@ cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (274 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (275 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
@@ -40,9 +40,9 @@ docs/  (274 files)  # the project: decisions, BOM, design notes, price checks (s
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
   keyboard/  (4 files)
-linuxcnc/  (14 files)
-  type0/  (14 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
-    sim/  (5 files)  # simulator ini builder + checks
+linuxcnc/  (15 files)
+  type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
+    sim/  (6 files)  # simulator ini builder + checks
 tools/  (98 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (41 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
@@ -129,8 +129,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (144) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
-  hal(cmd), sig(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
+- `linuxcnc/type0/sim/test_sim.py` (183) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
@@ -348,7 +348,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:117`
 - LinuxCNC HAL file list → `linuxcnc/type0/type0.ini:63`
 - LinuxCNC Mesa board config → `linuxcnc/type0/type0.ini:53`
-- Sim checks → `linuxcnc/type0/sim/test_sim.py:23`
+- Sim checks → `linuxcnc/type0/sim/test_sim.py:27`
 <!-- /AUTO:where -->
 - A decision → `docs/decisions.md`, search `D-NNN` (one line each; last used: see tasks README)
 - Task state, budget line, branch → `docs/tasks/README.md` (rules at top, table under `## Tasks`)

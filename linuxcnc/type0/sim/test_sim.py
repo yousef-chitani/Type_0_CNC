@@ -20,6 +20,10 @@ def sig(name):
     return {"TRUE": True, "FALSE": False}.get(v, v)
 
 
+def pin(name):
+    return float(hal(f"getp {name}"))
+
+
 def check(label, ok):
     global fails
     print(("PASS " if ok else "FAIL ") + label)
@@ -78,11 +82,26 @@ check(f"after homing at X565 Y245 Z-2 (got {pos[0]:.2f} {pos[1]:.2f} {pos[2]:.2f
       abs(pos[0] - 565) < 0.01 and abs(pos[1] - 245) < 0.01 and abs(pos[2] + 2) < 0.01)
 jp = s.joint_actual_position
 check(f"Y1 and Y2 joints level after homing (got {jp[1]:.3f} {jp[3]:.3f})", abs(jp[1] - jp[3]) < 0.01)
+# The check above passes even if both joints used the same switch. So also compare, in motor travel
+# since start-up, where each simulated switch is and where LinuxCNC says that joint found it.
+# (home-pos - hysteresis is where the switch lets go: the slow HOME_LATCH_VEL pass uses that edge.)
+ini = linuxcnc.ini(s.ini_filename)
+zero = {}  # motor travel at joint position 0, worked out from the switch and HOME_OFFSET
+for name, j, sw in (("Y1", 1, "sim-home-y"), ("Y2", 3, "sim-home-y2")):
+    edge = pin(f"{sw}.home-pos") - pin(f"{sw}.hysteresis")
+    home_offset = float(ini.find(f"JOINT_{j}", "HOME_OFFSET"))
+    found = home_offset + pin(f"joint.{j}.motor-offset")
+    zero[j] = edge - home_offset
+    check(f"{name} homed on its own switch (switch at {edge:.3f}, found at {found:.3f})", abs(found - edge) < 0.01)
+gap = float(sig("y2-pos")) - float(sig("y-pos"))
+check(f"Y2 motor ends as far past Y1 as its switch is (got {gap:.3f} mm): gantry pulled square",
+      abs(gap - (zero[3] - zero[1])) < 0.01)
 
 # 4. Moves and soft limits
 mdi("G21 G90 G53 G0 X100 Y100 Z-50")
 s.poll()
-check("G0 to X100 Y100 Z-50", abs(s.actual_position[0] - 100) < 0.01 and abs(s.actual_position[2] + 50) < 0.01)
+check("G0 to X100 Y100 Z-50", abs(s.actual_position[0] - 100) < 0.01 and abs(s.actual_position[1] - 100) < 0.01
+      and abs(s.actual_position[2] + 50) < 0.01)
 c.mode(linuxcnc.MODE_MDI); c.wait_complete()
 c.mdi("G53 G0 X600")
 time.sleep(1); s.poll()
@@ -139,6 +158,26 @@ hal("sets vfd-comm-ok 0")
 time.sleep(3); s.poll()
 check("VFD link lost with spindle off: no e-stop", s.task_state == linuxcnc.STATE_ON)
 hal("sets vfd-comm-ok 1")
+
+# 9. E-stop pressed during a move. VOLATILE_HOME is not set in type0.ini, so LinuxCNC keeps the axes
+# "homed". The three "homed" checks record that behaviour, they do not say it is safe (see
+# docs/linuxcnc-sim-test-2026-12.md). If VOLATILE_HOME = 1 is added, turn them round, and home again
+# before section 7: LinuxCNC refuses the M3 there while the axes are not homed.
+c.mode(linuxcnc.MODE_MDI); c.wait_complete()
+c.mdi("G53 G0 X400")
+moving = wait(lambda: s.current_vel > 20, 3)
+hal("sets machine-power-ok 0")
+ok = wait(lambda: s.task_state == linuxcnc.STATE_ESTOP, 3)
+time.sleep(0.5); s.poll()
+x_stop = s.actual_position[0]
+check(f"e-stop pressed during a move: stops on the way (at X{x_stop:.1f} of X400)", moving and ok and 120 < x_stop < 399)
+check("axes still count as homed in e-stop", all(s.homed[:4]))
+hal("sets machine-power-ok 1")
+ok = machine_on(); s.poll()
+check("axes still count as homed after reset and machine on", ok and all(s.homed[:4]))
+mdi("G53 G0 X200")
+s.poll()
+check("G0 runs after the e-stop without homing again", abs(s.actual_position[0] - 200) < 0.01)
 
 print(f"\n{fails} failure(s)")
 sys.exit(1 if fails else 0)
