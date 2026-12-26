@@ -42,7 +42,7 @@ Only `hm2.hal` knows about the Mesa board and only `spindle.hal` knows about the
 The hardwired chain (one e-stop, D-498 → two contactors in series, D-460) does the actual stopping (D-35). LinuxCNC only reads it and adds software interlocks on top:
 
 - **Can't enable** unless IN3 "machine power OK" (contactor aux) is on.
-- **E-stop (latched until you press e-stop reset in AXIS)** on any of: X/Y1/Y2/Z drive alarm, Mesa watchdog, coolant fault, VFD link fault, Y1 and Y2 more than 5 mm apart (D-516; then square the gantry by hand and restart LinuxCNC).
+- **E-stop (latched until you press e-stop reset in AXIS)** on any of: X/Y1/Y2/Z drive alarm, Mesa watchdog, network link to the Mesa board lost (D-519; clear it by restarting LinuxCNC), coolant fault, VFD link fault, Y1 and Y2 more than 5 mm apart (D-516; then square the gantry by hand and restart LinuxCNC).
 - **PC alive (OUT3, D-515)** is on while the two contactors agree (IN3 and IN17). Off = reset cannot bring the mains back.
 - **After every e-stop, home again (D-517).** The motors lost power, so the position is not sure. LinuxCNC only refuses to run; it never homes by itself. **Look first: can the tool go straight up?** Then Home All: Z goes up first, and X and Y wait until Z is home. If the tool is under something, jog X or Z clear by hand first. Y cannot be jogged before homing: turn its screws by hand with the power off.
 - **Home Z before X or Y (or use Home All).** Asking for X or Y first switches the machine off; switch it on again and home Z.

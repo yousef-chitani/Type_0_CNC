@@ -272,8 +272,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   off_axis(p, o, a), class Cyl, columns(b, hole, tol), nominal(d), recognise(b), load(path)
 - `tools/twin/fusion_export.py` (101) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
   class Fusion, main()
-- `tools/twin/hal_sim.py` (161) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
-  read_ini(path), parse(text, ini), class Hal, board_pins(text)
+- `tools/twin/hal_sim.py` (202) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
+  read_ini(path), fill_ini(l, ini), parse(text, ini), class Hal, board_pins(text)
 - `tools/twin/hm2_names.py` (203) Checks the names and nets of hm2.hal and the other real HAL files without a board.  
   read_ini(path), replace_vars(l, ini), main(cfg, show)
 - `tools/twin/hole_check.py` (164) Digital twin part 2: every hole with no screw in it (docs/must-verify.md 4.10).  
@@ -286,7 +286,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   solve(a, b), curvature(layers, beams), tube(), bow(strain, e, k, tp, plinth, tubes), strip(E1, t1, E2, t2, strain, L), parts(c), slip(c), bed(c, bolted), rigid(c), sof...
 - `tools/twin/power.py` (85) 48 V supply with braking, 13 A plug, heat in the electronics bay (docs/must-verify.md 2.2 to 2.4).  
   supply(), rectifier(p, r, l, c, cycles, dt), plug(), heat()
-- `tools/twin/safety_circuit.py` (299) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
+- `tools/twin/safety_circuit.py` (307) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
   hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
 - `tools/twin/tool_deflection.py` (237) How far the tool moves under load and where it may ring (docs/must-verify.md, line 4.7).  
   bolt(d, As, grip, soft), comp(p, tr, ro), class Set, chain(soft, i, stick, rigid), static(soft, i, stick), mass(items, drop), modes(soft, i, rigid), source(n)
