@@ -57,9 +57,9 @@ class Set:
         return out
 
 
-def chain(soft, i, stick=STICK, rigid=1.0):
-    """Layers tip -> frame. rigid > 1 stiffens all but the screws (used by the hand check)."""
-    drop = (0.0, 110.0, 220.0)[i]
+def chain(soft, i, stick=STICK, rigid=1.0, lift=0.0):
+    """Layers tip -> frame. rigid > 1 stiffens all but the screws (used by the hand check). lift: the head rides that much higher."""
+    drop = (0.0, 110.0, 220.0)[i] - lift
     nose = NOSE - drop; tip = nose - stick
     pick = lambda a, b: (a if soft else b)
     r = rigid

@@ -315,7 +315,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/twin/safety_circuit.py` (307) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
   hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
 - `tools/twin/tool_deflection.py` (237) How far the tool moves under load and where it may ring (docs/must-verify.md, line 4.7).  
-  bolt(d, As, grip, soft), comp(p, tr, ro), class Set, chain(soft, i, stick, rigid), static(soft, i, stick), mass(items, drop), modes(soft, i, rigid), source(n)
+  bolt(d, As, grip, soft), comp(p, tr, ro), class Set, chain(soft, i, stick, rigid, lift), static(soft, i, stick), mass(items, drop), modes(soft, i, rigid), source(n)
 - `tools/twin/tram_plate.py` (193) Tram plate (BOM M12) as a bending plate: how far it lets the tool tip move, by thickness.  
   smear(x, z, t), class Plate, lines(h), disc(c, r0, r1), solve(t, E, nu, held, foot, h, tip, lever, footz), validate(), old(soft)
 - `tools/twin/v7_stiffness.py` (139) One stiffness model for v6.1, v7C, v7G and the mix: same assumptions for all, only sizes differ.  

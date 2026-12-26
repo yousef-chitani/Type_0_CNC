@@ -1,7 +1,8 @@
 # v7C against v7G: towards one final v7
 
 Owner, 26 Dec 2026: work with Gemini, compare v7G with v7C in a weighted matrix and other tools, and end with one v7 with the most performance inside £5,500.
-**State: both sides have scored on their own, and one stiffness model covers all versions. Weights not agreed, mix not priced, nothing decided.** The old rule that neither reads the other's plan has ended.
+**State (26 Dec 2026): finished on both sides. Claude and Gemini agree on one design, `docs/superpowers/specs/2026-12-26-v7-final-design.md`. It waits for the owner.** This file is the record of how it was found; the design holds the final figures.
+**Corrected since:** the mix below (blocks at 509 and 609, rails down to Z 254) does not fit, and v7G's own script does not reach its 22 %. See "Round 2 and 3".
 
 ## Same basis first
 Prices: `python -X utf8 tools/v7_compare.py`.
@@ -93,14 +94,12 @@ What it shows:
 
 Weak points of the model: end plates on rods taken as a tenth of the ideal when soft (assumed); the tram plate for other block places is scaled by beam theory; the tubes' sideways give is the same for all, while Gemini takes half for v7G without a calculation.
 
-## The rack: a new option, not in either plan
-**v7G's fixed rack fits v7C's bed better than its own.** v7C's floor is at Z 85, not 145 under the tools. With the holder nuts at Z 165 there are about 80 under them, and about 24 between the pull studs (Z 250) and the X roller (Z 274), lid included. By hand from the heights in both scripts, not tried in the model.
-The brief's tool setter at X 240 is outside the travel (±225); its script says all is inside. For the 14 sliding tools: drawn, checked, £82 dearer, two cylinders in the wet. The owner has approved each in its own plan, so **14 or 10 is the owner's choice.**
-
-## How to finish
-Done: own scores, Gemini's scores, the stiffness model. Left:
-1. Send Gemini round 2 in the same chat (`--conversation`, above): the middle weights, the stiffness table, points 2 and 3, the rack idea, the two beds. Ask for agreement or objections, one line each.
-2. Score v7C, v7G and the mix on the agreed weights, stiffness from the table; vary the weights at random (script, seconds) and see whether the winner holds.
-3. List each option's gain and price; let a script pick the best set under £5,500. Price the new pieces at K I Metals and LiMo first (400 rails and 1204 screw, 80 x 6 flat, angle, longer Z and tram plate, 60 x 30 bar).
-4. Check the fit: end plates against Y travel and the housing (6 longer at each end), rods beside the housing, lower Z plate, taller motor against the enclosure, rack heights.
-5. Write the design in `docs/superpowers/specs/`, get Gemini's last word, and ask the owner to approve it. No CAD before that.
+## Round 2 and 3 with Gemini (26 Dec 2026)
+Full text: `node C:/Users/FQN/claude-antigravity/ask.mjs --wait <id>`, ids `20261226213727-9ccb99` and round 3 right after it, same conversation.
+- **Weights:** the middle column above, agreed.
+- **Agreed at once:** v7C's bed; bellows, not wipers (Gemini had no part and no price); blocks spread both ways; v7G's end plates do not brace its Z plate.
+- **What did not fit in the mix,** found by both: rails down to Z 254 hit the parked rack's cover (Z 268), pass 4 over the pull studs and 2 under the top of the vise. And the lower blocks' M4 screws land on the clamp's M6 (Claude, from the hole lists).
+- **The way out:** the head rides 17 higher, the clamp sits 10.5 lower on the spindle, blocks 80 apart. Same stiffness within 2 µm, nothing in the way. The brace is then worth 0.5 µm only: dropped.
+- **v7G's flip lid cannot open** with the Z carriage above the rack: the lid stands at Y 495, the carriage fills Y 480 to 550. Gemini agrees. So 10 fixed tools would stand open. Gemini's pick changed from 10 to 14.
+- **v7G as its own script draws it** has the blocks at 523 and 623 against the clamp: 2 to 16 % better than v7C, not 22 %.
+- **Tools made for this:** `tools/twin/v7_final.py` (stiffness), `tools/v7_matrix.py` (matrix, random weights), `tools/v7_options.py` (best set under £5,500).

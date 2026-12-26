@@ -15,7 +15,7 @@ import tool_deflection as td                                             # noqa:
 import v7c_bed as vb                                                     # noqa: E402
 OUT, F = HERE / 'v7_plate.json', 200.0
 LOW, MID, UP = (527.3, 591.3), (509.3, 609.3), (527.3, 627.3)            # Z blocks at the top of travel: 64 apart; 100, same middle; 100, raised
-# name: X roller tube (x0, x1), ends closed, brace behind the Z plate, bottom piece thickness, Z blocks, rail
+# name: X roller tube (x0, x1), ends closed, brace behind the Z plate, bottom piece thickness, Z blocks, rail, how much higher the head rides (v7_final.py)
 SOLID = {'v7C': ((-83, 88), 0, 0, 6, LOW, (274., 624.)), 'v7C + brace': ((-83, 88), 0, 1, 6, LOW, (274., 624.)),
          'open, 100 up': ((-83, 88), 0, 0, 6, UP, (274., 674.)), 'closed, 100 up': ((-83, 88), 1, 0, 6, UP, (274., 674.)),
          'mix': ((-83, 88), 1, 1, 6, UP, (274., 674.)), 'mix, centred': ((-83, 88), 1, 1, 6, MID, (254., 654.)), 'v7G': ((-85, 85), 1, 0, 3, MID, (254., 654.))}
@@ -25,12 +25,12 @@ def solid():
     import v6_z_stiffness as vz
     vz.STICKOUT = 25.0; B, ST = 548.5, vz.STEEL; old = vz.parts, vz.joints, vz.mx.BLOCK
     res = {}
-    def go(n):
+    def go(n, lift=0.):
         for j in ('bonded', 'bolts'):
-            m = vz.Model(ST, 15, j, step=14); res.setdefault(n, []).append([[m.tool(d)[a] for a in 'XYZ'] for d in (0, 110, 220)])
+            m = vz.Model(ST, 15, j, step=14); res.setdefault(n, []).append([[m.tool(d)[a] for a in 'XYZ'] for d in (0 - lift, 110 - lift, 220 - lift)])
             print('%-15s %-7s' % (n, j), ' | '.join(' '.join('%5.1f' % v for v in r) for r in res[n][-1]), flush=True)
     go('v6.1')
-    for n, ((x0, x1), closed, brace, tb, blocks, rail) in SOLID.items():
+    for n, ((x0, x1), closed, brace, tb, blocks, rail, *lift) in SOLID.items():
         vz.BLOCKS_TOP, vz.RAIL_Z = blocks, rail
         vz.mx.BLOCK = [(x + vz.X0, y) for x in ((-63.5, -23.5, 28.5, 68.5) if tb == 6 else (-66, -26, 26, 66)) for y in (590, 643)]
         def parts(mat, t, lid, up=None):
@@ -47,7 +47,7 @@ def solid():
                 j += [('Z', q, 1, B - t, [(s * 52, z) for z in np.arange(rail[0] + 25, rail[1], 60)], 7.5), ('Z', 'Br' + q, 1, B, [(s * 32, z) for z in (556, 580, 605)], 8),
                       ('Floor', 'Br' + q, 2, 540., [(s * x, 585) for x in (36, 66)], 8)]
             return j + [('Floor', e, 0, x, [(y, z) for y in (554, 663) for z in (465, 535)], 8) for e, x in (('E0', x0), ('E1', x1))]
-        vz.parts, vz.joints = parts, joints; go(n)
+        vz.parts, vz.joints = parts, joints; go(n, *lift)
     OUT.write_text(json.dumps(res, indent=1))
 
 
@@ -99,13 +99,13 @@ V['mix, blocks centred, bed G'] = dict(M, rx=closed(80, 80), z=MID, plate='mix, 
 
 def move(v, soft, i, plates):
     """{part: um in X, Y, Z at 200 N} at the tool tip."""
-    drop = (0., 110., 220.)[i]; tip, tool, (spin, head, _, gan) = td.chain(soft, i); a = 0 if soft else 1; pick = lambda p, q: p if soft else q
+    down = (0., 110., 220.)[i]; drop = down - v.get('lift', 0); tip, tool, (spin, head, _, gan) = td.chain(soft, i, lift=v.get('lift', 0)); a = 0 if soft else 1; pick = lambda p, q: p if soft else q
     z1, z2 = v['z']; m4, h15, h20 = td.bolt(4, 8.78, 8, soft), pick(196e3, 365e3), pick(232e3, 460e3); X, Y, Z = td.X, td.Y, td.Z
     tb = td.Set([((x, 505.5, z - drop), d, [('tram plate to blocks', m4 * (1 if d is Y else .4))]) for x in (-65, -39, 39, 65) for z in (z1 - 13, z1 + 13, z2 - 13, z2 + 13) for d in (X, Y, Z)])
     tr = td.comp((0, 499.5, 527.3 - drop), (0, 0, 0), (v['tram'][a] * tram(v['z']) * 1e-3 / F / (527.3 - drop - tip) ** 2, 0, 0))
     root, nut, brg = (12.8, pick(157e3, 628e3), pick(48e3, 104e3)) if v['zs'] == 1605 else (9.9, pick(86e3, 255e3), pick(44e3, 94e3))
     zb = td.Set([((x, 517., z - drop), d, [('Z blocks', h15)]) for x in (-52, 52) for z in (z1, z2) for d in (X, Y)]
-                + [((0, 516.2, 560 - drop), Z, [('Z screw, nut, bearing', td.ES * math.pi * root ** 2 / 4 / (34 + drop)), ('Z screw, nut, bearing', nut), ('Z screw, nut, bearing', brg)])])
+                + [((0, 516.2, 560 - down), Z, [('Z screw, nut, bearing', td.ES * math.pi * root ** 2 / 4 / (34 + down)), ('Z screw, nut, bearing', nut), ('Z screw, nut, bearing', brg)])])
     P, piv, arm = [q * 1e-3 / F for q in plates[v['plate']][1 if soft else 0][i]], (z1 + z2) / 2 - drop, 541 - td.AX; d2 = (piv - tip) ** 2
     pl = td.comp((0, 541, piv), (0, 0, max(P[2] - P[1] / d2 * arm ** 2, 0)), (P[1] / d2, P[0] / d2, 0))
     xs = [('X screw, nut, bearing', td.ES * math.pi * 12.8 ** 2 / 4 / pick(520, 271)), ('X screw, nut, bearing', pick(157e3, 628e3)), ('X screw, nut, bearing', pick(48e3, 104e3))]
