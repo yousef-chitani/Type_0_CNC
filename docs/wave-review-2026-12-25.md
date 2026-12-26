@@ -88,6 +88,31 @@ All sums are before the unpriced parts. January has only £111.62 for the memory
 
 **Open:** can the splash tub (`N02`) and rack (`A12`) go in with the gantry on (4.12)? If not, they move to order 4 or 5, about £365 at most. `A12`'s sheet metal is priced with its delivery shared with `M12` (order 4); ordered later it pays its own.
 
+## Air set for order 6: proposed 26 Dec 2026, waits for the owner
+Prices including VAT. The cheap set was read live on the shops' pages by curl on 26 Dec; the SMC prices were read by Antigravity only. **The parts list is not changed.**
+
+| Part | Model | GBP |
+|---|---|---|
+| Lockable shutoff that vents, 1/4 BSP | [Shako SHV-02](https://www.solenoid-valve.world/shv) | 16.21 |
+| Filter regulator, 5 um, 0.4 to 8.6 bar | [Clarke CAT190](https://www.sitebox.ltd.uk/clarke-cat190-14-miniature-airline-filterregulator-with-gauge-code-3120507-oclarke_3120507) | 23.99 |
+| Fine filter, 0.01 um | [Clarke CAT181](https://www.sitebox.ltd.uk/clarke-cat-181-compact-coalescing-filter-code-3120198-oclarke_3120198) | 32.98 |
+| Seal air regulator, 0.05 to 2 bar, with gauge | [Shako NR200, 2 bar version](https://www.solenoid-valve.world/nr200bg) | 16.39 |
+| Pressure switch, 0 to 10 bar, PNP, 24 V | [Connexion DPS-210GB-NS](https://www.solenoid-valve.world/dps210gb-ns) | 71.87 |
+| 4 valves 3/2 normally closed, 24 V, 2.5 W, 1.5 to 8 bar (4 x 25.69) | [Shako BM320](https://www.solenoid-valve.world/bw320) | 102.76 |
+| Fittings: 10 of 6 mm to R 1/8, 5 of 6 mm to R 1/4, 5 of 8 mm to R 1/4 | [Connexion GPC601, GPC602, GPC802](https://www.solenoid-valve.world/gpc) | 16.75 |
+| 5 silencers R 1/8 | [Shako EN-01](https://www.solenoid-valve.world/en-ev-es-ep-ec) | 3.80 |
+| Tube 6 x 4 and 8 x 5, 25 m each | [Shako PU-0640, PU-0850](https://www.solenoid-valve.world/pu-pneumatic-tubing-4-12mm) | 27.72 |
+| Sitebox delivery (VAT not stated; the other shop delivers free) | - | 5.95 |
+| **Total** | | **318.42** |
+
+It replaces `P01`, `P02`, `P03`, `P05`, `P06` and the two filters inside `P07`: £149.57 today, so order 6 rises by £168.85 to £2,075.52. `P07` then holds only the compressor, £304.90.
+
+- **Genuine SMC, as drawn (D-410):** £595.08 plus delivery (not seen). The exact codes are not stocked in the shops that could be read; the valves come only with M5 ports, to order; `ISE30A` was discontinued in 2021; `AFM20` filters to 0.3 um, not 0.01 as D-410 says (`AFD20` does).
+- **Pressure switch:** input IN10 must switch on when the air is good, so that a broken wire reads as no air. That rules out the £44.28 normally closed switch (Air Supplies). The £9.29 `QPM11-NO` in the list: the one specification found gives 0.02 to 0.1 MPa (about 0.2 to 1 bar), and 5.5 bar is needed. Source: https://uk.manuals.plus/asin/B0CKVVPNKD (another seller's copy).
+- **Valves:** `BM320` needs 1.5 bar at its inlet, so a valve for the seal air goes before the 1 bar regulator, never after it. The direct valve `PU320` (£35.90) works from 0 bar, but its opening is only 1.4 mm.
+- **Not checked:** air flow the spindle seal uses (ask Jianken), speed of the tool release through these valves, thread type of the Clarke parts, fit on the 320 x 320 panel. **The panel in the model must be redrawn from the makers' files** if this set is chosen.
+- The shop shows most of these as sale prices: read them again in August.
+
 ## Ready for the change to stages (119th session, 25 Dec 2026)
 
 **26 Dec: carried on in the same session. The cast-in parts below are decided (D-534, D-535); the final list is `docs/phase1-schedule.md`.**
