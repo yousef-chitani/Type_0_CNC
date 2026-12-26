@@ -24,7 +24,7 @@ The V4 version (fixed gantry) is in git history, commit `a003892`. "Measured" me
 | Enclosure | 1220 W × 910 D × 820 H, 2020 extrusion and 4 mm white ACP, clear 6 mm PC front doors, bellows at the gantry openings (`D-404`, `D-407`) | `N01`, `N02`. Rails, screws and Y motors stay outside the wet box |
 | Bench | Timber, 1220 × 1000, top 785 above the floor (`D-408`) | `docs/v6-bench-cutlist.md`. With the enclosure: about 1605 tall |
 | Site and mass | Shed for now (`D-90`) | Total mass not re-added for V6 |
-| Budget | **£5,500 for the whole machine** (`D-468`; replaces Phase 1 ≤ £4,200, `D-127`) | Now £7,073.49 and a few lines without a price: `docs/phase1-schedule.md` |
+| Budget | **£5,500 for the whole machine** (`D-468`; replaces Phase 1 ≤ £4,200, `D-127`) | Now £6,822.95 and a few lines without a price: `docs/phase1-schedule.md` |
 | Order of building | Stages, with one order each (`D-531`, `D-533`) | `docs/phase1-schedule.md`; dates in `docs/commissioning-timeline.md` |
 
 ## Not settled for V6

@@ -8,7 +8,7 @@ The v2 castings need about **105 kg** of aggregate (118 kg of EG at 89%), plus a
 |---|---|---|
 | F03 | GCL Winter Quartz 2–5 mm, washed and kiln-dried (delivered) | 3 × 25 kg (D-125) |
 | F04 | Hancock & Brown kiln-dried pavior sand 0–1 mm (collect, 01792 462346) | 3 × 20 kg |
-| F06 | Pottery whiting, Valentine Clays, bought dry (D-64) | 25 kg |
+| F06 | Calcium carbonate powder, Elixir Gardens, bought dry (D-64, D-543) | 10 kg |
 
 - The 1–2 mm gap is acceptable (gap-graded). If the test bricks show the epoxy demand is too high, add 2 bags of GCL 1–3 mm (the fallback, D-125).
 - **Everything must be clean (no clay or silt) and completely dry before mixing.** Damp or dusty aggregate weakens the epoxy bond.

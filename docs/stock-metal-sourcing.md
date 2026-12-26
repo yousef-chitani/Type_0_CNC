@@ -3,7 +3,7 @@
 Every BOM line that is bought as stock metal (bar, tube, sheet, plate) and where it is cheapest. Machined parts (JLCCNC `M12`, `M17`, `M18`, `A12`), extrusion (`N01`) and ACM/plastic panels (`N02`) are not stock metal and are left out.
 
 All prices inc VAT. Sources:
-- **K I Metals** (SA2, collect): live Store API by curl, 11 Dec 2026. Per metre ex VAT, cut to any length from 50 mm, 2 cuts free then £1 per cut. Delivery to a home address not shown.
+- **K I Metals** (Birmingham, not Swansea: corrected 26 Dec 2026; delivery is free from £150 before VAT): live Store API by curl, 11 Dec 2026. Per metre ex VAT, cut to any length from 50 mm, 2 cuts free then £1 per cut. Delivery to a home address not shown.
 - **Express Metals** (Winch Wen, SA1 7ER, collect only, no home delivery): quote 0000748600, 11 Dec 2026, valid 24 h. Hollow sections and flat bar only as full bars (7.5 m / 12 m / 6 m) with offcuts; plate cut to size.
 - **metals4U** / **Aluminium Warehouse**: BOM prices (8 Dec / 2 Dec 2026).
 
@@ -17,7 +17,7 @@ All prices inc VAT. Sources:
 | G16 | Plate 6 mm (base bottom) | 1 × 810 × 710 | not listed | **£115.20** (at 810 × 709; re-quote at 710 asked) | metals4U £235.45 | **Express Metals** |
 | E12 | Galv sheet 2 mm (backplate + EMC divider) | 820 × 330 + 150 × 300 | not listed | asked (draft to Phil) | metals4U £68.80 (+£14.40 delivery once the plate leaves metals4U = £83.20) | metals4U until Express replies |
 | E33 | Alu sheet 3 mm (bulkhead sub-plate) | 820 × 170 | not listed | asked (draft to Phil) | none: £18.00 estimate only | **unpriced** |
-| M11 | Alu plate 6082-T6 25 mm (fixture plate) | 450 × 280 | not listed | asked (draft to Phil) | Aluminium Warehouse £183.71 | Aluminium Warehouse until Express replies |
+| M11 | Alu plate 6082-T6 25 mm (fixture plate) | 450 × 280 | not listed | asked (draft to Phil) | Aluminium Warehouse £183.71; Click Metal £90.62, 25.4 thick, in one order with E12 | **Click Metal** (D-543) |
 
 K I Metals cuts: 5 pieces = 5 cuts, 2 free, so +£3.00 ex (£3.60 inc). **K I Metals order: £144.33 inc before cuts → £147.93 inc.**
 
@@ -37,5 +37,5 @@ The live K I Metals price (£147.93) is about £44 under the £192.41 held in `G
 ## Open
 
 1. Email sent to Phil (Express) on 12 Dec 2026, reply awaited: asks for the plate at 810 × 710, the E12 galv pieces, the E33 alu sheet and the M11 6082 plate.
-2. K I Metals: confirm the cut charge and collection at SA2 on the cart.
+2. K I Metals: read the cut charge and the delivery to SA2 on the cart.
 3. When Express replies: update `G16` (plate at 710), `E12`, `E33`, `M11` in `bom.csv` and regenerate the BOM outputs.

@@ -6,14 +6,16 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 26 Dec 2026 (120th session, task 41): air set in the list, price checks for the whole list sent
-- **Branch:** `claude/exciting-bhaskara-ade2a4`, pushed; it holds `claude/build-stages-336518`. Merge into main only on the owner's yes; fetch first.
-- **Done:** D-540, the £182.86 air set, is in `docs/bom.csv`. Old total £7,229.68, £7,262.97 with it. **Batch 1 of savings (D-541, D-542, owner's yes 26 Dec) is in too: new total £7,073.49.** Orders 1 to 3 leave £191.21 of January; order 6 is £133.23 short, all eight £1,433.37. Every total and the five generators follow it. `python tools/bom_orders.py` and `python tools/codemap.py --check` pass.
-- **Sent:** ten price checks to Antigravity, £6,942.57 of the list, queued one after another. Task ids, first finds and price rises: `docs/bom-cost-cut.md`.
-- **Not done:** batch 2 (orders 3 to 8) waits for the owner. All ten answers are read and checked; rails, screws and belts have nothing cheaper.
-- **Waits for the owner:** ten chats at once needs a change to the bridge (one at a time, 10 an hour now).
-- **For other sessions:** `E34` has no red button now (hole in the console plate; `docs/electrical.md` line 53), the mains wire comes from `E35`, not `E13` (`docs/v6-wire-list.csv`, `tools/twin/wires.py`), `E23`'s pump relay is wider, pulls `T18` and stops `T19` have to be drawn for printing.
-- **Exact next step:** the owner's yes or no to batch 2 in `docs/bom-cost-cut.md`: £187.73 with nothing lost, £74.93 with a change, plus the missing costs listed there. Then put what is approved in the list (D-543 on), correct "collect SA2" in `G16`, run the generators and checks. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
+## 26 Dec 2026 (120th session, tasks 41 and 42): cost pass done, whole list £6,822.95
+- **Branch:** `claude/exciting-bhaskara-ade2a4`, pushed; it holds `claude/build-stages-336518`. NOT merged into main (`claude/hopeful-sagan-28twty`, which has its own 120th and 121st session entries): only on the owner's yes; fetch first.
+- **Done:** air set (D-540), then two batches of savings, all approved by the owner on 26 Dec: D-541, D-542 (orders 1 and 2) and D-543 to D-545 (orders 3 to 8). **£7,262.97 to £6,822.95, £440.02 less.** Orders 1 to 3 leave £128.38 of January (the fixture plate `M11` moved from order 7 to 2); order 6 is £117.60 short, all eight £1,182.83. Every line that costs money has a result in `docs/bom-cost-cut.md`.
+- **Checks run:** `python tools/bom_orders.py`, the five generators, `python tools/codemap.py --check`. Prices read live on 26 Dec by curl. Read by Antigravity only: `M11`, `E12`, `N02`'s foam and doors, `M14`, and the 8 bar maximum of `P07`.
+- **Still over the target:** £1,322.95 above £5,500 (D-468), with `F37`, `F39`, `X29` not priced.
+- **Costs not in the sum** (`docs/bom-cost-cut.md`, "Costs that are missing"): delivery of `G16` from Birmingham, UK VAT on the JLCCNC plates (about £103 if the quotes leave it out), small deliveries at TLC, RS, Westfield and TLA. Three small fixes for those (one more metre of flex, `X18` in order 5, `E25` and `E28` from Amazon) wait for the owner.
+- **For the CAD session:** `M11` is 25.4 thick, not 25; the `F35` nuts are 30 long, not 25, with M8 x 10 plugs; an adapter from the pump outlet (21 or 24 inside) to the 8 mm hose, twice; pulls `T18` and stops `T19` to be printed; `E34` has no red button (hole in the console plate); `E23`'s pump relay is wider; the mould floor is wider than the 600 mm boards of `F10`, so it needs a sealed joint.
+- **For task 40:** `docs/electrical.md` line 53 still names the red button; `docs/v6-wire-list.csv` (`tools/twin/wires.py`) still takes the mains wire from `E13`, it comes from `E35` now.
+- **For the parts list, from main's screw count and mould review, not done here:** `X18` needs 12 M4 x 20, not 10; the short and missing screws of `2026-12-26-fastener-counts.md`; the `X25` note says to screw the Y tubes on before the pour, the review says after; the tent fails as bought (`F22`) and needs a second cut-out.
+- **Exact next step:** the owner's yes or no to the merge into main. Then price the screws above and `X29` together. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
 
 ## 26 Dec 2026 (119th session, task 41): stages and eight orders are in every file
 - **Branch:** `claude/build-stages-336518`, pushed; main (`claude/hopeful-sagan-28twty`) is merged into it. Merge back only when the owner says yes; fetch first.

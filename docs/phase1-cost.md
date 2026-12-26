@@ -1,21 +1,21 @@
 # Cost by order (generated from bom.csv)
 
-**Priced total: £7,073.49** (target £5,500, D-468). Not priced yet: F37, F38, F39, X29. eBay allowed for new items only (no second-hand).
+**Priced total: £6,822.95** (target £5,500, D-468). Not priced yet: F37, F39, X29. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name so that links to it still work.
 
 | Order | £ |
 |---|---|
 | Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027) | £1,155.13 |
-| Order 2: Electronics and motors (25 to 31 Jan 2027) | £572.73 |
-| Order 3: Structure: base plate, mould, casting (1 to 7 Mar 2027) | £580.93 |
+| Order 2: Electronics and motors (25 to 31 Jan 2027) | £663.35 |
+| Order 3: Structure: base plate, mould, casting (1 to 7 Mar 2027) | £553.14 |
 | Order 4: Mechanics: rails, screws, plates (26 Apr to 2 May 2027) | £1,216.41 |
-| Order 5: Mechanics: screws, chains, rail seats (28 Jun to 4 Jul 2027) | £268.19 |
-| Order 6: Pneumatics and spindle (16 to 22 Aug 2027) | £1,939.96 |
-| Order 7: System test: tool rack, holders, tooling (6 to 12 Sep 2027) | £847.00 |
-| Order 8: Enclosure and coolant (27 Sep to 3 Oct 2027) | £453.14 |
+| Order 5: Mechanics: screws, chains, rail seats (28 Jun to 4 Jul 2027) | £250.16 |
+| Order 6: Pneumatics and spindle (16 to 22 Aug 2027) | £1,879.53 |
+| Order 7: System test: tool rack, holders, tooling (6 to 12 Sep 2027) | £645.18 |
+| Order 8: Enclosure and coolant (27 Sep to 3 Oct 2027) | £420.05 |
 | Bought already | £40.00 |
-| **Total** | **£7,073.49** |
+| **Total** | **£6,822.95** |
 
 ## Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027)
 
@@ -59,6 +59,7 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 |---|---|---|---|---|
 | M09 | electronic | NEMA 24 closed-loop kit: 3 motors 4 Nm, 3 drivers, 48 V supply (X, Y1, Y2) | 1 kit | £247.73 |
 | M14 | electronic | CL57T V4.1 closed-loop driver | 1 pcs | £34.22 |
+| M11 | system test | Table fixture plate 6082 450 × 280 × 25.4 (Type_0_v6) | 1 pcs | £90.62 |
 | E23 | electronic | Small relays: coolant pump, and K3 in the safety circuit (DIN interface relay, 24 V DC coil) | 2 pcs | £15.39 |
 | E06 | electronic | E-stop contact blocks (clip on the two E07 contactors; no separate safety relay) | 2 pcs | £18.90 |
 | E12 | electronic | Open electronics backplate 820 × 330 × 2 mm galv steel + 2 mm EMC divider (replaces RS PRO 600×400 box, D-411/D-412/D-413) | 1 set | £60.63 |
@@ -83,23 +84,22 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | F02 | structural | Epoxy for the Type_0_v6 monolithic EG base and test bricks (in F01) | 6.8 kg | £0.00 |
 | F03 | structural | Coarse aggregate: quartz 2-5 mm | 2 25 kg bags | £50.00 |
 | F04 | structural | Medium + fine: kiln-dried sand 0-1 mm | 2 20 kg bags | £12.76 |
-| F06 | structural | Filler: whiting (calcium carbonate powder) | 1 25 kg bag | £32.75 |
-| F10 | structural | EG pouring mould stock: 18 mm melamine + 12 mm MDF (Type_0_v6 table-saw mould) | 1 lot | £66.38 |
+| F06 | structural | Filler: whiting (calcium carbonate powder) | 1 10 kg bag | £16.99 |
+| F10 | structural | EG pouring mould stock: 18 mm melamine + 12 mm MDF (Type_0_v6 table-saw mould) | 1 lot | £78.50 |
 | F12 | structural | Release agents: Carnauba car wax + PP packing tape (replaces Easy Composites PVA/wax) | 1 set | £13.54 |
 | F17 | structural | Mixing paddle for corded drill (100 × 500 mm hex shank, Amazon UK) | 1 pcs | £5.99 |
 | F18 | structural | Silicone (Screwfix; packing tape moved to F12 Amazon UK 3-pack) | 1 set | £10.98 |
 | F22 | structural | Curing tent: owner foil-backed cardboard box + foil tape (replaces £45 PIR board) | 1 sheet | £4.99 |
-| F23 | structural | Tent heater: owner domestic electric heater (controlled by F24 INKBIRD) | 1 pcs | £0.00 |
-| F24 | structural | Thermostat controller with remote probe | 1 pcs | £28.89 |
+| F23 | structural | Tent heater: owner domestic electric heater (controlled by F24) | 1 pcs | £0.00 |
+| F24 | structural | Thermostat controller with remote probe | 1 pcs | £15.99 |
 | S03 | mechanical | 80 mm spindle clamp standalone (was in dropped G-Penny kit S08, D-414) | 1 pcs | £21.99 |
 | G17 | structural | 6 mm steel base plate 810 × 710 (Express Metals Swansea) | 1 lot | £115.20 |
 | X25 | structural | Countersunk screws, Y frame to steel base plate (20 needed, 24 bought) | 24 pcs | £3.98 |
 | X27 | drilled | Cutting oil for drilling and tapping, 400 ml | 1 pcs | £8.30 |
-| F35 | structural | Fixture plate inserts, cast in: 8 M8 nuts 25 long, with plugs | 1 lot | £12.89 |
-| F36 | structural | Rack cylinder mount inserts, cast in: 8 M5 nuts 15 long | 1 pack of 10 | £7.29 |
+| F35 | structural | Fixture plate inserts, cast in: 8 M8 nuts 30 long, with plugs | 1 lot | £7.44 |
+| F36 | structural | Rack cylinder mount inserts, cast in: 8 M5 nuts 15 long | 1 pack of 10 | £4.79 |
 | F37 | structural | Base plate studs: 12 M8 countersunk screws from below, with a nut each | 12 pcs | to price |
-| F38 | structural | More mould board | 1 lot | to price |
-| X30 | drilled | HSS drill bit 14 mm, reduced shank | 1 pcs | £7.98 |
+| X30 | drilled | HSS drill bit 14 mm, reduced shank | 1 pcs | £4.68 |
 
 ## Order 4: Mechanics: rails, screws, plates (26 Apr to 2 May 2027)
 
@@ -126,7 +126,7 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | X20 | mechanical | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 needed, 50 bought, Type_0_v6) | 50 pcs | £5.38 |
 | X21 | mechanical | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £64.35 |
 | E36 | electronic | X and Z motor extension cables, 4.7 m (motor and encoder) | 2 sets | £44.00 |
-| X26 | mechanical | Threadlocker, rail and screw grease, spindle water antifreeze | 1 lot | £51.48 |
+| X26 | mechanical | Threadlocker, rail and screw grease, spindle water antifreeze | 1 lot | £33.45 |
 | E43 | electronic | Cables for the moving chains and the console, igus (runs C21, C30, C56 to C60) | 1 lot | £43.80 |
 | F39 | mechanical | Rail seats: levelling epoxy, or grinding | 1 lot | to price |
 | X29 | mechanical | Screws not counted yet: 2 Y BF12 supports, Z motor mount, X BF12 riser, 4 M8 x 8 grub screws | 1 lot | to price |
@@ -138,13 +138,13 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | S01 | pneumatic | Jianken JGL-80/2.2R24-20 ATC spindle (D-414) | 1 pcs | £1,154.36 |
 | S02 | pneumatic | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 |
 | S04 | pneumatic | Screened 4-core chain cable 1.5 mm², igus CF140.15.04.UL, 5 m (spindle only; steppers in E14/kits, D-416) | 1 × 5 m | £44.10 |
-| S05 | pneumatic | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | £55.95 |
+| S05 | pneumatic | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | £52.34 |
 | P01 | pneumatic | Air panel: lockable shutoff, filter regulator, fine filter, seal air regulator (D-540) | 1 set | £95.52 |
 | P02 | pneumatic | 24 V solenoid valves: 4x 3/2 normally closed (D-540; 5/2 ATC valve in A12) | 4 pcs | £39.96 |
 | P03 | pneumatic | Air pressure switch, normally open, 1 to 10 bar (D-540) | 1 pcs | £6.92 |
 | P05 | pneumatic | Air tube: 25 m of 6 x 4, 5 m of 8 x 5 (D-540) | 1 lot | £16.61 |
 | P06 | pneumatic | Push-in fittings and silencers (D-540) | 1 lot | £23.85 |
-| P07 | pneumatic | Air compressor (budget line, model not chosen) | 1 lot | £304.90 |
+| P07 | pneumatic | Air compressor (budget line, model not chosen) | 1 lot | £248.08 |
 | E24 | pneumatic | USB-RS485 adapter for the VFD link | 1 pcs | £16.31 |
 | E09 | pneumatic | EMC filter for VFD (CW4L2-20A-S) | 1 pcs | £10.19 |
 
@@ -152,7 +152,6 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 
 | ID | Stage | Item | Qty | £ |
 |---|---|---|---|---|
-| M11 | system test | Table fixture plate 6082 450 × 280 × 25 (Type_0_v6) | 1 pcs | £183.71 |
 | S06 | system test | ISO20 ER16 holders with pull studs (D-414) | 8 pcs | £82.32 |
 | S07 | system test | ER16 collet set (D-414) | 1 set | £16.06 |
 | S13 | system test | Extra ER16 collets, 6 mm | 4 pcs | £21.36 |
@@ -161,7 +160,7 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | A12 | system test | Type_0_v6 14-tool sliding ATC kit: 2× CY3B10-200 cylinders (£82.38) + JLCCNC 4-piece ATC rack & covers (£44.29) + reed switches, throttles, 5/2 valve, 2× 350 mm HGR15 | 1 lot | £176.05 |
 | X22 | enclosure and commissioning | Digital outside micrometer 0-25 mm, 0.001 mm (KATSU 401330A) | 1 pcs | £29.99 |
 | X24 | enclosure and commissioning | Workholding and cutting tools: FUYUMIC QH80 bolt-down milling vise, parallels, M8 clamp kit, 8 mm dowels, carbide end mills, chamfer mill, spot drill, deburring tool (docs/tooling-list.md) | 1 lot | £198.12 |
-| X28 | enclosure and commissioning | 8 mm H7 machine reamer | 1 pcs | £27.50 |
+| X28 | enclosure and commissioning | 8 mm H7 machine reamer | 1 pcs | £9.39 |
 | X23 | enclosure and commissioning | 3D touch probe, 6 mm shank, NPN normally closed (AliExpress V6 anti-roll) | 1 pcs | £67.59 |
 
 ## Order 8: Enclosure and coolant (27 Sep to 3 Oct 2027)
@@ -170,9 +169,9 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 |---|---|---|---|---|
 | E15 | enclosure and commissioning | Enclosure door switch | 1 pcs | £8.49 |
 | N01 | enclosure and commissioning | Enclosure frame & bellows: 2020 extrusion + 4× accordion bellows + hardware (Type_0_v6) | 1 lot | £184.62 |
-| N02 | enclosure and commissioning | Enclosure & splash tub panels: 3 mm white ACM (MDP Swansea) + 5 mm white foam PVC + 6 mm clear PC doors (Simply Plastics) | 1 lot | £188.78 |
+| N02 | enclosure and commissioning | Enclosure & splash tub panels: 3 mm white ACM (MDP Swansea) + 5 mm white foam PVC + 6 mm clear PC doors (Simply Plastics) | 1 lot | £159.30 |
 | N03 | enclosure and commissioning | LED light | 1 pcs | £11.59 |
-| S10 | enclosure and commissioning | Flood-coolant loop: 20 L bucket, pump, filter socks, drain pipe, coolant oil budget (D-509) | 1 lot | £59.66 |
+| S10 | enclosure and commissioning | Flood-coolant loop: 20 L bucket, pump, filter socks, drain pipe, coolant oil budget (D-509) | 1 lot | £56.05 |
 
 ## Bought already
 
@@ -203,3 +202,4 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | F34 | mechanical | Y1/Y2 PETG belt covers (2x, Type_0_v6) | 2 pcs | £0.00 |
 | S11 | enclosure and commissioning | KSS 80mm Coolant Ring (3D-printed PETG, Type_0_v6) | 1 pcs | £0.00 |
 | T19 | benchtop | Door stops, 2 pieces | 1 length | £0.00 |
+| F38 | structural | More mould board | 1 lot | £0.00 |

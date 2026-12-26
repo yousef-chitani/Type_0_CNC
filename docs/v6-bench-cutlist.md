@@ -85,4 +85,4 @@ It keeps coolant away from the 230 V side, so check it for gaps with a torch bef
 ## 5. EG Base Pouring Mould Stock (`F10`, D-397 — Sloped Single-Drain Base)
 - **Net EG volume:** `19.66 L` (~`44.2 kg` EG, `~4.4 kg` Ampreg 30 binder + `~1.0 kg` test bricks, covered by `F01`).
 - **Mould boards:** 22 straight-cut table-saw boards from **1× `18 mm` white melamine-faced chipboard (`2440 × 1220`)** + **1× half-sheet `12 mm` MDF** (for internal slope formers & `Ø72 × 3 mm` drain boss locator at `(0, 660)`), sealed with `F18` neutral-cure silicone + `F12` wax/PVA release.
-- **Note:** Price `F10` at B&Q (`docs/price-check-task-19.md` #13) before Wave 2 (15 Feb 2027).
+- **Bought (D-545, 26 Dec 2026):** 2 Wickes boards 18 × 600 × 2790 (3.35 m²) and one MDF 12 × 607 × 1220, order 3. The boards are 600 wide: a wider mould floor needs a sealed joint.

@@ -1,8 +1,8 @@
 # Lowest cost pass over the whole parts list (started 26 Dec 2026)
 
-Owner: "overhaul the BOM to get the price over everything down as low as humanly possible". Rules: the bom.csv changes only after the owner's yes; prices only from a live page; no eBay (D-85); worse accuracy, safety or life is listed apart. D-541 to D-549 are free.
+Owner: "overhaul the BOM to get the price over everything down as low as humanly possible". Rules: the bom.csv changes only after the owner's yes; prices only from a live page; no eBay (D-85); worse accuracy, safety or life is listed apart. D-546 to D-549 are free.
 
-**Start:** £7,229.68. With the air set (D-540): **£7,262.97**. Batch 1 (D-541, D-542): **£7,073.49**.
+**Start:** £7,229.68. With the air set (D-540): **£7,262.97**. Batch 1 (D-541, D-542): £7,073.49. Batch 2 (D-543 to D-545): **£6,822.95**, £440.02 less than with the air set.
 
 ## Price checks sent to Antigravity, 26 Dec 2026, 00:54
 They run one after another. Answers land in `C:/Users/FQN/claude-antigravity/outbox/<task id>.json` (field `reply`). To wait for one: `node C:/Users/FQN/claude-antigravity/ask.mjs --wait <task id>`. **Do not send them again.** Order they run in = order of this table.
@@ -85,8 +85,8 @@ Six answers read (01 to 06). Prices inc VAT, read by Claude with curl on 26 Dec 
 
 **Left:** see batch 2 below.
 
-## Batch 2: orders 3 to 8, waits for the owner's yes (26 Dec 2026)
-All ten answers read (07 and 08 were finished in a second round: 20261226063424-fcf24b, 20261226063426-f5d003). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. **Nothing here is in bom.csv.**
+## Batch 2: orders 3 to 8, all approved and in the list (owner: "all", 26 Dec 2026; D-543, D-544, D-545)
+All ten answers read (07 and 08 were finished in a second round: 20261226063424-fcf24b, 20261226063426-f5d003). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. "Now" is the old price.
 
 **A. Same job (£187.73)**
 | Line | Now | Proposed | £ | Saves | Note |
@@ -133,7 +133,9 @@ All ten answers read (07 and 08 were finished in a second round: 20261226063424-
 | done, D-541 | M09 M14 E45 E13 E35 E41 E38 T18 E34 E17 E42 T07 E31 T12 T02 E44 T10 T11 |
 | done, D-542 | E12 E39 E40 E23 T03 |
 | done, D-540 | P01 P02 P03 P05 P06 |
-| batch 2 | M11 N02 X26 F06 F24 S05 S10 F35 X30 F36 F10 F38 P07 X28 |
+| done, D-543 | M11 N02 X26 F06 F24 S05 S10 F35 X30 F36 |
+| done, D-544 | P07 X28 |
+| done, D-545 | F10 F38 |
 | already the cheapest found | E05 M10 E36 E06 E10 E18 E21 E37 E46 E43 T04 T05 T06 T09 T13 X01 X05 X10 X23 S07 S13 F04 F12 F17 F18 F22 S03 X25 X27 S01 S02 N01 G17 F01 X22 |
 | AliExpress price of 8 to 18 Dec, robot check stops a re-read; UK shops are dearer | E07 E08 X02 S06 A05 E15 N03 E14 E09 |
 | cheaper only with a real loss, not advised | E24 X24 |
