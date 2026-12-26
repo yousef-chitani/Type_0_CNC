@@ -7,14 +7,14 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 ## What each order needs (one per stage, D-533; list in `phase1-schedule.md`)
 | Order | Week | Needs finished first |
 |---|---|---|
-| **1:** benchtop, steel to drill, mini PC, first electronics (£1,159.40) | 18 to 24 Jan 2027 | Bench cut list; steel sizes (`G16`) |
+| **1:** benchtop, steel to drill, mini PC, first electronics (£1,162.56) | 18 to 24 Jan 2027 | Bench cut list; steel sizes (`G16`) |
 | **2:** electronics and motors (£665.29) | 25 to 31 Jan 2027 | Cabinet parts final; size of the fixture plate `M11`, 450 × 280 (D-543) |
-| **3:** structure: base plate, mould, casting (£553.14) | 1 to 7 Mar 2027 | Mould drawing, casting final |
-| **4:** mechanics: rails, screws, plates (£1,216.41) | 26 Apr to 2 May 2027 | Rail-seat method (riser height), `S03` measured, `M13` bolt-up, LiMo answers, CAD final for the plates |
-| **5:** mechanics: screws, chains, rail seats (£277.97) | 28 Jun to 4 Jul 2027 | Rehearsal (fastener counts), chain and hose choice, cable lengths |
-| **6:** pneumatics and spindle (£1,879.53) | 16 to 22 Aug 2027 | Seal air flow and pull stud from Jianken; frame and axes together; money (D-532) |
-| **7:** system test: tool rack, holders, tooling (£617.37) | 6 to 12 Sep 2027 | Prices re-checked on the day; money (D-532) |
-| **8:** enclosure and coolant (£420.05) | 27 Sep to 3 Oct 2027 | Who cuts the white sheets (`N02`); money (D-532) |
+| **3:** structure: base plate, mould, casting (£554.12) | 1 to 7 Mar 2027 | Mould drawing, casting final |
+| **4:** mechanics: rails, screws, plates (£1,216.61) | 26 Apr to 2 May 2027 | Rail-seat method (riser height), `S03` measured, `M13` bolt-up, LiMo answers, CAD final for the plates |
+| **5:** mechanics: screws, chains, rail seats (£292.13) | 28 Jun to 4 Jul 2027 | Rehearsal (fastener counts), chain and hose choice, cable lengths |
+| **6:** pneumatics and spindle (£1,880.02) | 16 to 22 Aug 2027 | Seal air flow and pull stud from Jianken; frame and axes together; money (D-532) |
+| **7:** system test: tool rack, holders, tooling (£618.47) | 6 to 12 Sep 2027 | Prices re-checked on the day; money (D-532) |
+| **8:** enclosure and coolant (£421.85) | 27 Sep to 3 Oct 2027 | Who cuts the white sheets (`N02`); money (D-532) |
 
 **So only orders 1 and 2 need settling before mid-January;** the rest have weeks to months.
 
@@ -23,7 +23,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 2. **Finish the CAD.** Put the decisions into `Type_0_v6`: X roller, Z plate, motor and mount on Z, rail seats and risers.
 3. **Dress rehearsal, mechanical parts** (plan Task 6, without cables). Log each failure, fix it, repeat that step. It must also give the fastener counts.
 4. **BOM complete for order 1.** Every line: exact part, live price, link, date.
-5. **Cost pass,** after the CAD is fixed. The parts list stands at £6,829.16 against the £5,500 target (D-468).
+5. **Cost pass,** after the CAD is fixed. The parts list stands at £6,851.05 against the £5,500 target (D-468).
 6. **Baskets (28 Dec to 17 Jan; re-check 11 to 17 Jan).** Fill each seller's basket, then check line by line against the BOM: part number, quantity, shipping, VAT. The owner logs in and pays.
 7. **18 to 24 Jan: the owner places order 1 during the week** (D-506).
 8. **After that:** cable runs, casting changes (part B of `docs/v6-improvements.md`), mould drawing, then orders 2 to 4.
@@ -76,4 +76,4 @@ Owner's choices: D-466 to D-470, then one order per stage (D-533). The list, the
 | `F10` mould board | 3 | the mould drawing: 3.35 m² bought for an assumed 2.98 (D-545); boards 600 wide, so a wider floor needs a sealed joint; who cuts them |
 | `P07` compressor | 6 | Scheppach's answer: at what pressure does the HC51Si start again (must stay above 6 bar), D-544 |
 | `F39` rail seats: levelling epoxy, or grinding | 5 | the measured tubes (mid-February) |
-| `X29` screws not counted yet: 2 Y BF12 supports, Z motor mount, X BF12 riser, 4 M8 x 8 grub screws | 5 | a count from the model |
+| `X29` screws with no length yet: 2 M6 of the Z motor mount, 8 M5 of the rack cylinder mounts | 5 | a count from the model |

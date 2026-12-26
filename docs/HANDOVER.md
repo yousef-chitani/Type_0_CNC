@@ -6,20 +6,19 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (125th session): second check put into the parts list, £6,851.05 (D-548)
+- **Done, on the owner's yes:** screws, moved prices, `E36` VAT, new gravel (`F03`) and tape (`F22`), wrong link of `E13`. Antigravity found the replacements; Claude read them again. Totals changed in every file that quotes them. Details: `docs/price-check-2026-12-26.md`.
+- **Money:** £118.03 left after order 3, £170.61 short at order 6, £1,210.93 short in all.
+- **Left:** lengths of 8 M5 (rack cylinder mounts) and 2 M6 (Z motor mount, motor side); `F37` and `F39` have no price; the crimper and wire of `E13` have no listing.
+- **Owner's decision, not taken:** the curing tent fails its calculation as bought (`docs/must-verify.md` 3.7): it needs PIR board all round.
+- **Exact next step (parts list):** find the crimper and the 18 AWG wire of `E13` before order 1 (18 Jan). For the machine: `.claude/NEXT_PROMPT.md` (task 40, not changed).
+
 ## 26 Dec 2026 (124th session): cost pass and missing screws checked a second time
 - **Done:** every line of the cost pass with a readable page, and the short screws, read again by curl and in the app's built-in browser: `docs/price-check-2026-12-26.md`. The cost pass holds; the sum is right (£6,829.16). Prices moved by +£1.77 in all, the screws add £3.36.
 - **Owner's new rule (in `CLAUDE.md`):** Claude double-checks in the built-in browser any price only Antigravity could see. AliExpress opens there too.
 - **Found:** `F03` is sold out; `E36` has no UK import VAT in the list (about £8.80 plus delivery); the tape of `F22` is marked not heat resistant; `E28` holds 6 to 12 mm, so the 9.5 mm cable fits.
 - **Not changed:** `docs/bom.csv` waits for the owner's yes. Not checked: the list at the end of the note.
 - **Exact next step (parts list):** on the owner's yes, put the screws, the moved prices and the `E36` VAT in `docs/bom.csv`. The lengths of the last `X29` screws come from the model (task 40, `.claude/NEXT_PROMPT.md`, not changed).
-
-## 26 Dec 2026 (123rd session): Y cables as a hanging loop, X keeps its chain (D-547)
-- **Done, on the owner's yes:** a maintenance fitter advised hanging loops instead of cable chains. Calculated for this machine: Y fits (about 20 clear, tightest bend 75 to 90), X does not (needs 655, has 620). Recorded in D-547, `docs/v6-cable-schedule.md` ("Y axis as a hanging loop"), line 5.8 of `docs/must-verify.md` and the note of `E14`. Script `tools/v6_hanging_loop.py`, sketch `docs/sketches/v6-y-hanging-loop.png`.
-- **Not changed:** `Type_0_v6.1` still shows the Y chain and its four supports; `E14` stays 2 m, £59.18.
-- **Assumed, not measured:** the bundle's thickness, weight and stiffness, 460 of travel. **Not checked:** the clamps' brackets, and how the lines get from the moving clamp to the X chain.
-- **Order of buying:** the chain is in order 5 (28 June), the spindle hose in order 6 (August). Test with a similar hose, or order one metre of chain first.
-- **Commits:** the loop's files came in with `3c5a425` ("three delivery fixes"), because two sessions worked in one folder at the same moment.
-- **Exact next step:** the hose test (method and pass marks in `docs/v6-cable-schedule.md`), any time before 28 June. The next task for a new session stays the one in `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

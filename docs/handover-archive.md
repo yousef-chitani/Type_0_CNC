@@ -2,6 +2,14 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (123rd session): Y cables as a hanging loop, X keeps its chain (D-547)
+- **Done, on the owner's yes:** a maintenance fitter advised hanging loops instead of cable chains. Calculated for this machine: Y fits (about 20 clear, tightest bend 75 to 90), X does not (needs 655, has 620). Recorded in D-547, `docs/v6-cable-schedule.md` ("Y axis as a hanging loop"), line 5.8 of `docs/must-verify.md` and the note of `E14`. Script `tools/v6_hanging_loop.py`, sketch `docs/sketches/v6-y-hanging-loop.png`.
+- **Not changed:** `Type_0_v6.1` still shows the Y chain and its four supports; `E14` stays 2 m, £59.18.
+- **Assumed, not measured:** the bundle's thickness, weight and stiffness, 460 of travel. **Not checked:** the clamps' brackets, and how the lines get from the moving clamp to the X chain.
+- **Order of buying:** the chain is in order 5 (28 June), the spindle hose in order 6 (August). Test with a similar hose, or order one metre of chain first.
+- **Commits:** the loop's files came in with `3c5a425` ("three delivery fixes"), because two sessions worked in one folder at the same moment.
+- **Exact next step:** the hose test (method and pass marks in `docs/v6-cable-schedule.md`), any time before 28 June. The next task for a new session stays the one in `.claude/NEXT_PROMPT.md`.
+
 ## 26 Dec 2026 (122nd session, tasks 41 and 42): cost pass done, whole list £6,829.16, merged into main
 - **Merged into main** (`claude/hopeful-sagan-28twty`) on the owner's yes, 26 Dec: tasks 41 and 42, from `claude/build-stages-336518` and `claude/exciting-bhaskara-ade2a4`. Six notes files clashed; both sides are kept.
 - **Done:** air set (D-540), then two batches of savings, all approved by the owner on 26 Dec: D-541, D-542 (orders 1 and 2) and D-543 to D-545 (orders 3 to 8), and three delivery fixes (D-546, +£6.21). **£7,262.97 to £6,829.16, £433.81 less.** Orders 1 to 3 leave £122.17 of January (the fixture plate `M11` moved from order 7 to 2); order 6 is £151.62 short, all eight £1,189.04. Every line that costs money has a result in `docs/bom-cost-cut.md`.

@@ -17,14 +17,14 @@
 | # | What could go wrong | Money at risk |
 |---|---|---|
 | 1 | The safety circuit cannot start the machine as drawn (1.1) | Contactors, e-stop and reset button are in order 1 |
-| 2 | The casting is poured without its studs, inserts or tapped strips (3.1) | The whole pour, £553.14 of order 3, and weeks |
+| 2 | The casting is poured without its studs, inserts or tapped strips (3.1) | The whole pour, £554.12 of order 3, and weeks |
 | 3 | There is no V6 mould drawing, and less than half of the assumed board is bought (3.2) | As above |
 | 4 | Rail seats lift the rails by about 3, and every riser is then too low (4.1) | JLCCNC plates and risers, £229.31 |
 | 5 | Plates are made with holes in the wrong place (4.2, 4.3) | £229.31 + £195.75 + £88.11 |
 | 6 | The machine is finished but does not hold ±0.02 (4.7) | Everything |
 | 7 | The spindle arrives and cannot be used: air, pull stud, drive settings (5.1 to 5.4) | £1,154.36 + £171.29 |
 
-## Order 1: 18 to 24 Jan 2027, £1,159.40 (benchtop, steel to drill, mini PC, first electronics)
+## Order 1: 18 to 24 Jan 2027, £1,162.56 (benchtop, steel to drill, mini PC, first electronics)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 1.1 | [x] E-stop, reset, both contactors, Z brake and "PC alive" work together, also with one contactor welded, a broken wire, or the PC dead | SIM, OWNER | **Passes since D-515 (26 Dec), simulated with the real LinuxCNC files,** 1,059 runs; four known limits in `electrical.md` §2. Bench steps 3 to 9 prove it before mains. **To buy:** one more relay like `E23` | `electrical.md` §2; `tools/twin/` |
@@ -44,7 +44,7 @@
 | 2.5 | [ ] Every wire has two ends, a pin, a size and a length | SIM | **List made:** `docs/v6-wire-list.csv`, 191 wires and cores. Pins agree with LinuxCNC, and the safety wiring is the circuit that passed in 1.1. **Left:** 8 cables in no parts line, 10 m more 18 AWG, 2.5 mm² for the spindle circuit, no job for the red stop, no way in for both pump leads, the second contactor is not in the model | `tools/twin/wires.py` |
 | 2.6 | [ ] `LADN20` blocks fit the contactors that arrived from order 1 | MEASURE | Wait for the parts if they come in time | D-494 |
 
-## Order 3: 1 to 7 Mar 2027, £553.14 (structure: base plate, mould, casting)
+## Order 3: 1 to 7 Mar 2027, £554.12 (structure: base plate, mould, casting)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 3.1 | [ ] Everything that touches the casting is final: 12 studs, 8 M8 inserts, 12 M4 rack fixings, 2 rack strips, 8 cylinder mount fixings, the drain, rack stop (a) or (b) | SIM, OWNER | **Checked 26 Dec: none of the holes is in the model.** 32 are needed: 12 studs, 8 M8, 12 M4 (D-520: 12, not 10). Script ready (`tools/fusion/v61_holes_right.py`), not in the model. Studs 1 and 4 do touch plate screws: move to Y 120. Open: how the studs are fixed to the base plate, which M8 insert (slim, or under 28 long), the 2 rack strips are not drawn. Two front corner blocks must go | audit §3; Gemini, 18 Dec |
@@ -57,7 +57,7 @@
 | 3.8 | [ ] It can be lifted: about 44 kg of casting plus about 27 kg of steel plate | SIM, OWNER | **Fails for two people (calculated 26 Dec):** 72.6 kg out of the mould with its plate; two men may lift 42.5 (HSE). Four men can carry it on two battens, or two can tilt it with levers from trestles; use 25 mm washers. With the Y tubes on it is 98.5 kg: hoist and straps (D-159). **Owner:** is there a hoist? | `knowledge/07` §7; `superpowers/specs/2026-12-26-casting-handling.md`; `tools/twin/` |
 | 3.9 | [ ] Coolant runs to the drain, and the one silicone seam holds | SIM, then **TEST** on a brick | **Part fails (calculated 26 Dec):** side troughs fall 1.82 %, but the floor is level round the drain and behind the rack plinths: 8 to 12 mm of water stands in the back corners at 4 L/min (check the plinth ends in Fusion first). Add about 2 mm of fall there. Seam: leave 6 mm for silicone (drawn 0) and seal after the 50 °C cure. No rear splash wall found in the Fusion export. **Test** the seam on a brick | `knowledge/07`; `superpowers/specs/2026-12-26-casting-handling.md`; `tools/twin/` |
 
-## Order 4: 26 Apr to 2 May 2027, £1,216.41 (mechanics: rails, screws, plates)
+## Order 4: 26 Apr to 2 May 2027, £1,216.61 (mechanics: rails, screws, plates)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 1.5 | [ ] Belt pulleys `M15`: the option in the basket is bore 10, to suit the shafts | ASK | The parts list says 10. The model is reported to show 6 | `M15`; Gemini, 18 Dec |
@@ -74,13 +74,13 @@
 | 4.11 | [ ] A real tool fits and turns on every screw, and a hand can get to it, at its own step and for servicing | SIM, then **TEST** the doubtful ones | About 10 tight places reported by Gemini, not checked | D-513 |
 | 4.12 | [ ] Covers can go on last, and the tool rack, splash tub and coolant ring can be added to the moving machine without taking the gantry off | SIM | Not checked. The December draft order fits the rack and the splash shields before the gantry | D-514 |
 
-## Order 5: 28 Jun to 4 Jul 2027, £277.97 (mechanics: screws, chains, rail seats)
+## Order 5: 28 Jun to 4 Jul 2027, £292.13 (mechanics: screws, chains, rail seats)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 5.6 | [ ] Screw counts from the assembly steps match the parts list | SIM | Needs 4.5 | plan Task 6 |
 | 5.8 | [ ] The Y cables and hoses hang in a loop without kinking or rubbing; if so, `E14` drops from 2 m to 1 m | **TEST** with real hoses | Calculated 26 Dec: about 20 clear, tightest bend 75 to 90. The spindle hose comes in order 6, so test with a similar one | D-547, `v6-cable-schedule.md` |
 
-## Order 6: 16 to 22 Aug 2027, £1,879.53 (pneumatics and spindle)
+## Order 6: 16 to 22 Aug 2027, £1,880.02 (pneumatics and spindle)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 5.1 | [ ] How much air the seal uses, then the compressor `P07` (£248.08 budget, D-544) | ASK Jianken | Not asked yet | `owner-todo.txt` |
@@ -90,14 +90,14 @@
 | 5.5 | [ ] The water loop keeps the spindle cool for a normal job | SIM | Accepted: about 1 to 2 hours of hard cutting | D-135 |
 | 5.7 | [ ] The air parts that are bought fit the panel, and their threads fit the fittings | SIM, ASK | The panel is drawn with SMC parts (Rc 1/8 and 1/4). The parts are chosen (D-540, fittings R 1/4); the panel is not redrawn for them yet | D-410, `P01` |
 
-## Order 7: 6 to 12 Sep 2027, £617.37 (system test: tool rack, holders, tooling)
+## Order 7: 6 to 12 Sep 2027, £618.47 (system test: tool rack, holders, tooling)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 6.1 | [ ] The vise bolts to the plate's hole grid | SIM, ASK | Vise hole spacing not known | `tooling-list.md` |
 | 6.2 | [ ] The touch probe's signal can be read by the Mesa | SIM | It is the opposite type (NPN) and needs a resistor; no input chosen | `X23` |
 | 6.3 | [ ] The holder and pull stud fit the spindle that arrived | **MEASURE** | Needs the spindle | `owner-todo.txt` |
 
-## Order 8: 27 Sep to 3 Oct 2027, £420.05 (enclosure and coolant)
+## Order 8: 27 Sep to 3 Oct 2027, £421.85 (enclosure and coolant)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 8.1 | [ ] Who cuts the white sheets into panels (`N02`), and the door switch stops the spindle | OWNER, SIM | Open: no jigsaw or circular saw here | `owner-todo.txt` |

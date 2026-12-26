@@ -18,6 +18,18 @@ Owner: "check everything from the cut the parts list to the lowest cost and thes
 
 LiMo in dollars, at our lengths: $159.57, $71.39, $44.84, $32.43, all unchanged. T13 and X06 unchanged.
 
+## Put right the same day (D-548): £6,829.16 to £6,851.05
+- **In the list:** the moved prices below but `E14` (an offer until 28 Dec, the order is in June), the screws below, `E36` with £8.80 VAT, `S04` at £7.37 a metre (+£0.12).
+- **`F03`:** Aquacadabra German quartz gravel 1/8 inch, 2 x £24.99 = £49.98 delivered. The page gives no range in mm and does not say "washed": sieve it, and cast the test pieces with it.
+- **`F22`:** Toolstation 97723, £4.99, 30 micron aluminium. The page says 315 C, probably a slip for F; enough for 50 C either way.
+- **`X27`:** stays: only delivery is out of stock. In stock to collect in Swansea (that part read by Antigravity only).
+- **`E13`:** its link was a DIN rail. The listings of the crimper and the 18 AWG wire are not recorded: find them again before order 1.
+- **Screw lengths, from the model export and LiMo's STEP:** BF12 holds 31, so M6 x 50 goes 19 into the 30 thick riser. BF12 risers: one screw with 24 under the head (M6 x 30, 6 into the tube wall), two with 12 (M6 x 20). Z motor mount, plate row: 25.5 under the head, M6 x 35, 9.5 into the 15 thick plate.
+- **Bought a little over the table below:** M6 x 12 45 (£5.29), M6 x 20 15 (£3.25).
+- **Rack end blocks are the cylinder mounts:** 8 M5 into the cast-in nuts `F36`, about 90 to 100 long (the blocks are 81 tall), not M5 x 140 through the base.
+- **Still open:** those 8 M5, 2 M6 on the motor side of the Z mount (the plate is about 40 too short), the 12 studs `F37`, the size of the clamp `S03`, the delivery of `E36`, `G16` and `M09` (only the baskets show it).
+- **Also read, as listed:** `E43`, `P06`, the profile of `N01`, the bucket of `S05`. `M16` is on offer until 28 Dec (£4.79 each), not counted.
+
 ## Prices that moved
 | Line | Listed | Today | Change |
 |---|---|---|---|

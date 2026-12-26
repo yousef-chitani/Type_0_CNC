@@ -9,7 +9,7 @@ Each order has a whole week (D-506), so there is time to fix a part that is out
 of stock or dearer.
 
 
-=== WEEK OF 18 TO 24 JAN: ORDER 1 (GBP 1,159.40) ===
+=== WEEK OF 18 TO 24 JAN: ORDER 1 (GBP 1,162.56) ===
 List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 0. Z MOTOR (M10) IS OUT OF STOCK at StepperOnline (stock 0, backorder, seen
    25 Dec). Look again in this week: it may be back after the holidays. If not,
@@ -41,7 +41,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    (E45, already in the sum).
 
 
-=== WEEK OF 1 TO 7 MARCH: ORDER 3 (GBP 553.14) ===
+=== WEEK OF 1 TO 7 MARCH: ORDER 3 (GBP 554.12) ===
 1. Base plate G17 and the two Y tubes: four 14 mm holes for the Y motor cables
    (docs/v6-bench-cutlist.md). The drill bit is X30: skip it if you have one.
 2. Rack stop, (a) or (b). (b) moves a hole in the casting, so it must be
@@ -50,13 +50,13 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    radius of the gantry tube; it is drawn as 10 mm).
 4. When the spindle clamp S03 arrives: measure its holes and its height, before
    the plates of order 4 are ordered.
-5. JANUARY MONEY: GBP 122.17 left after this order, before the studs (F37),
+5. JANUARY MONEY: GBP 118.03 left after this order, before the studs (F37),
    which have no price yet.
 6. Mould board (F10): two Wickes boards, 2.79 m long. Who cuts them into the
    narrow mould boards? You have no jigsaw or circular saw. Ask at the desk.
 
 
-=== WEEK OF 26 APRIL TO 2 MAY: ORDER 4 (GBP 1,216.41) ===
+=== WEEK OF 26 APRIL TO 2 MAY: ORDER 4 (GBP 1,216.61) ===
 1. M17 and M18: quoted 25 Dec, GBP 283.85 + 87.32 DHL (JLCONE), both in the
    sum. Re-quote on the day.
 2. LiMo: M13 motor mounts, class H rails, and sea shipping for the four screws.
@@ -64,13 +64,13 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    out the BK12 of the X screw and the BK10 of the Z screw (M13 replaces them).
 
 
-=== WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 277.97) ===
-Nothing for you to settle now. Two lines have no price yet: the rail seats (F39)
-and a few screws (X29).
+=== WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 292.13) ===
+Nothing for you to settle now. One line has no price yet: the rail seats (F39).
+Ten screws of X29 still need a length.
 
 
-=== WEEK OF 16 TO 22 AUGUST: ORDER 6, SPINDLE AND AIR (GBP 1,879.53) ===
-MONEY: this order goes GBP 151.62 past what you have. All eight orders: GBP 1,189.04
+=== WEEK OF 16 TO 22 AUGUST: ORDER 6, SPINDLE AND AIR (GBP 1,880.02) ===
+MONEY: this order goes GBP 170.61 past what you have. All eight orders: GBP 1,210.93
 past it. A job, or else another loan (D-532).
 1. Ask Jianken: "How many litres of air per minute does the JGL-80 2.2 kW seal
    use, and at what pressure?" The answer picks the compressor (P07).
@@ -83,11 +83,11 @@ past it. A job, or else another loan (D-532).
    12 Dec). Or measure the one on the holder that comes with the spindle.
 
 
-=== WEEK OF 6 TO 12 SEPTEMBER: ORDER 7 (GBP 617.37) ===
+=== WEEK OF 6 TO 12 SEPTEMBER: ORDER 7 (GBP 618.47) ===
 Tool rack, tool holders, tooling. Only when the money is there.
 
 
-=== WEEK OF 27 SEPTEMBER TO 3 OCTOBER: ORDER 8 (GBP 420.05) ===
+=== WEEK OF 27 SEPTEMBER TO 3 OCTOBER: ORDER 8 (GBP 421.85) ===
 1. Enclosure: who cuts the white sheets (N02)? You have no jigsaw or circular
    saw, and the parts list needs two full sheets cut into panels.
 2. Coolant inlet fitting (G1/8 male to 8 mm barb, 15 mm or less across its
