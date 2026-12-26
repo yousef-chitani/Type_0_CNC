@@ -21,6 +21,7 @@ Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Nothing is 
 - X rods at Z 472 and 508 (the enclosure rail is at X -325 from Z 520). Y rod on the home sensor's side at about Z 275.
 - Blocks, tram plate and clamp rise 6.5 over the roller; the spindle 17, because the clamp slides 10.5 on it. Motor, mount and screw stay.
 - v7G's flip lid cannot open. Fixed tools stand open.
+- A price check of small lines was still running at the handover: `node C:/Users/FQN/claude-antigravity/ask.mjs --wait 20261226215229-40d20c`. If the level (X02) or the collets (S13) come £5.58 cheaper, new, the three steel BF12 risers fit in the budget. Used memory is against the owner's rule (new items only).
 - `python -X utf8 tools/fusion/v7c_boxes.py OUT.json` reads every body's box in seconds, without changing the model.
 - `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the owner's `*.step` files or `.superpowers/`.
 
