@@ -2,8 +2,8 @@
 # Uses only the signals named in hm2.hal, so it runs the same on the real board and the simulator.
 
 loadrt estop_latch
-# fault-or: 8-input OR, anything that should stop the machine. xy-homing: 3-input OR
-loadrt logic names=fault-or,xy-homing personality=0x208,0x203
+# fault-or: 9-input OR, anything that should stop the machine. xy-homing: 3-input OR
+loadrt logic names=fault-or,xy-homing personality=0x209,0x203
 loadrt timedelay names=brake-delay,drive-off-delay,flow-stable,flow-fault-delay,vfd-comm-delay,contactor-check
 loadrt not names=not-flow,not-vfd-comm,y-skew-bad,z-not-home,homing-allowed
 loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad,home-block,home-block-on
@@ -51,6 +51,7 @@ net vfd-comm-fault   => fault-or.in-04
 net board-fault      => fault-or.in-05
 net alarm-y2         => fault-or.in-06
 net y-skew-fault     => fault-or.in-07
+net link-lost        => fault-or.in-08
 net any-fault        fault-or.or => estop-latch.0.fault-in
 
 net machine-power-ok => estop-latch.0.ok-in

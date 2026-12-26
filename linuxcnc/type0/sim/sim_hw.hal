@@ -75,6 +75,7 @@ newsig alarm-z bit
 newsig alarm-y2 bit
 newsig coolant-flow-ok bit
 newsig board-fault bit
+newsig link-lost bit
 
 # Outputs (read them with: halcmd show sig drive-enable-out z-brake-release pump-on pc-alive)
 newsig drive-enable-out bit
