@@ -1,6 +1,6 @@
 # Review of the three pour calculations (must-verify 3.4, 3.6, 3.7), 26 Dec 2026
 
-Recalculated with separate code, not by running theirs. Nothing here is measured. The three notes were not edited.
+Recalculated with separate code; theirs was run only to compare and to test its time step. Nothing here is measured. The three notes were not edited.
 
 | Note | Verdict |
 |---|---|
@@ -28,7 +28,7 @@ Recalculated with separate code, not by running theirs. Nothing here is measured
 - Add: walls and uprights under the plate's 80 mm overhang must not stand above the mix, or the plate rests on wood.
 
 ## Plate bow
-- Same answers: bow across 0.44 / 1.10 / 2.21 without tubes (script mid 1.10); test strip 0.33. Direction is right (middle low). Seats and skim after the cure do remove it.
+- Same answers: bow across 0.44 / 1.10 / 2.21 without tubes (script mid 1.10); with tubes, by hand, 1.10 x (1 + 0.29 x 0.865) = 1.37 (script 1.38); test strip 0.33. Direction is right (middle low). Seats and skim after the cure do remove it.
 - **Corrections:** (1) replace "Screwed on afterwards: about 1.0" with "about 0.2; the base alone 1.0"; delete "rail bow 1.0 to 0.12". (2) 55 MPa is the high case only; mid is 12, low 2: say "in the worst case". (3) Its hottest lock is 50 °C; the tent note's worst case is far above. If it locks at 75, cooling gives about 0.6 (mid) to 0.8 (high) across, not 0.20 to 0.45.
 - Sources checked: Ampreg 1.64 %; 403 to 547 and 1,246 to 1,497 e-6 (the paper); 0.3 mm/m (Schneeberger); RAMPF 35 to 45 MPa. The paper's expansion goes to 27.4 e-6; the range used stops at 22.
 
@@ -36,7 +36,6 @@ Recalculated with separate code, not by running theirs. Nothing here is measured
 - Same answers: 432 / 800 W in card, 81 / 111 W in 50 mm PIR; middle case 36.5 °C (theirs 36 to 38). `F22` is card, against D-124's PIR: the FAIL stands.
 - **Correction, "worst case 84 °C":** its 60 s time step is too long. The same script gives 88 at 10 s and 91 to 96 at 2 s; mine settles at about 100 with finer steps. Write **"about 90 to 100"**.
 - That case also speeds up too fast with heat: 113 kJ/mol comes from comparing "at least 48 h recommended at 18 °C" with "earliest demould 16 h at 25 °C", two different kinds of figure. With 55 kJ/mol both codes give **74 to 75**. Still over 60, so the probe in the test brick is still needed.
-
 - Sources checked and right: PIR, card, air films, reaction heat (310 to 380 and 509 J/g), demould and ramp, fire advice.
 
 ## Do they agree?
