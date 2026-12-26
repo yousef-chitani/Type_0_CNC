@@ -23,6 +23,7 @@ OPT = {
     'steel plate behind the beam': (17.50, um(1), 'G'),
     'Z screw without BK10 and BF10': ((54.89 + 3.69 - 71.39) * FX, 0, 'R'),
     'enclosure doors 4 mm polycarbonate, not 6': (2 * (19.43 - 26.74), -.01, 'R'),
+    'mini PC memory: Hynix, not Crucial': (25.00 - 31.55, 0, 'R'),
     '10 fixed tools, open, not 14': (-81.56, -.34, 'G'),
     'Einhell compressor': (109.99 - 149.00, -.10, 'R'),
     'Huanyang HY drive': (-44.00, -.12, 'R'),

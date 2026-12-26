@@ -378,7 +378,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   racking(h, t, length, e), lists(), main()
 - `tools/v7_matrix.py` (30) Weighted matrix for the final v7: v7C, v7G and the final design with 14 sliding or 10 fixed tools. Seconds to   
   main()
-- `tools/v7_options.py` (43) Picks the set of options that adds most to v7C under £5,500 (tries every set). Prices inc VAT, 26 Dec 2026.  
+- `tools/v7_options.py` (44) Picks the set of options that adds most to v7C under £5,500 (tries every set). Prices inc VAT, 26 Dec 2026.  
   main()
 - `tools/v7c_bed.py` (73) v7C bolted steel bed: how far the fixture plate moves under a cutting force, against the v6.1 machine.  
   tube(w, h, t), centre_deflection(p, i_end, i_mid, fixed), bed(t), main()
