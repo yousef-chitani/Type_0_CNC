@@ -11,7 +11,7 @@
 - **Done:** 178 bodies v7C drops are hidden and marked, not deleted (`cad/v7c/dropped.json`). The bed is drawn in its own component, 175 bodies: 4 cross tubes, 4 risers, new Y tubes, tub, caps, screws, printed nut holders and sand plugs. Sketch: `docs/v7c/bed_sketch.png`.
 - **Checked:** `python -X utf8 tools/fusion/v7c_bed_cad.py check` prints PASS: heights as v6.1, no overlap of the bed with itself or with the parts v7C keeps, a key or spanner reaches every screw. Left on purpose: the bench (moves down in task 7), two motor leads (task 7), the rack rails' old holes (task 8).
 - **Design changed in three places** (D-551): floor round the risers, not under them; lead holes at Y 145; tub walls to the floor and a rear wall.
-- **Money:** the longer walls are about £5 more PVC by area. Not in the budget file yet; it would make about £5,504, £4 over the limit. Owner's decision asked.
+- **Money: £5,503.77.** The longer tub walls add £4.73 of PVC by area. **Owner: buy it, the £4 over the limit is accepted (D-552).** C5 screws stay; C7 only above £5,504.
 - **Not proved:** the joints in a simulation, spanner access with a real tube, the seal round the risers. Nothing yet holds the cross tubes to the bench.
 - **Exact next step:** `.claude/NEXT_PROMPT.md` (tasks 5 and 6; task 4 waits for LiMo's housing drawing).
 

@@ -361,7 +361,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   tube(w, h, t), centre_deflection(p, i_end, i_mid, fixed), bed(t), main()
 - `tools/v7c_bed_sketch.py` (50) Sketch of the v7C bed for the owner, from the model's own sizes (cad/v7c/bed_boxes.json) -> docs/v7c/bed_sketc  
   rect(ax, l, i, j, c, z)
-- `tools/v7c_budget.py` (68) v7C budget: docs/bom.csv (v6.1, not changed) plus the changes in docs/v7c/budget.csv.  
+- `tools/v7c_budget.py` (69) v7C budget: docs/bom.csv (v6.1, not changed) plus the changes in docs/v7c/budget.csv.  
   money(text), load(), check(bom, rows), main()
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()

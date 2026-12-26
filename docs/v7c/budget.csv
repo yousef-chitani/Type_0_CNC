@@ -33,7 +33,7 @@ T18,plan,14.97,0,none,Printed hinges or screws for the lighter panels,design 3.5
 T13,plan,23.98,11.99,list,One tin of varnish,T13 line
 T04,plan,7.50,45.00,list,"CLS 38 x 63: 12 lengths at 3.75 for bench rails, enclosure frame and the 74 mm kerb",T04 line
 N01,plan,184.62,54.27,live,"Bellows 35.60, hinges 11.38, catches 2.79 kept; foam door strip 4.50; the aluminium extrusion becomes CLS",N01 line; Amazon UK B0H8D1Y86Z 26 Dec 2026
-N02,plan,159.30,176.70,estimate,"Plus a 5 mm foam PVC floor 650 x 710, by area from the four panels already priced",N02 line
+N02,plan,159.30,181.43,estimate,"Plus a 5 mm foam PVC floor 650 x 710 (17.40), side and front walls down to the floor and a new rear wall (4.73, D-552), by area from the four panels already priced",N02 line
 M12,plan,229.31,0,none,No JLCCNC order: plates come cut to size (C01),design 3.3
 M11,plan,90.62,108.56,list,"Same fixture plate, now with its own delivery (17.94)","M11 line, 26 Dec 2026"
 C01,plan,,45.07,live,"Plates and risers sawn from flat bar, same delivery as G16: Z plate, tram plate, 3 bearing risers, 2 belt plates; owner drills them",K I Metals live prices 26 Dec 2026: table in design section 5

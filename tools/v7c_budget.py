@@ -1,6 +1,6 @@
 """v7C budget: docs/bom.csv (v6.1, not changed) plus the changes in docs/v7c/budget.csv.
 
-Prints the total by basis of price, and fails if the plan is over the cap.
+Prints the total by basis of price, and fails if the plan is over the cap by more than the owner accepted.
 Run: python -X utf8 tools/v7c_budget.py [--reserve]   (--reserve lists the savings held back)
 """
 import collections
@@ -10,6 +10,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CAP, TARGET = 5500.00, 5000.00
+ACCEPTED = 4.00   # over the cap, for the tub walls only (owner, 26 Dec 2026, D-552); anything more still fails
 BASES = {"live", "list", "quote", "estimate", "budget", "none"}
 
 
@@ -59,9 +60,9 @@ def main():
     if "--reserve" in sys.argv:
         for r in held:
             print(f"  {r['id']:8} {new[r['id']] - money(r['v7c']):8.2f}  {r['what'][:110]}")
-    if total > CAP:
-        sys.exit("FAIL: over the cap")
-    print("PASS: under the cap")
+    if total > CAP + ACCEPTED + 0.005:
+        sys.exit(f"FAIL: over the cap by {total - CAP:.2f}, {ACCEPTED:.2f} accepted")
+    print("PASS: under the cap" if total <= CAP else f"PASS: over the cap by {total - CAP:.2f}, {ACCEPTED:.2f} accepted (D-552)")
 
 
 if __name__ == "__main__":

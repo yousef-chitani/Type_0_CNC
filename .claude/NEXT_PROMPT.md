@@ -2,7 +2,7 @@
 
 ## Context (≤5 lines)
 You are v7C: Claude's v7 of the mill, on branch `claude/v7c`, in the worktree `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Work there, not in the main folder.
-Owner's brief: match the v6.1 specs, £5,500 is a hard limit, aim for £5,000. CAD tasks 1 to 3 are done: `Type_0_v7C` (version 4) has the bolted steel bed (D-551).
+Owner's brief: match the v6.1 specs, £5,500 is a hard limit (total now £5,503.77, the £4 over is accepted, D-552), aim for £5,000. CAD tasks 1 to 3 are done: `Type_0_v7C` (version 4) has the bolted steel bed (D-551).
 Gemini makes its own v7 (`Type_0_v7G`): do not read or copy its plan, and stay out of its files and document.
 
 ## Do this bundle: tasks 5 and 6 of `docs/superpowers/plans/2026-12-26-v7c-cad.md`, and task 4 if the drawing has come
@@ -21,12 +21,11 @@ Gemini makes its own v7 (`Type_0_v7G`): do not read or copy its plan, and stay o
 - Rack risers: X ±180 to 240, Y 326 to 686, top at Z 140, 4 mm wall. Cylinder mounts are cut flat at Z 140; tapped M5 at X ±195 and ±231.5, Y 335 and 655. The outer one is at the rounded corner: move it to ±228.
 - The rack rails are drawn with five holes 5 mm off; the risers have the six right ones (D-520): task 8, not now.
 - **Never move hole faces with `moveFeatures`: it crashed Fusion.** Save after every stage.
-- Do not search prices again: section 5 of the design. Refused ideas: section 4. C7 screws only if the total passes £5,500 (D-550).
+- Do not search prices again: section 5 of the design. Refused ideas: section 4. C7 screws only if the total passes £5,504 (D-550, D-552).
 - `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the owner's `*.step` files or `.superpowers/`.
 
 ## Needs the owner
 - LiMo's drawing of the DFU1605 nut housing (blocks task 4).
-- The tub walls add about £5: about £5,504, £4 over the limit. Was asked on 26 Dec; see the handover for the answer.
 - Jianken: seal air flow in L/min (decides the compressor, £99).
 
 ## Done when
