@@ -27,6 +27,25 @@ Calculated by hand or read in the files; nothing measured.
 4. **v7G's fixed rack is tight in height.** Holder nut at Z 175, cross-member top at Z 145 below it: under 30 for the tool. Its closed lid passes 9 below the X roller bracket.
 5. **Neither bed is in v7G's stiffness model.** v7C's bed adds 2 to 11 µm in Y at 200 N (`tools/v7c_bed.py`).
 
+## Claude's own weights and scores (written 26 Dec 2026, before Gemini's reply was opened)
+Scores 0 to 10, each version **as it stands today**; 5 = as good as v6.1 on that line. Judgement, except where a number is named.
+
+| Criterion | Weight | v7C | v7G | Why |
+|---|---:|---:|---:|---|
+| Stiffness at the tool | 22 | 4 | 7 | C: open Y rollers, 7 to 10 N/µm sideways. G: closed rollers, Z blocks 100 apart; its gain is smaller than claimed |
+| Accuracy and tram | 14 | 6 | 6 | Same screws, rails, steel tram plate. C has no straightedge; G has £100 for rail seats but a laser-cut, not flat, Z plate |
+| Tools: number, length, reliable change | 12 | 8 | 3 | 14 with a tested stroke, against 10 with under 30 mm for the tool as written |
+| Drive force and speed | 5 | 7 | 6 | 4 against 3 Nm on the same screws; both far above the cutting load |
+| Damping and ringing | 8 | 5 | 6 | Sand in both beds; G also in the gantry |
+| Sureness of price | 12 | 8 | 4 | £351 against £2,033 on estimated lines |
+| How proven | 8 | 8 | 3 | Drawn and checked against scripts not yet run |
+| Building at home | 8 | 6 | 7 | C saws and drills its plates; G has them laser cut, but 16 cleats and 64 bolts more |
+| Cleaning and servicing | 5 | 6 | 7 | C has two cylinders and a sealed floor with four risers through it; G has a pan and nothing that moves in the wet but a lid |
+| Safety and electronics | 6 | 8 | 5 | 7I76EU is the board tested in simulation; 7I96S has no input left and joins signals in series |
+| **Total out of 10** | **100** | **6.29** | **5.45** | |
+
+My guess at the mix before any calculation: v7C's bed, rack, controller, price list; v7G's closed rollers and Z blocks 100 apart on 400 rails.
+
 ## How to finish
 1. Write Claude's own weights and scores **before** opening Gemini's reply. Criteria, the same as in the brief sent to Gemini:
    stiffness at the tool; accuracy and tram; tools (number, length, reliable change); drive force and speed; damping and ringing; sureness of price; how proven; building at home; cleaning and servicing; safety and electronics.
