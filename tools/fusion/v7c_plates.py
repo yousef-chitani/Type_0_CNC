@@ -6,8 +6,8 @@
 Bars: Z plate 130 x 15, tram plate 130 x 15 (TT), belt plates 80 x 6, bearing risers 60 x 30. Every hole sits where v6.1 has it
 (read from the old body, so to the last digit), or a listed step above or below it, except those in GONE and MOVED. Thread holes at the tap drill size.
 
-Final v7 (D-559): `build` also moves the head. Z blocks 80 apart (Z 525 and 605) on 400 rails, clamp 6.5 up, spindle 17 up, so the clamp sits 10.5 lower on
-it. All of the head goes TT - 12 forward. The two tram blocks go to Z 582, just over the clamp: between the upper block's screws (605) their M6x30 would not reach it.
+Final v7 (D-559): `build` also moves the head. Z blocks 80 apart (Z 525 and 605) on 400 rails, and spindle, clamp and coolant ring 6.5 up in one piece. The design had
+the spindle 17 up, with the clamp and a shorter ring 10.5 lower on it: then the ring's band runs into the rack cover at the rear seven tools (v7c_change.py). All of the head goes TT - 12 forward. The two tram blocks go to Z 582, just over the clamp: between the upper block's screws (605) their M6x30 would not reach it.
 
 What differs from v6.1, and why:
 - Tram plate 15 needs a rack stroke of 158.3, 3 more than v6.1's (v7c_rack.py): the spindle stands 3 further forward. TT = 12 is the way back.
@@ -21,10 +21,10 @@ from v7c_lib import COMMON, TT, Fusion, say
 
 F = 12 - TT                                                       # how far the head goes along Y
 LOW, HIGH = [89, 90, 92, 93, 129, 130, 132, 133, 123, 124, 126, 127, 86, 87], [83, 88, 82, 91, 84, 85, 120, 121, 128, 131, 118, 119, 122, 125]
-CLAMP = [160, 149, 150, 151, 152, 145, 146, 147, 148, 161, 162, 163, 153, 154, 155, 156, 140]
-SPINDLE = [164, 165, 171] + list(range(166, 171)) + list(range(172, 183))
-MOVED = {"lower Z blocks, their seals and screws": [(0, 0, -2.3), LOW], "upper Z blocks, their seals and screws": [(0, 0, 13.7), HIGH], "spindle clamp and its screws": [(0, F, 6.5), CLAMP],
-         "spindle": [(0, F, 17), SPINDLE], "tram blocks and their screws, just over the clamp": [(0, F, -9.3), [94, 95, 141, 142, 143, 144]], "tram screws, tips on the clamp": [(0, F, -1.8), [138, 139]]}
+HEAD = [310, 1746, 1747, 160, 149, 150, 151, 152, 145, 146, 147, 148, 161, 162, 163, 153, 154, 155, 156, 140]
+HEAD += [164, 165, 171] + list(range(166, 171)) + list(range(172, 183))
+MOVED = {"lower Z blocks, their seals and screws": [(0, 0, -2.3), LOW], "upper Z blocks, their seals and screws": [(0, 0, 13.7), HIGH], "head: spindle, clamp, coolant ring": [(0, F, 6.5), HEAD],
+         "tram blocks and their screws, just over the clamp": [(0, F, -9.3), [94, 95, 141, 142, 143, 144]], "tram screws, tips on the clamp": [(0, F, -1.8), [138, 139]]}
 
 REPLACED = {"plates: drawn again from flat bar": [96, 157, 272, 273, 309, 424, 425],
             "motor mount nut block: the longer Z plate has the threads": [507, 1654, 1655],

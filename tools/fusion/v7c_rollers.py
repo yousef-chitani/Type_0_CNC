@@ -153,7 +153,7 @@ def run(_context):
     # blocks stay on their rails over the whole travel: Y 0 to -450, X 0 to +450
     if lim(M.itemByName("HGW20CC (1)"))[2] - 450 < lim(M.itemByName("Y HGR20 Rail"))[2]: bad.append("front Y block leaves its rail")
     if lim(M.itemByName("HGW20CC (1) (2)"))[1] + 450 > lim(M.itemByName("X HGR20 Rail"))[1]: bad.append("X block leaves its rail")
-    nose = min(lim(b)[4] for b in M if b.name == "Body1 (27)"); want("nose above the plate, up and down", [nose-165, nose-165-220], [266, 46], .3)
+    nose = min(lim(b)[4] for b in M if b.name == "Body1 (27)"); want("nose above the plate, up and down", [nose-165, nose-165-220], [255.5, 35.5], .3)
     # block threads under the holes; room for a 5 mm key, short arm 28, over every block screw (nut, beam, end plates and rods not there yet: rods go in last)
     U = [(M.itemByName(n), 230, 220.6, 1) for n in ("HGW20CC", "HGW20CC (1)", "HGW20CC (4)", "HGW20CC (1) (3)")] + [(M.itemByName(n), 460, 451.6, 1) for n in ("HGW20CC (3)", "HGW20CC (1) (2)")] + [(g("X lower block " + n), 280, 288.4, -1) for n in ("left", "right")]
     for places, tb, z0 in *[([(cx+dx, y) for dx, y in YB], g("Y roller " + n), 230) for n, cx in (("left", -365), ("right", 365))], (XB, g("X roller, "), 460), (XL, g("X roller bottom"), 280):

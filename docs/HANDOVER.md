@@ -6,6 +6,14 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (132nd session, task 44): final v7 drawn, all checks pass; five changes to the approved design (D-560)
+- **Done:** `Type_0_v7C` version 14 holds the final v7: closed Y and X rollers, 400 Z rails, blocks 80 apart, 15 mm tram plate, rack stroke 158.3. Every v7C check passes on solids. Total £5,499.02.
+- **Changed against the approved design:** the clamp and the coolant ring stay as in v7C, because lower the ring hits the rack cover at the 7 rear tools. So the head goes 6.5 up, not 17: nose 35.5 to 255.5, not 46 to 266. Tool moves 19 % less than in v7C, not 22 % (calculated). X end plates 80 high, tram blocks just over the clamp. All in the design's section 11.
+- **For the owner:** front row tools hanging more than 48 below the nose at most Ø30; the two front rack cylinder mounts printed solid (2.25 mm of plastic beside the screws). The owner has not seen D-560 yet.
+- **New tools:** `tools/v7c_change.py` (tool change with the whole machine, 11 s). `tools/twin/fusion_export.py` no longer loses Fusion's print output after many scripts.
+- **Not proved:** LiMo's parts against their drawings, stiffness of the bolted joints, anything measured. The roller tubes must be filed to 153 and 159.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: the owner looks at D-560 and asks LiMo; then the bolted joints. No steel before that.
+
 ## 26 Dec 2026 (131st session, task 44): final v7 approved with 14 sliding tools, price list done, CAD next
 - **Done:** `docs/superpowers/specs/2026-12-26-v7-final-design.md`: v7C with closed Y and X rollers, Z blocks 80 apart on 400 rails, the clamp 10.5 lower on the spindle, the head 17 higher, a 15 mm tram plate if it fits. Tool moves 19 to 22 % less than in v7C (calculated, not measured). Total £5,499.03 with the three BF12 risers in steel; no reserve.
 - **Matrix** (`tools/v7_matrix.py`): final 7.16, v7C 6.50, v7G 5.60 of 10; wins every time when the weights vary by up to half.
@@ -13,13 +21,6 @@
 - **Approved by the owner** ("Approve, 14 sliding", D-559). `docs/v7c/budget.csv` holds the final v7: £5,499.02, check passes. `docs/requirements.md` has the new nose range beside v6's.
 - **Not done:** nothing drawn, no solid check, only boxes (design section 7); Fusion and `docs/bom.csv` not changed; nothing bought. The memory's page does not say new: confirm before buying.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: draw the rollers with end plates and rods in `Type_0_v7C`.
-
-## 26 Dec 2026 (130th session, task 44): both sides scored, one stiffness model; final v7 not chosen yet
-- **Done:** Claude's scores written before Gemini's were read (commit 4cad46c); Gemini's reply summed up; `tools/twin/v7_stiffness.py` puts v6.1, v7C, v7G and the mix on the same assumptions. All in `docs/v7-compare.md`.
-- **Result so far:** both put v7C ahead overall. In movement at the tool (calculated, cutter left out) v7G is 22 % better than v7C, and v7C with three cheap changes is 21 % better: end plates on the rollers, Z blocks 100 apart, a brace behind the Z plate.
-- **New finds:** the Z blocks must spread both ways, raising one gains nothing; v7G's X end plates do not reach its Z plate; its fixed rack has more room over v7C's bed than over its own (by hand, not in the model).
-- **Not done:** agreed weights, random weights, price of the mix, fit checks, the design, Gemini's agreement, the owner's approval. No decision, no change in Fusion or in any price list. Stopped at the context limit.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`: send Gemini round 2.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

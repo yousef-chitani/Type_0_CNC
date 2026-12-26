@@ -53,9 +53,15 @@ def run(_context):
 WRAP = r'''
 _inner = run
 def run(_context):
-    import contextlib, io
+    import contextlib, io, sys
     s = io.StringIO()
-    with contextlib.redirect_stdout(s): _inner(_context)
+    try:
+        with contextlib.redirect_stdout(s): _inner(_context)
+    finally:                                     # Fusion wraps both streams once more for every script and never takes that off: after some 500 its print is lost, then scripts fail
+        for k in ("stdout", "stderr"):
+            o = getattr(sys, k)
+            while type(o).__name__ == "_NsSanitizedWriter": o = next((v for v in object.__getattribute__(o, "__dict__").values() if hasattr(type(v), "write")), None)
+            if o is not None: setattr(sys, k, o)
     with open(%r, "w", encoding="utf-8") as f: f.write(s.getvalue())
 '''
 

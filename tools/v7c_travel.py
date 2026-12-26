@@ -19,7 +19,6 @@ SEALS = ("Body2 (12)", "Body2 (1) (1)")                                         
 def group(path, name, l):
     x0, x1, y0, y1, z0, z1 = l
     if path.startswith("Rollers"): return "X" if any(w in name for w in ("X roller", "X housing", "X nut", "X home", "X chain", "X lower", "DSG16H, X")) else "Y"
-    if path.startswith("Coolant ring"): return "Z"
     if not path.startswith(("Machine", "Screws", "Plates", "Rails", "Cable chains")): return "fixed"
     if z0 < 204.9 or y1 < 60 or name.startswith(STILL) or "Y BF12" in name or name in ("BF12", "BF12 (2)") or name in COVER and path.startswith("Machine"): return "fixed" if not name.startswith("Body3") or y0 < 600 or z1 < 250 or abs(x0) < 400 else "Y"
     if name.startswith("Body1 (") and z0 < 190: return "fixed"                            # tool holders
@@ -61,7 +60,7 @@ def pieces(rows):
 # v7C's body (start of its name): the v6.1 body or bodies it was drawn from. The same meeting there is not v7C's doing.
 CAME = {"Tram plate": ["Body1 (25)"], "Z plate": ["Body1 (26)"], "X HM12 riser": ["X HM12-60 Riser"], "Beam": ["XGantry Tubing"], "Tub wall front": ["Front Splash Wall 5mm PVC (Z122..190)"],
         "Rack cylinder mount left front": ["Body1 (47)"], "Rack cylinder mount right front": ["Body3 (11)"], "Screw M5x60 countersunk, cylinder mount left": ["Body1 (47)", "Body2 (17)"],
-        "Screw M5x60 countersunk, cylinder mount right": ["Body3 (11)", "Body4 (9)"], "Z rail left": ["2Z HGR15 Rail"], "Z rail right": ["2Z HGR15 Rail (1)"], "Screw M4x16, Z rail left": ["2Z HGR15 Rail"], "Screw M4x16, Z rail right": ["2Z HGR15 Rail (1)"], "Coolant ring": ["KSS 80mm Coolant Ring"]}
+        "Screw M5x60 countersunk, cylinder mount right": ["Body3 (11)", "Body4 (9)"], "Z rail left": ["2Z HGR15 Rail"], "Z rail right": ["2Z HGR15 Rail (1)"], "Screw M4x16, Z rail left": ["2Z HGR15 Rail"], "Screw M4x16, Z rail right": ["2Z HGR15 Rail (1)"]}
 
 SOLID = COMMON + r"""
 def run(_context):
@@ -84,7 +83,7 @@ if __name__ == "__main__":
     rows = json.load(open(f, encoding="utf-8")) if len(sys.argv) > 1 else v7c_boxes.export(f)[1]
     old = json.load(open(ROOT / "cad/v7c/before_boxes.json", encoding="utf-8")); M = {q[1]: q for q in old if q[0].startswith("Machine")}; rows = pieces([q for q in rows if q[2]])
     was = {(q[1], *(round(v, 1) for v in q[3:9])) for q in old if q[2]}; same = lambda q: (q[1], *(round(v, 1) for v in q[3:9])) in was
-    # moved: a v6.1 body that stands elsewhere now (the head: 17 up, TT - 12 forward) is held against its own old place, but only after the solids were tried
+    # moved: a v6.1 body that stands elsewhere now (the head: 6.5 up, TT - 12 forward) is held against its own old place, but only after the solids were tried
     came = lambda q, moved: [q] if same(q) else [M[o] for s, os in CAME.items() if q[1].startswith(s) for o in os] + [M[q[1]] for _ in (1,) if moved and q[0].startswith("Machine") and q[1] in M]
     def before(a, p, b, q, w, moved=False):                                                   # did what stood there in v6.1 meet the same part over (nearly) the same shifts?
         for u in came(p, moved):
@@ -98,7 +97,10 @@ if __name__ == "__main__":
     clear = rail = known = 0
     for i, v, d, k in json.loads(Fusion().script(SOLID.replace("ASKED", repr(json.dumps(ask))))) if ask else []:
         if "HGR20 Rail" in ask[i][0][1] and "HGW20CC" in ask[i][1][1] and v < 177: rail += 1; continue          # a block on its own rail: the maker's model overlaps 176 mm3, the same in v6.1
-        if v > 1 and before(*S[i], moved=True): known += 1; continue                                            # as in v6.1: the tool or the ring goes down over the parked rack
+        if v > 1 and before(*S[i], moved=True):                                                                 # as in v6.1: tool or ring go down onto the parked rack or the front tub wall; for LinuxCNC's limits
+            if "HGH15CA" in ask[i][1][1]: rail += 1
+            else: known += 1; print("  as in v6.1: %s / %s, %.0f mm3 at shift %s" % (ask[i][0][1][:44], ask[i][1][1][:24], v, d))
+            continue
         clear += v <= 1; bad += [i] * (v > 1)
         if v > 1: print("  MEET: %s / %s, %d places tried, %.0f mm3 at shift %s" % (ask[i][0][1][:40], ask[i][1][1][:40], k, v, d))
     print("  tried on the solids: %d pairs clear, %d are blocks on their own rail, %d meet as they did in v6.1" % (clear, rail, known))

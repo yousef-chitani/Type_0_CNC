@@ -45,7 +45,7 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (142 files)  # calc scripts, BOM generators, hook
+tools/  (143 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (56 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
@@ -296,7 +296,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   bought(), needed(F), unregistered(d, F, used), table(N0, N1, T, P, U, src, joints, verbose), main()
 - `tools/twin/fasteners.py` (134) Digital twin part 2: finds every screw, stud, nut and washer in Type_0_v6.1 by its shape (D-513).  
   off_axis(p, o, a), class Cyl, columns(b, hole, tol), nominal(d), recognise(b), load(path)
-- `tools/twin/fusion_export.py` (116) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
+- `tools/twin/fusion_export.py` (122) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
   class Fusion, main()
 - `tools/twin/hal_sim.py` (202) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
   read_ini(path), fill_ini(l, ini), parse(text, ini), class Hal, board_pins(text)
@@ -386,6 +386,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rect(ax, l, i, j, c, z)
 - `tools/v7c_budget.py` (69) v7C budget: docs/bom.csv (v6.1, not changed) plus the changes in docs/v7c/budget.csv.  
   money(text), load(), check(bom, rows), main()
+- `tools/v7c_change.py` (78) v7C / final v7 (D-559, design section 8): tool change with the whole machine, on the solids. Changes nothing;   
+  rides(q), main()
 - `tools/v7c_check.py` (84) v7C, CAD task 9: every check of Type_0_v7C in one go. Changes nothing. Fusion must be open with the document l  
   whole(), order(rows), run(n)
 - `tools/v7c_fasteners.py` (54) v7C, CAD task 8: does every screw in Type_0_v7C sit in a hole, reach a thread or nut and have a seat; is any j  
@@ -394,7 +396,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
 - `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
   rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)
-- `tools/v7c_travel.py` (105) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
+- `tools/v7c_travel.py` (107) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
   group(path, name, l), suspects(rows, as_), pieces(rows), grid(w, n)
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()

@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (130th session, task 44): both sides scored, one stiffness model; final v7 not chosen yet
+- **Done:** Claude's scores written before Gemini's were read (commit 4cad46c); Gemini's reply summed up; `tools/twin/v7_stiffness.py` puts v6.1, v7C, v7G and the mix on the same assumptions. All in `docs/v7-compare.md`.
+- **Result so far:** both put v7C ahead overall. In movement at the tool (calculated, cutter left out) v7G is 22 % better than v7C, and v7C with three cheap changes is 21 % better: end plates on the rollers, Z blocks 100 apart, a brace behind the Z plate.
+- **New finds:** the Z blocks must spread both ways, raising one gains nothing; v7G's X end plates do not reach its Z plate; its fixed rack has more room over v7C's bed than over its own (by hand, not in the model).
+- **Not done:** agreed weights, random weights, price of the mix, fit checks, the design, Gemini's agreement, the owner's approval. No decision, no change in Fusion or in any price list. Stopped at the context limit.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: send Gemini round 2.
+
 ## 26 Dec 2026 (129th session, task 44): v7C against v7G, facts gathered, not scored
 - **Owner's task:** with Gemini, compare v7G and v7C in a weighted matrix and end with one final v7, the most performance inside £5,500.
 - **Done:** both designs read and put side by side in `docs/v7-compare.md`; prices by `tools/v7_compare.py`; Gemini has its first brief (bridge task `20261226212028-30dfb7`).

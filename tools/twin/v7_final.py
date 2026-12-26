@@ -42,7 +42,7 @@ def main():
     for n, (c1, c2, rise, slide, _, _, _, _) in CASES.items():
         c, up = (c1, c2), rise - slide; td.NOSE = nose + slide; q = bend(c, SLOT - up) / base * ((lever - slide) / lever) ** 2 / v.tram(c)
         for t in (12, 15):
-            if t == 15 and 'final' not in n: continue
+            if t == 15 and 'final' not in n and n != 'clamp not moved': continue
             d = dict(v.V['v7G'] if 'v7G' in n else dict(v.M, rx=v.M['rx'] if n == 'v7C' else v.closed(80, 80)), z=c, lift=up, plate=n, tram=tuple(v.S12 * q * (12 / t) ** 3))
             a = np.array([sum(u for k, u in v.move(d, s, i, pl).items() if not k.startswith('tool,')) for s in (True, False) for i in range(3)]); m = a[:, :2].mean(); ref = ref or m
             print('%-38s' % (n + (', tram plate 15' if t == 15 else '')), '  '.join('%s %4.1f (%2.0f to %3.0f)' % (k, a[:, j].mean(), a[:, j].min(), a[:, j].max()) for j, k in enumerate('XYZ')), '  %.1f %+.0f %%' % (m, 100 * (m / ref - 1)))

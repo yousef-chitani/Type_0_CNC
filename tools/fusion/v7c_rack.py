@@ -125,11 +125,11 @@ def run(_context):
     room = lim(M.itemByName("Body6 (4)"))[2] - STROKE - lim(M.itemByName("Body2 (16)"))[3]
     if room < 5: bad.append("slider only %.1f from the end of its cylinder" % room)
     # 4. the spindle on every tool, rack out: down on it, 7 and 14.5 out, then up
-    AX, DZ = (-235.0, 450.47-TT), -217.4                         # spindle axis; down to the tools: 17 more than v7C, the head rides higher (D-559)
+    AX, DZ = (-235.0, 450.47-TT), -206.9                         # spindle axis; down to the tools: 6.5 more than v7C, the head rides higher (D-559)
     if DZ < -220: bad.append("the Z travel does not reach the tools")
     if (YR-STROKE) + 14.5 > AX[1]: bad.append("rear row: the gantry stops %.2f before a tool is out of its fork" % ((YR-STROKE) + 14.5 - AX[1]))
-    head = [b for b in M if not b.attributes.itemByName("v7C", "dropped") and lim(b)[3] <= 505.6 and lim(b)[0] >= -310 and lim(b)[1] <= -160 and lim(b)[4] > 370 and lim(b)[5] < 830 and lim(b)[2] > 370]
-    head += [b for b in comps["Plates (v7C)"].bRepBodies if b.name.startswith("Tram")] + list(comps["Coolant ring (v7C)"].bRepBodies); low = [b for b in head if lim(b)[4] + DZ < 262]
+    head = [b for b in M if not b.attributes.itemByName("v7C", "dropped") and lim(b)[3] <= 505.6 and lim(b)[0] >= -310 and lim(b)[1] <= -160 and lim(b)[4] > 370 and lim(b)[5] < 830 and lim(b)[2] > 365]
+    head += [b for b in comps["Plates (v7C)"].bRepBodies if b.name.startswith("Tram")]; low = [b for b in head if lim(b)[4] + DZ < 262]
     out = [(n, shift(b, dy=-STROKE)) for n, b in big.items()]; out = [(n, b, lim(b)) for n, b in out]; spin = {}
     for x in XT:
         for y, w in ((YF, -1), (YR, 1)):

@@ -11,7 +11,7 @@ from v7c_lib import TT
 from fasteners import load
 import fastener_check as fc, hole_check as hc
 
-MINE = ("Machine", "Screws", "Cable chains", "Plates (v7C)", "Rails and screws (v7C)", "Tool rack (v7C)", "Bed (v7C)", "Bench (v7C)", "Enclosure (v7C)", "Rollers (v7C)", "Coolant ring (v7C)")
+MINE = ("Machine", "Screws", "Cable chains", "Plates (v7C)", "Rails and screws (v7C)", "Tool rack (v7C)", "Bed (v7C)", "Bench (v7C)", "Enclosure (v7C)", "Rollers (v7C)")
 near = lambda q, *ps: any(max(abs(a - b) for a, b in zip(q["bear"], p)) < 1.2 for p in ps)
 S2 = (-1, 1)
 KNOWN = [       # (reason, kinds of finding it covers, which screws)

@@ -1,6 +1,7 @@
 # Final v7: v7C, stiffened
 
-**State: approved by the owner with 14 sliding tools (26 Dec 2026, D-559). Nothing drawn, nothing ordered.** Claude and Gemini agree on it.
+**State: approved by the owner with 14 sliding tools (26 Dec 2026, D-559). Drawn in `Type_0_v7C`, all checks pass (D-560); nothing ordered.**
+**What is drawn differs in five places: section 11. Where another section disagrees, section 11 is right.**
 Owner's task: the best of v7C and v7G, most performance inside £5,500. How it was compared: `docs/v7-compare.md`.
 
 ## 1. In short
@@ -121,6 +122,8 @@ Order of building: nut and screw into the roller, bolt the nut, then slide the f
 4. LiMo: the 1204 nut fits the DSG1204 housing (inside 22), and the screw comes with the same end machining as in the set.
 5. Everything still open for v7C (its section 7) stays open.
 
+**Done, 26 Dec 2026: 1 to 3, results in section 11. 4 and 5 are open.**
+
 ## 9. Not taken, and why
 | Idea | Why not |
 |---|---|
@@ -137,3 +140,22 @@ Order of building: nut and screw into the roller, bolt the nut, then slide the f
 ## 10. Gemini's last word
 "AGREE with final-14 as the final v7", if these pass: 153 long tubes against the cutting tolerance, the lower rods beside the housing, the coolant ring's nozzles, the moved nut holes, the 15 mm plate against doors, bellows and stroke; BF12 risers in the price; C7 screws kept as the last reserve. All are in sections 6 to 8. No open objection.
 Two of its figures rest on a slip in Claude's message (tram plate 17 higher; it is 6.5) and on v7G's shorter coolant ring (25, ours is 72): corrected above.
+
+## 11. As drawn (D-560)
+`Type_0_v7C` version 14. `python -X utf8 tools/v7c_check.py` passes all 14 checks, on solids.
+
+| # | Design | Drawn | Why |
+|---|---|---|---|
+| 4 | clamp 10.5 lower on the spindle, coolant ring 61.5 tall | **clamp and 72 tall ring stay where v7C has them** | Lower, the ring's band is at Z 261.9 with the spindle on a tool, and the rack cover's front edge is at Z 268: they meet at all 7 rear tools. As drawn 4.4 clear |
+| 5 | head 17 up, nose 46 to 266 | **head 6.5 up, nose 35.5 to 255.5,** travel still 220 | follows from row 4 |
+| 2 | X end plates 120 x 78 | 120 x 80, the bar's own width, 1 higher (Z 461 to 541) | one cut less a plate, same room to the blocks |
+| - | tram blocks 7 up | at Z 582, just over the clamp | 7 up, their M6 x 30 would not reach the clamp |
+| 6 | stroke 158.3 if it fits | **15 mm plate and 158.3 fit** | see below |
+
+- **Stiffness, calculated: 56.5 µm, 19 % less than v7C,** not 22 %: the lower clamp was worth the other 3 %.
+- **Rack stop:** the pocket in the two front cylinder mounts is 3 deeper and their M5 go from Y 332.5 to 331. That leaves 2.25 of plastic on each side of the hole. It is pressed, not bent; print these two solid.
+- **All 14 tools:** the whole machine that moves with the spindle against rack, cover and the other holders, in 84 positions: clear. The rear row leaves its forks with 1.28 of Y travel left. On a tool the nose is at Z 213.4, with 13.1 of Z travel left below.
+- **Front row:** a tool that hangs more than 48 below the nose may be Ø30, not Ø36 (D-435).
+- **Travel 452 x 452 x 220:** 162 pairs of parts come close and are clear on solids. 28 pairs meet as they did in v6.1: tool holder or coolant ring down onto the parked rack, its cover and cylinder mounts, or the front tub wall. LinuxCNC's limits must prevent that.
+- **Rods as drawn:** Y at Z 290, below at 275 on the home sensor's side and 245 on the other; X at Z 472 and 508.
+- Room below the lower rail ends and the vise is as in section 7. If the 15 mm bar must go: `TT = 12` in `tools/fusion/v7c_lib.py`, then `build` again.

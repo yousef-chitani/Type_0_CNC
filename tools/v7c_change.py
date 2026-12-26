@@ -1,6 +1,6 @@
 """v7C / final v7 (D-559, design section 8): tool change with the whole machine, on the solids. Changes nothing; Fusion must be open with the document loaded.
 
-    python -X utf8 tools/v7c_change.py            # about half a minute
+    python -X utf8 tools/v7c_change.py            # about 15 seconds; "count" only says how much it would try
 
 The rack is out (its stroke: tools/fusion/v7c_rack.py) and all that rides on it with it. The gantry goes to each of the 14 tools: 60 above, on the tool,
 half out of the fork, out of it (14.5), and up again 30 and 60. Everything that moves (gantry, X carriage, head: as grouped in v7c_travel.py) is held
@@ -10,9 +10,10 @@ import json, pathlib, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/fusion")]
 from v7c_lib import COMMON, TT, Fusion
 import v7c_boxes, v7c_travel
-STROKE, AX, DZ = 155.3 + TT - 12, (-235.0, 450.47 - TT), -217.4
+STROKE, AX, DZ = 155.3 + TT - 12, (-235.0, 450.47 - TT), -206.9
 XT, ROWS = [56 * k for k in range(-3, 4)], ((513.0, -1), (577.99, 1))
 STEPS = [("above", 0, 60), ("on it", 0, 0), ("half out", 7, 0), ("out", 14.5, 0), ("out, 30 up", 14.5, 30), ("out, 60 up", 14.5, 60)]
+NEAR = ("Machine", "Screws", "Plates", "Rails", "Bed", "Rollers")          # what stands still near the rack; enclosure, bench and cables: v7c_travel.py
 CURTAIN = ("Body1 (67)", "Body2 (21)")
 
 def rides(q):
@@ -25,7 +26,9 @@ def main():
     for q in rows:
         if q[0].startswith("Machine") and q[1] in CURTAIN: continue
         if rides(q): rack.append(q); continue
-        g = v7c_travel.group(q[0], q[1], q[3:9]); (still if g == "fixed" else G[g]).append(q)
+        g = v7c_travel.group(q[0], q[1], q[3:9])
+        if g != "fixed": G[g].append(q)
+        elif q[0].startswith(NEAR): still.append(q)
     holders = [q for q in rack if q[0].startswith("Machine") and q[8] > 240 and q[7] < 215]
     move = lambda q, d: [q[3] + d[0], q[4] + d[0], q[5] + d[1], q[6] + d[1], q[7] + d[2], q[8] + d[2]]
     meet = lambda a, b: all(a[2*k] < b[2*k+1] - .05 and b[2*k] < a[2*k+1] - .05 for k in range(3))
@@ -44,6 +47,7 @@ def main():
                             key = (q[1], p[1], p[0], s, t[1])
                             if key not in had: had.add(key); ask.append([[q[0][:9], q[1]], [p[0][:9], p[1]], s, t]); what.append((x, y, name))
     ask_file = pathlib.Path(tempfile.mkdtemp()) / "ask.json"; ask_file.write_text(json.dumps(ask), encoding="utf-8"); hits, k, fu = [], 0, Fusion()
+    if "count" in sys.argv: import collections; print(len(ask), collections.Counter((w[2], a[0][0]) for a, w in zip(ask, what)).most_common(12), collections.Counter((a[0][1][:30], a[1][1][:30]) for a in ask).most_common(12)); return True
     while k < len(ask):
         k, more = json.loads(fu.script(COMMON + r"""
 def run(_context):
