@@ -25,14 +25,17 @@ Plate bending only, µm at the tool tip in Y (worse of push and pull); 50 N is a
 
 ## Model and sources
 - **Shape:** `cad/v6/jlc-step/mill-6061/M12_2Z_Tram_Plate_145x125x12_6061.step`: 62 wide slot open at the top, 3 deep pocket behind, all holes. The old beam sum used the full 145 width. Model volume 175.8 cm³, STEP 175.1.
-- **Clamp:** foot 148 wide, 13 thick (`cad/vendor/drawings/spindle_clamp_80.png`); 79 long, face at Y 493.47 (`cad/v6/v61_boxes_2026-12-25.json`). **Blocks:** places from the STEP holes; width 34 from the same boxes file.
+- **Clamp:** foot 148 wide, 13 thick (`cad/vendor/drawings/spindle_clamp_80.png`); 79 long, face at Y 493.47 (`cad/v6/v61_boxes_2026-12-25.json`). **Blocks:** places from the STEP holes; steel body 34 x 39.4, M4 threads 5 deep ([HIWIN catalogue](https://www.narvija.com/wp-content/uploads/2025/07/HIWIN-CATALOGUE-LINEAR-GUIDEWAYS.pdf), table 3.6; LiMo's assumed equal).
 - **Spindle axis, tool tip, screw stiffness, 6061 and steel E:** `tools/twin/tool_deflection.py`, lines 16 to 33.
-- **Assumed:** block steel body 39.4 long (from memory); touching faces as stiff as the plate's own thickness (E/t), push only, no preload; clamp body and blocks rigid; steel Poisson 0.29; counterbores deepened.
+- **Assumed:** touching faces as stiff as the plate's own thickness (E/t), push only, no preload; clamp body and blocks rigid; steel Poisson 0.29; counterbores deepened.
 - **Left out:** sideways stretch of the plate and the clamp casting's own flex.
 
 ## Checks
 - Square plate, edges resting: +0.03 % against the Navier series. Edges clamped: +0.58 % against Timoshenko's 0.00126 q a⁴/D (figure from memory). Strip held at one end: -0.02 % against the beam formula.
 - Mesh 5, 2.5, 1.5 mm, with the screws: 30.4, 31.9, 32.3 (softest) and 9.7, 10.0, 10.2 (stiffest). Results use 2.5.
+- Rigid plate on its screws: 6.45 µm, by hand 6.48.
+- Touching faces 5 times softer or stiffer: 12 mm gives 15.9 to 16.6 (4 screws) and 7.3 to 9.0 (flat foot); 15 mm stays 2 to 5 better.
+- Foot 60 long instead of 79: 1.6 more at 12 mm (script, part 5). The hand sum and the softer/stiffer runs are not in the script.
 
 ## Unknown until the clamp is measured
 Hole places (it comes with none, same audit), foot length and flatness, and spindle height.

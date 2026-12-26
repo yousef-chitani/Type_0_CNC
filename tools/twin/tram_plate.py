@@ -25,7 +25,7 @@ TAPS = M6 + [(7.5, 104), (33.5, 104), (111.5, 104), (137.5, 104), (72.5, 40)]
 M5 = [(x, z) for x in (55, 90) for z in (60, 84)]   # nut block: 5.5 hole, 9 counterbore 5.25 deep
 LAND = 7.5                                  # metal left under the M4 heads: kept, so a thicker plate gets a deeper counterbore
 FOOT = (0.0, 145.0, 0.5, 79.5)              # clamp foot, Z 487.8 to 566.8 as modelled (tool_deflection.py line 90)
-BLOCK = [(cx - 17, cx + 17, cz - 19.7, cz + 19.7) for cx in (20.5, 124.5) for cz in (40, 104)]  # HGH15CA steel body 34 x 39.4
+BLOCK = [(cx - 17, cx + 17, cz - 19.7, cz + 19.7) for cx in (20.5, 124.5) for cz in (40, 104)]  # HGH15CA steel body 34 x 39.4 (HIWIN table 3.6)
 ZC, TIP = 40.0, 381.8 - 25.0 - 487.3        # clamp middle; tool tip 25 below the nut, in plate z
 LEVER = 493.5 - 438.47                      # clamp face to spindle axis (D-457)
 
