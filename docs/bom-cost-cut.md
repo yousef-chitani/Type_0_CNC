@@ -86,7 +86,7 @@ Six answers read (01 to 06). Prices inc VAT, read by Claude with curl on 26 Dec 
 **Left:** see batch 2 below.
 
 ## Batch 2: orders 3 to 8, waits for the owner's yes (26 Dec 2026)
-Answers 07, 09, 10 read; 08 (rails, screws) is still running (task 20261226063426-f5d003). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. **Nothing here is in bom.csv.**
+All ten answers read (07 and 08 were finished in a second round: 20261226063424-fcf24b, 20261226063426-f5d003). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. **Nothing here is in bom.csv.**
 
 **A. Same job (£187.73)**
 | Line | Now | Proposed | £ | Saves | Note |
@@ -119,6 +119,13 @@ Answers 07, 09, 10 read; 08 (rails, screws) is still running (task 2026122606342
 5. **Westfield:** X18 alone (order 7) pays from £3.50: buy it with X20 and X21 in order 5. The screw list may still change (D-518), so no other shop was searched for it.
 6. **E32, E06 (TLA):** delivery not shown, shop closed until 4 January.
 7. **F03** is sold out on Amazon. The [same maker's own shop](https://www.industrialwaterequipment.co.uk/shop/filter-gravel/1-x-25kg-filter-gravel/) asks £16.18 a bag; delivery shows only in the basket.
+8. **The pound fell:** the LiMo lines and the spindle were worked out at $1 = £0.756 and £0.770; it is £0.782 today. At today's rate LiMo (M01 to M08, M13, A12's rails, with $129 shipping) is £20.56 dearer and the spindle £18.49. The list is not changed; read the rate in the order week.
+
+## Rails, screws, belts, rack (answer 08): nothing cheaper
+- **LiMo stays the cheapest for M01, M02, M03, M05, M08, M13.** Dollar prices of the screws are unchanged (live curl 26 Dec: $159.57 and $71.39; it answers curl only with the browser name `Mozilla/5.0`). Other screws found are bare, not ground, or dearer. The discount is 10 % from $500, 15 % from $1,000; all LiMo lines together are $752.27.
+- **Ask LiMo in the order remark** to leave out the BK12 of the X set and the BK10 of the Z set: M13 replaces both, and its page says BK and BF can be sold apart. Price of one alone not shown (a BK10 + BF10 pair is $12.60).
+- **LiMo shipping:** $129 is an old figure. Its table for the USA (Europe "similar") gives $99 for 10 to 22 kg and $139 for 22 to 30 kg by sea, duty paid. Only the checkout shows ours. Write "DDP" in the remark.
+- **M16:** [two belts from Amazon](https://www.amazon.co.uk/dp/B0D97WCMFM) £10.78 for £11.13: saves 0.35, 4 left. **M15:** UK pulleys from £7.74, need boring. **A12:** the CY3B10-200 is £52 to £66 each on Amazon, £41.19 now.
 
 ## Result for every line that costs money
 | Result | Lines |
@@ -131,7 +138,7 @@ Answers 07, 09, 10 read; 08 (rails, screws) is still running (task 2026122606342
 | AliExpress price of 8 to 18 Dec, robot check stops a re-read; UK shops are dearer | E07 E08 X02 S06 A05 E15 N03 E14 E09 |
 | cheaper only with a real loss, not advised | E24 X24 |
 | one delivery to settle, see below | G16 M12 M17 M18 M19 E25 E28 E32 X18 X20 X21 |
-| being checked by Antigravity | M05 M01 M02 M03 M13 M08 M15 M16 A12 |
+| already the cheapest found (LiMo, AliExpress); dearer in pounds today, see 8 below | M05 M01 M02 M03 M13 M08 M15 M16 A12 |
 | no price yet | F37 F39 X29 |
 | sold out on Amazon, see below | F03 |
 | £0, inside F01 or already owned | F02 F23 |

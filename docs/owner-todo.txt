@@ -54,7 +54,8 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 1. M17 and M18: quoted 25 Dec, GBP 283.85 + 87.32 DHL (JLCONE), both in the
    sum. Re-quote on the day.
 2. LiMo: M13 motor mounts, class H rails, and sea shipping for the four screws.
-   Look on the site and in the basket first.
+   Look on the site and in the basket first. Write in the remark: DDP, and leave
+   out the BK12 of the X screw and the BK10 of the Z screw (M13 replaces them).
 
 
 === WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 268.19) ===
