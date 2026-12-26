@@ -1,6 +1,6 @@
 # Final v7: v7C, stiffened
 
-**State: proposed, not approved by the owner. Nothing drawn, nothing ordered.** Claude and Gemini agree on it (26 Dec 2026).
+**State: approved by the owner with 14 sliding tools (26 Dec 2026, D-559). Nothing drawn, nothing ordered.** Claude and Gemini agree on it.
 Owner's task: the best of v7C and v7G, most performance inside £5,500. How it was compared: `docs/v7-compare.md`.
 
 ## 1. In short
@@ -65,7 +65,7 @@ Stay where they are: Z plate (390 long), Z motor, HM10-60 mount, Z screw, Z sens
 
 It wins with either side's scores alone. With each weight varied by up to half at random it wins every time; with the scores varied by 1.5 as well, 74 % (10 fixed: 20 %, v7C: 6 %); with any weights at all, 69 %.
 
-## 5. Tools: 14 sliding or 10 fixed (owner's choice)
+## 5. Tools: 14 sliding (the owner's choice, 26 Dec 2026), not 10 fixed
 **Both sides advise the 14.** v7G's fixed rack was approved with a lid that opens by itself. **That lid cannot open:** with the spindle on a tool, the Z carriage fills Y 480 to 550 from Z 278 up, and the open lid stands at Y 495. Hinged at the front it blocks the spindle.
 So the choice is really 14 tools, covered, or 10 tools open to chips and coolant, for about £82 less (£50 of that sum is Gemini's guess).
 A lid that slides back would clear on paper (Gemini: 6 over the pull studs, 12 under the rails) but needs rails and springs, about £20 to £35 (its guess), and is not drawn.
@@ -77,7 +77,7 @@ Its first pick also swaps the quiet compressor for the Einhell (£39 less) and b
 
 | | £ | Source |
 |---|---:|---|
-| v7C (D-558) | 5,501.58 | `tools/v7c_budget.py` |
+| v7C (D-558) | 5,501.58 | `tools/v7c_budget.py` at commit 02adf58; now it gives the final v7, 5,499.02 (rounding) |
 | 4 end plates for the Y rollers, tubes 12 shorter | +4.06 | K I Metals, 80 x 6 flat £9.27 a metre ex VAT, one strip, one cut; the owner saws it |
 | 2 end plates for the X roller, tube 12 shorter | +3.32 | the same |
 | 3 m of M6 rod, nuts, washers | +9.95 | Toolstation [2.19 each](https://www.toolstation.com/x/p56775), 1.19, 2.19, in stock |

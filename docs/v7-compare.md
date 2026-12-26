@@ -1,7 +1,7 @@
 # v7C against v7G: towards one final v7
 
 Owner, 26 Dec 2026: work with Gemini, compare v7G with v7C in a weighted matrix and other tools, and end with one v7 with the most performance inside £5,500.
-**State (26 Dec 2026): finished on both sides. Claude and Gemini agree on one design, `docs/superpowers/specs/2026-12-26-v7-final-design.md`. It waits for the owner.** This file is the record of how it was found; the design holds the final figures.
+**State (26 Dec 2026): finished on both sides. Claude and Gemini agree on one design, `docs/superpowers/specs/2026-12-26-v7-final-design.md`. The owner approved it with 14 sliding tools (D-559).** This file is the record of how it was found; the design holds the final figures.
 **Corrected since:** the mix below (blocks at 509 and 609, rails down to Z 254) does not fit, and v7G's own script does not reach its 22 %. See "Round 2 and 3".
 
 ## Same basis first

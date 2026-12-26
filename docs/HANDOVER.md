@@ -6,12 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 26 Dec 2026 (131st session, task 44): final v7 written, Claude and Gemini agree, owner to approve
+## 26 Dec 2026 (131st session, task 44): final v7 approved with 14 sliding tools, price list done, CAD next
 - **Done:** `docs/superpowers/specs/2026-12-26-v7-final-design.md`: v7C with closed Y and X rollers, Z blocks 80 apart on 400 rails, the clamp 10.5 lower on the spindle, the head 17 higher, a 15 mm tram plate if it fits. Tool moves 19 to 22 % less than in v7C (calculated, not measured). Total £5,499.03 with the three BF12 risers in steel; no reserve.
 - **Matrix** (`tools/v7_matrix.py`): final 7.16, v7C 6.50, v7G 5.60 of 10; wins every time when the weights vary by up to half.
 - **Finds:** the mix of the last session does not fit (rails hit the rack cover, block screws land on the clamp's screws); v7G's rack lid cannot open; v7G's own script reaches 2 to 16 %, not 22 %; LiMo's Z set holds two bearings nothing uses.
-- **Not done:** no solid check, only boxes (design section 7); no change in Fusion, `docs/bom.csv` or `docs/v7c/budget.csv`; D-559 is a proposal.
-- **Exact next step:** the owner approves the design and chooses 14 sliding or 10 fixed tools; then `.claude/NEXT_PROMPT.md`.
+- **Approved by the owner** ("Approve, 14 sliding", D-559). `docs/v7c/budget.csv` holds the final v7: £5,499.02, check passes. `docs/requirements.md` has the new nose range beside v6's.
+- **Not done:** nothing drawn, no solid check, only boxes (design section 7); Fusion and `docs/bom.csv` not changed; nothing bought. The memory's page does not say new: confirm before buying.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: draw the rollers with end plates and rods in `Type_0_v7C`.
 
 ## 26 Dec 2026 (130th session, task 44): both sides scored, one stiffness model; final v7 not chosen yet
 - **Done:** Claude's scores written before Gemini's were read (commit 4cad46c); Gemini's reply summed up; `tools/twin/v7_stiffness.py` puts v6.1, v7C, v7G and the mix on the same assumptions. All in `docs/v7-compare.md`.

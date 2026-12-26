@@ -6,7 +6,7 @@ The V4 version (fixed gantry) is in git history, commit `a003892`. "Measured" me
 |---|---|---|
 | Work area | **400 × 250** in X and Y (`D-79`, `D-344`) | Fixture plate 450 × 280 × 25 takes keyboard cases from 40 % to 1800 layout (`D-385`) |
 | Axis travel | **X 450, Y 450 nominal; Z 220** (`D-388`) | X and Y are the model's `XCuttingArea` and `YCuttingArea`; real travel between stops is not checked yet. Y includes reaching the tool rack |
-| Nose above plate | **29 to 249** (`D-393`) | With the Jianken JGL-80 ATC spindle (`D-414`) |
+| Nose above plate | **29 to 249** (`D-393`); **v7: 46 to 266** (`D-559`) | With the Jianken JGL-80 ATC spindle (`D-414`). v7 is not drawn yet |
 | Materials | Aluminium, brass, mild and alloy steel | Small, high-precision parts |
 | Part accuracy | **±0.02 target** | C5 ground LiMo ballscrews (`D-136`, `D-343`), HGR20 ZA rails, LinuxCNC screw compensation |
 | Layout | **Moving gantry, fixed bed** (`D-341`) | PrintNC V4 Metalcutter, re-sized |

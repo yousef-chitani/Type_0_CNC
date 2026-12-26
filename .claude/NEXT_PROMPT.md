@@ -1,13 +1,11 @@
 # Next session: draw the final v7
 
 ## Context (≤5 lines)
-The final v7 is written down and Gemini agrees: `docs/superpowers/specs/2026-12-26-v7-final-design.md` (D-559, a proposal).
-Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Nothing is drawn, no price list is changed.
-**First check that the owner has approved it and chosen 14 sliding or 10 fixed tools. If not: ask, and stop.**
+The final v7 is written down and Gemini agrees: `docs/superpowers/specs/2026-12-26-v7-final-design.md` (D-559).
+**The owner approved it on 26 Dec 2026 with 14 sliding tools.** Price list done: £5,499.02.
+Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Nothing is drawn yet.
 
-## Do this bundle: price list and CAD (after approval only)
-- [ ] D-559: from proposed to approved, with the owner's words. Requirements: nose 46 to 266 above the plate.
-- [ ] `docs/v7c/budget.csv`: the lines of the design's section 6; `python -X utf8 tools/v7c_budget.py` must pass.
+## Do this bundle: CAD
 - [ ] Fusion, `Type_0_v7C`, in this order: rollers with end plates and rods; tram plate and Z rails, blocks, clamp, head 17 up; coolant ring; rack stroke. One script each, `check` before `build`.
 - [ ] Design section 8, points 1 to 3: whole travel, all 14 tools, 15 or 12 mm tram plate.
 
@@ -21,12 +19,12 @@ Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Nothing is 
 - X rods at Z 472 and 508 (the enclosure rail is at X -325 from Z 520). Y rod on the home sensor's side at about Z 275.
 - Blocks, tram plate and clamp rise 6.5 over the roller; the spindle 17, because the clamp slides 10.5 on it. Motor, mount and screw stay.
 - v7G's flip lid cannot open. Fixed tools stand open.
-- Prices are done: the design's section 6 is the list for the budget file. Disk, level and collets: nothing cheaper found.
+- Prices are done and in `docs/v7c/budget.csv`: £0.98 left. If the 15 mm tram plate fails, take 1.31 off C01. Disk, level and collets: nothing cheaper found.
 - `python -X utf8 tools/fusion/v7c_boxes.py OUT.json` reads every body's box in seconds, without changing the model.
 - `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the owner's `*.step` files or `.superpowers/`.
 
 ## Done when
-- The changed parts are drawn, all v7C checks pass again, the total is under £5,500, the model is saved.
+- The changed parts are drawn, all v7C checks pass again, `python -X utf8 tools/v7c_budget.py` passes under £5,500, the model is saved.
 - `python tools/codemap.py --check` passes.
 
 ## After that: still open from v7C
