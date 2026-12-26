@@ -79,15 +79,15 @@
 |---|---|---|---|---|
 | 5.6 | [ ] Screw counts from the assembly steps match the parts list | SIM | Needs 4.5 | plan Task 6 |
 
-## Order 6: 16 to 22 Aug 2027, £1,906.67 (pneumatics and spindle)
+## Order 6: 16 to 22 Aug 2027, £1,939.96 (pneumatics and spindle)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
-| 5.1 | [ ] How much air the seal uses, then the compressor `P07` (£361.87 budget) | ASK Jianken | Not asked yet | `owner-todo.txt` |
+| 5.1 | [ ] How much air the seal uses, then the compressor `P07` (£304.90 budget) | ASK Jianken | Not asked yet | `owner-todo.txt` |
 | 5.2 | [ ] The spindle cannot start unclamped, and the drawbar cannot open while it turns | SIM, OWNER | No interlock drawn: hand valve or solenoid valve | audit §4 |
 | 5.3 | [ ] LinuxCNC drives this spindle drive, and the spindle stops when the link is lost | SIM the logic, **TEST** the drive | The setup still loads the driver for a different model | `electrical.md` §6 |
 | 5.4 | [ ] The pull stud type; antifreeze allowed in the spindle | ASK Jianken | Pull stud asked 12 Dec, no answer | `owner-todo.txt` |
 | 5.5 | [ ] The water loop keeps the spindle cool for a normal job | SIM | Accepted: about 1 to 2 hours of hard cutting | D-135 |
-| 5.7 | [ ] The air parts that are bought fit the panel, and their threads fit the fittings | SIM, ASK | The panel is drawn with SMC parts (Rc 1/8 and 1/4). The parts to buy are not chosen; `P06` has the threads the wrong way round for the SMC ones | D-410, `P01` |
+| 5.7 | [ ] The air parts that are bought fit the panel, and their threads fit the fittings | SIM, ASK | The panel is drawn with SMC parts (Rc 1/8 and 1/4). The parts are chosen (D-540), the panel is not redrawn yet; before that `P06` has the threads the wrong way round for the SMC ones | D-410, `P01` |
 
 ## Order 7: 6 to 12 Sep 2027, £847.00 (system test: tool rack, holders, tooling)
 | # | Verify | How | State today | Source |

@@ -12,7 +12,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 | **3:** structure: base plate, mould, casting (£580.93) | 1 to 7 Mar 2027 | Mould drawing, casting final |
 | **4:** mechanics: rails, screws, plates (£1,216.41) | 26 Apr to 2 May 2027 | Rail-seat method (riser height), `S03` measured, `M13` bolt-up, LiMo answers, CAD final for the plates |
 | **5:** mechanics: screws, chains, rail seats (£283.73) | 28 Jun to 4 Jul 2027 | Rehearsal (fastener counts), chain and hose choice, cable lengths |
-| **6:** pneumatics and spindle (£1,906.67) | 16 to 22 Aug 2027 | Seal air flow and pull stud from Jianken; frame and axes together; money (D-532) |
+| **6:** pneumatics and spindle (£1,939.96) | 16 to 22 Aug 2027 | Seal air flow and pull stud from Jianken; frame and axes together; money (D-532) |
 | **7:** system test: tool rack, holders, tooling (£847.00) | 6 to 12 Sep 2027 | Prices re-checked on the day; money (D-532) |
 | **8:** enclosure and coolant (£453.14) | 27 Sep to 3 Oct 2027 | Who cuts the white sheets (`N02`); money (D-532) |
 
@@ -23,7 +23,7 @@ The owner's goal (14 Dec, by voice): CAD final, assembly dress rehearsal, last c
 2. **Finish the CAD.** Put the decisions into `Type_0_v6`: X roller, Z plate, motor and mount on Z, rail seats and risers.
 3. **Dress rehearsal, mechanical parts** (plan Task 6, without cables). Log each failure, fix it, repeat that step. It must also give the fastener counts.
 4. **BOM complete for order 1.** Every line: exact part, live price, link, date.
-5. **Cost pass,** after the CAD is fixed. The parts list stands at £7,229.68 against the £5,500 target (D-468).
+5. **Cost pass,** after the CAD is fixed. The parts list stands at £7,262.97 against the £5,500 target (D-468).
 6. **Baskets (28 Dec to 17 Jan; re-check 11 to 17 Jan).** Fill each seller's basket, then check line by line against the BOM: part number, quantity, shipping, VAT. The owner logs in and pays.
 7. **18 to 24 Jan: the owner places order 1 during the week** (D-506).
 8. **After that:** cable runs, casting changes (part B of `docs/v6-improvements.md`), mould drawing, then orders 2 to 4.

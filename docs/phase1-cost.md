@@ -1,6 +1,6 @@
 # Cost by order (generated from bom.csv)
 
-**Priced total: £7,229.68** (target £5,500, D-468). Not priced yet: F37, F38, F39, X29. eBay allowed for new items only (no second-hand).
+**Priced total: £7,262.97** (target £5,500, D-468). Not priced yet: F37, F38, F39, X29. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name so that links to it still work.
 
@@ -11,11 +11,11 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | Order 3: Structure: base plate, mould, casting (1 to 7 Mar 2027) | £580.93 |
 | Order 4: Mechanics: rails, screws, plates (26 Apr to 2 May 2027) | £1,216.41 |
 | Order 5: Mechanics: screws, chains, rail seats (28 Jun to 4 Jul 2027) | £283.73 |
-| Order 6: Pneumatics and spindle (16 to 22 Aug 2027) | £1,906.67 |
+| Order 6: Pneumatics and spindle (16 to 22 Aug 2027) | £1,939.96 |
 | Order 7: System test: tool rack, holders, tooling (6 to 12 Sep 2027) | £847.00 |
 | Order 8: Enclosure and coolant (27 Sep to 3 Oct 2027) | £453.14 |
 | Bought already | £40.00 |
-| **Total** | **£7,229.68** |
+| **Total** | **£7,262.97** |
 
 ## Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027)
 
@@ -141,12 +141,12 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | S02 | pneumatic | VFD 2.2 kW Sensorless Vector (Huanyang GT-2R2G-2, RS-485 Modbus, D-417) | 1 pcs | £171.29 |
 | S04 | pneumatic | Screened 4-core chain cable 1.5 mm², igus CF140.15.04.UL, 5 m (spindle only; steppers in E14/kits, D-416) | 1 × 5 m | £44.10 |
 | S05 | pneumatic | Spindle cooling loop (DIY) + standalone 220 V pump | 1 pcs | £55.95 |
-| P01 | pneumatic | SMC FRL + shutoff + coalescer + 1.0 bar air-seal reg (D-410) | 1 pcs | £10.09 |
-| P02 | pneumatic | 24 V solenoid valves: 4× VK332-5G-01 (3/2 NC) (D-410; 5/2 ATC valve in A12) | 4 pcs | £39.16 |
-| P03 | pneumatic | SMC ISE30A-01-N digital air pressure switch (D-410) | 1 pcs | £9.29 |
-| P05 | pneumatic | Push-fit tubing and fittings 6/8 mm | 1 lot | £17.08 |
-| P06 | pneumatic | Push-in fittings | 12 pcs | £16.98 |
-| P07 | pneumatic | Air compressor, regulator and fine filter (budget line, model not chosen) | 1 lot | £361.87 |
+| P01 | pneumatic | Air panel: lockable shutoff, filter regulator, fine filter, seal air regulator (D-540) | 1 set | £95.52 |
+| P02 | pneumatic | 24 V solenoid valves: 4x 3/2 normally closed (D-540; 5/2 ATC valve in A12) | 4 pcs | £39.96 |
+| P03 | pneumatic | Air pressure switch, normally open, 1 to 10 bar (D-540) | 1 pcs | £6.92 |
+| P05 | pneumatic | Air tube: 25 m of 6 x 4, 5 m of 8 x 5 (D-540) | 1 lot | £16.61 |
+| P06 | pneumatic | Push-in fittings and silencers (D-540) | 1 lot | £23.85 |
+| P07 | pneumatic | Air compressor (budget line, model not chosen) | 1 lot | £304.90 |
 | E24 | pneumatic | USB-RS485 adapter for the VFD link | 1 pcs | £16.31 |
 | E09 | pneumatic | EMC filter for VFD (CW4L2-20A-S) | 1 pcs | £10.19 |
 

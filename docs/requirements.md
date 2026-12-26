@@ -19,12 +19,12 @@ The V4 version (fixed gantry) is in git history, commit `a003892`. "Measured" me
 | Tool changer | **14 tools (2 × 7), sliding rear rack**, 168 stroke, CY3B10-200 rodless cylinder (`D-386`, `D-391`, `D-392`) | Parked behind the work, comes forward only for tool changes |
 | Control | LinuxCNC on Mesa 7I76EU (`E01`, `D-31`) | Safety relay XPSAC5121 (`E06`); VFD by USB-RS485 and `hy_vfd` (`D-92`) |
 | Electronics | Sealed upper bay (`D-413`): 820 × 330 × 2 mm open backplate on 8 square standoffs, three zones (VFD / 230 V AC / DC), hybrid bulkhead connector sub-plate | In the enclosure's upper-right bay with Mini-PC (`E02`), 27" portrait monitor (`D-406`), split right doors |
-| Pneumatics | One air set, bought with the spindle (order 6): shutoff, 6 to 7 bar regulator and filter, fine filter, 1 bar seal regulator, pressure switch, 3/2 valves (`D-410`); which parts is still open | Five solenoids on the 7I76EU |
+| Pneumatics | One air set, bought with the spindle (order 6): shutoff, 6 to 7 bar regulator and filter, fine filter, 1 bar seal regulator, pressure switch, 3/2 valves (`D-540`, amends `D-410`) | Five solenoids on the 7I76EU |
 | Coolant | **Flood** (`D-397` to `D-400`, `D-434`, `D-509`) | `S10`: sloped base, one Ø50 rear drain, 20 L bucket with a filter sock under the bench, printed 6-jet collar on the spindle |
 | Enclosure | 1220 W × 910 D × 820 H, 2020 extrusion and 4 mm white ACP, clear 6 mm PC front doors, bellows at the gantry openings (`D-404`, `D-407`) | `N01`, `N02`. Rails, screws and Y motors stay outside the wet box |
 | Bench | Timber, 1220 × 1000, top 785 above the floor (`D-408`) | `docs/v6-bench-cutlist.md`. With the enclosure: about 1605 tall |
 | Site and mass | Shed for now (`D-90`) | Total mass not re-added for V6 |
-| Budget | **£5,500 for the whole machine** (`D-468`; replaces Phase 1 ≤ £4,200, `D-127`) | Now £7,229.68 and a few lines without a price: `docs/phase1-schedule.md` |
+| Budget | **£5,500 for the whole machine** (`D-468`; replaces Phase 1 ≤ £4,200, `D-127`) | Now £7,262.97 and a few lines without a price: `docs/phase1-schedule.md` |
 | Order of building | Stages, with one order each (`D-531`, `D-533`) | `docs/phase1-schedule.md`; dates in `docs/commissioning-timeline.md` |
 
 ## Not settled for V6

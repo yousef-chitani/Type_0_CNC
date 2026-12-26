@@ -59,8 +59,8 @@ Nothing for you to settle now. Two lines have no price yet: the rail seats (F39)
 and a few screws (X29).
 
 
-=== WEEK OF 16 TO 22 AUGUST: ORDER 6, SPINDLE AND AIR (GBP 1,906.67) ===
-MONEY: this order goes GBP 289.42 past what you have. All eight orders: GBP 1,589.56
+=== WEEK OF 16 TO 22 AUGUST: ORDER 6, SPINDLE AND AIR (GBP 1,939.96) ===
+MONEY: this order goes GBP 322.71 past what you have. All eight orders: GBP 1,622.85
 past it. A job, or else another loan (D-532).
 1. Ask Jianken: "How many litres of air per minute does the JGL-80 2.2 kW seal
    use, and at what pressure?" The answer picks the compressor (P07).

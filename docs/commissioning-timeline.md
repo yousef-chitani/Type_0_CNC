@@ -35,7 +35,7 @@ Exam dates are from the owner's calendar: **EG-2011 Machines and Control, Thu 7 
 | 5 to 18 Jul | **Rail seats** by the method chosen in February. Epoxy: each pour 48 h at 18 °C or more, then 16 h at 50 °C. Measure, then shim or scrape. Measure the LiMo parts against the CAD. | O | 8 h |
 | 19 Jul to 1 Aug | **Structural and mechanical assembly.** Assemble the gantry frame. Y axis: rails, screws, motors, belts. Gantry on the base, squared to Y. | O | 10 h |
 | 2 to 15 Aug | X and Z axes, Z plate, brake motor, spindle clamp. | O | 10 h |
-| **16 to 22 Aug** | **Order 6 during this week** (£1,906.67): spindle, drive, cooling loop, compressor and all the air parts, once the frame and axes are together. About 21 working days for the spindle, so about 14 Sep. Money: £289.42 short at this point (D-532). | **O pays** | D-533 |
+| **16 to 22 Aug** | **Order 6 during this week** (£1,939.96): spindle, drive, cooling loop, compressor and all the air parts, once the frame and axes are together. About 21 working days for the spindle, so about 14 Sep. Money: £322.71 short at this point (D-532). | **O pays** | D-533 |
 | 16 to 29 Aug | **Electronic assembly.** Wire the machine to the cabinet: motors, sensors, e-stops, Z brake. | O | 10 h |
 | 30 Aug to 12 Sep | **First moves.** LinuxCNC on the machine: directions, scale, homing, soft limits; jog every axis (about 12 Sep). About 1 week of slack is inside these two weeks. | O; C fixes the config | 10 h |
 | **6 to 12 Sep** | **Order 7 during this week, if the money is there** (£847.00): fixture plate, tool holders, collets, tool rack `A12` and its screws, micrometer, touch probe, vise and cutting tools (`tooling-list.md`). Waits for the job or the loan (D-532); `A12` and `S06` come first, the tool changes are tested from 27 Sep; `M11` and `S07` are needed by 25 Oct. | **O pays** | D-533 |
@@ -58,13 +58,13 @@ Off the critical path, with weeks of float: the electrics and LinuxCNC bench wor
 **The biggest risks to the dates:**
 - A grinding turnaround if the tubes are not flat enough (A1). Buying the steel in January (D-466) gives about eight weeks before the 12 Apr pour.
 - LiMo's prices or stock changing by 26 Apr (prices last read 2 Dec), or a slow sea crossing: 45 working days lands on 28 Jun, three weeks before the Y axis. Ask LiMo when it will ship as soon as the order is in.
-- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all. Orders 1 to 5 fit (£1,617.25 left). Order 6 is £289.42 short, all eight £1,589.56 short, before the lines without a price. The gap is closed with a job, else another maintenance loan (D-532). Table: `phase1-schedule.md`.
+- **Money:** the CNC has £2,500 of the January payment and all of the April one (D-472), £5,600.12 in all. Orders 1 to 5 fit (£1,617.25 left). Order 6 is £322.71 short, all eight £1,622.85 short, before the lines without a price. The gap is closed with a job, else another maintenance loan (D-532). Table: `phase1-schedule.md`.
 - A shed colder than 18 °C in April. The tent and heater are bought in order 3; part B asks for an empty test first.
 - Semester 1 of the next year may start before the end of commissioning (not checked): commissioning would then share the weeks with term.
 
 ## Owner only (nobody else can do these)
 - **16 Dec to 14 Jan:** short decisions: rack stop, A12 warehouse, hose, chain, Z motor mount; log in once so the baskets can be refreshed.
-- **Payments (one a stage, each during a whole week, D-506, D-533):** order 1 **18 to 24 Jan** £1,269.62, order 2 **25 to 31 Jan** £632.18, order 3 **1 to 7 Mar** £580.93, order 4 **26 Apr to 2 May** £1,216.41, order 5 **28 Jun to 4 Jul** £283.73, order 6 **16 to 22 Aug** £1,906.67, order 7 **6 to 12 Sep** £847.00, order 8 **27 Sep to 3 Oct** £453.14.
+- **Payments (one a stage, each during a whole week, D-506, D-533):** order 1 **18 to 24 Jan** £1,269.62, order 2 **25 to 31 Jan** £632.18, order 3 **1 to 7 Mar** £580.93, order 4 **26 Apr to 2 May** £1,216.41, order 5 **28 Jun to 4 Jul** £283.73, order 6 **16 to 22 Aug** £1,939.96, order 7 **6 to 12 Sep** £847.00, order 8 **27 Sep to 3 Oct** £453.14.
 - **18 to 31 Jan:** build the bench first (D-469).
 - **25 Jan to 7 Feb:** PC set-up; collect the steel, measure the tubes; choose the rail-seat method (D-455) by mid-February.
 - **8 Feb to 7 Mar:** cabinet build, bench tests.

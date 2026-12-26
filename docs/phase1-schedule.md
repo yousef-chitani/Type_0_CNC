@@ -15,11 +15,11 @@
 | 3 | 1 to 7 Mar 2027 | Structure: base plate, mould, casting | F01, F02, F03, F04, F06, F10, F12, F17, F18, F22, F23, F24, S03, G17, X25, X27, F35, F36, F37, F38, X30 | £580.93 |
 | 4 | 26 Apr to 2 May 2027 | Mechanics: rails, screws, plates | M01, M02, M03, M05, M08, M15, M16, M12, M17, M18, M13, M19 | £1,216.41 |
 | 5 | 28 Jun to 4 Jul 2027 | Mechanics: screws, chains, rail seats | E14, X20, X21, E36, E38, X26, E43, F39, X29 | £283.73 |
-| 6 | 16 to 22 Aug 2027 | Pneumatics and spindle | S01, S02, S04, S05, P01, P02, P03, P05, P06, P07, E24, E09 | £1,906.67 |
+| 6 | 16 to 22 Aug 2027 | Pneumatics and spindle | S01, S02, S04, S05, P01, P02, P03, P05, P06, P07, E24, E09 | £1,939.96 |
 | 7 | 6 to 12 Sep 2027 | System test: tool rack, holders, tooling | M11, S06, S07, S13, A05, X18, A12, X22, X24, X28, X23 | £847.00 |
 | 8 | 27 Sep to 3 Oct 2027 | Enclosure and coolant | E15, N01, N02, N03, S10 | £453.14 |
 
-**Total £7,229.68** in `docs/bom.csv`: the eight orders £7,189.68 and the £40 mini PC, already bought. The target is £5,500 (D-468). `python tools/bom_orders.py` checks that every line to buy is in one order and that this table agrees.
+**Total £7,262.97** in `docs/bom.csv`: the eight orders £7,222.97 and the £40 mini PC, already bought. The target is £5,500 (D-468). `python tools/bom_orders.py` checks that every line to buy is in one order and that this table agrees.
 
 **Not priced yet, so in no sum:** `F37` (base plate studs: 12 M8 countersunk screws from below, with a nut each, order 3); `F38` (more mould board, order 3); `F39` (rail seats: levelling epoxy, or grinding, order 5); `X29` (screws not counted yet: 2 Y BF12 supports, Z motor mount, X BF12 riser, 4 M8 x 8 grub screws, order 5).
 
@@ -32,10 +32,10 @@
 | April payment, all of it (D-472) | 3,100.12 |
 | Orders 4 and 5 | 1,500.14 |
 | Left before order 6 | 1,617.25 |
-| Order 6 (spindle and air) | 1,906.67 |
-| **Short by 22 August** | **289.42** |
+| Order 6 (spindle and air) | 1,939.96 |
+| **Short by 22 August** | **322.71** |
 | Orders 7 and 8 | 1,300.14 |
-| **Short in all** | **1,589.56** |
+| **Short in all** | **1,622.85** |
 
 The gap is closed with a job; failing that, with another maintenance loan (D-532). Orders 7 and 8 wait for that money.
 

@@ -88,8 +88,8 @@ All sums are before the unpriced parts. January has only £111.62 for the memory
 
 **Open:** can the splash tub (`N02`) and rack (`A12`) go in with the gantry on (4.12)? If not, they move to order 4 or 5, about £365 at most. `A12`'s sheet metal is priced with its delivery shared with `M12` (order 4); ordered later it pays its own.
 
-## Air set for order 6: best value, proposed 26 Dec 2026, waits for the owner
-The owner asked for the most value for money. This replaces the £318.42 set proposed earlier the same night. Prices including VAT, read live on the shops' pages by curl on 26 Dec. **The parts list is not changed.**
+## Air set for order 6: best value, chosen 26 Dec 2026 (D-540)
+The owner asked for the most value for money. This replaces the £318.42 set proposed earlier the same night. Prices including VAT, read live on the shops' pages by curl on 26 Dec. **In `docs/bom.csv` since D-540:** order 6 £1,939.96, all orders £7,222.97.
 
 | Part | Model | GBP |
 |---|---|---|
