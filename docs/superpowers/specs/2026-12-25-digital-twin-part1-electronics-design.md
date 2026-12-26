@@ -1,6 +1,6 @@
 # Digital twin, part 1: electronics (design and plan, 25 Dec 2026)
 
-**Status: built and run on 25 Dec 2026, results next; the LinuxCNC test (1.3) ran in a cloud session.** Task 40, D-511, D-512 (the owner left the way of building to Claude). Settles lines 1.1 to 1.4 and 2.1 to 2.5 of `docs/must-verify.md`.
+**Status: done. Built and run on 25 Dec 2026; the three safety fixes were put in and tested on 26 Dec (D-515 to D-517).** Task 40, D-511, D-512 (the owner left the way of building to Claude). Settles lines 1.1 to 1.4 and 2.1 to 2.5 of `docs/must-verify.md`.
 This page holds the facts already dug out of the long files, so a session does not have to read them again. "Read" means read in a file, not tested.
 
 ## Results, 25 Dec 2026
@@ -8,9 +8,9 @@ Run each with `python -X utf8 tools/twin/<name>.py`. Everything here is simulate
 
 | Line | Check | Result |
 |---|---|---|
-| 1.1 | `safety_circuit.py` (1,059 runs, the real `machine.hal` and `hm2.hal`) | **FAIL as drawn:** it cannot start. **Fix B passes** together with the two drive settings below. **Fix A fails:** with K1 welded, reset brings the mains back |
+| 1.1 | `safety_circuit.py` (1,059 runs, the real `machine.hal` and `hm2.hal`) | **PASS since 26 Dec with fix B in the files (D-515).** As drawn before, it could not start. Fix A failed: with K1 welded, reset brought the mains back |
 | 1.2 | the same | PASS: a coil takes 0.225 A (5.4 W, Schneider LC1D09BD sheet) of the 0.5 A a Mesa output gives. Both coils straight from one output would take 0.45 A: too close, hence the relay |
-| 1.3 | `hal_sim.py` | PASS for the four inverted home inputs. **The simulator test passes, 33 of 33 in three runs** (the 26 old checks and 7 new). It found two risks, below. Report: `docs/linuxcnc-sim-test-2026-12.md` on branch `claude/admiring-pasteur-e2ncuv`, not merged |
+| 1.3 | `hal_sim.py`; LinuxCNC in the cloud | PASS: 49 of 49 checks, three runs, LinuxCNC 2.9.10, on the committed files (`57e0619`). The two risks found on 25 Dec are fixed (D-516, D-517). Report: `docs/linuxcnc-sim-test-2026-12.md` |
 | 1.4, 2.1 | `motors.py`, with the maker's torque curves from stepperonline.co.uk | PASS. X and Y have 2.6 times what a 300 N cut at 3.5 m/min needs, and 2 times up to about 4.5 m/min. Both Z motors pass; the one in stock (`24E1KBK20-30`) has 3.1 times what drilling needs. Moving weights: Z 12.6, X 29.2, Y 71.3 kg |
 | 2.2 | `power.py` | PASS: 286 W of 452 W with all axes cutting at 3.5 m/min. Braking stays under 48 V if each motor still carries 1.1 to 1.8 A of its 5 A while stopping. That current is not published: set 43 V, not 45, and read the peak on the bench |
 | 2.3 | `power.py` | **FAIL:** 13.9 to 19.2 A at the drive's 6.0 A limit. The plug can pass 10 A from about 900 W at the spindle, 13 A from about 1,500 W |

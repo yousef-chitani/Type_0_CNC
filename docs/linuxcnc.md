@@ -3,7 +3,7 @@
 Config folder: [`linuxcnc/type0/`](../linuxcnc/type0/). LinuxCNC **2.9** (tested on 2.9.10), AXIS screen, mm.
 Decisions: D-92. Items marked **CHECK** must be confirmed on the hardware.
 
-> **State, 26 Dec 2026:** the 4-joint setup runs in the simulator (`linuxcnc-sim-test-2026-12.md`). Added after that run: PC alive and weld check (D-515), e-stop when Y1 and Y2 are over 5 mm apart (D-516), home again after an e-stop with Z first (D-517). The simulator does not cover `hm2.hal`: its inverted inputs and outputs are first tested in bench steps 4 to 9.
+> **State, 26 Dec 2026:** the 4-joint setup with the safety fixes (D-515 to D-517) runs in the simulator: `linuxcnc-sim-test-2026-12.md`. The simulator does not cover `hm2.hal`: its inverted inputs and outputs are first tested in bench steps 4 to 9.
 >
 > **Still wrong, left for task 19:** the travel and home positions (X 570, Y 250, Z 150 are the old machine's); `spindle.hal` loads the wrong driver for the GT drive (`hy_gt_vfd` is needed, D-417).
 
@@ -45,6 +45,7 @@ The hardwired chain (one e-stop, D-498 → two contactors in series, D-460) does
 - **E-stop (latched until you press e-stop reset in AXIS)** on any of: X/Y1/Y2/Z drive alarm, Mesa watchdog, coolant fault, VFD link fault, Y1 and Y2 more than 5 mm apart (D-516; then square the gantry by hand and restart LinuxCNC).
 - **PC alive (OUT3, D-515)** is on while the two contactors agree (IN3 and IN17). Off = reset cannot bring the mains back.
 - **After every e-stop, home again (D-517).** The motors lost power, so the position is not sure. LinuxCNC only refuses to run; it never homes by itself. **Look first: can the tool go straight up?** Then Home All: Z goes up first, and X and Y wait until Z is home. If the tool is under something, jog X or Z clear by hand first. Y cannot be jogged before homing: turn its screws by hand with the power off.
+- **Home Z before X or Y (or use Home All).** Asking for X or Y first switches the machine off; switch it on again and home Z.
 - **Z does not home if its sensor already reads "on target"** (parked at the top, or a broken wire): LinuxCNC would first back off downwards. Jog Z down a few mm; if the signal stays on, the sensor or its wire is faulty.
 - **Drive enable (OUT0)** follows the machine-on state. **Z brake (OUT1)** releases 0.3 s after the drives enable (so the drive is holding first). On disable, the brake engages at once and the drives stay on 0.15 s more so Z can't drop.
 - **Pump (OUT2)** runs while the machine is on (or the spindle is on). 
@@ -56,9 +57,9 @@ All timings are in the `[TYPE0]` section of `type0.ini`.
 
 **Z brake is hardwired (D-93, D-460):** the brake coil is fed from Mesa OUT1 through one contact of each contactor. Pressing the e-stop drops the brake at the same moment as the drives, in hardware, whatever the PC is doing. LinuxCNC's own sequencing (above) still handles normal machine on/off.
 
-## 4. Simulator test (done 2026-11-08)
+## 4. Simulator test (last run 26 Dec 2026)
 
-`sim/test_sim.py` was run against LinuxCNC 2.9.10 (Debian 12 packages): **23 of 23 checks pass** (the old 3-joint config; the 25 Dec 2026 version with Y2 has 26 checks and has not been run): e-stop refusal without power OK, machine on, drive enable and brake timing, pump on, homing sequence and final positions, G0 moves, soft-limit refusal, spindle start with flow and at-speed wait, flow loss (spindle stop, feed hold, e-stop after 5 s), brake engage then drives off, drive alarm e-stop and reset, VFD link loss with the spindle on (e-stop) and off (no e-stop).
+`sim/test_sim.py` has 49 checks. Results, what was tried and what the simulator cannot show: `linuxcnc-sim-test-2026-12.md`.
 
 The real `spindle.hal` was also loaded with `hy_vfd` against a dummy serial port: all pins link. `hm2.hal` can only be tested with the board; its pin and parameter names were checked against the LinuxCNC hostmot2 source.
 
