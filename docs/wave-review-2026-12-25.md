@@ -88,30 +88,34 @@ All sums are before the unpriced parts. January has only £111.62 for the memory
 
 **Open:** can the splash tub (`N02`) and rack (`A12`) go in with the gantry on (4.12)? If not, they move to order 4 or 5, about £365 at most. `A12`'s sheet metal is priced with its delivery shared with `M12` (order 4); ordered later it pays its own.
 
-## Air set for order 6: proposed 26 Dec 2026, waits for the owner
-Prices including VAT. The cheap set was read live on the shops' pages by curl on 26 Dec; the SMC prices were read by Antigravity only. **The parts list is not changed.**
+## Air set for order 6: best value, proposed 26 Dec 2026, waits for the owner
+The owner asked for the most value for money. This replaces the £318.42 set proposed earlier the same night. Prices including VAT, read live on the shops' pages by curl on 26 Dec. **The parts list is not changed.**
 
 | Part | Model | GBP |
 |---|---|---|
 | Lockable shutoff that vents, 1/4 BSP | [Shako SHV-02](https://www.solenoid-valve.world/shv) | 16.21 |
 | Filter regulator, 5 um, 0.4 to 8.6 bar | [Clarke CAT190](https://www.sitebox.ltd.uk/clarke-cat190-14-miniature-airline-filterregulator-with-gauge-code-3120507-oclarke_3120507) | 23.99 |
 | Fine filter, 0.01 um | [Clarke CAT181](https://www.sitebox.ltd.uk/clarke-cat-181-compact-coalescing-filter-code-3120198-oclarke_3120198) | 32.98 |
+| Sitebox delivery (VAT not stated) | - | 5.95 |
 | Seal air regulator, 0.05 to 2 bar, with gauge | [Shako NR200, 2 bar version](https://www.solenoid-valve.world/nr200bg) | 16.39 |
-| Pressure switch, 0 to 10 bar, PNP, 24 V | [Connexion DPS-210GB-NS](https://www.solenoid-valve.world/dps210gb-ns) | 71.87 |
-| 4 valves 3/2 normally closed, 24 V, 2.5 W, 1.5 to 8 bar (4 x 25.69) | [Shako BM320](https://www.solenoid-valve.world/bw320) | 102.76 |
-| Fittings: 10 of 6 mm to R 1/8, 5 of 6 mm to R 1/4, 5 of 8 mm to R 1/4 | [Connexion GPC601, GPC602, GPC802](https://www.solenoid-valve.world/gpc) | 16.75 |
-| 5 silencers R 1/8 | [Shako EN-01](https://www.solenoid-valve.world/en-ev-es-ep-ec) | 3.80 |
-| Tube 6 x 4 and 8 x 5, 25 m each | [Shako PU-0640, PU-0850](https://www.solenoid-valve.world/pu-pneumatic-tubing-4-12mm) | 27.72 |
-| Sitebox delivery (VAT not stated; the other shop delivers free) | - | 5.95 |
-| **Total** | | **318.42** |
+| Pressure switch, normally open, 1 to 10 bar | [GLFLOW QPM11-NO](https://www.amazon.co.uk/dp/B0HX56HSHX) | 6.92 |
+| 4 valves 3/2 normally closed, 24 V, 4.8 W, 200 mA, 1.5 to 8 bar, 16 mm2 (4 x 9.99) | [Heschen 3V210-08](https://www.amazon.co.uk/dp/B072ZX8QNF) | 39.96 |
+| Fittings: 15 of 6 mm to R 1/4, 5 of 8 mm to R 1/4 (counts are an allowance until the panel is drawn) | [Connexion GPC602, GPC802](https://www.solenoid-valve.world/gpc) | 20.05 |
+| 5 silencers | [Shako EN-01](https://www.solenoid-valve.world/en-ev-es-ep-ec) | 3.80 |
+| Tube 6 x 4, 25 m | [Shako PU-0640](https://www.solenoid-valve.world/pu-pneumatic-tubing-4-12mm) | 10.51 |
+| Tube 8 x 5, 5 m, compressor to panel (2 left) | [TEN-HIGH](https://www.amazon.co.uk/dp/B081DHJWQZ) | 6.10 |
+| **Total** | | **182.86** |
 
-It replaces `P01`, `P02`, `P03`, `P05`, `P06` and the two filters inside `P07`: £149.57 today, so order 6 rises by £168.85 to £2,075.52. `P07` then holds only the compressor, £304.90.
+It replaces `P01`, `P02`, `P03`, `P05`, `P06` and the two filters inside `P07`: £149.57 today, so order 6 rises by £33.29 to £1,939.96. `P07` then holds only the compressor, £304.90.
 
-- **Genuine SMC, as drawn (D-410):** £595.08 plus delivery (not seen). The exact codes are not stocked in the shops that could be read; the valves come only with M5 ports, to order; `ISE30A` was discontinued in 2021; `AFM20` filters to 0.3 um, not 0.01 as D-410 says (`AFD20` does).
-- **Pressure switch:** input IN10 must switch on when the air is good, so that a broken wire reads as no air. That rules out the £44.28 normally closed switch (Air Supplies). The £9.29 `QPM11-NO` in the list: the one specification found gives 0.02 to 0.1 MPa (about 0.2 to 1 bar), and 5.5 bar is needed. Source: https://uk.manuals.plus/asin/B0CKVVPNKD (another seller's copy).
-- **Valves:** `BM320` needs 1.5 bar at its inlet, so a valve for the seal air goes before the 1 bar regulator, never after it. The direct valve `PU320` (£35.90) works from 0 bar, but its opening is only 1.4 mm.
-- **Not checked:** air flow the spindle seal uses (ask Jianken), speed of the tool release through these valves, thread type of the Clarke parts, fit on the 320 x 320 panel. **The panel in the model must be redrawn from the makers' files** if this set is chosen.
-- The shop shows most of these as sale prices: read them again in August.
+**What the prices in the list today are for:** real products, read on AliExpress (8 Dec, logged in) and Amazon (2 Dec), but not the SMC parts the lines name. `P01` £10.09 is one AW2000-02 filter regulator, and the line needs four parts. `P02` £39.16 is four 3V1-06 valves (opening 1.2 mm from a reseller's listing). `P03` £9.29 is a QPM11 switch. `P05` is tube. `P06` has the threads the wrong way round.
+
+- **Valves:** the same figures as the Shako `BM320` (£25.69 each): 1.5 to 8 bar, 1/4 port of 16 mm2, plug included. 200 mA is under the 300 mA of a Mesa output. A valve for the seal air goes before the 1 bar regulator, never after it.
+- **Pressure switch:** IN10 must switch on when the air is good, so it must be the normally open type (`QPM11-NO`), and the 0.1 to 1 MPa version: there is also one for 0.02 to 0.1 MPa. **Correction:** the first version of this section said the QPM11 was too low; that is only the other version. No reviews on this listing; 1/8 or 1/4 thread is unclear in its title. Check it against the gauge when it arrives.
+- **Not saved on:** the fine filter and the seal regulator, which protect the bearings of a £1,154.36 spindle.
+- **Genuine SMC, as drawn (D-410):** £595.08 plus delivery (not seen; read by Antigravity only). The exact codes are not stocked in the shops that could be read; valves only with M5 ports, to order.
+- **Not checked:** air flow the spindle seal uses (ask Jianken), speed of the tool release, thread type of the Clarke parts, fit on the 320 x 320 panel. **The panel in the model must be redrawn from the makers' files** if this set is chosen.
+- Most Shako prices are shown as sale prices: read them all again in August.
 
 ## Ready for the change to stages (119th session, 25 Dec 2026)
 
