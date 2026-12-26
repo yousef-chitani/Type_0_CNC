@@ -24,7 +24,7 @@ These are higher than A6 (X 25 to 46, Y 23 to 76) because A6 had no tool, spindl
 | 6 | X blocks | 6 to 12 | 1 | 1 | Preload ZA, as ordered |
 | 7 | Collet, holder, taper | 2 to 10 | 2 to 10 | 1 to 4 | Assumed |
 
-Rest, each 6 or less: beam, beam joints, screws, nuts, screw bearings, clamp screws, Y blocks, Y tubes, Y rollers (script, part B).
+Rest, each 6 or less: beam, beam joints, screws, nuts, screw bearings, clamp screws, Y blocks, Y tubes, Y rollers (script, part B, with each part's stiffness, share and source).
 
 **Tram plate:** the low figure needs the clamp's foot to sit flat and hold the plate straight. The high one is the plate held only at the four screws. So check the foot is flat, or consider a thicker plate before `M12` is ordered.
 
@@ -35,7 +35,7 @@ Rest, each 6 or less: beam, beam joints, screws, nuts, screw bearings, clamp scr
 | Gantry on its screws and blocks | 75 to 170 Hz | 6,000 to 10,200 | none | none | none |
 | Spindle head swinging in X | 270 to 430 Hz | 16,200 to 24,000 | 8,100 to 12,800 | 6,000 to 8,500 | 6,000 to 6,400 |
 
-The bands are wide because the joints are unknown; a real machine has narrow peaks inside them. Y has weaker modes at 190 to 460 Hz, in much the same bands. For 3 edges, 9,000 rpm and up clears the X mode. Damping is taken as 1 to 2 % (measured on a gantry mill, [Turin thesis](https://webthesis.biblio.polito.it/34328/1/tesi.pdf), section 4), so a peak multiplies its share 25 to 50 times. These are not chatter limits.
+The bands are wide because the joints are unknown; a real machine has narrow peaks inside them. Y has weaker modes at 190 to 460 Hz, in much the same bands. With 3 edges, 9,500 rpm and up clears all of these; a weak mode at 630 to 670 Hz is left (12,600 to 13,400 rpm). Damping is taken as 1 to 2 % (measured on a gantry mill, [Turin thesis](https://webthesis.biblio.polito.it/34328/1/tesi.pdf), section 4), so exactly on a peak that mode moves 25 to 50 times as far as under a still force. These are not chatter limits.
 
 ## Inputs and sources
 - **Blocks:** HG15C 196 to 365, HG20C 232 to 460 N/µm ([HIWIN catalogue](https://www.narvija.com/wp-content/uploads/2025/07/HIWIN-CATALOGUE-LINEAR-GUIDEWAYS.pdf), stiffness table). LiMo's are assumed equal.
@@ -46,7 +46,7 @@ The bands are wide because the joints are unknown; a real machine has narrow pea
 - **Z plate and roller:** `tools/v6_z_stiffness.py`, 15 mm steel, glued to screws only. **Beam:** `tools/v5_beam.py`. **Beam joints:** 1e9 to 1e10 N mm/rad, **assumed**, as A6.
 - **Screwed joints:** screw alone, up to screw plus clamped cone (Shigley's formula, from memory). Positions from the tram plate STEP.
 - **Masses:** 61 kg moving, from volumes and `cad/v6/v61_boxes_2026-12-25.json`; motors, mounts and small parts estimated.
-- **Left out:** base, bench, fixture plate and vise; clamp casting flex; motor and coupling twist; the tool's own ringing; screw play. All but the last mode add movement.
+- **Left out:** base, bench, fixture plate and vise; clamp casting flex; motor and coupling twist; screw play; the tool's own ringing. The real movement can so be higher.
 
 ## Checks done
 - Beam at 200 N: 0.3, 1.5, 2.6 µm at the top of travel, the same as A6 (same formulas). `docs/knowledge/07-engineering.md` gives 2.4 to 3.2 in Y because it takes the lowest nose.

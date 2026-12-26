@@ -142,7 +142,7 @@ HEAD = [(5.8, -40, 40, 398, 478, 414, 733), (1.2, -74, 74, 392, 493, 488, 567), 
         (0.6, -72, 72, 493, 505, 487, 612), (0.9, -69, 69, 502, 532, 499, 619)]   # tram plate; 4 blocks 0.18 + nut
 CARR = [(4.9, -62, 62, 533, 548, 274, 624), (1.0, -60, 60, 518, 533, 274, 624), (1.9, -82, 82, 548, 676, 460, 540),   # D-457; rails; M18
         (0.6, -75, 75, 548, 673, 277, 324), (2.5, -30, 30, 486, 560, 595, 785), (0.8, -30, 30, 486, 546, 595, 679),   # bracket; Z motor; mount
-        (1.6, -82, 82, 585, 648, 280, 460)]                                    # X blocks, HIWIN 0.40 each
+        (1.6, -82, 82, 585, 648, 280, 460)]                                    # X blocks, 0.4 each: estimate, like all small parts here
 GANT = [(22.1, -405, 405, 556, 676, 310, 430), (2.8, -312, 312, 606, 626, 292, 448), (3.0, 300, 470, 586, 646, 455, 515),   # beam; rails; X motor
         (1.7, -350, 370, 608, 624, 477, 493), (2.5, -405, -325, 515, 685, 230, 415), (2.5, 325, 405, 515, 685, 230, 415),   # X screw; Y rollers
         (0.8, -396, -333, 510, 673, 205, 230), (0.8, 333, 396, 510, 673, 205, 230), (0.8, -395, 395, 560, 600, 240, 270)]
@@ -177,6 +177,19 @@ def modes(soft, i, rigid=1.0):
     return [(math.sqrt(q) / 2 / math.pi, c[:, n] / direct) for n, q in enumerate(lam)], c.sum(1) * 1000, direct * 1000
 
 
+SRC = {'tool, 6': 'cnchub page; stick-out ASSUMED', 'collet': 'ASSUMED', 'spindle b': 'Jianken drawing, NSK e1254; preload ASSUMED',
+       'spindle s': 'own sum; size ASSUMED', 'clamp': 'screw formula, tram STEP, clamp drawing', 'tram plate b': 'own sum, tram STEP',
+       'tram plate t': 'screw formula, tram STEP', 'Z b': 'HIWIN HG15C', 'X b': 'HIWIN HG20C', 'Y b': 'HIWIN HG20C', 'Z plate': 'v6_z_stiffness.py',
+       'beam to': 'ASSUMED, as v6_error_budget.py', 'beam': 'v5_beam.py', 'Y roller': 'own sum, D-425', 'Y tube': 'own sum, D-393'}
+
+
+def source(n):
+    if n.endswith('bearing') and n[1:7] == ' screw': return 'NSK 7000A, 7001A; type ASSUMED'
+    if n.endswith(' nut'): return 'OBC table, THK rule' + ('' if n[0] == 'Z' else '; preload ASSUMED')
+    if n.endswith(' screw'): return 'E A / L, root of v6_error_budget.py' + (' (ASSUMED)' if n[0] == 'Z' else '')
+    return next(v for k, v in SRC.items() if n.startswith(k))
+
+
 if __name__ == '__main__':
     f3 = lambda v: ' '.join('%6.1f' % q for q in v)
     pos = ('top', 'middle', 'bottom')
@@ -192,8 +205,9 @@ if __name__ == '__main__':
     m = {n: [sum(S[s][i][n] for i in range(3)) / 3 * 200 for s in (1, 0)] for n in S[0][0]}
     tot = sum((a + b) / 2 for a, b in m.values())
     for n, (a, b) in sorted(m.items(), key=lambda q: -sum((q[1][0] + q[1][1]) / tot)):
-        print('  %-36s X %5.1f to %5.1f  Y %5.1f to %5.1f  Z %5.1f to %5.1f   share %s %%' % (
-            n, *(abs(q) for q in (a[0], b[0], a[1], b[1], a[2], b[2])), ' '.join('%3.0f' % abs(q) for q in (a + b) / 2 / tot * 100)))
+        k = ' '.join('%5.0f-%-5.0f' % (200 / v, 200 / u) if v > .05 else '     -     ' for u, v in zip(a, b))
+        print('  %-36s X %5.1f to %5.1f  Y %5.1f to %5.1f  Z %5.1f to %5.1f   share %s %%   N/um at the tool %s  %s' % (
+            n, *(abs(q) for q in (a[0], b[0], a[1], b[1], a[2], b[2])), ' '.join('%3.0f' % abs(q) for q in (a + b) / 2 / tot * 100), k, source(n)))
     print('\nC. Natural frequencies that carry 8 % or more of the holder nose\'s give')
     for i, p in enumerate(pos):
         for soft in (True, False):
@@ -211,7 +225,7 @@ if __name__ == '__main__':
         s_ = ['%s %.0f to %.0f' % (n, max(6000, 60 * lo / k), min(24000, 60 * hi / k)) if 60 * hi / k > 6000 and 60 * lo / k < 24000 else n + ' none'
               for n, k in (('1x and 1 edge', 1), ('2 edges', 2), ('3 edges', 3), ('4 edges', 4))]
         print('  %-34s %.0f to %.0f Hz: %s' % (g, lo, hi, '; '.join(s_)))
-    print('  Damping 1 to 2 % of critical (measured on a gantry mill, Turin thesis 34328): 25 to 50 times that mode's share of the still movement, exactly on speed. Not a chatter limit.')
+    print('  Damping 1 to 2 % of critical (measured on a gantry mill, Turin thesis 34328): 25 to 50 times the still movement, for that mode alone, exactly on speed. Not a chatter limit.')
     print('\nChecks')
     tip50 = np.array([0, 441.47, 331.8]); d = chain(True, 0, 50.0)[2][3][0][1]
     bm = [np.hstack([e, np.cross(tip50, e)]) for e in (X, Y, Z)]
