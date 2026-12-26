@@ -243,8 +243,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_zplate_15.py` (197) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
   design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink(), pocket()
-- `tools/fusion/v7c_bed_build.py` (117) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
-- `tools/fusion/v7c_bed_cad.py` (118) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
+- `tools/fusion/v7c_bed_build.py` (121) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
+- `tools/fusion/v7c_bed_cad.py` (127) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
 - `tools/fusion/v7c_bench.py` (183) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
   runs()
@@ -258,7 +258,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   say(message)
 - `tools/fusion/v7c_move.py` (40) Type_0_v7C: moves whole v6.1 bodies that stay as they are but stand somewhere else in v7C, and marks each with  
   move(table)
-- `tools/fusion/v7c_plates.py` (153) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
+- `tools/fusion/v7c_plates.py` (152) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
 - `tools/fusion/v7c_rack.py` (148) Type_0_v7C, CAD task 6: the tool rack without bent sheet (design section 3.4), component "Tool rack (v7C)".
 - `tools/fusion/v7c_save.py` (17) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
 - `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  

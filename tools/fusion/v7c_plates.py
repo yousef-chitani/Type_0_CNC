@@ -131,10 +131,9 @@ def run(_context):
                 if b.pointContainment(P(*(v/10 for v in p))) != IN: bad.append(name + ": wall above the slots")
     was = {"Tram": "Body1 (25)", "Z plate": "Body1 (26)", "X HM12": "X HM12-60 Riser", **{y + " BK12": y + " Drive-Side BK12 Riser" for y in ("Y1", "Y2")}, **{y + " belt": y + " Motor Belt Plate 6mm (Slotted Riser)" for y in ("Y1", "Y2")}}
     def ok(n, o):
-        if n.startswith("Z plate") and "M4x16" in o: return "rail screws 5 off their holes: task 8 (D-520)"
+        if n.startswith("Z plate") and any(x in o for x in ("Screw M4x16, Z rail", "Z motor mount")): return "thread in the Z plate"
         if n.startswith("Z plate") and o == "Machine: Body1": return "0.01 into v6.1's bent bracket, which goes with the rollers: task 4"
-        if n.startswith("X HM12") and "X HM12-60 Riser to XGantry" in o: return "screw 1 along with its hole: task 8"
-        if "BK12" in n and "Y Motor Belt Plates to Risers" in o: return "belt plate screws become M6x16: task 8"
+        if "BK12" in n and "Screw M6x16 low head" in o: return "thread in the BK12 riser"
     b2, passed, same = overlaps(comps, NAME, was, ok); bad += b2
     # what must touch: a plate that hangs free shows no overlap
     def gap(n, o, i, j):

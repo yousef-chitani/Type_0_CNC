@@ -39,6 +39,10 @@ def run(_context):
     for n, s, side in (("YFrame Tubing", -1, "left"), ("YFrame Tubing (1)", 1, "right")):
         b = join(old(n), box(*sorted((s*338, s*392)), 0, 710, 80, 86.3))
         cut(b, *[rod(s*x, yc+q*20, 79, 88, 6.8) for x in YB for yc in CROSS for q in S2], *[rod(s*360, y, 79, 88, 14) for y in LEAD])
+        across = lambda x0, x1, y, z, d: T.createCylinderOrCone(P(s*x0/10, y/10, z/10), d/20, P(s*x1/10, y/10, z/10), d/20)
+        join(b, *[rod(s*x, 40, 193.7, 200, 5.6) for x in (350, 380)])                         # M6 in the top 0.65 along, two more, four in the inner wall (D-520)
+        if s > 0: join(b, *[across(398.7, 405, y, z, 5.6) for y in (41.5, 341.5, 641.5) for z in (142.5, 157.5)])      # the Y chain is gone
+        cut(b, *[rod(s*x, y, 193, 201, 5.04) for x, y in TAPS], *[across(324, 332, y, 160, 5.04) for y in SHIELD])
         put("Y tube %s, 120x80x6, 710 long" % side, b)
 
     # risers: 9 mm below, 14 mm above each screw for the key

@@ -12,6 +12,7 @@ from v7c_lib import COMMON as LIB, Fusion
 
 COMMON = LIB + r'''
 CROSS = [85, 285, 385, 590]              # Y centres of the cross tubes
+TAPS = [(350, 40.65), (380, 40.65), (365, 15.6)]; SHIELD = [160, 330, 500, 670]      # M6 in the Y tubes: (X, Y) of the BK12 risers in the top, Y of the splash shield screws in the inner wall at Z 160 (task 8, D-520)
 YB = [345, 385]                          # X of the bolts into a Y tube, both sides; 20 each side of the cross tube centre in Y
 PR = [125, 200]                          # X of the bolts of a plate riser, both sides; 14 each side of its centre in Y
 RX, RY0, RY1 = 210, 326, 686             # rack risers: X centre, ends in Y
@@ -69,15 +70,23 @@ def run(_context):
                     was = next((o for s, o in FROM if n.startswith(s)), None)                        # drawn again from a v6.1 body:
                     if was and v <= common(M.itemByName(was), b) + 1: same += 1; continue               # the same overlap was there before
                     if b.name.startswith("Bolt M8x30, bench") and n.startswith("Cross tube"): continue    # thread in the cross tube
-                    later = "rail holes, task 8 (D-520)" if "HGR15 Rails" in b.name else None
+                    if b.name.startswith("Screw M4x20, Rack rail") and n.startswith("Rack riser"): continue    # thread in the riser
                     line = "%s: %s / %s: %.0f mm3" % (cn[:14], b.name[:52], n, v)
-                    if later: known[later] = known.get(later, []) + [line]
-                    else: bad.append(line)
+                    bad.append(line)
     for s in S2:
         for x, y in MOUNT:
             for n, z0, z1, d in (("Rack riser " + ("left" if s < 0 else "right") + ", 60x60x4, 360 long", 136, 140, 4.2), ("Rack cylinder mount %s %s, flat at Z 140" % ("left" if s < 0 else "right", "front" if y < 400 else "rear"), 141, 180, 5.5)):
                 w = wall(bed[n], "Z", (s*x, y), z0, z1, d/2)
                 if w < 3 or common(bed[n], rod(s*x, y, z0, z1, d-.1)) > .5: bad.append("M5 hole at X %d Y %.1f in %s: wall %.2f" % (s*x, y, n, w))
+    side = lambda x0, x1, y, z, d: T.createCylinderOrCone(P(x0/10, y/10, z/10), d/20, P(x1/10, y/10, z/10), d/20)
+    for s, n in ((-1, "Y tube left"), (1, "Y tube right")):
+        b = next(b for m, b in bed.items() if m.startswith(n))
+        for x, y in TAPS:
+            if common(b, rod(s*x, y, 193, 201, 5)) > .5 or common(b, rod(s*x, y, 194, 200, 5.6)) < 15: bad.append("no M6 hole at (%d, %.2f) in the top of the %s" % (s*x, y, n))
+        for y in SHIELD:
+            if common(b, side(s*324, s*332, y, 160, 5)) > .5 or common(b, side(s*325.5, s*331, y, 160, 5.6)) < 15: bad.append("no M6 hole at Y %d in the inner wall of the %s" % (y, n))
+        for y in (41.5, 341.5):
+            if s > 0 and common(b, side(399, 405, y, 157.5, 4)) < 70: bad.append("hole of the Y chain at Y %.1f still there" % y)
     for i, yc in enumerate(CROSS, 1):
         b = next(b for n, b in bed.items() if n.startswith("Cross tube %d," % i))
         for x in HOLD:

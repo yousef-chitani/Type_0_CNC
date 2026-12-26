@@ -70,7 +70,7 @@ def probe(d, F, cache):
     inp, tmp = cache.with_suffix(".in"), cache.with_suffix(".slice"); inp.write_text(json.dumps(jobs), encoding="utf-8")
     fu = Fusion(); i = 0; out = []; t = time.time()
     while i < len(jobs):
-        a = json.loads(fu.script(PROBE % {"doc": DOC, "other": OTHER, "inp": str(inp), "tmp": str(tmp), "start": i})); out += json.loads(tmp.read_text()); i = a["next"]; time.sleep(0.2)
+        a = json.loads(fu.script(PROBE % {"doc": d.get("doc", DOC), "other": OTHER, "inp": str(inp), "tmp": str(tmp), "start": i})); out += json.loads(tmp.read_text()); i = a["next"]; time.sleep(0.2)
     print(f"asked Fusion about {len(jobs)} screw and body pairs, {sum(len(j[2]) for j in jobs)} points, {time.time() - t:.0f} s; document modified: {a['modified']}")
     inp.unlink(); tmp.unlink(); r = [k + [s] for k, s in zip(key, out)]; cache.write_text(json.dumps(r)); return r
 
@@ -184,7 +184,7 @@ def main():
         _, F = load(sys.argv[sys.argv.index("--with") + 1])
         for q in F: q["b"] = dict(q["b"], i=q["b"]["i"] + 100000)
         d["bodies"] += [dict(b, i=b["i"] + 100000) for b in _["bodies"] if b["vis"]]
-    else: F = [q for q in F if q["b"]["path"].startswith(("Machine", "Screws"))]
+    else: F = [q for q in F if q["b"]["path"].startswith(("Machine", "Screws", "Tool rack (v7C)", "Bed (v7C)", "Bench (v7C)", "Rails and screws (v7C)"))]
     F = [q for q in F if True and q["b"]["vis"] and q["kind"] not in ("washer", "nut")]
     judge(d, F, probe(d, F, pathlib.Path(sys.argv[2])))
     if "--plant" in sys.argv: return plant(d, F)
