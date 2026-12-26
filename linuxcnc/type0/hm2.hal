@@ -9,6 +9,7 @@
 #   alarm-x, alarm-y, alarm-z, alarm-y2 (TB6 IN4-6 and TB5 IN16, CL57T ALM, true = drive fault)
 #   coolant-flow-ok                 (TB6 IN7, flow switch, true = flowing)
 #   board-fault                     (Mesa watchdog bit)
+#   link-lost                       (network link to the Mesa board lost, stays on until cleared)
 # Signals used from machine.hal:
 #   drive-enable-out -> OUT0, z-brake-release -> OUT1, pump-on -> OUT2 (OUT3 spare)
 
@@ -19,69 +20,69 @@ loadrt hostmot2
 loadrt [HOSTMOT2]DRIVER board_ip=[HOSTMOT2]IPADDR config=[HOSTMOT2]CONFIG
 
 # Mesa watchdog: outputs go off if the PC stops talking for 5 ms
-setp hm2_[HOSTMOT2]BOARD.0.watchdog.timeout_ns 5000000
+setp hm2_[HOSTMOT2](BOARD).0.watchdog.timeout_ns 5000000
 
-addf hm2_[HOSTMOT2]BOARD.0.read         servo-thread
+addf hm2_[HOSTMOT2](BOARD).0.read         servo-thread
 addf motion-command-handler             servo-thread
 addf motion-controller                  servo-thread
-addf hm2_[HOSTMOT2]BOARD.0.write        servo-thread
+addf hm2_[HOSTMOT2](BOARD).0.write        servo-thread
 # machine.hal adds its logic after this, so its outputs reach the board one servo
 # cycle (1 ms) later. That is fine for the relay, brake and pump.
 
 # ---------------------------------------------------------------------------
 # Step generators (TB2). Channel 0 = X, 1 = Y1, 2 = Z, 3 = Y2 (D-284).
 # ---------------------------------------------------------------------------
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.step_type      0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.control-type   0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.position-scale [JOINT_0]SCALE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.maxvel         [JOINT_0]STEPGEN_MAX_VEL
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.maxaccel       [JOINT_0]STEPGEN_MAX_ACC
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.steplen        [JOINT_0]STEPLEN
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.stepspace      [JOINT_0]STEPSPACE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.dirsetup       [JOINT_0]DIRSETUP
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.00.dirhold        [JOINT_0]DIRHOLD
-net x-enable  joint.0.amp-enable-out => hm2_[HOSTMOT2]BOARD.0.stepgen.00.enable
-net x-pos-cmd joint.0.motor-pos-cmd  => hm2_[HOSTMOT2]BOARD.0.stepgen.00.position-cmd
-net x-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.00.position-fb => joint.0.motor-pos-fb
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.step_type      0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.control-type   0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.position-scale [JOINT_0]SCALE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.maxvel         [JOINT_0]STEPGEN_MAX_VEL
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.maxaccel       [JOINT_0]STEPGEN_MAX_ACC
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.steplen        [JOINT_0]STEPLEN
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.stepspace      [JOINT_0]STEPSPACE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.dirsetup       [JOINT_0]DIRSETUP
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.00.dirhold        [JOINT_0]DIRHOLD
+net x-enable  joint.0.amp-enable-out => hm2_[HOSTMOT2](BOARD).0.stepgen.00.enable
+net x-pos-cmd joint.0.motor-pos-cmd  => hm2_[HOSTMOT2](BOARD).0.stepgen.00.position-cmd
+net x-pos-fb  hm2_[HOSTMOT2](BOARD).0.stepgen.00.position-fb => joint.0.motor-pos-fb
 
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.step_type      0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.control-type   0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.position-scale [JOINT_1]SCALE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.maxvel         [JOINT_1]STEPGEN_MAX_VEL
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.maxaccel       [JOINT_1]STEPGEN_MAX_ACC
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.steplen        [JOINT_1]STEPLEN
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.stepspace      [JOINT_1]STEPSPACE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.dirsetup       [JOINT_1]DIRSETUP
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.01.dirhold        [JOINT_1]DIRHOLD
-net y-enable  joint.1.amp-enable-out => hm2_[HOSTMOT2]BOARD.0.stepgen.01.enable
-net y-pos-cmd joint.1.motor-pos-cmd  => hm2_[HOSTMOT2]BOARD.0.stepgen.01.position-cmd
-net y-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.01.position-fb => joint.1.motor-pos-fb
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.step_type      0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.control-type   0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.position-scale [JOINT_1]SCALE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.maxvel         [JOINT_1]STEPGEN_MAX_VEL
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.maxaccel       [JOINT_1]STEPGEN_MAX_ACC
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.steplen        [JOINT_1]STEPLEN
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.stepspace      [JOINT_1]STEPSPACE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.dirsetup       [JOINT_1]DIRSETUP
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.01.dirhold        [JOINT_1]DIRHOLD
+net y-enable  joint.1.amp-enable-out => hm2_[HOSTMOT2](BOARD).0.stepgen.01.enable
+net y-pos-cmd joint.1.motor-pos-cmd  => hm2_[HOSTMOT2](BOARD).0.stepgen.01.position-cmd
+net y-pos-fb  hm2_[HOSTMOT2](BOARD).0.stepgen.01.position-fb => joint.1.motor-pos-fb
 
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.step_type      0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.control-type   0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.position-scale [JOINT_2]SCALE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.maxvel         [JOINT_2]STEPGEN_MAX_VEL
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.maxaccel       [JOINT_2]STEPGEN_MAX_ACC
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.steplen        [JOINT_2]STEPLEN
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.stepspace      [JOINT_2]STEPSPACE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.dirsetup       [JOINT_2]DIRSETUP
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.02.dirhold        [JOINT_2]DIRHOLD
-net z-enable  joint.2.amp-enable-out => hm2_[HOSTMOT2]BOARD.0.stepgen.02.enable
-net z-pos-cmd joint.2.motor-pos-cmd  => hm2_[HOSTMOT2]BOARD.0.stepgen.02.position-cmd
-net z-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.02.position-fb => joint.2.motor-pos-fb
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.step_type      0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.control-type   0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.position-scale [JOINT_2]SCALE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.maxvel         [JOINT_2]STEPGEN_MAX_VEL
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.maxaccel       [JOINT_2]STEPGEN_MAX_ACC
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.steplen        [JOINT_2]STEPLEN
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.stepspace      [JOINT_2]STEPSPACE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.dirsetup       [JOINT_2]DIRSETUP
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.02.dirhold        [JOINT_2]DIRHOLD
+net z-enable  joint.2.amp-enable-out => hm2_[HOSTMOT2](BOARD).0.stepgen.02.enable
+net z-pos-cmd joint.2.motor-pos-cmd  => hm2_[HOSTMOT2](BOARD).0.stepgen.02.position-cmd
+net z-pos-fb  hm2_[HOSTMOT2](BOARD).0.stepgen.02.position-fb => joint.2.motor-pos-fb
 
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.step_type      0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.control-type   0
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-scale [JOINT_3]SCALE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.maxvel         [JOINT_3]STEPGEN_MAX_VEL
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.maxaccel       [JOINT_3]STEPGEN_MAX_ACC
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.steplen        [JOINT_3]STEPLEN
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.stepspace      [JOINT_3]STEPSPACE
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.dirsetup       [JOINT_3]DIRSETUP
-setp hm2_[HOSTMOT2]BOARD.0.stepgen.03.dirhold        [JOINT_3]DIRHOLD
-net y2-enable  joint.3.amp-enable-out => hm2_[HOSTMOT2]BOARD.0.stepgen.03.enable
-net y2-pos-cmd joint.3.motor-pos-cmd  => hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-cmd
-net y2-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-fb => joint.3.motor-pos-fb
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.step_type      0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.control-type   0
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.position-scale [JOINT_3]SCALE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.maxvel         [JOINT_3]STEPGEN_MAX_VEL
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.maxaccel       [JOINT_3]STEPGEN_MAX_ACC
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.steplen        [JOINT_3]STEPLEN
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.stepspace      [JOINT_3]STEPSPACE
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.dirsetup       [JOINT_3]DIRSETUP
+setp hm2_[HOSTMOT2](BOARD).0.stepgen.03.dirhold        [JOINT_3]DIRHOLD
+net y2-enable  joint.3.amp-enable-out => hm2_[HOSTMOT2](BOARD).0.stepgen.03.enable
+net y2-pos-cmd joint.3.motor-pos-cmd  => hm2_[HOSTMOT2](BOARD).0.stepgen.03.position-cmd
+net y2-pos-fb  hm2_[HOSTMOT2](BOARD).0.stepgen.03.position-fb => joint.3.motor-pos-fb
 
 # ---------------------------------------------------------------------------
 # Field inputs (TB6, and IN16 on TB5). Inputs read +24 V as true.
@@ -91,26 +92,31 @@ net y2-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-fb => joint.3.motor-pos
 # starts homing BACKWARDS to clear the switch. Z would go DOWN, so Z refuses to start then, and X
 # and Y wait for Z (D-517). Before every first homing, still check that home-x, home-y, home-z
 # and home-y2 all read FALSE.
-net home-x           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-00-not
-net home-y           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-01-not
-net home-z           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-02-not
-net home-y2          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-15-not
-net machine-power-ok <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-03
+net home-x           <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-00-not
+net home-y           <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-01-not
+net home-z           <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-02-not
+net home-y2          <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-15-not
+net machine-power-ok <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-03
 # ALM wiring: ALM+ to +24 V, ALM- to the Mesa input (open-collector, 20 mA max at 5-24 V).
 # Set each drive's alarm output to be ON WHEN HEALTHY (drive software), so a broken wire or a dead
 # 48 V supply also reads as an alarm (D-515). Hence the "-not" pins.
 # CHECK on the bench: with the drive healthy, the input LED is ON; pull the wire: e-stop.
-net alarm-x          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-04-not
-net alarm-y          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-05-not
-net alarm-z          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-06-not
-net alarm-y2         <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-16-not
-net coolant-flow-ok  <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-07
+net alarm-x          <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-04-not
+net alarm-y          <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-05-not
+net alarm-z          <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-06-not
+net alarm-y2         <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-16-not
+net coolant-flow-ok  <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-07
 # IN17: both contactors dropped out (their NC contacts in series), for the weld check (D-515)
-net both-dropped-out <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-17
+net both-dropped-out <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-17
 # Phase 2 (not wired yet): IN8 tool setter, IN9 door, IN10 air, IN11/12 tool clamped/released,
 # IN13 ATC index, IN14 ATC drive alarm.
 
-net board-fault      <= hm2_[HOSTMOT2]BOARD.0.watchdog.has_bit
+net board-fault      <= hm2_[HOSTMOT2](BOARD).0.watchdog.has_bit
+# Network link lost: on after 5 lost packets in a row (5 ms). The driver then stops reading, so
+# has_bit above never comes on and every input keeps its last value. It stays on until LinuxCNC is
+# restarted. From the driver source, not tried: with the link back, halcmd setp hm2_7i76e.0.io_error 0,
+# then halcmd sets board-fault 0, then e-stop reset.
+net link-lost        <= hm2_[HOSTMOT2](BOARD).0.packet-error-exceeded
 
 # ---------------------------------------------------------------------------
 # Field outputs (TB6). Each load returns to 0 V.
@@ -119,19 +125,19 @@ net board-fault      <= hm2_[HOSTMOT2]BOARD.0.watchdog.has_bit
 # CHECK on first start that these parameters exist with these names:
 #   halcmd show param hm2_7i76e.0.7i76.0.0
 # ---------------------------------------------------------------------------
-setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.source 65535
-setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.sink   0
+setp hm2_[HOSTMOT2](BOARD).0.7i76.0.0.source 65535
+setp hm2_[HOSTMOT2](BOARD).0.7i76.0.0.sink   0
 
 # OUT0: drive enable, CL57T ENA on all 4 drives in parallel (ENA+ to OUT0, ENA- to 0 V).
 # CL57T manual (V3.0): ENA accepts 4.5-24 V; "left unconnected = enabled"; for PNP
 # (sourcing) wiring the logic is reversed, i.e. 24 V on ENA = DISABLED. So the output is inverted
 # (D-515): with 0 the brake would free while the drives are off, and Z could drop.
 # CHECK on the V4.1 drive, with the Z brake wire off (bench test step 8).
-net drive-enable-out => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-00
-setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-00-invert 1
+net drive-enable-out => hm2_[HOSTMOT2](BOARD).0.7i76.0.0.output-00
+setp hm2_[HOSTMOT2](BOARD).0.7i76.0.0.output-00-invert 1
 # OUT1: Z brake coil (energised = released), through a contact of each contactor (D-460)
-net z-brake-release  => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-01
+net z-brake-release  => hm2_[HOSTMOT2](BOARD).0.7i76.0.0.output-01
 # OUT2: coolant pump interface relay (E23)
-net pump-on          => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-02
+net pump-on          => hm2_[HOSTMOT2](BOARD).0.7i76.0.0.output-02
 # OUT3: "PC alive", holds the small relay that feeds both contactor channels (D-515)
-net pc-alive         => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-03
+net pc-alive         => hm2_[HOSTMOT2](BOARD).0.7i76.0.0.output-03

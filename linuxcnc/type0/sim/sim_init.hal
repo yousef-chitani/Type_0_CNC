@@ -7,4 +7,5 @@ sets alarm-z 0
 sets alarm-y2 0
 sets coolant-flow-ok 1
 sets board-fault 0
+sets link-lost 0
 sets vfd-comm-ok 1

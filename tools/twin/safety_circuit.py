@@ -19,6 +19,7 @@ R_IN, IN_ON, IN_OFF = 10e3, 14.4, 9.6  # 7I76EU manual p. 19
 OUT_MAX = 0.5                          # A per output, 7I76EU manual p. 85
 R_RELAY = 24 / 0.009                   # small interface relay, about 9 mA: ASSUMED
 R_ENA = 2400.0                         # ASSUMED, only its on or off matters
+LINK_LOST = 0.005                      # 5 lost packets in a row: hm2_eth.c:871-885, limit 10, step 2 (1532, 1540)
 TASK_LAG = 0.110                       # LinuxCNC [EMCIO] CYCLE_TIME 0.100 + [TASK] 0.010: slowest reaction
 DRIVE_BOOT = 1.0                       # s from 48 V to "healthy": ASSUMED
 BRAKE_HOLDS = 0.2 * 24                 # below this the brake is taken as gripping: ASSUMED
@@ -38,6 +39,7 @@ VARIANTS = {  # name: options
     "wrong: brake straight from OUT1": dict(out3="relay", weld=True, alm_safe=True, ena_inv=True, bare_brake=True),
     "wrong: OUT3 follows e-stop OK": dict(out3="relay", weld=True, alm_safe=True, ena_inv=True, lock=True),
     "wrong: NC contacts in the reset wires": dict(out3="relay", weld=True, alm_safe=True, ena_inv=True, cross=True),
+    "wrong: lost link not wired to the fault": dict(out3="relay", weld=True, alm_safe=True, ena_inv=True, no_link=True),
 }
 
 
@@ -45,10 +47,12 @@ def hal_texts(o):
     """The real files, which hold fix B since D-515; the other variants have parts of it taken out again."""
     m = (CFG / "machine.hal").read_text(encoding="utf-8")
     b = (CFG / "hm2.hal").read_text(encoding="utf-8")
-    p = "hm2_[HOSTMOT2]BOARD.0.7i76.0.0."
+    p = "hm2_[HOSTMOT2](BOARD).0.7i76.0.0."
     def rep(t, a, c):
         assert t.count(a) == 1, (t.count(a), a)
         return t.replace(a, c)
+    if o.get("no_link"):
+        m = rep(m, "net link-lost        => fault-or.in-08", "")
     if not o.get("weld"):
         b = rep(rep(b, f"net both-dropped-out <= {p}input-17", ""), f"net pc-alive         => {p}output-03", "")
     if o.get("lock"):
@@ -178,7 +182,9 @@ def run(variant, fault=None, when=T0, scen="estop", t1=T_CLOSE[0], t2=T_CLOSE[1]
         # LinuxCNC
         if scen == "pc" and abs(t - 3.2) < DT / 2:            # PC started again
             hal = Hal(m, ini, DT); hal.sig.update({"coolant-flow-ok": True, "vfd-comm-ok": True}); on = False
-        if scen == "link" and dead: bite = True
+        if scen == "link" and dead:
+            bite = True
+            if t >= 2.6 + LINK_LOST: hal.sig["link-lost"] = True      # the driver keeps it on until LinuxCNC is restarted
         if scen == "link" and abs(t - 3.6) < DT / 2:          # link back, LinuxCNC started again to clear the watchdog
             hal = Hal(m, ini, DT); hal.sig.update({"coolant-flow-ok": True, "vfd-comm-ok": True}); on = False; bite = False
         if not (scen == "pc" and dead):
@@ -238,8 +244,8 @@ def job(a):
 def judge(variant, rs):
     """-> {rule: [failures]}, notes"""
     base = next(r for r in rs if r["fault"] is None and r["scen"] == "estop")
-    R = {k: [] for k in ("1 normal start", "2 e-stop", "3 PC or link dead", "3b the same with one other fault", "4 welded contactor",
-                         "5 broken wire", "5b brake free, drives dead", "6 no lock-out")}
+    R = {k: [] for k in ("1 normal start", "2 e-stop", "3 PC or link dead", "3b the same with one other fault", "3c dead link shows on screen",
+                         "4 welded contactor", "5 broken wire", "5b brake free, drives dead", "6 no lock-out")}
     notes = []
     for r in rs:
         f, tag = r["fault"], f"{r['fault']}{' from the start' if r['when'] == T0 else ''}"
@@ -250,6 +256,8 @@ def judge(variant, rs):
             if r["flags"].get("pressed"): R["2 e-stop"].append(tag)
             elif r["flags"]["estop_window"]: R["2 e-stop"].append(tag + ": mains back on release, no reset pressed")
         elif base["start"]:
+            if f is None and r["scen"] == "link" and (r["marks"][3.1]["ok"] or r["marks"][3.1]["on"]):
+                R["3c dead link shows on screen"].append("LinuxCNC still says e-stop OK or machine on, 0.5 s after the link died")
             if r["flags"]["pc_window"]: R["3 PC or link dead" if f is None else "3b the same with one other fault"].append(f"{r['scen']} dead" + (f" + {tag}" if f else ""))
         if f and f.startswith("weld") and r["when"] > T0 and r["scen"] == "estop" and r["flags"]["refuse_window"]: R["4 welded contactor"].append(f)
         if f and f.startswith("broken wire") and base["start"] and r["scen"] == "estop":
@@ -257,7 +265,7 @@ def judge(variant, rs):
         if r["longest"] > 0.15: R["5b brake free, drives dead"].append(f"{tag} ({r['longest']*1000:.0f} ms)")
         if not r["end"]: R["6 no lock-out"].append(f"{r['scen']}, {tag}")
     if not base["start"]:
-        for k in ("3 PC or link dead", "3b the same with one other fault", "4 welded contactor", "5 broken wire"): R[k] = ["not shown: the machine never starts"]
+        for k in ("3 PC or link dead", "3b the same with one other fault", "3c dead link shows on screen", "4 welded contactor", "5 broken wire"): R[k] = ["not shown: the machine never starts"]
     return R, base
 
 
@@ -272,9 +280,10 @@ def main():
         jobs += [(v, f, w, "estop", {}) for f in fs for w in (T0, 2.3)] + [(v, f, 2.3, "pc", {}) for f in fs]
     with ProcessPoolExecutor(12) as ex:
         res = list(ex.map(job, jobs, chunksize=8))
-    verdict = {}
+    verdict, seen = {}, {}
     for v in VARIANTS:
         R, base = judge(v, [r for r in res if r["variant"] == v])
+        seen[v] = {(k, limit(x) or x) for k, bad in R.items() for x in bad}
         lim = {limit(x) for bad in R.values() for x in bad} - {None} if v == BEST else set()
         if v == BEST: R = {k: [x for x in bad if not limit(x)] for k, bad in R.items()}
         verdict[v] = R
@@ -284,9 +293,8 @@ def main():
             print(f"  {'FAIL' if bad else 'PASS'} {k}" + ("" if not bad else ": " + "; ".join(sorted(set(bad))[: None if verbose else 5]) + (f"; and {len(set(bad)) - 5} more" if len(set(bad)) > 5 and not verbose else "")))
     print("\nLimits of the recommended circuit, not cured:")
     for k in sorted(lims): print(f"  LIMIT {k}: {LIMITS[k]}")
-    passes = {k for k, bad in verdict[BEST].items() if not bad}
-    caught = all(any(verdict[v][k] for k in passes) for v in VARIANTS if v.startswith("wrong"))
-    print(f"\n{'PASS' if caught else 'FAIL'} each circuit that is wrong on purpose fails a rule the recommended one passes ({len(jobs)} runs)")
+    caught = all(seen[v] - seen[BEST] for v in VARIANTS if v.startswith("wrong"))   # an accepted limit both have does not count
+    print(f"\n{'PASS' if caught else 'FAIL'} each circuit that is wrong on purpose fails in a way the recommended one does not ({len(jobs)} runs)")
     a, b, best = (list(verdict)[i] for i in (1, 2, 4))
     print("\nLines of docs/must-verify.md")
     print("  NOTE 1.1 the circuit before D-515 could not start")
