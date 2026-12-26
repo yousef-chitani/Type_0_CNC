@@ -43,9 +43,9 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (111 files)  # calc scripts, BOM generators, hook
+tools/  (112 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (42 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (43 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
   twin/  (18 files)
 ```
@@ -165,6 +165,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(dx_mm), turn_about_y(x_mm, z_mm), placed(t1, extra), run(_context)
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
+- `tools/fusion/v61_holes_right.py` (137) Type_0_v6.1: draws the missing holes and puts the wrong ones right (task 40, D-520; tables a and b of  
+  at(ax, t, uv), ring(ax, t, uv, r, n), shift(tmp, b, d), run(_context)
 - `tools/fusion/v6_add_screws.py` (62) Puts the screws, nuts and washers of Type_0_v6 that never reached Type_0_v6.1 into it (26 Dec 2026, D-518).  
   main()
 - `tools/fusion/v6_atc_change_check.py` (213) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
@@ -264,7 +266,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   check(name, ok, text), air(), lift(), film(q, s, nu), water()
 - `tools/twin/cure_tent.py` (189) Curing tent: heat loss, warm-up, lag and self-heating of the V6.1 casting (docs/must-verify.md 3.7).  
   ua(size, case, layers, wall_pir, floor_pir), rate(kin, T, a, cap), run(UA, pmax, mat, kin, raised, h_air, t_first, vent, dt, dx, adiabatic, cap, max_h), main()
-- `tools/twin/fastener_check.py` (204) Digital twin part 2: does every screw in Type_0_v6.1 fit its holes? (docs/must-verify.md 4.3 and 4.10)  
+- `tools/twin/fastener_check.py` (209) Digital twin part 2: does every screw in Type_0_v6.1 fit its holes? (docs/must-verify.md 4.3 and 4.10)  
   frame(a), points(q), probe(d, F, cache), judge(d, F, P), register(F, path), plant(d, F), main()
 - `tools/twin/fastener_counts.py` (113) Digital twin part 2: screws, nuts and washers needed against the parts list (docs/must-verify.md 4.10).  
   bought(), needed(F), unregistered(d, F, used), table(N0, N1, T, P, U, src, joints, verbose), main()

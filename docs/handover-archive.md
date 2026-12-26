@@ -2,6 +2,15 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (119th session, task 40): safety fixes in, every screw checked against its hole
+- **Done, on the owner's yes ("Make the fixes"):** the three safety fixes are in the LinuxCNC files, the circuit, the pin map and the bench steps. D-515: "PC alive" relay with weld check, alarms on when healthy, enable inverted. D-516: e-stop when Y1 and Y2 are over 5 mm apart. D-517: home again after an e-stop, Z first or nothing moves.
+- **The owner's worry about hitting the work was right.** With a broken Z sensor LinuxCNC drives Z down, or leaves Z and moves X 30 mm and Y 20 mm. Both are now blocked. Left to the person: look whether the tool can go straight up before pressing Home All.
+- **Checked:** safety circuit 1,059 runs pass; LinuxCNC in the simulator: 49 of 49 checks, three runs, LinuxCNC 2.9.10, on the committed files (`57e0619`). The first try had two faults of Claude's own (43 of 49); the cloud session found them. Not checked: `hm2.hal` on the real board, the relay, the V4.1 drive settings (bench steps 3 to 9).
+- **Part 2 started. `Type_0_v6.1` was missing 339 screws, nuts and washers;** 311 are back in, saved as version 23 (D-518), 28 old ones left out. 416 screws are numbered in `docs/fasteners.csv`: 251 fit, 13 are suppliers' own, 152 do not (70 holes not drawn, 58 wrong, 24 drawing only). Lists and fixes: `docs/superpowers/specs/2026-12-25-fastener-register-and-reach-design.md`, "Results so far".
+- **For task 41 (parts list, not changed here):** M4 x 8 instead of M4 x 12 for the rack carriages (16); M5 x 16 instead of M5 x 12 for the tool forks (14); M4 x 16 instead of M4 x 12 for the Z nut (6). Still from the 118th: one more `E23`-type relay, 8 cables, 10 m more 18 AWG, about 3 m of 2.5 mm², a joint for the console's earth.
+- **Waiting for the owner, before 18 Jan:** plug with the spindle held to about 900 W, or a 16 A circuit; red stop button out or wired; is `E21` 2 NO in the basket.
+- **Exact next step:** put the wrong and missing holes right in `Type_0_v6.1`, the casting first (studs 1 and 4 to Y 120), then run the screw check again: `.claude/NEXT_PROMPT.md`, "2. Assembly".
+
 ## 25 Dec 2026 (118th session, task 40): electronics simulated; fixes wait for the owner
 - **Done:** every line of part 1 has a result, in `docs/must-verify.md` (1.1 to 1.4, 2.1 to 2.5). Details, limits and assumed values: top of `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Checks: `tools/twin/` (all together under a minute). Simulated or calculated only: nothing is wired or measured, nothing was ordered, no e-stop, brake, BOM or CAD change. No D-number used.
 - **Pass:** motor torque on all axes with the maker's curves, also for the Z motor that is in stock (`24E1KBK20-30`); size of the 48 V supply; Mesa pins against LinuxCNC.

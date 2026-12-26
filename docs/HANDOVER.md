@@ -6,6 +6,21 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (121st session, task 40): hole fixes scripted, not in the model yet (D-520)
+- **`Type_0_v6.1` is still version 23, with none of the fixes.** Fusion crashed at 02:08 while hole faces were being moved, before anything was saved. After the restart no document was open. An unsaved "Untitled" document (not Claude's) was open at the crash.
+- **The screw check has not been run again:** still 416 screws, 251 fit, 13 suppliers' own, 152 do not. No sketch yet.
+- **The planned Z plate fix was wrong (D-520).** The plate's rail holes are right; the drawn 350 rails are wrong. The rack rails are the same, so **the casting needs 12 M4 holes at Y 351 to 651 every 60, not 10.**
+- **Done:** `tools/fusion/v61_holes_right.py` holds every position and fix. The two M6 holes in both BF12 riser STEP files are moved 0.75 (all three risers had the fault). `fastener_check.py` keeps a screw's number when its length or place changes; tested only on the old model, where the register came out the same.
+- **Tried so far:** 56 holes passed the read-only check with the old M4 places. The casting and tube stages ran once before the crash and removed the right amount of metal. Never tried: the new M4 places, and the rail, riser and screw length stages.
+- **Found, nothing changed:**
+  - The 12 casting studs only touch the base plate; no fixing is drawn. Studs 2 and 3 leave 8.4 to the plate screw holes at X -75 and 75, so the M8 inserts (not chosen) must be slim, or shorter than 28. The 2 rack strips are not drawn; the 2 front corner blocks are still on the casting.
+  - The rack carriages are drawn 4 too low on their rails, so the rack and its tools would sit 4 higher than drawn.
+  - F13 and F14 (8 M3 in the rack cylinder sliders) are left out: the model has them 16 x 16 and 6 deep, SMC's American table (NCY3B10) says 28.7 x 16 and 4.6 deep. The metric CY3B10 is not confirmed.
+  - M4 x 8 in the rack carriages reaches exactly the 5 mm thread depth: a thin washer helps. The Y tubes are drawn with 6.3 walls, 6.0 is bought. 4 M6 x 50 for the Y BF12 blocks are not drawn.
+- **For task 41 (parts list, not changed here):** `X18` needs 12 M4 x 20 for the rack rails, not 10. The Z rails' 12 M4 x 16 are right.
+- **Questions for the owner, to go with the sketch:** how the studs are fixed to the base plate; which M8 insert; draw the rack strips; 20 vent holes of 8 in the base plate; more tube screws between the tube ends; a thicker tram plate; raise the rack carriages 4.
+- **Exact next step:** the owner opens `Type_0_v6.1` in Fusion, then the steps under "2. Assembly" in `.claude/NEXT_PROMPT.md`, in a new session.
+
 ## 26 Dec 2026 (120th session, task 40): checks by parallel agents, `hm2.hal` put right (D-519)
 - **Done (owner asked for short tasks by agents before the weekly reset at 02:00):** lines 3.4 to 3.9, 4.7 and 4.10 of `docs/must-verify.md` have results, none is ticked; `hm2.hal` was checked against the LinuxCNC source. Notes: `docs/superpowers/specs/2026-12-26-*.md`; scripts: `tools/twin/`. Calculated only: nothing measured. No BOM or Fusion change. One decision: D-519.
 - **LinuxCNC would not start on the real board.** `hm2.hal` writes `[HOSTMOT2]BOARD.0`; LinuxCNC reads the dots as part of the name (`halcmd.c`, 2.9). 70 lines need `[HOSTMOT2](BOARD).0`. The simulator could not show it because it replaces that file. Also: a dead network link does not raise `board-fault`. **Both are fixed and merged on the owner's yes (D-519).** Tested with `tools/twin/` only, never in LinuxCNC. Left: add a `link-lost` check to `sim/test_sim.py` and run it on a LinuxCNC PC; at the bench, pull the network cable and expect an e-stop on the screen.
@@ -18,15 +33,6 @@
 - **Tool movement (4.7):** ±0.02 is likely only for light finishing cuts. A thicker tram plate gains little (15 mm: 2 to 8 µm at 200 N): measure clamp `S03` before ordering it.
 - **For task 41 (parts list, not changed here):** the shortages in `2026-12-26-fastener-counts.md`; `F22` needs PIR board and its "24-hour post-cure" is wrong.
 - **Exact next step:** put the wrong and missing holes right in `Type_0_v6.1`, the casting first (`.claude/NEXT_PROMPT.md`, "2. Assembly").
-
-## 26 Dec 2026 (119th session, task 40): safety fixes in, every screw checked against its hole
-- **Done, on the owner's yes ("Make the fixes"):** the three safety fixes are in the LinuxCNC files, the circuit, the pin map and the bench steps. D-515: "PC alive" relay with weld check, alarms on when healthy, enable inverted. D-516: e-stop when Y1 and Y2 are over 5 mm apart. D-517: home again after an e-stop, Z first or nothing moves.
-- **The owner's worry about hitting the work was right.** With a broken Z sensor LinuxCNC drives Z down, or leaves Z and moves X 30 mm and Y 20 mm. Both are now blocked. Left to the person: look whether the tool can go straight up before pressing Home All.
-- **Checked:** safety circuit 1,059 runs pass; LinuxCNC in the simulator: 49 of 49 checks, three runs, LinuxCNC 2.9.10, on the committed files (`57e0619`). The first try had two faults of Claude's own (43 of 49); the cloud session found them. Not checked: `hm2.hal` on the real board, the relay, the V4.1 drive settings (bench steps 3 to 9).
-- **Part 2 started. `Type_0_v6.1` was missing 339 screws, nuts and washers;** 311 are back in, saved as version 23 (D-518), 28 old ones left out. 416 screws are numbered in `docs/fasteners.csv`: 251 fit, 13 are suppliers' own, 152 do not (70 holes not drawn, 58 wrong, 24 drawing only). Lists and fixes: `docs/superpowers/specs/2026-12-25-fastener-register-and-reach-design.md`, "Results so far".
-- **For task 41 (parts list, not changed here):** M4 x 8 instead of M4 x 12 for the rack carriages (16); M5 x 16 instead of M5 x 12 for the tool forks (14); M4 x 16 instead of M4 x 12 for the Z nut (6). Still from the 118th: one more `E23`-type relay, 8 cables, 10 m more 18 AWG, about 3 m of 2.5 mm², a joint for the console's earth.
-- **Waiting for the owner, before 18 Jan:** plug with the spindle held to about 900 W, or a 16 A circuit; red stop button out or wired; is `E21` 2 NO in the basket.
-- **Exact next step:** put the wrong and missing holes right in `Type_0_v6.1`, the casting first (studs 1 and 4 to Y 120), then run the screw check again: `.claude/NEXT_PROMPT.md`, "2. Assembly".
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

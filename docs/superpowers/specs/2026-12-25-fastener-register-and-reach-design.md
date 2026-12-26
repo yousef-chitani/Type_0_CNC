@@ -7,20 +7,22 @@
 
 **416 screws and studs are numbered in `docs/fasteners.csv`: 251 fit, 13 are inside suppliers' parts, 152 do not fit.** Read from Fusion's own solids, about 20 s in all. Tested with 960 planted faults (moved 1 mm, moved 7 mm, drawn high, too short): 959 noticed. All 44 X and Y rail screws fit.
 
+**Fixes for tables a and b, except F13, F14, F66, F109, F121 and F122, are in `tools/fusion/v61_holes_right.py`, not in the model yet (26 Dec).** These counts are from version 23.
+
 **a. Holes that are not drawn yet (70). Needed before the parts are ordered or cast:**
 | Part | Missing | Joints |
 |---|---|---|
-| Casting | 12 stud pockets, 8 M8 inserts, 10 M4 rack holes | F01, F23, F02, F03 |
+| Casting | 12 stud pockets, 8 M8 inserts, 10 M4 rack holes (12 are needed, D-520) | F01, F23, F02, F03 |
 | X gantry tube | 16 M6 for the side plates, 2 M6 for the X motor riser (X 376) | F74, F75, F78, F79, F85 |
 | Y frame tubes | 8 M6 splash shields, 2 M6 middle riser screws (Y 15.6) | F26, F27, F57, F59 |
 | Y frame tubes | 4 rear riser holes are drawn at Y 40.0; the riser needs 40.65 | F56, F58 |
-| Rack cylinder sliders (Phase 2) | 8 M3; not known whether the real slider has them | F13, F14 |
+| Rack cylinder sliders (Phase 2) | 8 M3; the model's 16 x 16 pattern does not match SMC's American table (28.7 x 16, 4.6 deep); metric drawing needed | F13, F14 |
 
 **b. Wrong (58):**
 | What | Fix to try first | Joints |
 |---|---|---|
-| Z plate: the 10 rail holes sit 5 mm too low | move them up 5 in the plate drawing | F76, F77 |
-| X bearing riser: 2 holes 0.75 off | move them 0.75 | F92 |
+| Z plate: the 10 rail screws sit 5 mm off the plate's holes | the plate is right, the drawn rails are wrong: put the rails right (D-520) | F76, F77 |
+| X bearing riser: 2 holes 0.75 off (the two Y BF12 risers have the same fault) | move them 0.75 in all three; order files done | F92 |
 | Rack carriages: 16 screws M4 x 12 are 4 too long, they hit the bottom | M4 x 8 | F15 to F18 |
 | Tool forks: 14 screws M5 x 12 end inside the lock nut | M5 x 16 | F43 to F49 |
 | Z ballscrew nut: 6 screws M4 x 12 hold by only 2.9 | M4 x 16 (holds 6.9) | F115 |

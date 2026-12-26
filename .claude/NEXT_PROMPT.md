@@ -1,18 +1,24 @@
 # Next session
 
 ## Context (≤5 lines)
-119th session (26 Dec 2026): the three safety fixes are in (D-515 to D-517); part 2 (assembly) has started: every screw is numbered and checked against its holes (D-518). Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
+121st session (26 Dec 2026): the hole fixes for `Type_0_v6.1` are scripted, **not in the model** (Fusion crashed before a save). Before that: safety fixes in (D-515 to D-517), every screw numbered and checked (D-518), `hm2.hal` put right (D-519). Each wave has a whole order week (D-506): Wave 1 18 to 24 Jan, Wave 2 25 to 31 Jan.
 CAD: `Type_0_v6.1` in Fusion. Saved: the unsaved changes were the owner's (version 8); version 9 adds the cable entry box, version 10 the cable chains (D-503), versions 13 to 19 one simple hood for signal, separate power routes, long runs in slotted trunking and the cable holes cut (D-507, D-508, D-510); 20 is the same, only the view saved. Version 21: trunking at the real size from the maker's data sheet, the piece under the Y chain 37.5 x 25; 22 is the same, only the view saved. **Version 23: 311 screws put back in (D-518).**
 Older waiting items, dead ends and Fusion notes: `git show 09b7fff:.claude/NEXT_PROMPT.md` (search it for the item, do not read it whole).
 
 ## Do this bundle first: digital twin (D-511, task 40)
 **Part 1 (electronics) is done; two choices wait for the owner.** Results: top of `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`; checks in `tools/twin/`.
 How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or fail against the line numbers of `docs/must-verify.md`. The real LinuxCNC setup drives the 3D machine. Not one big Simulink model, no Simscape Multibody. MATLAB does the physics, run without its window (`matlab -batch`). **MATLAB's service takes Fusion's port 27182:** use Fusion's own port (below). PDE Toolbox (parts 3 and 4): the owner installs it; check before relying on it.
-- [ ] **1. Electronics, owner's choices, before 18 Jan:** plug or 16 A circuit (2.3); red stop button out or wired (2.5).
+- [ ] **1. Electronics, owner's choices, before 18 Jan:** plug or 16 A circuit (2.3); red stop button out or wired (2.5); is `E21` 2 NO in the basket.
 - [ ] **2a. Electronics in the model (from part 1):** second contactor `E07` with its `E06` block, fuse terminals `E37`, the small relay and an earth stud are not in `Type_0_v6.1`; the bay needs an inlet and an outlet (about 141 cm² each), and ways in for both pump leads, the network lead and the spindle drive's data cable.
 - [x] **0. `hm2.hal`: fixed and merged (D-519).** Left: a `link-lost` check in `linuxcnc/type0/sim/test_sim.py`, then run it on a LinuxCNC PC. **Spindle drive: not changed, the owner kept it as it is (26 Dec);** lines ready in `docs/superpowers/specs/2026-12-26-vfd-driver.md`, needed before the spindle's bench test.
 - [ ] **2. Assembly, in this order.** Results and tables a, b, c: `docs/superpowers/specs/2026-12-25-fastener-register-and-reach-design.md`, "Results so far".
-  - [ ] **Put right what is wrong in the model (small changes, D-514 rules; sketch to the owner):** draw the missing holes (table a; the casting first, line 3.1, with studs 1 and 4 moved to Y 120); Z plate rail holes up 5; X bearing riser 0.75; screw lengths M4 x 8, M5 x 16, M4 x 16 (table b). Then export and check again: numbers are kept.
+  - [ ] **Do this first: put the holes right in the model (D-520).** All positions are in `tools/fusion/v61_holes_right.py`; nothing is in the model yet.
+    1. The owner opens `Type_0_v6.1` and decides on any recovery offer. Check: version 23, `isModified` false, no other session on the model.
+    2. Send the script as it is with `Fusion().script(text, True)` (`tools/twin/fusion_export.py`): it only checks. No "NO HOLE", "PLUG RIM NOT SOLID", "not solid" or "missing" allowed.
+    3. Then set the `MODE, STAGES` line to `"do", ("casting",)`, then `("tubes",)`, `("rails",)`, `("move",)`, `("lengths",)`: one per call with `script(text, False)`, look at the numbers it prints, save with a version note after each. "rails", "move" and "lengths" have never run.
+    4. Export, then `fasteners.py`, `fastener_check.py --register docs/fasteners.csv`, `fastener_counts.py`, `hole_check.py`. Expect 420 screws (4 new). Check that every old number is still the same screw. Before: 251 fit, 13 suppliers' own, 152 do not.
+    5. Still expected to fail: F13, F14; rack rail screws under the carriages (two each in F02, F03) and F15-02, F15-04, F17-02, F17-04; F66, F109, F121, F122; table c.
+    6. Thin walls round the moved holes; then the sketch with the questions in the top entry of `docs/HANDOVER.md`; then `docs/must-verify.md` 3.1, 4.3, 4.10.
   - [ ] **Look at three odd ones:** F66 (3 mm of metal), F121 and F122 (nothing under the head), F60 and F61 (slots). Draw the screws of the Z motor and its mount `HM10-60`: none are in the model.
   - [x] **Holes with no screw, and counts against `docs/bom.csv`: done (120th session),** `docs/superpowers/specs/2026-12-26-fastener-counts.md`. Left: 42 joints with no screw drawn, 683 slots and part-round faces. Run `tools/twin/fastener_counts.py` again after the parts list changes.
   - [ ] **Then reach and order:** tool and hand reach, order of assembly with covers last (sections 3 and 4). Start from Gemini's `steps_config.json` (`C:/Users/FQN/.gemini/antigravity/brain/9a698444-1355-4204-b897-12fbaf9fef2c/scratch/assembly-viewer/`). Its engine, Runout, is in `scratch/runout-venv` beside it; its own "TESS_ERROR" rule hides overlaps up to 0.45, so drop that rule.
@@ -42,6 +48,8 @@ How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or
 - `docs/v6-cable-schedule.md`: search "Chain drawn and checked".
 
 ## Already known (don't re-investigate)
+- **Never move hole faces with `moveFeatures`: it crashed Fusion (26 Dec).** Fill the hole and cut its shape again; save after every stage.
+- 350 HGR15 rails have six holes, 25 from each end (LiMo). The Z plate is right (D-520).
 - The maker's torque curves are on the stepperonline.co.uk product pages, saved in `tools/twin/motors.py`. The CL57T V4.1 manual is on a host that refuses automated readers: ask the owner or Antigravity.
 - `docs/v6-wire-list.csv` is edited by hand (one row per core); `tools/twin/wires.py` checks it.
 - Fusion's own connection when the MathWorks service holds port 27182: find the port with `Get-NetTCPConnection -State Listen` for the Fusion360 process, then POST to `http://127.0.0.1:<port>/mcp` (57921 on 25 Dec). Big sweeps in Fusion block it for minutes: export bounding boxes once and calculate outside (`tools/v6_chain_clearance.py`).
