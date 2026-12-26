@@ -13,7 +13,6 @@ T_PLINTH = 60.0                                      # plate top to plinth top, 
 PLINTHS = [(450.0, 280.0), (2 * 65.0, 355.0)]        # width x length: fixture plate; rack rails (v6_sump_sketch.py:94, 100)
 TUBE_W, TUBE_H, TUBE_T = 80.0, 120.0, 6.0            # G16, one each side, along Y, standing on the plate
 L_RAIL, X_RAIL = 625.0, 365.0                        # Y rail length; rail centre from the middle
-H_RAIL = 126.0                                       # rail foot above the middle of the plate, Z 200 - 77 = 123, plus 3 seat
 E_ST, NU_ST, A_ST = 205e3, 0.29, 12e-6               # knowledge/07 section 4; nu ASSUMED (handbook); beam-assessment.md
 NU_EG = 0.29                                         # RAMPF EPUMENT 140: 0.28 to 0.29
 
