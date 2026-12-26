@@ -4,7 +4,8 @@
 
 --plant moves good screws to wrong places and checks that this is noticed.
 --register writes one row per screw with its number (F07-03 = joint 7, screw 3; its holes are H07-03a, b, ... from the head
-down). A screw found again within 1 mm keeps its number.
+down). A screw of the same thread found again within 1 mm keeps its number, also when its length changed;
+so does one that moved further but kept its body name.
 
 --with tests the screws of another export (such as Type_0_v6's) against the parts in FACES.
 
@@ -132,17 +133,21 @@ def register(F, path):
     old = list(csv.DictReader(open(path, encoding="utf-8"))) if path.exists() else []
     where = lambda r: tuple(float(r[k]) for k in ("x", "y", "z"))
     size = lambda q: f"M{q['d']:g} x {q['L']:g}"
+    points_to = lambda q: "+-"[min(q["dir"]) < -0.5] + "XYZ"[max(range(3), key=lambda i: abs(q["dir"][i]))]
     part = lambda x: x["body"].split(" | ")[-1] if " | " in x["body"] else x["body"]
     joints = collections.defaultdict(list); used = {int(r["number"][1:].split("-")[0]) for r in old}
     for q in F:
         lab = q["b"]["name"].split(" | ")[0] if " | " in q["b"]["name"] else ""
         joints[(q["kind"], size(q), lab, tuple(sorted({x["i"] for x in q["stack"] if (x["hole"] or x["axis"] >= 0.8) and (not re.search("washer|nut|nyloc|spacer|stud", part(x), re.I) or "Ballscrew" in part(x))})), tuple(round(v) for v in q["dir"]))].append(q)
+    here = lambda r: any(r["size"].split(" x ")[0] == f"M{q['d']:g}" and r["points to"] == points_to(q) and norm(sub(where(r), q["bear"])) < 1.0 for q in F)
+    names = collections.Counter(q["b"]["name"] for q in F); moved = {r["body"]: r["number"] for r in old if names[r["body"]] == 1 and not here(r)}   # same body, new place: keeps its number
     rows = []
     for key, qs in sorted(joints.items(), key=lambda j: (min(q["bear"][2] for q in j[1]) // 50, j[0][2], min(q["bear"] for q in j[1]))):
         qs.sort(key=lambda q: tuple(round(v, 1) for v in q["bear"])); keep = {}
         for q in qs:
             for r in old:
-                if r["size"] == size(q) and norm(sub(where(r), q["bear"])) < 1.0: keep[id(q)] = r["number"]; break
+                if r["size"].split(" x ")[0] == f"M{q['d']:g}" and r["points to"] == points_to(q) and norm(sub(where(r), q["bear"])) < 1.0: keep[id(q)] = r["number"]; break   # a new length keeps the number
+            if id(q) not in keep and q["b"]["name"] in moved: keep[id(q)] = moved[q["b"]["name"]]
         nums = [int(n[1:].split("-")[0]) for n in keep.values()]
         g = collections.Counter(nums).most_common(1)[0][0] if nums else next(n for n in range(1, 9999) if n not in used); used.add(g)
         taken = {int(n.split("-")[1]) for n in keep.values() if int(n[1:].split("-")[0]) == g}
@@ -151,7 +156,7 @@ def register(F, path):
             if not n: k = next(k for k in range(1, 999) if k not in taken); taken.add(k); n = f"F{g:02d}-{k:02d}"
             holes = "; ".join(f"{'abcdefgh'[min(i, 7)]} {part(x)}: " + (f"{2 * x['hole'][0]:.1f} {x.get('use', '')}" if x["hole"] else "NO HOLE" if x["axis"] >= 0.8 else "touches") for i, x in enumerate(q["stack"]))
             rows.append({"number": n, "joint": key[2], "kind": q["kind"], "size": size(q), "head": q["dk"] or "", "x": round(q["bear"][0], 2), "y": round(q["bear"][1], 2), "z": round(q["bear"][2], 2),
-                         "points to": "+-"[min(q["dir"]) < -0.5] + "XYZ"[max(range(3), key=lambda i: abs(q["dir"][i]))], "holes from the head down (diameter, use)": holes, "held by mm": round(q["hold"], 1),
+                         "points to": points_to(q), "holes from the head down (diameter, use)": holes, "held by mm": round(q["hold"], 1),
                          "result": "FAIL" if q["bad"] else "supplier" if q["own"] else "ok", "why": "; ".join(dict.fromkeys(t for _, t in q["bad"])) or q["own"], "body": q["b"]["name"]})
     rows.sort(key=lambda r: [int(v) for v in r["number"][1:].split("-")])
     with open(path, "w", encoding="utf-8", newline="") as f: w = csv.DictWriter(f, list(rows[0])); w.writeheader(); w.writerows(rows)
