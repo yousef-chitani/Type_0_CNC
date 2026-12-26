@@ -46,7 +46,7 @@
 ## Wave 3: 1 to 7 March, £570.16 (the mould and the casting)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
-| 3.1 | [ ] Everything that touches the casting is final: 12 studs, 8 M8 inserts, 10 M4 rack fixings, 2 rack strips, 8 cylinder mount fixings, the drain, rack stop (a) or (b) | SIM, OWNER | **Not in the model.** Studs 1 and 4 clash with plate screws: move to Y 120. Two front corner blocks must go | audit §3; Gemini, 18 Dec |
+| 3.1 | [ ] Everything that touches the casting is final: 12 studs, 8 M8 inserts, 10 M4 rack fixings, 2 rack strips, 8 cylinder mount fixings, the drain, rack stop (a) or (b) | SIM, OWNER | **Checked 26 Dec: none of the 30 holes is in the model** (12 studs, 8 M8, 10 M4). Studs 1 and 4 do touch plate screws: move to Y 120. Two front corner blocks must go | audit §3; Gemini, 18 Dec |
 | 3.2 | [ ] The mould is drawn board by board and fits the boards bought | SIM | **No V6 mould drawing.** 1.28 m² bought, 2.98 m² assumed | audit §3, `F10` |
 | 3.3 | [ ] The boards go together, the slope can be made from straight cuts, and the casting comes out | SIM | The drain former has no way out yet; the pockets have no taper | `knowledge/07` §7 |
 | 3.4 | [ ] The walls do not bulge or leak, and the formers do not float or move while tamping | SIM | Not calculated | - |
@@ -61,14 +61,14 @@
 |---|---|---|---|---|
 | 4.1 | [ ] The rail seat method and height, then every riser, screw length and home sensor at that height | **MEASURE** the tubes, then SIM | The model has no seats | `v6-improvements.md` A1 |
 | 4.2 | [ ] The Z plate fits the real `HM10-60` mount | SIM | **Fails:** the plate is about 40 too short | `M13` |
-| 4.3 | [ ] The reported clashes: Z plate rail holes 5 low, BF12 riser holes 0.75 off, three M6 x 30 misplaced, BK12 insides 3.5 low, spindle clamp screws, rack bolts | SIM | Reported, not checked | Gemini, 18 Dec |
+| 4.3 | [ ] The reported clashes: Z plate rail holes 5 low, BF12 riser holes 0.75 off, three M6 x 30 misplaced, BK12 insides 3.5 low, spindle clamp screws, rack bolts | SIM | **Checked 26 Dec on Fusion's solids.** True: Z plate rail holes 5 low, X bearing riser 0.75 off, 2 M6 x 30 with no seat, clamp screws, rack bolts 4 too long. Not checked again: BK12 insides (the blocks were replaced on 24 Dec, D-486) | Gemini, 18 Dec |
 | 4.4 | [ ] The real spindle clamp's holes and height | **MEASURE:** buy `S03` (£21.99) early | It sits 5 closer than the model | audit §1, 7 |
 | 4.5 | [ ] The whole machine can be put together: each part has a way in, each screw a straight path and room for a key | SIM | A 69-step draft exists. It leaves out the bench, enclosure, electronics, tool access and servicing | `handover-archive.md`, 107th |
 | 4.6 | [ ] Nothing touches over the full X, Y and Z travel with chains, hoses, bellows and doors; all 14 tools change; home switches trip before the hard stops | SIM | Checked in parts. **X fails:** at most 0.5 of warning before the block hits the riser. The tool change has not been checked with the coolant fitting and hose | audit §4, §8 |
 | 4.7 | [ ] How far the tool moves under load, with the tram plate, clamp and joints included, and at what speeds it may ring | SIM | At 200 N it is over 20 µm in X and Y. **±0.02 is not shown.** Only the beam's ringing is estimated | `v6-part-a-checks.md` A6 |
 | 4.8 | [ ] LiMo: hole spacing of the motor mounts, end machining, class H, delivery | ASK | Look on the site and in the basket first | `owner-todo.txt` |
 | 4.9 | [ ] The parts files sent to JLCCNC are the same as the final model | SIM | Do last, on the day | - |
-| 4.10 | [ ] Every fastener and hole has a group and number; each screw has all its holes, lined up, the right size and length; counts match the parts list | SIM | 872 of 1,540 bodies are only called "Body"; no numbers exist | D-513 |
+| 4.10 | [ ] Every fastener and hole has a group and number; each screw has all its holes, lined up, the right size and length; counts match the parts list | SIM | **416 screws numbered (`docs/fasteners.csv`): 251 fit, 13 are suppliers' own, 152 do not** (70 holes not drawn, 58 wrong, 24 drawing only): `2026-12-25-fastener-register-and-reach-design.md`, results. Holes without a screw and the counts are not checked yet | D-513 |
 | 4.11 | [ ] A real tool fits and turns on every screw, and a hand can get to it, at its own step and for servicing | SIM, then **TEST** the doubtful ones | About 10 tight places reported by Gemini, not checked | D-513 |
 | 4.12 | [ ] Covers can go on last, and the Phase 2 parts (tool rack, splash tub, coolant ring) can be added to the finished Phase 1 machine without taking the gantry off | SIM | Not checked. The December draft order fits the rack and the splash shields before the gantry | D-514 |
 

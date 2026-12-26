@@ -21,17 +21,17 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (325 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
+  v6/  (88 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (275 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (276 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
@@ -43,11 +43,11 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (98 files)  # calc scripts, BOM generators, hook
+tools/  (102 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (41 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (42 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
-  twin/  (6 files)
+  twin/  (9 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -129,8 +129,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (183) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
-  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
+- `linuxcnc/type0/sim/test_sim.py` (235) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), home(joint, timeout), mdi(cmd, timeout), motors()
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
@@ -165,6 +165,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(dx_mm), turn_about_y(x_mm, z_mm), placed(t1, extra), run(_context)
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
+- `tools/fusion/v6_add_screws.py` (62) Puts the screws, nuts and washers of Type_0_v6 that never reached Type_0_v6.1 into it (26 Dec 2026, D-518).  
+  main()
 - `tools/fusion/v6_atc_change_check.py` (213) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
   bodies(root, match), moved(body, dx, dy, dz), boxes_touch(a, b), overlap(a, b), report(ok, text), check_gantry(root), box(x0, x1, y0, y1, z0, z1), common(a, b), rack_s...
 - `tools/fusion/v6_bellows_265.py` (71) Side bellows 265 tall, folds 15 deep inwards (D-447, 12 Dec 2026). Run inside Fusion AFTER exec of  
@@ -258,13 +260,19 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
-- `tools/twin/hal_sim.py` (146) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
+- `tools/twin/fastener_check.py` (204) Digital twin part 2: does every screw in Type_0_v6.1 fit its holes? (docs/must-verify.md 4.3 and 4.10)  
+  frame(a), points(q), probe(d, F, cache), judge(d, F, P), register(F, path), plant(d, F), main()
+- `tools/twin/fasteners.py` (134) Digital twin part 2: finds every screw, stud, nut and washer in Type_0_v6.1 by its shape (D-513).  
+  off_axis(p, o, a), class Cyl, columns(b, hole, tol), nominal(d), recognise(b), load(path)
+- `tools/twin/fusion_export.py` (101) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
+  class Fusion, main()
+- `tools/twin/hal_sim.py` (156) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
   read_ini(path), parse(text, ini), class Hal, board_pins(text)
 - `tools/twin/motors.py` (78) Motor torque against speed for X, Y and Z (docs/must-verify.md 1.4 and 2.1). Run: python -X utf8 tools/twin/mo  
   need(m, lead, force, j, up), at(name, rpm), main()
 - `tools/twin/power.py` (85) 48 V supply with braking, 13 A plug, heat in the electronics bay (docs/must-verify.md 2.2 to 2.4).  
   supply(), rectifier(p, r, l, c, cycles, dt), plug(), heat()
-- `tools/twin/safety_circuit.py` (302) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
+- `tools/twin/safety_circuit.py` (299) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
   hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
 - `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
   say(ok, text, bad), groups(pairs, ends), main()
@@ -345,7 +353,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Mod X-Roller plates/holes/fasteners data → `cad/v6/mod_x_roller.py:49`
 - Mod X-Roller edge jigs: per-jig table → `cad/v6/mod_x_roller_jigs.py:56`
 - Mod X-Roller port into Type_0_v6: kept/hidden lists → `tools/fusion/v6_mod_x_roller_port.py:27`
-- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:117`
+- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:120`
 - LinuxCNC HAL file list → `linuxcnc/type0/type0.ini:63`
 - LinuxCNC Mesa board config → `linuxcnc/type0/type0.ini:53`
 - Sim checks → `linuxcnc/type0/sim/test_sim.py:27`

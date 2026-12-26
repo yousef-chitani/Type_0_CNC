@@ -2,6 +2,40 @@
 
 **Status: the owner read the proposal and added two rules (D-514) without objecting to the rest; taken as agreed unless they say otherwise.** Part 2 (assembly) of the digital twin, D-511 to D-514. Nothing is built.
 
+## Results so far (26 Dec 2026): sections 1 and 2 are built, the rest is not
+**`Type_0_v6.1` was missing most of its screws.** The script that made it copied ten groups by name and left three out. 311 screws, nuts and washers are back in (version 23, D-518). 28 old ones that hold replaced parts were left out.
+
+**416 screws and studs are numbered in `docs/fasteners.csv`: 251 fit, 13 are inside suppliers' parts, 152 do not fit.** Read from Fusion's own solids, about 20 s in all. Tested with 960 planted faults (moved 1 mm, moved 7 mm, drawn high, too short): 959 noticed. All 44 X and Y rail screws fit.
+
+**a. Holes that are not drawn yet (70). Needed before the parts are ordered or cast:**
+| Part | Missing | Joints |
+|---|---|---|
+| Casting | 12 stud pockets, 8 M8 inserts, 10 M4 rack holes | F01, F23, F02, F03 |
+| X gantry tube | 16 M6 for the side plates, 2 M6 for the X motor riser (X 376) | F74, F75, F78, F79, F85 |
+| Y frame tubes | 8 M6 splash shields, 2 M6 middle riser screws (Y 15.6) | F26, F27, F57, F59 |
+| Y frame tubes | 4 rear riser holes are drawn at Y 40.0; the riser needs 40.65 | F56, F58 |
+| Rack cylinder sliders (Phase 2) | 8 M3; not known whether the real slider has them | F13, F14 |
+
+**b. Wrong (58):**
+| What | Fix to try first | Joints |
+|---|---|---|
+| Z plate: the 10 rail holes sit 5 mm too low | move them up 5 in the plate drawing | F76, F77 |
+| X bearing riser: 2 holes 0.75 off | move them 0.75 | F92 |
+| Rack carriages: 16 screws M4 x 12 are 4 too long, they hit the bottom | M4 x 8 | F15 to F18 |
+| Tool forks: 14 screws M5 x 12 end inside the lock nut | M5 x 16 | F43 to F49 |
+| Z ballscrew nut: 6 screws M4 x 12 hold by only 2.9 | M4 x 16 (holds 6.9) | F115 |
+| 5 screws M6 x 12 at the bottom of the Z plate sit in 3 mm of metal | look at that part | F66 |
+| Spindle clamp: 3 screws M8 x 45 do not suit the holes | measure the real clamp first (`S03`) | F109 |
+| 2 screws M6 x 30 at Z 605 have nothing under the head | leftovers? look | F121, F122 |
+
+**c. Only the drawing (24):** heads drawn about 1 above their seat (F90, F97, F106); Y motors 0.38 too high against their plates (F07, F08); 4 belt plate screws over slots (F60, F61).
+
+**Two casting studs touch plate screws:** studs 1 and 4 (X -180 and 180, Y 80) against the plate screws at X -175 and 175, Y 85. Move them to Y 120, as line 3.1 says.
+
+**Not checked yet:** holes with no screw in them; screw counts against the parts list; the screws of the Z motor and its mount (the old ones were for another motor, no new ones are drawn); bench, enclosure and console, which have no screws. Sections 3 and 4 (tool and hand reach, order, covers last) are not started.
+
+**Run it again** (Fusion open with `Type_0_v6.1`): `python -X utf8 tools/twin/fusion_export.py FACES.json.gz`, then `python -X utf8 tools/twin/fastener_check.py FACES.json.gz PROBE.json --register docs/fasteners.csv`. Numbers are kept. `--plant` runs the planted faults.
+
 **Why.** The owner wants proof that every screw fits its hole and that a tool and a hand can really get there. The December test run could not show either.
 
 ## What the model has today
