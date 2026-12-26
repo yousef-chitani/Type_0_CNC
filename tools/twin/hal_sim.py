@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / "linuxcnc" / "type0"
 OUTS = {"estop_latch": ("ok-out", "fault-out"), "logic": ("or", "and"), "timedelay": ("out",), "not": ("out",),
-        "and2": ("out",), "or2": ("out",), "xor2": ("out",), "oneshot": ("out",)}
+        "and2": ("out",), "or2": ("out",), "xor2": ("out",), "oneshot": ("out",),
+        "sum2": ("out",), "wcomp": ("out", "under", "over")}
 
 
 def read_ini(path=CFG / "type0.ini"):
@@ -72,6 +73,10 @@ class Hal:
         s = self.pin2sig.get(pin)
         return self.sig[s] if s else bool(self.par.get(pin, 0))
 
+    def _num(self, pin, default=0.0):
+        s = self.pin2sig.get(pin)
+        return float(self.sig[s]) if s else self.par.get(pin, default)
+
     def _out(self, pin, v):
         s = self.pin2sig.get(pin)
         if s:
@@ -105,6 +110,11 @@ class Hal:
             elif kind == "and2": o(n + ".out", i(n + ".in0") and i(n + ".in1"))
             elif kind == "or2": o(n + ".out", i(n + ".in0") or i(n + ".in1"))
             elif kind == "xor2": o(n + ".out", i(n + ".in0") != i(n + ".in1"))
+            elif kind == "sum2":
+                o(n + ".out", self._num(n + ".in0") * self._num(n + ".gain0", 1.0) + self._num(n + ".in1") * self._num(n + ".gain1", 1.0) + self._num(n + ".offset"))
+            elif kind == "wcomp":
+                x, a, b = (self._num(f"{n}.{k}") for k in ("in", "min", "max"))
+                o(n + ".out", a < x < b); o(n + ".under", x <= a); o(n + ".over", x >= b)
             else: raise NotImplementedError(kind)
 
 

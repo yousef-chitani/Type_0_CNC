@@ -88,21 +88,25 @@ net y2-pos-fb  hm2_[HOSTMOT2]BOARD.0.stepgen.03.position-fb => joint.3.motor-pos
 # ---------------------------------------------------------------------------
 # Home sensors (E10) are PNP normally CLOSED: 24 V when clear, 0 V on target. So the "-not" pins.
 # DANGER: a broken wire, no 24 V or an unplugged sensor also reads "on target", and LinuxCNC then
-# starts homing BACKWARDS to clear the switch: Z moves DOWN. Before every first homing, check
-# that home-x, home-y, home-z and home-y2 all read FALSE.
+# starts homing BACKWARDS to clear the switch. Z would go DOWN, so Z refuses to start then, and X
+# and Y wait for Z (D-517). Before every first homing, still check that home-x, home-y, home-z
+# and home-y2 all read FALSE.
 net home-x           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-00-not
 net home-y           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-01-not
 net home-z           <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-02-not
 net home-y2          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-15-not
 net machine-power-ok <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-03
 # ALM wiring: ALM+ to +24 V, ALM- to the Mesa input (open-collector, 20 mA max at 5-24 V).
-# CHECK the ALM polarity on the bench: with the drive healthy, the input LED should be OFF.
-# If it is ON when healthy, change "input-0N" to "input-0N-not" here.
-net alarm-x          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-04
-net alarm-y          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-05
-net alarm-z          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-06
-net alarm-y2         <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-16
+# Set each drive's alarm output to be ON WHEN HEALTHY (drive software), so a broken wire or a dead
+# 48 V supply also reads as an alarm (D-515). Hence the "-not" pins.
+# CHECK on the bench: with the drive healthy, the input LED is ON; pull the wire: e-stop.
+net alarm-x          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-04-not
+net alarm-y          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-05-not
+net alarm-z          <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-06-not
+net alarm-y2         <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-16-not
 net coolant-flow-ok  <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-07
+# IN17: both contactors dropped out (their NC contacts in series), for the weld check (D-515)
+net both-dropped-out <= hm2_[HOSTMOT2]BOARD.0.7i76.0.0.input-17
 # Phase 2 (not wired yet): IN8 tool setter, IN9 door, IN10 air, IN11/12 tool clamped/released,
 # IN13 ATC index, IN14 ATC drive alarm.
 
@@ -120,12 +124,14 @@ setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.sink   0
 
 # OUT0: drive enable, CL57T ENA on all 4 drives in parallel (ENA+ to OUT0, ENA- to 0 V).
 # CL57T manual (V3.0): ENA accepts 4.5-24 V; "left unconnected = enabled"; for PNP
-# (sourcing) wiring the logic is reversed, i.e. 24 V on ENA = DISABLED. If the bench test
-# confirms this, set the invert below to 1. CHECK on the V4.1 drive (bench test step 8).
+# (sourcing) wiring the logic is reversed, i.e. 24 V on ENA = DISABLED. So the output is inverted
+# (D-515): with 0 the brake would free while the drives are off, and Z could drop.
+# CHECK on the V4.1 drive, with the Z brake wire off (bench test step 8).
 net drive-enable-out => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-00
-setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-00-invert 0
-# OUT1: Z brake coil (energised = released), through safety relay output 23-24 (D-93)
+setp hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-00-invert 1
+# OUT1: Z brake coil (energised = released), through a contact of each contactor (D-460)
 net z-brake-release  => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-01
 # OUT2: coolant pump interface relay (E23)
 net pump-on          => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-02
-# OUT3: spare (radiator fans dropped, D-135)
+# OUT3: "PC alive", holds the small relay that feeds both contactor channels (D-515)
+net pc-alive         => hm2_[HOSTMOT2]BOARD.0.7i76.0.0.output-03

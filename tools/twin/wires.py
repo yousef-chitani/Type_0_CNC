@@ -1,5 +1,5 @@
 """Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires.py
-state: ok | check (read on the part) | fix B (waits for the owner's yes) | gap (something is missing) | later (not in the first build)"""
+state: ok | check (read on the part) | gap (something is missing) | later (not in the first build)"""
 import csv, re
 from collections import Counter, defaultdict
 import hal_sim, safety_circuit as SC
@@ -56,9 +56,9 @@ def main():
         for a, b in (end(r), end(r)[::-1]):
             if a.startswith("MESA:TB6") or a.startswith("MESA:TB5"): used[a[5:]] = (b, r)
     want = {"home-x": "X HOME", "home-y": "Y1 HOME", "home-y2": "Y2 HOME", "home-z": "Z HOME", "machine-power-ok": "K2:64", "alarm-x": "DRV X:ALM-", "alarm-y": "DRV Y1:ALM-",
-            "alarm-y2": "DRV Y2:ALM-", "alarm-z": "DRV Z:ALM-", "coolant-flow-ok": "FLOW", "drive-enable-out": "ENA+", "z-brake-release": "K1:53", "pump-on": "PUMP RLY:A1"}
+            "alarm-y2": "DRV Y2:ALM-", "alarm-z": "DRV Z:ALM-", "coolant-flow-ok": "FLOW", "drive-enable-out": "ENA+", "z-brake-release": "K1:53", "pump-on": "PUMP RLY:A1", "both-dropped-out": "K2:22", "pc-alive": "K3:A1"}
     bad = [f"{p}: LinuxCNC has {s}, the list has {used.get(p, ('nothing',))[0]}" for p, s in pin.items() if want[s] not in used.get(p, ("",))[0]]
-    bad += [f"{p}: wired to {b}, not in LinuxCNC" for p, (b, r) in used.items() if p not in pin and r["state"] != "fix B"]
+    bad += [f"{p}: wired to {b}, not in LinuxCNC" for p, (b, r) in used.items() if p not in pin]
     joint = {"X": 0, "Y1": 1, "Z": 2, "Y2": 3}
     bad += [f"drive {d}: joint {j} is not on step channel {j}" for d, j in joint.items() if not re.search(rf"joint\.{j}\.motor-pos-cmd\s+=>.*stepgen\.0{j}\.position-cmd", text)]
     for r in now:

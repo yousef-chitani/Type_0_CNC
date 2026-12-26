@@ -25,13 +25,13 @@ BRAKE_HOLDS = 0.2 * 24                 # below this the brake is taken as grippi
 DT = 0.001
 AXES = {"x": 4, "y": 5, "z": 6, "y2": 16}
 
-BEST = "B + alarms that read healthy = on (recommended)"
+BEST = "as it is now: fix B, alarms that read healthy = on, enable inverted (D-515)"
 T0 = -1.0                              # LinuxCNC starts here; reset is first pressed at 0.5
 VARIANTS = {  # name: options
-    "as drawn": dict(),
+    "before D-515": dict(),
     "A: OUT3 feeds channel 1": dict(out3="ch1", weld=True, ena_inv=True),
     "B: OUT3 and a relay feed both channels": dict(out3="relay", weld=True, ena_inv=True),
-    "B, enable output as the file has it now": dict(out3="relay", weld=True),
+    "B, enable output not inverted": dict(out3="relay", weld=True),
     BEST: dict(out3="relay", weld=True, alm_safe=True, ena_inv=True),
     # wrong on purpose: the check must catch these
     "wrong: one e-stop contact": dict(out3="relay", weld=True, alm_safe=True, ena_inv=True, one_es=True),
@@ -42,25 +42,22 @@ VARIANTS = {  # name: options
 
 
 def hal_texts(o):
+    """The real files, which hold fix B since D-515; the other variants have parts of it taken out again."""
     m = (CFG / "machine.hal").read_text(encoding="utf-8")
     b = (CFG / "hm2.hal").read_text(encoding="utf-8")
+    p = "hm2_[HOSTMOT2]BOARD.0.7i76.0.0."
     def rep(t, a, c):
         assert t.count(a) == 1, (t.count(a), a)
         return t.replace(a, c)
-    if o.get("weld"):      # the proposed lines (both contactors must agree: exactly one of the two inputs on)
-        m = rep(m, "flow-fault-delay,vfd-comm-delay\n", "flow-fault-delay,vfd-comm-delay,contactor-check\n")
-        m += ("\nloadrt xor2 names=contactors-agree\naddf contactors-agree servo-thread\naddf contactor-check servo-thread\n"
-              "net machine-power-ok => contactors-agree.in0\nnet both-dropped-out => contactors-agree.in1\n"
-              "net contactors-ok contactors-agree.out => contactor-check.in\n"
-              "setp contactor-check.on-delay 1.0\nsetp contactor-check.off-delay 0.5\n")
-        m += "net pc-alive contactor-check.out\n" if not o.get("lock") else "net pc-alive-raw contactor-check.out\n"
-        p = "hm2_[HOSTMOT2]BOARD.0.7i76.0.0."
-        b += f"\nnet both-dropped-out <= {p}input-17\nnet {'estop-ok' if o.get('lock') else 'pc-alive'} => {p}output-03\n"
-    if o.get("alm_safe"):
+    if not o.get("weld"):
+        b = rep(rep(b, f"net both-dropped-out <= {p}input-17", ""), f"net pc-alive         => {p}output-03", "")
+    if o.get("lock"):
+        b = rep(b, f"net pc-alive         => {p}output-03", f"net estop-ok => {p}output-03")
+    if not o.get("alm_safe"):
         for n in AXES.values():
-            b = rep(b, f"input-{n:02d}\n", f"input-{n:02d}-not\n")
-    if o.get("ena_inv"):
-        b = rep(b, "output-00-invert 0", "output-00-invert 1")
+            b = rep(b, f"input-{n:02d}-not\n", f"input-{n:02d}\n")
+    if not o.get("ena_inv"):
+        b = rep(b, "output-00-invert 1", "output-00-invert 0")
     return m, b
 
 
@@ -292,8 +289,8 @@ def main():
     print(f"\n{'PASS' if caught else 'FAIL'} each circuit that is wrong on purpose fails a rule the recommended one passes ({len(jobs)} runs)")
     a, b, best = (list(verdict)[i] for i in (1, 2, 4))
     print("\nLines of docs/must-verify.md")
-    print(f"  FAIL 1.1 as drawn")
-    print(f"  {'PASS' if not any(verdict[best].values()) and caught else 'FAIL'} 1.1 with fix B and the two drive settings (simulated, not wired)")
+    print("  NOTE 1.1 the circuit before D-515 could not start")
+    print(f"  {'PASS' if not any(verdict[best].values()) and caught else 'FAIL'} 1.1 the circuit and the LinuxCNC files as they are now (simulated, not wired)")
     print(f"  {'PASS' if 24 / R_COIL <= OUT_MAX else 'FAIL'} 1.2 one coil takes {24 / R_COIL:.3f} A of the {OUT_MAX} A a Mesa output may give; both would take {48 / R_COIL:.2f} A")
     return 0 if caught and not any(verdict[best].values()) else 1
 

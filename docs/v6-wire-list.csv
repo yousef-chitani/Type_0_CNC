@@ -96,20 +96,20 @@ C20,,FUSE,F3 out,24V-S,1,0.82,dark blue,2,0.30,"square, 24V-S and FUSE not in th
 C20,,FUSE,F4 out,24V-I,1,0.82,dark blue,2,0.30,"square, 24V-I and FUSE not in the model",E13 18 AWG,ok,
 C20,,MESA,TB6-19,PUMP RLY,A1,0.82,dark blue,0.01,0.75,square + 0.2 m,E13 18 AWG,ok,
 C20,,PUMP RLY,A2,0V,4,0.82,dark blue,0.01,0.65,square + 0.2 m,E13 18 AWG,ok,
-C20,,MESA,TB6-20,K3,A1,0.82,dark blue,0.01,0.75,"square, K3 not in the model",E13 18 AWG,fix B,
-C20,,K3,A2,0V,5,0.82,dark blue,0.01,0.65,"square, K3 not in the model",E13 18 AWG,fix B,
-C20,,24V-S,2,K3,11,0.82,dark blue,0.45,0.65,"square, 24V-S and K3 not in the model",E13 18 AWG,fix B,
-C30,C30,K3,14,E-STOP,11,0.5,1,0.45,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
-C30,,E-STOP,11,E-STOP,21,0.5,link,0.45,0.05,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,link at the button
-C30,,E-STOP,12,RESET,13,0.5,link,0.23,0.15,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,link in the console
-C30,,E-STOP,22,RESET,23,0.5,link,0.23,0.15,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,link in the console
-C30,C30,RESET,13,K1,13,0.5,2,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
-C30,C30,RESET,14,K1,14,0.5,3,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
-C30,C30,RESET,23,K2,13,0.5,4,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
-C30,C30,RESET,24,K2,14,0.5,5,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",fix B,contact marks: read them on the button
-C20,,K1,14,K1,A1,0.82,dark blue,0.23,0.15,link,E13 18 AWG,fix B,
+C20,,MESA,TB6-20,K3,A1,0.82,dark blue,0.01,0.75,"square, K3 not in the model",E13 18 AWG,ok,
+C20,,K3,A2,0V,5,0.82,dark blue,0.01,0.65,"square, K3 not in the model",E13 18 AWG,ok,
+C20,,24V-S,2,K3,11,0.82,dark blue,0.45,0.65,"square, 24V-S and K3 not in the model",E13 18 AWG,ok,
+C30,C30,K3,14,E-STOP,11,0.5,1,0.45,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,contact marks: read them on the button
+C30,,E-STOP,11,E-STOP,21,0.5,link,0.45,0.05,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,link at the button
+C30,,E-STOP,12,RESET,13,0.5,link,0.23,0.15,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,link in the console
+C30,,E-STOP,22,RESET,23,0.5,link,0.23,0.15,link,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,link in the console
+C30,C30,RESET,13,K1,13,0.5,2,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,contact marks: read them on the button
+C30,C30,RESET,14,K1,14,0.5,3,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,contact marks: read them on the button
+C30,C30,RESET,23,K2,13,0.5,4,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,contact marks: read them on the button
+C30,C30,RESET,24,K2,14,0.5,5,0.23,1.50,model,"NOT BOUGHT: 6-core 0.5 mm2, 1.5 m",ok,contact marks: read them on the button
+C20,,K1,14,K1,A1,0.82,dark blue,0.23,0.15,link,E13 18 AWG,ok,
 C20,,K1,A2,0V,6,0.82,dark blue,0.23,0.75,square + 0.2 m,E13 18 AWG,ok,
-C20,,K2,14,K2,A1,0.82,dark blue,0.23,0.15,link,E13 18 AWG,fix B,
+C20,,K2,14,K2,A1,0.82,dark blue,0.23,0.15,link,E13 18 AWG,ok,
 C20,,K2,A2,0V,7,0.82,dark blue,0.23,0.80,"square, K2 not in the model",E13 18 AWG,ok,
 C21,,MESA,TB6-18,K1,53,0.82,dark blue,0.19,0.80,square + 0.2 m,E13 18 AWG,ok,
 C21,,K1,54,K2,53,0.82,dark blue,0.19,0.25,"square, K2 not in the model",E13 18 AWG,ok,
@@ -123,7 +123,7 @@ C20,,K1,64,K2,63,0.82,dark blue,0.01,0.25,"square, K2 not in the model",E13 18 A
 C20,,K2,64,MESA,TB6-4,0.82,dark blue,0.01,0.85,"square, K2 not in the model",E13 18 AWG,ok,
 C20,,24V-S,4,K1,21,0.82,dark blue,0.01,0.70,"square, 24V-S not in the model",E13 18 AWG,ok,
 C20,,K1,22,K2,21,0.82,dark blue,0.01,0.25,"square, K2 not in the model",E13 18 AWG,ok,
-C20,,K2,22,MESA,TB5-2,0.82,dark blue,0.01,0.85,"square, K2 not in the model",E13 18 AWG,fix B,
+C20,,K2,22,MESA,TB5-2,0.82,dark blue,0.01,0.85,"square, K2 not in the model",E13 18 AWG,ok,
 C30,,RED STOP,?,?,?,?,?,0,0.00,none,E34,gap,the button is in the parts list and on the panel (D-477) but in no circuit
 C40,,PE,stud,BACKPLATE,stud,1.5,green-yellow,0,0.10,bolted,E13 1.5 mm2,ok,
 C40,,PE,stud,DIVIDER,stud,1.5,green-yellow,0,0.50,square + 0.2 m,E13 1.5 mm2,ok,
