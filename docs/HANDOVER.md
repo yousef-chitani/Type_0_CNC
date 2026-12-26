@@ -6,7 +6,7 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 26 Dec 2026 (120th session, task 40): six checks by parallel agents, no choices made
+## 26 Dec 2026 (120th session, task 40): checks by parallel agents, no choices made
 - **Done (owner asked for short tasks by agents before the weekly reset at 02:00):** lines 3.4 to 3.9, 4.7 and 4.10 of `docs/must-verify.md` have results, none is ticked; `hm2.hal` was checked against the LinuxCNC source. Notes: `docs/superpowers/specs/2026-12-26-*.md`; scripts: `tools/twin/`. Calculated only: nothing measured. No BOM, Fusion, HAL or decision change, no D-number used.
 - **LinuxCNC would not start on the real board.** `hm2.hal` writes `[HOSTMOT2]BOARD.0`; LinuxCNC reads the dots as part of the name (`halcmd.c`, 2.9). 70 lines need `[HOSTMOT2](BOARD).0`. The simulator could not show it because it replaces that file. Also: a dead network link does not raise `board-fault`. The fix for both is ready on branch `agent/hm2-fix` (`d50d1de`), tested with `tools/twin/` only, never in LinuxCNC. Safety-related: merge only on the owner's yes, then run `sim/test_sim.py` on a LinuxCNC PC.
 - **Spindle drive (task 19):** the drive in the parts list needs `hy_gt_vfd`, not `hy_vfd`. On its factory setting (PC.05 = 1) the spindle keeps running when the serial link drops and LinuxCNC cannot stop it. Exact lines and settings: `2026-12-26-vfd-driver.md`. Not changed: owner's yes first.
@@ -15,9 +15,8 @@
 - **Mould (3.4):** the casting is exactly as wide as the gap between the Y tubes: make the mould about 648 wide. Wall to floor screws every 50, not 100 (second check).
 - **Vents, lifting, drain (3.5, 3.8, 3.9) fail as drawn, each with a fix:** 20 vent holes in the plate, four people or a hoist, and a little more fall behind the rack plinths. The BOM buys a rear splash wall (`N02`) that was not found in the Fusion export.
 - **Keyboard board: fit to order** (`2026-12-26-keyboard-board-check.md`); buy a real Raspberry Pi Pico or measure the DollaTek board before the housing is printed.
-- **Tool movement (4.7):** ±0.02 is likely only for light finishing cuts.
+- **Tool movement (4.7):** ±0.02 is likely only for light finishing cuts. A thicker tram plate gains little (15 mm: 2 to 8 µm at 200 N): measure clamp `S03` before ordering it.
 - **For task 41 (parts list, not changed here):** the shortages in `2026-12-26-fastener-counts.md`; `F22` needs PIR board and its "24-hour post-cure" is wrong.
-- **Not back yet when this was written:** tram plate thickness (`agent/tram-plate`).
 - **Exact next step:** the owner's yes or no on the `hm2.hal` fix and on the spindle drive lines; then as before: put the wrong and missing holes right in `Type_0_v6.1`, the casting first (`.claude/NEXT_PROMPT.md`, "2. Assembly").
 
 ## 26 Dec 2026 (119th session, task 40): safety fixes in, every screw checked against its hole

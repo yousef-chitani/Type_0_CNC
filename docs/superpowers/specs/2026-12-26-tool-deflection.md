@@ -1,5 +1,7 @@
 # How far the tool moves under load, and speeds to avoid (26 Dec 2026)
 
+> **Corrected 26 Dec by a plate model (`2026-12-26-tram-plate.md`):** the 12 mm tram plate bends 8 to 25 µm in Y at 200 N, not 6 to 50, and 20 mm bends 1.6 to 2.3 times less, not 4.6. Y totals become 64 to 173 at 200 N and 16 to 43 at 50 N. The 20 N row and the "without the tool" columns below still use the old figure.
+
 **Result: ±0.02 is likely at 20 N, not shown at 50 N, and not met at 200 N.** This is push by the cut only; rail straightness, squareness and heat come on top (`docs/v6-part-a-checks.md`, A6 part 2). Script: `python -X utf8 tools/twin/tool_deflection.py`. Calculated, nothing measured.
 
 Movement at the tool tip in µm, stiffest to softest guess, over all Z heights, 6 mm carbide mill 25 out of the nut:
