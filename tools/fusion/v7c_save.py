@@ -1,6 +1,8 @@
 """Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
 
-    python -X utf8 tools/fusion/v7c_save.py "note"      # without a note: only says how it stands"""
+    python -X utf8 tools/fusion/v7c_save.py "note"      # without a note: only says how it stands
+
+Right after a save the number may still be the old one: run it again without a note."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "twin"))
 from fusion_export import Fusion

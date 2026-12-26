@@ -2,7 +2,7 @@
 
 ## Context (≤5 lines)
 You are v7C: Claude's v7 of the mill, on branch `claude/v7c`, in the worktree `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Work there, not in the main folder.
-The CAD plan is finished: `Type_0_v7C` version 10 in Fusion has the whole machine, every check passes, total £5,501.15 (limit £5,500; up to £5,504 accepted, D-552).
+The CAD plan is finished: `Type_0_v7C` version 11 in Fusion has the whole machine, every check passes, total £5,501.58 (limit £5,500; up to £5,504 accepted, D-552).
 Gemini makes its own v7 (`Type_0_v7G`): do not read or copy its plan, and stay out of its files and document.
 
 ## Needs the owner first
@@ -13,7 +13,7 @@ Gemini makes its own v7 (`Type_0_v7G`): do not read or copy its plan, and stay o
 - [ ] Put LiMo's answers in. If the housing or nut differs, the rollers change: `tools/fusion/v7c_rollers.py` (check first, then draw).
 - [ ] Stiffness of the bolted joints with the bolts drawn: bed (line 7), and beam to Y rollers (one front brace and five bolts a side; never calculated).
 - [ ] v7C limits for LinuxCNC: the forbidden zones in plan task 9. Travel ends: X block 453.2 to the right bearing riser, Y rear 1.1 spare.
-- [ ] If the owner agrees: drilling sheets and a cut list for the 25 steel pieces, from the model.
+- [ ] If the owner agrees: drilling sheets and a cut list for the 25 steel pieces, from the model. Four are ordered long and filed (design section 5).
 
 ## Files to load
 - Plan `docs/superpowers/plans/2026-12-26-v7c-cad.md`: tasks 4 and 9. Design `docs/superpowers/specs/2026-12-26-v7c-design.md`: sections 3.2, 5 and 7.

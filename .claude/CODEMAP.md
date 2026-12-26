@@ -21,7 +21,7 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (330 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (331 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
@@ -29,25 +29,25 @@ cad/  (330 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
   v6/  (88 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
-  v7c/  (4 files)
+  v7c/  (5 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (295 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (297 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (30 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (2 files)
+  v7c/  (4 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (133 files)  # calc scripts, BOM generators, hook
+tools/  (135 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (55 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (56 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
   twin/  (18 files)
 ```
@@ -260,7 +260,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(table)
 - `tools/fusion/v7c_plates.py` (152) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
 - `tools/fusion/v7c_rack.py` (148) Type_0_v7C, CAD task 6: the tool rack without bent sheet (design section 3.4), component "Tool rack (v7C)".
-- `tools/fusion/v7c_save.py` (17) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
+- `tools/fusion/v7c_rollers.py` (162) Type_0_v7C, CAD task 4: Y and X rollers from plain tube, in "Rollers (v7C)".
+- `tools/fusion/v7c_save.py` (19) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
 - `tools/fusion/v7c_screws.py` (107) Type_0_v7C, CAD task 8: rails, beam holes and screws put right, in "Rails and screws (v7C)".
 - `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
@@ -381,6 +382,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   main()
 - `tools/v7c_nest.py` (81) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
+- `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
+  rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)
 - `tools/v7c_travel.py` (102) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
   group(path, name, l), suspects(rows, as_), pieces(rows), grid(w, n)
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  

@@ -12,7 +12,7 @@ F36,plan,4.79,0,none,No cast-in cylinder mount inserts,design 3.1
 X30,plan,4.68,0,none,14 mm drill was for the casting,design 3.1
 X25,plan,3.98,0,none,Y frame no longer screwed to a base plate,design 3.1
 G17,plan,115.20,0,none,No 6 mm base plate,design 3.1
-G16,plan,147.93,312.34,live,"All frame steel cut to length, 18 pieces, 16 cuts paid (2 free per order): Y tubes, beam, 4 cross tubes, 4 risers, Y and X roller tubes, 2 angles, 2 braces","K I Metals live prices 26 Dec 2026, lengths from the model: table in design section 5; free cuts: G16 line of docs/bom.csv"
+G16,plan,147.93,312.40,live,"All frame steel cut to length, 18 pieces, 16 cuts paid (2 free per order): Y tubes, beam, 4 cross tubes, 4 risers, Y and X roller tubes, 2 angles, 2 braces","K I Metals live prices 26 Dec 2026, lengths from the model: table in design section 5; free cuts: G16 line of docs/bom.csv"
 M17,plan,195.75,0,none,Y rollers are cut tube (in G16),design 3.2
 M18,plan,88.11,0,none,X roller is cut tube (in G16),design 3.2
 M19,plan,87.32,0,none,No machined plates to deliver,design 3.2
@@ -36,7 +36,7 @@ N01,plan,184.62,54.27,live,"Bellows 35.60, hinges 11.38, catches 2.79 kept; foam
 N02,plan,159.30,181.43,estimate,"Plus a 5 mm foam PVC floor 650 x 710 (17.40), side and front walls down to the floor and a new rear wall (4.73, D-552), by area from the four panels already priced",N02 line
 M12,plan,229.31,0,none,No JLCCNC order: plates come cut to size (C01),design 3.3
 M11,plan,90.62,108.56,list,"Same fixture plate, now with its own delivery (17.94)","M11 line, 26 Dec 2026"
-C01,plan,,42.76,live,"Plates and risers sawn from flat bar, same delivery as G16: Z plate, tram plate, 3 bearing risers, 2 belt plates; owner drills them. 130 x 12 and 80 x 6 by weight at the same price per kg",K I Metals live prices 26 Dec 2026: table in design section 5
+C01,plan,,43.13,live,"Plates and risers sawn from flat bar, same delivery as G16: Z plate, tram plate, 3 bearing risers, 2 belt plates; owner drills them. 130 x 12 and 80 x 6 by weight at the same price per kg",K I Metals live prices 26 Dec 2026: table in design section 5
 S01,plan,1154.36,1172.85,quote,Same Jianken quote of 1500 USD at the exchange rate of 26 Dec 2026,docs/bom-cost-cut.md item 8
 X01FX,plan,,20.56,estimate,LiMo rails and screws at the exchange rate of 26 Dec 2026,docs/bom-cost-cut.md item 8
 D01,plan,,20.00,estimate,Deliveries that no page shows (E36 from Germany; E32 and E06),docs/bom-cost-cut.md item 6

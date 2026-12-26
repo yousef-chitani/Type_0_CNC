@@ -6,10 +6,10 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 26 Dec 2026 (128th session, task 43): v7C CAD finished, tasks 4 to 11 done, £5,501.15 (D-553 to D-558)
-- **Fusion:** `Type_0_v7C` has the whole machine: bed, flat-bar plates, rollers, tool rack, bench, timber enclosure, cables, every screw. Version 10. `Type_0_v6.1` still version 24; `docs/bom.csv` not changed; `Type_0_v7G` not touched.
+## 26 Dec 2026 (128th session, task 43): v7C CAD finished, tasks 4 to 11 done, £5,501.58 (D-553 to D-558)
+- **Fusion:** `Type_0_v7C` has the whole machine: bed, flat-bar plates, rollers, tool rack, bench, timber enclosure, cables, every screw. Version 11. `Type_0_v6.1` still version 24; `docs/bom.csv` not changed; `Type_0_v7G` not touched.
 - **Checked:** `python -X utf8 tools/v7c_check.py` (about 4 minutes, Fusion open) runs every check: v6.1's parts all accounted for, no overlaps, order of assembly, every screw in a hole with a thread or nut, travel 452 x 452 x 220 clear, sheets and timber fit, budget, code map.
-- **Money:** £5,501.15, £1.15 over, inside the £4 the owner accepted (D-552). £351 of it stands on lines with an estimate in them. **Not in it:** the three far-end bearing risers (printed first; £8.04 more in steel, which goes over £5,504), a countersink, spare timber.
+- **Money:** £5,501.58, £1.58 over, inside the £4 the owner accepted (D-552). £351 of it stands on lines with an estimate in them. **Not in it:** the three far-end bearing risers (printed first; £8.04 more in steel, which goes over £5,504), a countersink, spare timber.
 - **Sketches for the owner:** `docs/v7c/bed_sketch.png`, `docs/v7c/rollers_sketch.png`. The owner has not seen D-553 to D-558 yet.
 - **Not proved:** stiffness of the bolted joints (bed, and beam to rollers), sag of the printed rack arches, seal of tub and enclosure, a spanner in the real tube, LiMo's nut and housing as delivered.
 - **For the LinuxCNC limits:** two zones where a long tool hits the parked rack or the front tub wall, same in v6.1: plan, task 9.
