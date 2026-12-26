@@ -56,7 +56,7 @@ tools/  (99 files)  # calc scripts, BOM generators, hook
   rules, last D-number) → the task file. `docs/HANDOVER.md` = last two sessions; older in
   `docs/handover-archive.md`.
 - **Keyboard firmware (QMK, never compiled):** `firmware/keyboard/type0_60/` (readme inside); board: `cad/pcb/`.
-- **Owner's list:** `docs/owner-todo.txt`. **Dated plan:** `docs/commissioning-timeline.md`; the eight orders: `docs/phase1-schedule.md` (check: `python tools/bom_orders.py`). Open design issues: `docs/design-issues.md`,
+- **Owner's list:** `docs/owner-todo.txt`. **Dated plan:** `docs/commissioning-timeline.md`; the eight orders: `docs/phase1-schedule.md` (check: `python tools/bom_orders.py`). Cost cuts, task 42: `docs/bom-cost-cut.md`. Open design issues: `docs/design-issues.md`,
   `docs/open-questions.md`, `docs/spec-gaps.md`.
 - **BOM edit:** `docs/bom.csv` → hook `tools/bom_hook.py` (PostToolUse on Write|Edit, in
   `.claude/settings.json`) → the 5 generators.

@@ -87,7 +87,7 @@
 | 5.3 | [ ] LinuxCNC drives this spindle drive, and the spindle stops when the link is lost | SIM the logic, **TEST** the drive | The setup still loads the driver for a different model | `electrical.md` §6 |
 | 5.4 | [ ] The pull stud type; antifreeze allowed in the spindle | ASK Jianken | Pull stud asked 12 Dec, no answer | `owner-todo.txt` |
 | 5.5 | [ ] The water loop keeps the spindle cool for a normal job | SIM | Accepted: about 1 to 2 hours of hard cutting | D-135 |
-| 5.7 | [ ] The air parts that are bought fit the panel, and their threads fit the fittings | SIM, ASK | The panel is drawn with SMC parts (Rc 1/8 and 1/4). The parts are chosen (D-540), the panel is not redrawn yet; before that `P06` has the threads the wrong way round for the SMC ones | D-410, `P01` |
+| 5.7 | [ ] The air parts that are bought fit the panel, and their threads fit the fittings | SIM, ASK | The panel is drawn with SMC parts (Rc 1/8 and 1/4). The parts are chosen (D-540, fittings R 1/4); the panel is not redrawn for them yet | D-410, `P01` |
 
 ## Order 7: 6 to 12 Sep 2027, £847.00 (system test: tool rack, holders, tooling)
 | # | Verify | How | State today | Source |

@@ -6,6 +6,14 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (120th session, task 41): air set in the list, price checks for the whole list sent
+- **Branch:** `claude/exciting-bhaskara-ade2a4`, pushed; it holds `claude/build-stages-336518`. Merge into main only on the owner's yes; fetch first.
+- **Done:** D-540, the £182.86 air set, is in `docs/bom.csv`. Old total £7,229.68, **new total £7,262.97**; order 6 £1,939.96, short by £322.71 there and £1,622.85 in all. Every total and the five generators follow it. `python tools/bom_orders.py` and `python tools/codemap.py --check` pass.
+- **Sent:** ten price checks to Antigravity, £6,942.57 of the list, queued one after another. Task ids, first finds and price rises: `docs/bom-cost-cut.md`.
+- **Not done:** no saving is approved or in the list. No Antigravity answer is read or checked yet. `X18`, `X20`, `X21` are not checked. The full figures of the first finds are not checked.
+- **Waits for the owner:** ten chats at once needs a change to the bridge (one at a time, 10 an hour now).
+- **Exact next step:** new session, read `docs/bom-cost-cut.md`, read the answers in the outbox in that order, check each figure used with curl, then show the savings in batches, orders 1 and 2 first. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
+
 ## 26 Dec 2026 (119th session, task 41): stages and eight orders are in every file
 - **Branch:** `claude/build-stages-336518`, pushed; main (`claude/hopeful-sagan-28twty`) is merged into it. Merge back only when the owner says yes; fetch first.
 - **Done:** Phase 1, Phase 2 and the waves are gone. `docs/bom.csv` has `stage` and `order`; the schedule, timeline, run-up page, owner list, requirements and must-verify follow it. Decisions D-534 to D-539. The file names (`phase1-*`, `wave1-order-sheet.md`) are kept so that links work.
@@ -16,21 +24,6 @@
 - **No price yet:** `F37`, `F38` (need the mould drawing), `F39` (needs the measured tubes), `X29` (needs a count from the model).
 - **For the CAD session:** `Type_0_v6.1` still has M8 x 45 plate screws and no inserts, studs or tapped strips (D-534, D-535).
 - **Exact next step:** the owner's yes or no to the air set in `docs/wave-review-2026-12-25.md`, "Air set for order 6" (£182.86, order 6 +£33.29). On a yes: change `P01` to `P07`, record it as D-540 (amends D-410), run the generators, and change every order 6 total (`python tools/bom_orders.py` checks the schedule table only). Then the owner's yes to merge. The next task for a new session stays the one in `.claude/NEXT_PROMPT.md` (task 40's file).
-
-## 25 Dec 2026 (118th session, task 40): electronics simulated; fixes wait for the owner
-- **Done:** every line of part 1 has a result, in `docs/must-verify.md` (1.1 to 1.4, 2.1 to 2.5). Details, limits and assumed values: top of `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Checks: `tools/twin/` (all together under a minute). Simulated or calculated only: nothing is wired or measured, nothing was ordered, no e-stop, brake, BOM or CAD change. No D-number used.
-- **Pass:** motor torque on all axes with the maker's curves, also for the Z motor that is in stock (`24E1KBK20-30`); size of the 48 V supply; Mesa pins against LinuxCNC.
-- **Fail, with a fix each, for the owner:**
-  1. **Safety circuit (1.1):** cannot start as drawn. Fix B passes: Mesa OUT3 switches a small relay that feeds both contactors, plus two drive settings.
-  2. **Plug (2.3):** up to 19 A at full spindle power. Keep the plug and hold the spindle to about 900 W, or a 16 A circuit.
-  3. **Bay heat (2.4):** 18 to 39 K over the shed when closed. An inlet and an outlet, about 141 cm² each.
-  4. **Red stop button:** in no circuit. Leave it out.
-  5. **LinuxCNC (1.3) passes, 33 of 33 in three runs,** but shows two risks: a stuck Y home sensor lets one Y motor drive on for 500 mm; after an e-stop the axes still count as homed. Tested fixes: e-stop at 5 mm between Y1 and Y2 (`machine.hal`), `VOLATILE_HOME = 1` (`type0.ini`). Not tried together with fix B.
-- **Branch to merge, only on the owner's yes:** `claude/admiring-pasteur-e2ncuv` (8a3dccf: the LinuxCNC report, its output, 7 new checks). It conflicts only in `.claude/CODEMAP.md`: run `tools/codemap.py`.
-- **For task 41 (parts list, not changed here):** one more `E23`-type relay (fix B); 8 cables in no line; 10 m more 18 AWG; about 3 m of 2.5 mm² for the spindle circuit; a joint for the console's earth. Lengths: the design page, "Wires".
-- **Not verified:** `hm2.hal` with the real board, Z at 400 steps/mm. The CL57T V4.1 manual (the maker's site refuses automated readers). The current the drives keep while braking. `E21` is 2 NO (basket). Flow of fan `E18`.
-- **Found for part 2:** the second contactor, the fuse terminals and the small relay are not in `Type_0_v6.1`; ways in for the pump leads, the network lead and the spindle drive's data cable are not drawn.
-- **Exact next step:** the owner's yes or no on the three safety fixes (fix B, 5 mm Y check, `VOLATILE_HOME`), then put them in together (D-515) and test again. Then part 2, assembly: `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
