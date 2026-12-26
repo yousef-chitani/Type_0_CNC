@@ -2,6 +2,22 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (121st session, task 40): hole fixes scripted, not in the model yet (D-520)
+- **`Type_0_v6.1` is still version 23, with none of the fixes.** Fusion crashed at 02:08 while hole faces were being moved, before anything was saved. After the restart no document was open. An unsaved "Untitled" document (not Claude's) was open at the crash.
+- **The screw check has not been run again:** still 416 screws, 251 fit, 13 suppliers' own, 152 do not. No sketch yet.
+- **The planned Z plate fix was wrong (D-520).** The plate's rail holes are right; the drawn 350 rails are wrong. The rack rails are the same, so **the casting needs 12 M4 holes at Y 351 to 651 every 60, not 10.**
+- **Done:** `tools/fusion/v61_holes_right.py` holds every position and fix. The two M6 holes in both BF12 riser STEP files are moved 0.75 (all three risers had the fault). `fastener_check.py` keeps a screw's number when its length or place changes; tested only on the old model, where the register came out the same.
+- **Tried so far:** 56 holes passed the read-only check with the old M4 places. The casting and tube stages ran once before the crash and removed the right amount of metal. Never tried: the new M4 places, and the rail, riser and screw length stages.
+- **Found, nothing changed:**
+  - The 12 casting studs only touch the base plate; no fixing is drawn. Studs 2 and 3 leave 8.4 to the plate screw holes at X -75 and 75, so the M8 inserts (not chosen) must be slim, or shorter than 28. The 2 rack strips are not drawn; the 2 front corner blocks are still on the casting.
+  - The rack carriages are drawn 4 too low on their rails, so the rack and its tools would sit 4 higher than drawn.
+  - F13 and F14 (8 M3 in the rack cylinder sliders) are left out: the model has them 16 x 16 and 6 deep, SMC's American table (NCY3B10) says 28.7 x 16 and 4.6 deep. The metric CY3B10 is not confirmed.
+  - M4 x 8 in the rack carriages reaches exactly the 5 mm thread depth: a thin washer helps. The Y tubes are drawn with 6.3 walls, 6.0 is bought. 4 M6 x 50 for the Y BF12 blocks are not drawn.
+- **For task 41 (parts list, not changed here):** `X18` needs 12 M4 x 20 for the rack rails, not 10. The Z rails' 12 M4 x 16 are right.
+- **Questions for the owner, to go with the sketch:** how the studs are fixed to the base plate; which M8 insert; draw the rack strips; 20 vent holes of 8 in the base plate; more tube screws between the tube ends; a thicker tram plate; raise the rack carriages 4.
+- **Exact next step:** the owner opens `Type_0_v6.1` in Fusion, then the steps under "2. Assembly" in `.claude/NEXT_PROMPT.md`, in a new session.
+
+
 ## 26 Dec 2026 (120th session, task 40): checks by parallel agents, `hm2.hal` put right (D-519)
 - **Done (owner asked for short tasks by agents before the weekly reset at 02:00):** lines 3.4 to 3.9, 4.7 and 4.10 of `docs/must-verify.md` have results, none is ticked; `hm2.hal` was checked against the LinuxCNC source. Notes: `docs/superpowers/specs/2026-12-26-*.md`; scripts: `tools/twin/`. Calculated only: nothing measured. No BOM or Fusion change. One decision: D-519.
 - **LinuxCNC would not start on the real board.** `hm2.hal` writes `[HOSTMOT2]BOARD.0`; LinuxCNC reads the dots as part of the name (`halcmd.c`, 2.9). 70 lines need `[HOSTMOT2](BOARD).0`. The simulator could not show it because it replaces that file. Also: a dead network link does not raise `board-fault`. **Both are fixed and merged on the owner's yes (D-519).** Tested with `tools/twin/` only, never in LinuxCNC. Left: add a `link-lost` check to `sim/test_sim.py` and run it on a LinuxCNC PC; at the bench, pull the network cable and expect an e-stop on the screen.

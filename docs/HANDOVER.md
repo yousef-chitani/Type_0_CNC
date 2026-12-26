@@ -6,6 +6,14 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (123rd session): Y cables as a hanging loop, X keeps its chain (D-547)
+- **Done, on the owner's yes:** a maintenance fitter advised hanging loops instead of cable chains. Calculated for this machine: Y fits (about 20 clear, tightest bend 75 to 90), X does not (needs 655, has 620). Recorded in D-547, `docs/v6-cable-schedule.md` ("Y axis as a hanging loop"), line 5.8 of `docs/must-verify.md` and the note of `E14`. Script `tools/v6_hanging_loop.py`, sketch `docs/sketches/v6-y-hanging-loop.png`.
+- **Not changed:** `Type_0_v6.1` still shows the Y chain and its four supports; `E14` stays 2 m, £59.18.
+- **Assumed, not measured:** the bundle's thickness, weight and stiffness, 460 of travel. **Not checked:** the clamps' brackets, and how the lines get from the moving clamp to the X chain.
+- **Order of buying:** the chain is in order 5 (28 June), the spindle hose in order 6 (August). Test with a similar hose, or order one metre of chain first.
+- **Commits:** the loop's files came in with `3c5a425` ("three delivery fixes"), because two sessions worked in one folder at the same moment.
+- **Exact next step:** the hose test (method and pass marks in `docs/v6-cable-schedule.md`), any time before 28 June. The next task for a new session stays the one in `.claude/NEXT_PROMPT.md`.
+
 ## 26 Dec 2026 (122nd session, tasks 41 and 42): cost pass done, whole list £6,829.16, merged into main
 - **Merged into main** (`claude/hopeful-sagan-28twty`) on the owner's yes, 26 Dec: tasks 41 and 42, from `claude/build-stages-336518` and `claude/exciting-bhaskara-ade2a4`. Six notes files clashed; both sides are kept.
 - **Done:** air set (D-540), then two batches of savings, all approved by the owner on 26 Dec: D-541, D-542 (orders 1 and 2) and D-543 to D-545 (orders 3 to 8), and three delivery fixes (D-546, +£6.21). **£7,262.97 to £6,829.16, £433.81 less.** Orders 1 to 3 leave £122.17 of January (the fixture plate `M11` moved from order 7 to 2); order 6 is £151.62 short, all eight £1,189.04. Every line that costs money has a result in `docs/bom-cost-cut.md`.
@@ -16,22 +24,6 @@
 - **For task 40:** `docs/electrical.md` line 53 still names the red button; `docs/v6-wire-list.csv` (`tools/twin/wires.py`) still takes the mains wire from `E13`, it comes from `E35` now.
 - **For the parts list, from main's screw count and mould review, not done here:** `X18` needs 12 M4 x 20, not 10; the short and missing screws of `2026-12-26-fastener-counts.md`; the 3 M8 x 45 of the spindle clamp, in no line since D-534 (the plate screws are M8 x 30 now); the `X25` note says to screw the Y tubes on before the pour, the review says after; the tent fails as bought (`F22`) and needs a second cut-out.
 - **Exact next step (parts list):** price the screws above and `X29` together, and show the owner. For the machine: the 121st entry below. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
-
-## 26 Dec 2026 (121st session, task 40): hole fixes scripted, not in the model yet (D-520)
-- **`Type_0_v6.1` is still version 23, with none of the fixes.** Fusion crashed at 02:08 while hole faces were being moved, before anything was saved. After the restart no document was open. An unsaved "Untitled" document (not Claude's) was open at the crash.
-- **The screw check has not been run again:** still 416 screws, 251 fit, 13 suppliers' own, 152 do not. No sketch yet.
-- **The planned Z plate fix was wrong (D-520).** The plate's rail holes are right; the drawn 350 rails are wrong. The rack rails are the same, so **the casting needs 12 M4 holes at Y 351 to 651 every 60, not 10.**
-- **Done:** `tools/fusion/v61_holes_right.py` holds every position and fix. The two M6 holes in both BF12 riser STEP files are moved 0.75 (all three risers had the fault). `fastener_check.py` keeps a screw's number when its length or place changes; tested only on the old model, where the register came out the same.
-- **Tried so far:** 56 holes passed the read-only check with the old M4 places. The casting and tube stages ran once before the crash and removed the right amount of metal. Never tried: the new M4 places, and the rail, riser and screw length stages.
-- **Found, nothing changed:**
-  - The 12 casting studs only touch the base plate; no fixing is drawn. Studs 2 and 3 leave 8.4 to the plate screw holes at X -75 and 75, so the M8 inserts (not chosen) must be slim, or shorter than 28. The 2 rack strips are not drawn; the 2 front corner blocks are still on the casting.
-  - The rack carriages are drawn 4 too low on their rails, so the rack and its tools would sit 4 higher than drawn.
-  - F13 and F14 (8 M3 in the rack cylinder sliders) are left out: the model has them 16 x 16 and 6 deep, SMC's American table (NCY3B10) says 28.7 x 16 and 4.6 deep. The metric CY3B10 is not confirmed.
-  - M4 x 8 in the rack carriages reaches exactly the 5 mm thread depth: a thin washer helps. The Y tubes are drawn with 6.3 walls, 6.0 is bought. 4 M6 x 50 for the Y BF12 blocks are not drawn.
-- **For task 41 (parts list, not changed here):** `X18` needs 12 M4 x 20 for the rack rails, not 10. The Z rails' 12 M4 x 16 are right.
-- **Questions for the owner, to go with the sketch:** how the studs are fixed to the base plate; which M8 insert; draw the rack strips; 20 vent holes of 8 in the base plate; more tube screws between the tube ends; a thicker tram plate; raise the rack carriages 4.
-- **Exact next step:** the owner opens `Type_0_v6.1` in Fusion, then the steps under "2. Assembly" in `.claude/NEXT_PROMPT.md`, in a new session.
-
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
