@@ -10,15 +10,15 @@ Per side 6 block screws, not 8: the two at Y 538 sat under the cylinder's slider
 along the stroke, and the spindle over all 14 tools."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from v7c_lib import COMMON, Fusion, say
+from v7c_lib import COMMON, TT, Fusion, say
 
 REPLACED = {"rack bridge, forks and shims: steel angle, printed arches and forks": [252, 253, 254] + list(range(233, 240)),
             "rack screws: other lengths, drawn again": list(range(1758, 1774)) + list(range(1782, 1810))}
 
-DATA = COMMON + r'''
+DATA = COMMON + "TT = %r\n" % TT + r'''
 NAME = "Tool rack (v7C)"
-XT, YF, YR = [56*k for k in range(-3, 4)], 513.0, 577.99       # tool places, parked; the rack comes 155.3 forward (D-435)
-STROKE = 155.3
+XT, YF, YR = [56*k for k in range(-3, 4)], 513.0, 577.99       # tool places, parked; v6.1's rack comes 155.3 forward (D-435)
+STROKE = 155.3 + TT - 12                                      # as much further as the tram plate is thicker: the spindle stands that much further forward
 LEG, FACE, TOP = (542.5, 548.5), (532.4, 558.6), 203.15        # upright leg of the angle; outer faces of the printed cheeks; fork seat
 FB = lambda x: (x-9, x+9) if abs(x) < 150 else tuple(math.copysign(v, x) for v in (147.5, 159.5))      # fork bolts, X
 AB = [(x, z) for x in (138, 160) for z in (150, 166)]          # arch bolts, X and Z
@@ -119,10 +119,17 @@ def run(_context):
                     v = common(c, o)
                     if v > 1: hits[(n[:30], o.name[:40])] = max(hits.get((n[:30], o.name[:40]), 0), v)
     bad += ["on the way, %s / %s: %.0f mm3" % (a, b, v) for (a, b), v in hits.items()]
+    # 3b. what rides with it and v6.1 drew: carriages against the stop, sliders on their cylinders
+    seal = lim(M.itemByName("Body2 (18)")); stop = min(f.boundingBox.minPoint.y*10 for f in comps["Bed (v7C)"].bRepBodies.itemByName("Rack cylinder mount left front, flat at Z 140").faces if f.geometry.surfaceType == 0 and abs(f.boundingBox.maxPoint.y-f.boundingBox.minPoint.y) < 1e-4 and abs(f.boundingBox.maxPoint.x-f.boundingBox.minPoint.x) > 3.9 and f.boundingBox.minPoint.y > 33)
+    if abs(seal[2] - STROKE - stop) > .05: bad.append("stop at Y %.2f, carriage at the end of the stroke at %.2f" % (stop, seal[2]-STROKE))
+    room = lim(M.itemByName("Body6 (4)"))[2] - STROKE - lim(M.itemByName("Body2 (16)"))[3]
+    if room < 5: bad.append("slider only %.1f from the end of its cylinder" % room)
     # 4. the spindle on every tool, rack out: down on it, 7 and 14.5 out, then up
-    AX, DZ = (-235.0, 438.47), -200.4
+    AX, DZ = (-235.0, 450.47-TT), -217.4                         # spindle axis; down to the tools: 17 more than v7C, the head rides higher (D-559)
+    if DZ < -220: bad.append("the Z travel does not reach the tools")
+    if (YR-STROKE) + 14.5 > AX[1]: bad.append("rear row: the gantry stops %.2f before a tool is out of its fork" % ((YR-STROKE) + 14.5 - AX[1]))
     head = [b for b in M if not b.attributes.itemByName("v7C", "dropped") and lim(b)[3] <= 505.6 and lim(b)[0] >= -310 and lim(b)[1] <= -160 and lim(b)[4] > 370 and lim(b)[5] < 830 and lim(b)[2] > 370]
-    head += [b for b in comps["Plates (v7C)"].bRepBodies if b.name.startswith("Tram")]; low = [b for b in head if lim(b)[4] + DZ < 262]
+    head += [b for b in comps["Plates (v7C)"].bRepBodies if b.name.startswith("Tram")] + list(comps["Coolant ring (v7C)"].bRepBodies); low = [b for b in head if lim(b)[4] + DZ < 262]
     out = [(n, shift(b, dy=-STROKE)) for n, b in big.items()]; out = [(n, b, lim(b)) for n, b in out]; spin = {}
     for x in XT:
         for y, w in ((YF, -1), (YR, 1)):

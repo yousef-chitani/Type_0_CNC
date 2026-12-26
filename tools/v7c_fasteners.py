@@ -6,11 +6,12 @@
 Same judge as v6.1's register (tools/twin/fastener_check.py, hole_check.py). What it finds is let pass only with a reason from KNOWN.
 Stops with FAIL (exit 1) on anything else. """
 import collections, pathlib, subprocess, sys, tempfile
-ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "tools/twin"))
+ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "tools/twin"), str(ROOT / "tools/fusion")]
+from v7c_lib import TT
 from fasteners import load
 import fastener_check as fc, hole_check as hc
 
-MINE = ("Machine", "Screws", "Cable chains", "Plates (v7C)", "Rails and screws (v7C)", "Tool rack (v7C)", "Bed (v7C)", "Bench (v7C)", "Enclosure (v7C)", "Rollers (v7C)")
+MINE = ("Machine", "Screws", "Cable chains", "Plates (v7C)", "Rails and screws (v7C)", "Tool rack (v7C)", "Bed (v7C)", "Bench (v7C)", "Enclosure (v7C)", "Rollers (v7C)", "Coolant ring (v7C)")
 near = lambda q, *ps: any(max(abs(a - b) for a, b in zip(q["bear"], p)) < 1.2 for p in ps)
 S2 = (-1, 1)
 KNOWN = [       # (reason, kinds of finding it covers, which screws)
@@ -23,10 +24,10 @@ KNOWN = [       # (reason, kinds of finding it covers, which screws)
     ("LiMo draws the housing with cut M5 threads, which this judge cannot read; in line: v7c_rollers.py", {"no hole", "nothing holds it", "clash"}, lambda q: q["b"]["name"].startswith("Screw M5") and any(w in q["b"]["name"] for w in (" housing", " nut ")) and "Rollers" in q["b"]["path"]),
     ("M6 through 5 or 6 mm of steel, 5 turns: more than the 0.8 d of a standard nut", {"short"}, lambda q: q["hold"] >= 4.8 and q["b"]["name"].startswith("Screw M6x20") and "Rollers" in q["b"]["path"]),
     ("sensor bracket, no load: M6 in the 4 mm tube wall, 4 turns", {"short"}, lambda q: near(q, *[(s*409, 641.5, z) for s in S2 for z in (247.5, 262.5)])),
-    ("tram screw: pushes with its tip, no seat wanted", {"no seat"}, lambda q: near(q, *[(x, 487.5, 605.4) for x in (-287, -183)])),
+    ("tram screw: pushes with its tip, no seat wanted", {"no seat"}, lambda q: near(q, *[(x, 499.5 - TT, 603.6) for x in (-287, -183)])),
     ("belt slot: the head sits on two strips of the printed cover, no room for a washer beside the belt, as in v6.1", {"no seat"}, lambda q: "belt plate" in q["b"]["name"]),
     ("X motor screws drawn 1 mm high in v6.1", {"drawn high"}, lambda q: "X Motor to HM12-60" in q["b"]["name"]),
-    ("spindle clamp's own screws, drawn 2 mm too deep in v6.1 (must-verify 4.3)", {"bottoms", "drawn high", "no seat"}, lambda q: near(q, *[(-280.9, y, z) for y in (410.5, 415.5) for z in (502.3, 527.3, 552.3)])),
+    ("spindle clamp's own screws, drawn 2 mm too deep in v6.1 (must-verify 4.3)", {"bottoms", "drawn high", "no seat"}, lambda q: near(q, *[(-280.9, y + 12 - TT, z + 6.5) for y in (410.5, 415.5) for z in (502.3, 527.3, 552.3)])),
 ]
 def main():
     tmp = pathlib.Path(tempfile.mkdtemp()); f = sys.argv[1] if len(sys.argv) > 1 else str(tmp / "faces.json.gz")

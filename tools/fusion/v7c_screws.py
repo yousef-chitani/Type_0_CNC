@@ -3,7 +3,7 @@
     python -X utf8 tools/fusion/v7c_screws.py check     # changes nothing; stops with FAIL if something is not right
     python -X utf8 tools/fusion/v7c_screws.py build     # draws it again from zero, moves and hides what goes with it
 
-What v6.1 has wrong: the four 350 long HGR15 rails get six holes, 25 from each end (D-520); the BF12 risers' bearing holes go 0.75; the ball
+What v6.1 has wrong: the two rack rails, 350 long, get six holes, 25 from each end (D-520; the Z rails are 400 with seven since D-559); the BF12 risers' bearing holes go 0.75; the ball
 nut's M4 are 16 long; 16 screws nobody had drawn (rear Y bearings and their risers, X chain, X home target). What v7C's own plates change: two beam holes go 1 (314.5), belt plate screws are M6 x 16 with button heads (3.3 high, not 4: more room for the belt), the Z motor mount is
 bolted to the Z plate itself. Holes are moved by filling them and cutting their own shape again. The whole model is judged by tools/v7c_fasteners.py."""
 import json, pathlib, sys
@@ -17,10 +17,11 @@ MOVED = {"Y motors, onto the holes of their belt plates": [(0, 0, -0.38), [274, 
 
 DATA = COMMON + r'''
 NAME = "Rails and screws (v7C)"
-RAILS = [("Z rail left, HGR15 x 350", "2Z HGR15 Rail", "Y", (518.5, 533.5), [(-287, z) for z in range(304, 545, 60)], (0, 0, -5), (0, 0, 60), ["M4x16"] + ["M4x16 (%d)" % k for k in (2, 4, 6, 8)]),
-         ("Z rail right, HGR15 x 350", "2Z HGR15 Rail (1)", "Y", (518.5, 533.5), [(-183, z) for z in range(304, 545, 60)], (0, 0, -5), (0, 0, 60), ["M4x16 (%d)" % k for k in (1, 3, 5, 7, 9)]),
+RAILS = [("Z rail left, HGR15 x 400", "2Z HGR15 Rail", "Y", (518.5, 533.5), [(-287, z) for z in range(304, 545, 60)], (0, 0, -11.7), (0, 0, 60), ["M4x16"] + ["M4x16 (%d)" % k for k in (2, 4, 6, 8)]),
+         ("Z rail right, HGR15 x 400", "2Z HGR15 Rail (1)", "Y", (518.5, 533.5), [(-183, z) for z in range(304, 545, 60)], (0, 0, -11.7), (0, 0, 60), ["M4x16 (%d)" % k for k in (1, 3, 5, 7, 9)]),
          ("Rack rail left, HGR15 x 350", "Body1 (45)", "Z", (140, 155), [(-210, y) for y in range(356, 597, 60)], (0, -5, 0), (0, 60, 0), ["ATC HGR15 Rails | M4x20_%d" % k for k in range(1, 6)]),
          ("Rack rail right, HGR15 x 350", "Body2 (15)", "Z", (140, 155), [(210, y) for y in range(356, 597, 60)], (0, -5, 0), (0, 60, 0), ["ATC HGR15 Rails | M4x20_%d" % k for k in range(6, 11)])]
+LONG = (272.3, 672.3)                                            # the Z rails of the final v7: 400, seven holes, 20 from each end
 BF = [("X BF12 riser", "Body1 (5)", (430, 460), [(-345.5, 593.5), (-345.5, 639.5)], [(-344.75, 593.5), (-344.75, 639.5)]),
       ("Y BF12 riser left", "Body1 (4)", (200, 230), [(-388, 699), (-342, 699)], [(-388, 698.25), (-342, 698.25)]), ("Y BF12 riser right", "Body1 (6)", (200, 230), [(388, 699), (342, 699)], [(388, 698.25), (342, 698.25)])]
 def bar(ax, uv, t0, t1, d):
@@ -35,14 +36,16 @@ def run(_context):
     def rehole(old, ax, ends, places, sh, more, rp):
         """The same body with its holes moved by sh; one more hole at `more` from the last."""
         b = T.copy(old); plugs = [bar(ax, uv, *ends, rp*2) for uv in places]; voids = [cut(bar(ax, uv, *ends, rp*2), T.copy(old)) for uv in places]
-        if more: voids.append(away(voids[-1], *more))
-        join(b, *plugs); return cut(b, *[away(v, *sh) for v in voids])
+        for k in range(2 if ax == "Y" else 1): voids.append(away(voids[-1], *more))
+        join(b, *plugs)
+        if ax == "Y": l = lim(old); b = join(away(b, 0, 0, LONG[0]-l[4]), away(b, 0, 0, LONG[1]-l[5]))          # two lengths of the maker's own profile, one over the other
+        return cut(b, *[away(v, *sh) for v in voids])
     for name, old, ax, ends, places, sh, more, screws in RAILS:
         l = lim(M.itemByName(old)); ends = l[2:4] if ax == "Y" else l[4:]                       # the exact faces
         put(name, rehole(M.itemByName(old), ax, ends, places, sh, more, 4.2), M.itemByName(old)); k = 1; size = screws[0].split("| ")[-1][:5]
         for n in screws: put("Screw %s, %s #%d" % (size, name[:name.index(",")], k), away(find(n), *sh), find(n)); k += 1
         far = max((find(n) for n in screws), key=lambda b: sum(lim(b)[2:]))
-        put("Screw %s, %s #%d" % (size, name[:name.index(",")], k), away(far, *(u+v for u, v in zip(sh, more))), far)
+        for m in range(1, 3 if ax == "Y" else 2): put("Screw %s, %s #%d" % (size, name[:name.index(",")], k), away(far, *(u+m*v for u, v in zip(sh, more))), far); k += 1
     for name, old, (z0, z1), was, now in BF:
         b = M.itemByName(old); put(name, cut(join(T.copy(b), *[bar("Z", p, z0, z1, 7) for p in was]), *[bar("Z", p, z0-1, z1+1, 5.04) for p in now]), b)
     b = M.itemByName("XGantry Tubing"); q = join(T.copy(b), *[bar("Z", (x, y), 422, 430, 5.6) for x in (313.5, 393.5) for y in (601.5, 631.5)])
@@ -71,7 +74,7 @@ def run(_context):
     t0 = time.time(); doc, D = design(); root = D.rootComponent; comps = comps_of(root); bad = []; M = comps["Machine (unchanged)"].bRepBodies
     if NAME not in comps: print(json.dumps(dict(result="FAIL", bad=["no rails drawn"]))); return
     mine = {b.name: b for b in comps[NAME].bRepBodies}
-    for stem, n in (("Z rail", 2), ("Rack rail", 2), ("Screw M4x16, Z rail", 12), ("Screw M4x20, Rack rail", 12), ("X BF12", 1), ("Y BF12", 2), ("Beam", 1), ("Screw M6x50, Y BF12", 4), ("Screw M6x20, Y BF12", 4), ("Screw M6x30, Y BF12", 2), ("Screw M6x12", 6), ("Screw M6x25", 2), ("Screw M6x16", 4), ("Screw M4x16, ball nut", 6), ("Screw M6x35", 2), ("Screw M6x30, Z motor", 2)):
+    for stem, n in (("Z rail", 2), ("Rack rail", 2), ("Screw M4x16, Z rail", 14), ("Screw M4x20, Rack rail", 12), ("X BF12", 1), ("Y BF12", 2), ("Beam", 1), ("Screw M6x50, Y BF12", 4), ("Screw M6x20, Y BF12", 4), ("Screw M6x30, Y BF12", 2), ("Screw M6x12", 6), ("Screw M6x25", 2), ("Screw M6x16", 4), ("Screw M4x16, ball nut", 6), ("Screw M6x35", 2), ("Screw M6x30, Z motor", 2)):
         k = sum(x.startswith(stem) for x in mine)
         if k != n: bad.append("%s: %d drawn, %d wanted" % (stem, k, n))
     for s in S2:                                                   # beam to rollers: 6.5 holes below, M6 through the front wall
@@ -82,12 +85,14 @@ def run(_context):
                 if common(bar("Y", (s*x, z), 556, 565, 4.6), mine["Beam 120x120x8, 810 long"]) > .5: bad.append("beam: front hole not through at X %d Z %d" % (s*x, z))
     for name, old, ax, ends, places, sh, more, screws in RAILS:
         if name not in mine: continue
-        for k in range(6):                                          # open at each new place, solid at each old one; same outside
-            new = (places[0][0], places[0][1]-5+60*k); q = bar(ax, new, ends[0]-1, ends[1]+1, 4.4)
+        for k in range(7 if ax == "Y" else 6):                      # open at each new place; same outside, the Z rails longer
+            new = (places[0][0], places[0][1]+sum(sh)+60*k); q = bar(ax, new, ends[0]-1, ends[1]+1, 4.4)
             if common(q, mine[name]) > .5: bad.append("%s: hole %d is not open" % (name, k+1))
-        if any(abs(u-v) > .01 for u, v in zip(lim(mine[name]), lim(M.itemByName(old)))): bad.append("size of " + name)
+        l = lim(M.itemByName(old)); l[4:] = LONG if ax == "Y" else l[4:]
+        if any(abs(u-v) > .01 for u, v in zip(lim(mine[name]), l)): bad.append("size of " + name)
     def why(n, o):
         if n.startswith(("Screw M4x16, Z rail", "Screw M6x35", "Screw M6x30")) and "Z plate" in o: return "thread in the Z plate"
+        if n.startswith("Z rail") and ": HGH15CA" in o and common(mine[n], M.itemByName(o.split(": ")[1])) < 17: return "carriage on its own rail, as the maker draws it (16 mm3 in v6.1 too)"
         if n.startswith("Screw M4x20") and "Rack riser" in o: return "thread in the rack riser"
         if n.startswith("Screw M4x20") and any(x in o for x in ("Body3 (12)", "Body6 (5)", "Body9 (1)", "Body12 (1)")): return "head in the rail, which the bought carriage model fills, as in v6.1"
         if "M6x50" in n and "BF12 riser" in o or n.startswith(("Screw M6x20, Y", "Screw M6x30, Y")) and "Y tube" in o or n.startswith("Screw M6x12") and "Beam" in o: return "thread in v7C's own part"

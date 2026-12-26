@@ -7,6 +7,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools" / "twin"), str(ROOT / "tools" / "fusion")]
 from fusion_export import Fusion
 
+TT = 15                                  # tram plate thickness; 12 is the fallback of the final v7 design (row 6). Plates, screws, ring and rack all follow it
+
 COMMON = r'''
 import adsk.core, adsk.fusion, json, math, time
 P, V, B = adsk.core.Point3D.create, adsk.core.Vector3D.create, adsk.fusion.BooleanTypes

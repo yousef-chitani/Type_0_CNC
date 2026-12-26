@@ -6,7 +6,7 @@ One record per body: name, where it sits, visible or not, box, volume, and its c
 (a point on the axis, the axis, radius, start and end along the axis, hole or shaft, how much of the full
 turn it covers). Millimetres. Works in slices of a few seconds so that Fusion stays usable. Finds Fusion's
 own port by itself (the MathWorks service often holds the usual one, 27182)."""
-import gzip, json, pathlib, re, subprocess, sys, time, urllib.request
+import gzip, json, pathlib, re, subprocess, sys, tempfile, time, urllib.request
 
 DOC = "Type_0_v6.1"
 SCRIPT = r'''
@@ -50,6 +50,15 @@ def run(_context):
     print(json.dumps({"next": i, "face": k, "total": len(items), "faces": faces, "modified": doc.isModified}))
 '''
 
+WRAP = r'''
+_inner = run
+def run(_context):
+    import contextlib, io
+    s = io.StringIO()
+    with contextlib.redirect_stdout(s): _inner(_context)
+    with open(%r, "w", encoding="utf-8") as f: f.write(s.getvalue())
+'''
+
 
 class Fusion:
     def __init__(self):
@@ -74,10 +83,16 @@ class Fusion:
         return json.loads(b) if b.strip() else None
 
     def script(self, text, read_only=True):
+        """Runs text (it defines run) and gives what it printed. Through a file: Fusion's own capture of print can break until it is restarted."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "out.txt"
+            text += WRAP % str(out); self.send(text, read_only)
+            return out.read_text(encoding="utf-8")
+
+    def send(self, text, read_only):
         r = self.post({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "fusion_mcp_execute", "arguments": {"featureType": "script", "object": {"script": text, "readOnly": read_only}}}})
         a = json.loads(r["result"]["content"][0]["text"])
         if not a.get("success"): raise SystemExit(f"Fusion: {a}")
-        return a["message"]
 
 
 def main():

@@ -243,8 +243,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_zplate_15.py` (197) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
   design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink(), pocket()
-- `tools/fusion/v7c_bed_build.py` (121) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
-- `tools/fusion/v7c_bed_cad.py` (127) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
+- `tools/fusion/v7c_bed_build.py` (122) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
+- `tools/fusion/v7c_bed_cad.py` (129) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
 - `tools/fusion/v7c_bench.py` (184) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
   runs()
@@ -254,15 +254,15 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   cls(name, x0, x1, y0, y1, z0, z1), acm(name, a, b, *box), sizes(names)
 - `tools/fusion/v7c_hide.py` (53) Type_0_v7C, CAD task 2: hides (never deletes) what v7C drops from v6.1, and marks each body with the reason.  
   hide(drop)
-- `tools/fusion/v7c_lib.py` (140) Shared by the v7C drawing scripts: text that runs inside Fusion before each of them (COMMON), and two small he  
+- `tools/fusion/v7c_lib.py` (142) Shared by the v7C drawing scripts: text that runs inside Fusion before each of them (COMMON), and two small he  
   say(message)
 - `tools/fusion/v7c_move.py` (40) Type_0_v7C: moves whole v6.1 bodies that stay as they are but stand somewhere else in v7C, and marks each with  
   move(table)
-- `tools/fusion/v7c_plates.py` (152) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
-- `tools/fusion/v7c_rack.py` (148) Type_0_v7C, CAD task 6: the tool rack without bent sheet (design section 3.4), component "Tool rack (v7C)".
-- `tools/fusion/v7c_rollers.py` (162) Type_0_v7C, CAD task 4: Y and X rollers from plain tube, in "Rollers (v7C)".
+- `tools/fusion/v7c_plates.py` (166) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
+- `tools/fusion/v7c_rack.py` (155) Type_0_v7C, CAD task 6: the tool rack without bent sheet (design section 3.4), component "Tool rack (v7C)".
+- `tools/fusion/v7c_rollers.py` (194) Type_0_v7C, CAD task 4 and final v7 (D-559): closed Y and X rollers from tube, end plates and rods, in "Roller
 - `tools/fusion/v7c_save.py` (19) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
-- `tools/fusion/v7c_screws.py` (107) Type_0_v7C, CAD task 8: rails, beam holes and screws put right, in "Rails and screws (v7C)".
+- `tools/fusion/v7c_screws.py` (112) Type_0_v7C, CAD task 8: rails, beam holes and screws put right, in "Rails and screws (v7C)".
 - `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
 - `tools/gen_phase1_cost.py` (27) Regenerate docs/phase1-cost.md from docs/bom.csv: cost by order (all lines, D-533).
@@ -296,7 +296,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   bought(), needed(F), unregistered(d, F, used), table(N0, N1, T, P, U, src, joints, verbose), main()
 - `tools/twin/fasteners.py` (134) Digital twin part 2: finds every screw, stud, nut and washer in Type_0_v6.1 by its shape (D-513).  
   off_axis(p, o, a), class Cyl, columns(b, hole, tol), nominal(d), recognise(b), load(path)
-- `tools/twin/fusion_export.py` (101) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
+- `tools/twin/fusion_export.py` (116) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
   class Fusion, main()
 - `tools/twin/hal_sim.py` (202) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
   read_ini(path), fill_ini(l, ini), parse(text, ini), class Hal, board_pins(text)
@@ -388,13 +388,13 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   money(text), load(), check(bom, rows), main()
 - `tools/v7c_check.py` (84) v7C, CAD task 9: every check of Type_0_v7C in one go. Changes nothing. Fusion must be open with the document l  
   whole(), order(rows), run(n)
-- `tools/v7c_fasteners.py` (53) v7C, CAD task 8: does every screw in Type_0_v7C sit in a hole, reach a thread or nut and have a seat; is any j  
+- `tools/v7c_fasteners.py` (54) v7C, CAD task 8: does every screw in Type_0_v7C sit in a hole, reach a thread or nut and have a seat; is any j  
   main()
 - `tools/v7c_nest.py` (81) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
 - `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
   rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)
-- `tools/v7c_travel.py` (102) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
+- `tools/v7c_travel.py` (105) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
   group(path, name, l), suspects(rows, as_), pieces(rows), grid(w, n)
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()

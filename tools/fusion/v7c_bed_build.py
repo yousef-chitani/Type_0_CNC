@@ -75,10 +75,11 @@ def run(_context):
 
     # rack cylinder mounts: the legs that hung beside the casting are cut off at Z 140
     for n, what in (("Body1 (47)", "left front"), ("Body2 (17)", "left rear"), ("Body3 (11)", "right front"), ("Body4 (9)", "right rear")):
-        s, y = (-1 if "left" in what else 1), (332.5 if "front" in what else 655)
+        s, y = (-1 if "left" in what else 1), (MY if "front" in what else 655)
         b = join(cut(old(n), box(-250, 250, 300, 700, 100, 140)), *[rod(s*x, 335 if y < 400 else y, 140, 197, 5.7) for x in (195, 231.5)])   # v6.1's holes filled, drilled again
         for x in (195, 228):
             cone = T.createCylinderOrCone(P(s*x/10, y/10, 19.35), .25, P(s*x/10, y/10, 19.61), .51)
+            if x == 195 and "front" in what and STOP < 339: cut(b, box(*sorted((s*191, s*231)), STOP, 340, 139, 168), box(*sorted((s*188, s*239)), 341, 345, 139, 171.5))     # the stop, and room for the arch above and beside it
             cut(b, rod(s*x, y, 139, 198, 5.5), cone, rod(s*x, y, 196.1, 198, 10.2))
             c = T.createCylinderOrCone(P(s*x/10, y/10, 19.35), .25, P(s*x/10, y/10, 19.6), .5)
             put("Screw M5x60 countersunk, cylinder mount %s, X %d" % (what, s*x), join(rod(s*x, y, 136, 193.6, 5), c))

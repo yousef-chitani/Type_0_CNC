@@ -8,16 +8,18 @@ Thread holes are drawn at the tap drill size, like the rest of the model, so a s
 Joints are steel on steel: the floor sheet has an opening round each riser, so no plastic is clamped and every v6.1 height stays."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from v7c_lib import COMMON as LIB, Fusion
+from v7c_lib import COMMON as LIB, TT, Fusion
 
-COMMON = LIB + r'''
+COMMON = LIB + "STOP, MY = (339, 332.5) if %d == 12 else (336, 331)\n" % TT + r'''
 CROSS = [85, 285, 385, 590]              # Y centres of the cross tubes
 TAPS = [(350, 40.65), (380, 40.65), (365, 15.6)]; SHIELD = [160, 330, 500, 670]      # M6 in the Y tubes: (X, Y) of the BK12 risers in the top, Y of the splash shield screws in the inner wall at Z 160 (task 8, D-520)
 YB = [345, 385]                          # X of the bolts into a Y tube, both sides; 20 each side of the cross tube centre in Y
 PR = [125, 200]                          # X of the bolts of a plate riser, both sides; 14 each side of its centre in Y
 RX, RY0, RY1 = 210, 326, 686             # rack risers: X centre, ends in Y
 LEAD = [35, 145]                         # Y of the motor lead holes in the Y tubes (145 was 112: over cross tube 1)
-MOUNT = [(x, y) for x in (195, 228) for y in (332.5, 655)]     # M5 of the printed rack cylinder mounts, both sides (v6.1: X 231.5 on the riser's round corner, Y 335 too near the recess)
+# STOP: Y of the rack's front stop, a recess in the front cylinder mounts; 3 further forward for the 15 mm tram plate (stroke 158.3). The fixture plate stands 1 in front of
+# them, so they cannot grow: the M5 at MY share the 10 left, 2.25 of plastic on each side of the hole, pressed on, never bent
+MOUNT = [(x, y) for x in (195, 228) for y in (MY, 655)]     # M5 of the printed rack cylinder mounts, both sides (v6.1: X 231.5 on the riser's round corner, Y 335 too near the recess)
 HOLD = [-356, 270]                       # X of the M8 threads in the floor of each cross tube: the bench is bolted on from below (task 7)
 BED = "Bed (v7C)"
 '''
@@ -77,7 +79,7 @@ def run(_context):
         for x, y in MOUNT:
             for n, z0, z1, d in (("Rack riser " + ("left" if s < 0 else "right") + ", 60x60x4, 360 long", 136, 140, 4.2), ("Rack cylinder mount %s %s, flat at Z 140" % ("left" if s < 0 else "right", "front" if y < 400 else "rear"), 141, 180, 5.5)):
                 w = wall(bed[n], "Z", (s*x, y), z0, z1, d/2)
-                if w < 3 or common(bed[n], rod(s*x, y, z0, z1, d-.1)) > .5: bad.append("M5 hole at X %d Y %.1f in %s: wall %.2f" % (s*x, y, n, w))
+                if w < (3 if y > 400 or STOP == 339 else 2.7 if n.startswith("Rack riser") else 2.2) or common(bed[n], rod(s*x, y, z0, z1, d-.1)) > .5: bad.append("M5 hole at X %d Y %.1f in %s: wall %.2f" % (s*x, y, n, w))
     side = lambda x0, x1, y, z, d: T.createCylinderOrCone(P(x0/10, y/10, z/10), d/20, P(x1/10, y/10, z/10), d/20)
     for s, n in ((-1, "Y tube left"), (1, "Y tube right")):
         b = next(b for m, b in bed.items() if m.startswith(n))
