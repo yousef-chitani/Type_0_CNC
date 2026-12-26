@@ -31,23 +31,23 @@ cad/  (325 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (88 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (276 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (282 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (66 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (17 files)  # specs/ and plans/ (design docs and step plans, dated)
+  superpowers/  (23 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (102 files)  # calc scripts, BOM generators, hook
+tools/  (109 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (42 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
-  twin/  (9 files)
+  twin/  (16 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -260,20 +260,34 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
+- `tools/twin/cure_tent.py` (189) Curing tent: heat loss, warm-up, lag and self-heating of the V6.1 casting (docs/must-verify.md 3.7).  
+  ua(size, case, layers, wall_pir, floor_pir), rate(kin, T, a, cap), run(UA, pmax, mat, kin, raised, h_air, t_first, vent, dt, dx, adiabatic, cap, max_h), main()
 - `tools/twin/fastener_check.py` (204) Digital twin part 2: does every screw in Type_0_v6.1 fit its holes? (docs/must-verify.md 4.3 and 4.10)  
   frame(a), points(q), probe(d, F, cache), judge(d, F, P), register(F, path), plant(d, F), main()
+- `tools/twin/fastener_counts.py` (113) Digital twin part 2: screws, nuts and washers needed against the parts list (docs/must-verify.md 4.10).  
+  bought(), needed(F), unregistered(d, F, used), table(N0, N1, T, P, U, src, joints, verbose), main()
 - `tools/twin/fasteners.py` (134) Digital twin part 2: finds every screw, stud, nut and washer in Type_0_v6.1 by its shape (D-513).  
   off_axis(p, o, a), class Cyl, columns(b, hole, tol), nominal(d), recognise(b), load(path)
 - `tools/twin/fusion_export.py` (101) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
   class Fusion, main()
 - `tools/twin/hal_sim.py` (161) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
   read_ini(path), parse(text, ini), class Hal, board_pins(text)
+- `tools/twin/hm2_names.py` (203) Checks the names and nets of hm2.hal and the other real HAL files without a board.  
+  read_ini(path), replace_vars(l, ini), main(cfg, show)
+- `tools/twin/hole_check.py` (164) Digital twin part 2: every hole with no screw in it (docs/must-verify.md 4.10).  
+  class Hole, holes(b), fill(H, screws, B), size(h), sort_kinds(E, H, screwed), main()
 - `tools/twin/motors.py` (78) Motor torque against speed for X, Y and Z (docs/must-verify.md 1.4 and 2.1). Run: python -X utf8 tools/twin/mo  
   need(m, lead, force, j, up), at(name, rpm), main()
+- `tools/twin/mould_pressure.py` (145) Mould walls, formers and joints while the casting is tamped (docs/must-verify.md 3.4).  
+  check(name, ok, text), pull(d, l, k), side(d, l), bay(s, h, load, bottom, q, nx, nz, modes, terms), widest(h, load, q), main()
+- `tools/twin/plate_bow.py` (200) How far the steel base plate bows once the casting is bonded to it (docs/must-verify.md 3.6).  
+  solve(a, b), curvature(layers, beams), tube(), bow(strain, e, k, tp, plinth, tubes), strip(E1, t1, E2, t2, strain, L), parts(c), slip(c), bed(c, bolted), rigid(c), sof...
 - `tools/twin/power.py` (85) 48 V supply with braking, 13 A plug, heat in the electronics bay (docs/must-verify.md 2.2 to 2.4).  
   supply(), rectifier(p, r, l, c, cycles, dt), plug(), heat()
 - `tools/twin/safety_circuit.py` (299) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
   hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
+- `tools/twin/tool_deflection.py` (237) How far the tool moves under load and where it may ring (docs/must-verify.md, line 4.7).  
+  bolt(d, As, grip, soft), comp(p, tr, ro), class Set, chain(soft, i, stick, rigid), static(soft, i, stick), mass(items, drop), modes(soft, i, rigid), source(n)
 - `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
   say(ok, text, bad), groups(pairs, ends), main()
 - `tools/v4_frame_stiffness.py` (549) V4 frame options (Task 2): mass and hand stiffness of the base tray and upright choices.  

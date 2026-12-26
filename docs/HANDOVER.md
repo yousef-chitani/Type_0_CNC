@@ -6,6 +6,17 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (120th session, task 40): six checks by parallel agents, no choices made
+- **Done (owner asked for short tasks by agents before the weekly reset at 02:00):** lines 3.4, 3.6, 3.7, 4.7 and 4.10 of `docs/must-verify.md` have results, none is ticked; `hm2.hal` was checked against the LinuxCNC source. Notes: `docs/superpowers/specs/2026-12-26-*.md`; scripts: `tools/twin/`. Calculated only: nothing measured. No BOM, Fusion, HAL or decision change, no D-number used.
+- **LinuxCNC would not start on the real board.** `hm2.hal` writes `[HOSTMOT2]BOARD.0`; LinuxCNC reads the dots as part of the name (`halcmd.c`, 2.9). 70 lines need `[HOSTMOT2](BOARD).0`. The simulator could not show it because it replaces that file. Also: a dead network link does not raise `board-fault`. The fix is safety-related: the owner approves it first.
+- **Curing tent (3.7) fails as bought.** PIR board all round fixes it with the same heater. A heater in a small tent for more than a day breaks the published fire advice: owner decides.
+- **Plate bow (3.6):** about 1.4 mm across the base is likely before finishing, so the rail seats are poured and the bed skimmed after the 50 °C cure. It also says to screw the Y tubes on before the pour, against `docs/knowledge/07-engineering.md` section 4.
+- **Mould (3.4):** the casting is exactly as wide as the gap between the Y tubes.
+- **Tool movement (4.7):** ±0.02 is likely only for light finishing cuts.
+- **For task 41 (parts list, not changed here):** the shortages in `2026-12-26-fastener-counts.md`; `F22` needs PIR board and its "24-hour post-cure" is wrong.
+- **Not back yet when this was written:** a second check of the three mould results; lines 3.5, 3.8, 3.9; the keyboard board; the spindle drive driver; tram plate thickness; the `hm2.hal` fix on `agent/hm2-fix`.
+- **Exact next step:** the owner's yes or no on the `hm2.hal` fix; then as before: put the wrong and missing holes right in `Type_0_v6.1`, the casting first (`.claude/NEXT_PROMPT.md`, "2. Assembly").
+
 ## 26 Dec 2026 (119th session, task 40): safety fixes in, every screw checked against its hole
 - **Done, on the owner's yes ("Make the fixes"):** the three safety fixes are in the LinuxCNC files, the circuit, the pin map and the bench steps. D-515: "PC alive" relay with weld check, alarms on when healthy, enable inverted. D-516: e-stop when Y1 and Y2 are over 5 mm apart. D-517: home again after an e-stop, Z first or nothing moves.
 - **The owner's worry about hitting the work was right.** With a broken Z sensor LinuxCNC drives Z down, or leaves Z and moves X 30 mm and Y 20 mm. Both are now blocked. Left to the person: look whether the tool can go straight up before pressing Home All.
@@ -14,21 +25,6 @@
 - **For task 41 (parts list, not changed here):** M4 x 8 instead of M4 x 12 for the rack carriages (16); M5 x 16 instead of M5 x 12 for the tool forks (14); M4 x 16 instead of M4 x 12 for the Z nut (6). Still from the 118th: one more `E23`-type relay, 8 cables, 10 m more 18 AWG, about 3 m of 2.5 mm², a joint for the console's earth.
 - **Waiting for the owner, before 18 Jan:** plug with the spindle held to about 900 W, or a 16 A circuit; red stop button out or wired; is `E21` 2 NO in the basket.
 - **Exact next step:** put the wrong and missing holes right in `Type_0_v6.1`, the casting first (studs 1 and 4 to Y 120), then run the screw check again: `.claude/NEXT_PROMPT.md`, "2. Assembly".
-
-## 25 Dec 2026 (118th session, task 40): electronics simulated; fixes wait for the owner
-- **Done:** every line of part 1 has a result, in `docs/must-verify.md` (1.1 to 1.4, 2.1 to 2.5). Details, limits and assumed values: top of `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Checks: `tools/twin/` (all together under a minute). Simulated or calculated only: nothing is wired or measured, nothing was ordered, no e-stop, brake, BOM or CAD change. No D-number used.
-- **Pass:** motor torque on all axes with the maker's curves, also for the Z motor that is in stock (`24E1KBK20-30`); size of the 48 V supply; Mesa pins against LinuxCNC.
-- **Fail, with a fix each, for the owner:**
-  1. **Safety circuit (1.1):** cannot start as drawn. Fix B passes: Mesa OUT3 switches a small relay that feeds both contactors, plus two drive settings.
-  2. **Plug (2.3):** up to 19 A at full spindle power. Keep the plug and hold the spindle to about 900 W, or a 16 A circuit.
-  3. **Bay heat (2.4):** 18 to 39 K over the shed when closed. An inlet and an outlet, about 141 cm² each.
-  4. **Red stop button:** in no circuit. Leave it out.
-  5. **LinuxCNC (1.3) passes, 33 of 33 in three runs,** but shows two risks: a stuck Y home sensor lets one Y motor drive on for 500 mm; after an e-stop the axes still count as homed. Tested fixes: e-stop at 5 mm between Y1 and Y2 (`machine.hal`), `VOLATILE_HOME = 1` (`type0.ini`). Not tried together with fix B.
-- **Branch to merge, only on the owner's yes:** `claude/admiring-pasteur-e2ncuv` (8a3dccf: the LinuxCNC report, its output, 7 new checks). It conflicts only in `.claude/CODEMAP.md`: run `tools/codemap.py`.
-- **For task 41 (parts list, not changed here):** one more `E23`-type relay (fix B); 8 cables in no line; 10 m more 18 AWG; about 3 m of 2.5 mm² for the spindle circuit; a joint for the console's earth. Lengths: the design page, "Wires".
-- **Not verified:** `hm2.hal` with the real board, Z at 400 steps/mm. The CL57T V4.1 manual (the maker's site refuses automated readers). The current the drives keep while braking. `E21` is 2 NO (basket). Flow of fan `E18`.
-- **Found for part 2:** the second contactor, the fuse terminals and the small relay are not in `Type_0_v6.1`; ways in for the pump leads, the network lead and the spindle drive's data cable are not drawn.
-- **Exact next step:** the owner's yes or no on the three safety fixes (fix B, 5 mm Y check, `VOLATILE_HOME`), then put them in together (D-515) and test again. Then part 2, assembly: `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
