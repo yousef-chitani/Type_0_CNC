@@ -1,0 +1,417 @@
+number,joint,kind,size,head,x,y,z,points to,"holes from the head down (diameter, use)",held by mm,result,why,body
+F01-01,,stud or pin,M8 x 32,,-200.0,480.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 9
+F01-02,,stud or pin,M8 x 32,,-200.0,620.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 11
+F01-03,,stud or pin,M8 x 32,,-180.0,80.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE; b M8x45_1: touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid; shank cuts into Fixture Plate Hold-Downs | M8x45_1 over 1 mm",M8 Shear Stud 1
+F01-04,,stud or pin,M8 x 32,,-180.0,260.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 5
+F01-05,,stud or pin,M8 x 32,,-60.0,80.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 2
+F01-06,,stud or pin,M8 x 32,,-60.0,260.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 6
+F01-07,,stud or pin,M8 x 32,,60.0,80.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 3
+F01-08,,stud or pin,M8 x 32,,60.0,260.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 7
+F01-09,,stud or pin,M8 x 32,,180.0,80.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE; b M8x45_7: touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid; shank cuts into Fixture Plate Hold-Downs | M8x45_7 over 1 mm",M8 Shear Stud 4
+F01-10,,stud or pin,M8 x 32,,180.0,260.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 8
+F01-11,,stud or pin,M8 x 32,,200.0,480.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 10
+F01-12,,stud or pin,M8 x 32,,200.0,620.0,112.0,-Z,a EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 32 mm of solid",M8 Shear Stud 12
+F02-01,ATC HGR15 Rails,screw,M4 x 20,7.0,-210.0,356.0,149.7,-Z,a Body1 (45): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_1
+F02-02,ATC HGR15 Rails,screw,M4 x 20,7.0,-210.0,416.0,149.7,-Z,a Body1 (45): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_2
+F02-03,ATC HGR15 Rails,screw,M4 x 20,7.0,-210.0,476.0,149.7,-Z,a Body1 (45): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_3
+F02-04,ATC HGR15 Rails,screw,M4 x 20,7.0,-210.0,536.0,149.7,-Z,a Body1 (45): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE; c Body3 (12): touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; head sits in Body3 (12) (8 of 8 points); no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_4
+F02-05,ATC HGR15 Rails,screw,M4 x 20,7.0,-210.0,596.0,149.7,-Z,a Body1 (45): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE; c Body6 (5): touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; head sits in Body6 (5) (8 of 8 points); no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_5
+F03-01,ATC HGR15 Rails,screw,M4 x 20,7.0,210.0,356.0,149.7,-Z,a Body2 (15): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_6
+F03-02,ATC HGR15 Rails,screw,M4 x 20,7.0,210.0,416.0,149.7,-Z,a Body2 (15): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_7
+F03-03,ATC HGR15 Rails,screw,M4 x 20,7.0,210.0,476.0,149.7,-Z,a Body2 (15): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_8
+F03-04,ATC HGR15 Rails,screw,M4 x 20,7.0,210.0,536.0,149.7,-Z,a Body2 (15): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE; c Body9 (1): touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; head sits in Body9 (1) (8 of 8 points); no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_9
+F03-05,ATC HGR15 Rails,screw,M4 x 20,7.0,210.0,596.0,149.7,-Z,a Body2 (15): 4.5 clearance; b EG Monolithic Base (D-397): NO HOLE; c Body12 (1): touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 10 mm of solid; head sits in Body12 (1) (8 of 8 points); no thread or nut anywhere on it",ATC HGR15 Rails | M4x20_10
+F04-01,M6x12,screw,M6 x 12,10.0,410.0,41.5,142.5,-X,a Y chain support at Y 41.5 (PETG): 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (5)
+F04-02,M6x12,screw,M6 x 12,10.0,410.0,41.5,157.5,-X,a Y chain support at Y 41.5 (PETG): 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (2) (1)
+F05-01,M6x12,screw,M6 x 12,10.0,410.0,341.5,142.5,-X,a Y chain support at Y 341.5 (PETG): 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (4)
+F05-02,M6x12,screw,M6 x 12,10.0,410.0,341.5,157.5,-X,a Y chain support at Y 341.5 (PETG): 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (1) (2)
+F06-01,M6x12,screw,M6 x 12,10.0,410.0,641.5,142.5,-X,a Y chain fixed end support (PETG): 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (3) (1)
+F06-02,M6x12,screw,M6 x 12,10.0,410.0,641.5,157.5,-X,a Y chain fixed end support (PETG): 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (3)
+F07-01,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,-390.0,-9.0,130.0,+Y,a M5_Washer_3: 5.3 clearance; b Y1 Belt Cover Base (PETG): 5.5 clearance; c Y1 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y1_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y1_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_3
+F07-02,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,-390.0,-9.0,180.0,+Y,a M5_Washer_4: 5.3 clearance; b Y1 Belt Cover Base (PETG): 5.5 clearance; c Y1 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y1_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y1_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_4
+F07-03,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,-340.0,-9.0,130.0,+Y,a M5_Washer_1: 5.3 clearance; b Y1 Belt Cover Base (PETG): 5.5 clearance; c Y1 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y1_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y1_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_1
+F07-04,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,-340.0,-9.0,180.0,+Y,a M5_Washer_2: 5.3 clearance; b Y1 Belt Cover Base (PETG): 5.5 clearance; c Y1 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y1_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y1_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_2
+F08-01,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,340.0,-9.0,130.0,+Y,a M5_Washer_5: 5.3 clearance; b Y2 Belt Cover Base (PETG): 5.5 clearance; c Y2 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y2_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y2_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_5
+F08-02,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,340.0,-9.0,180.0,+Y,a M5_Washer_6: 5.3 clearance; b Y2 Belt Cover Base (PETG): 5.5 clearance; c Y2 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y2_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y2_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_6
+F08-03,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,390.0,-9.0,130.0,+Y,a M5_Washer_7: 5.3 clearance; b Y2 Belt Cover Base (PETG): 5.5 clearance; c Y2 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y2_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y2_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_7
+F08-04,Y1-Y2 Motors to Belt Plates,screw,M5 x 16,8.5,390.0,-9.0,180.0,+Y,a M5_Washer_8: 5.3 clearance; b Y2 Belt Cover Base (PETG): 5.5 clearance; c Y2 Motor Belt Plate 6mm (Slotted Riser): 5.5 clearance; d Y2_24HS40_Motor: 5.0 thread,5.8,FAIL,thread in Y2_24HS40_Motor is 0.38 mm off,Y1-Y2 Motors to Belt Plates | M5x16_8
+F09-01,,stud or pin,M10 x 9,,-210.0,344.0,182.65,-Y,a Body1 (47): 10.4 clearance,0.0,ok,,Body3 (10)
+F10-01,,stud or pin,M10 x 9,,-210.0,616.0,182.65,-Y,a Body2 (17): 10.4 clearance,0.0,ok,,Body5 (6)
+F11-01,,stud or pin,M10 x 9,,210.0,344.0,182.65,-Y,a Body3 (11): 10.4 clearance,0.0,ok,,Body9
+F12-01,,stud or pin,M10 x 9,,210.0,616.0,182.65,-Y,a Body4 (9): 10.4 clearance,0.0,ok,,Body11
+F13-01,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,-218.0,537.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body1 (64): 3.5 clearance; c Body6 (4): NO HOLE,0.0,FAIL,"no hole in Body6 (4), 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_3
+F13-02,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,-218.0,553.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body1 (64): 3.5 clearance; c Body6 (4): NO HOLE,0.0,FAIL,"no hole in Body6 (4), 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_4
+F13-03,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,-202.0,537.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body1 (64): 3.5 clearance; c Body6 (4): NO HOLE,0.0,FAIL,"no hole in Body6 (4), 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_1
+F13-04,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,-202.0,553.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body1 (64): 3.5 clearance; c Body6 (4): NO HOLE,0.0,FAIL,"no hole in Body6 (4), 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_2
+F14-01,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,202.0,537.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body2 (19): 3.5 clearance; c Body12: NO HOLE,0.0,FAIL,"no hole in Body12, 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_5
+F14-02,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,202.0,553.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body2 (19): 3.5 clearance; c Body12: NO HOLE,0.0,FAIL,"no hole in Body12, 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_6
+F14-03,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,218.0,537.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body2 (19): 3.5 clearance; c Body12: NO HOLE,0.0,FAIL,"no hole in Body12, 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_7
+F14-04,ATC CY3B10 Sliders,countersunk,M3 x 12,4.5,218.0,553.5,164.0,+Z,a Body1 (63): 3.5 clearance; b Body2 (19): 3.5 clearance; c Body12: NO HOLE,0.0,FAIL,"no hole in Body12, 6 mm of solid; no thread or nut anywhere on it",ATC CY3B10 Sliders | M3x12_CSK_8
+F15-01,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-223.0,512.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body3 (12): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body3 (12),ATC HGH15CA Carriages | M4x12_5
+F15-02,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-223.0,538.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body3 (12): 4.0 clearance; c Body1 (64): touches,0.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body3 (12); head sits in Body1 (64) (2 of 8 points); no thread or nut anywhere on it,ATC HGH15CA Carriages | M4x12_6
+F15-03,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-197.0,512.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body3 (12): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body3 (12),ATC HGH15CA Carriages | M4x12_1
+F15-04,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-197.0,538.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body3 (12): 4.0 clearance; c Body1 (64): touches,0.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body3 (12); head sits in Body1 (64) (2 of 8 points); no thread or nut anywhere on it,ATC HGH15CA Carriages | M4x12_2
+F16-01,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-223.0,592.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body6 (5): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body6 (5),ATC HGH15CA Carriages | M4x12_7
+F16-02,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-223.0,618.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body6 (5): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body6 (5),ATC HGH15CA Carriages | M4x12_8
+F16-03,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-197.0,592.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body6 (5): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body6 (5),ATC HGH15CA Carriages | M4x12_3
+F16-04,ATC HGH15CA Carriages,screw,M4 x 12,7.0,-197.0,618.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body6 (5): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body6 (5),ATC HGH15CA Carriages | M4x12_4
+F17-01,ATC HGH15CA Carriages,screw,M4 x 12,7.0,197.0,512.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body9 (1): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body9 (1),ATC HGH15CA Carriages | M4x12_9
+F17-02,ATC HGH15CA Carriages,screw,M4 x 12,7.0,197.0,538.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body9 (1): 4.0 clearance; c Body2 (19): touches,0.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body9 (1); head sits in Body2 (19) (2 of 8 points); no thread or nut anywhere on it,ATC HGH15CA Carriages | M4x12_10
+F17-03,ATC HGH15CA Carriages,screw,M4 x 12,7.0,223.0,512.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body9 (1): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body9 (1),ATC HGH15CA Carriages | M4x12_13
+F17-04,ATC HGH15CA Carriages,screw,M4 x 12,7.0,223.0,538.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body9 (1): 4.0 clearance; c Body2 (19): touches,0.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body9 (1); head sits in Body2 (19) (2 of 8 points); no thread or nut anywhere on it,ATC HGH15CA Carriages | M4x12_14
+F18-01,ATC HGH15CA Carriages,screw,M4 x 12,7.0,197.0,592.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body12 (1): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body12 (1),ATC HGH15CA Carriages | M4x12_11
+F18-02,ATC HGH15CA Carriages,screw,M4 x 12,7.0,197.0,618.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body12 (1): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body12 (1),ATC HGH15CA Carriages | M4x12_12
+F18-03,ATC HGH15CA Carriages,screw,M4 x 12,7.0,223.0,592.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body12 (1): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body12 (1),ATC HGH15CA Carriages | M4x12_15
+F18-04,ATC HGH15CA Carriages,screw,M4 x 12,7.0,223.0,618.0,167.0,-Z,a Body1 (63): 4.5 clearance; b Body12 (1): 4.0 thread,5.0,FAIL,tip is 4.0 mm past the bottom of the hole in Body12 (1),ATC HGH15CA Carriages | M4x12_16
+F19-01,ATC Way Covers,screw,M3 x 10,5.5,-216.0,335.0,199.0,-Z,a Body1 (65): 3.4 clearance; b Body1 (47): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_3
+F19-02,ATC Way Covers,screw,M3 x 10,5.5,-202.0,335.0,199.0,-Z,a Body1 (65): 3.4 clearance; b Body1 (47): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_1
+F20-01,ATC Way Covers,screw,M3 x 10,5.5,-216.0,616.0,199.0,-Z,a Body1 (65): 3.4 clearance; b Body2 (17): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_4
+F20-02,ATC Way Covers,screw,M3 x 10,5.5,-202.0,616.0,199.0,-Z,a Body1 (65): 3.4 clearance; b Body2 (17): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_2
+F21-01,ATC Way Covers,screw,M3 x 10,5.5,202.0,335.0,199.0,-Z,a Body2 (20): 3.4 clearance; b Body3 (11): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_5
+F21-02,ATC Way Covers,screw,M3 x 10,5.5,216.0,335.0,199.0,-Z,a Body2 (20): 3.4 clearance; b Body3 (11): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_7
+F22-01,ATC Way Covers,screw,M3 x 10,5.5,202.0,616.0,199.0,-Z,a Body2 (20): 3.4 clearance; b Body4 (9): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_6
+F22-02,ATC Way Covers,screw,M3 x 10,5.5,216.0,616.0,199.0,-Z,a Body2 (20): 3.4 clearance; b Body4 (9): 2.5 thread,8.0,ok,,ATC Way Covers | M3x10_8
+F23-01,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,-175.0,85.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE; c M8 Shear Stud 1: touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; shank cuts into M8 Shear Stud 1 over 1 mm; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_1
+F23-02,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,-175.0,285.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_2
+F23-03,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,-75.0,85.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_3
+F23-04,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,-75.0,285.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_4
+F23-05,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,75.0,85.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_5
+F23-06,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,75.0,285.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_6
+F23-07,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,175.0,85.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE; c M8 Shear Stud 4: touches,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; shank cuts into M8 Shear Stud 4 over 1 mm; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_7
+F23-08,Fixture Plate Hold-Downs,screw,M8 x 45,13.0,175.0,285.0,156.0,-Z,a Fixture Plate 6082 450x280x25: 9.0 clearance; b EG Monolithic Base (D-397): NO HOLE,0.0,FAIL,"no hole in EG Monolithic Base (D-397), 29 mm of solid; no thread or nut anywhere on it",Fixture Plate Hold-Downs | M8x45_8
+F24-01,M6x12,screw,M6 x 12,10.0,-409.0,641.5,187.5,+X,a Body1 (20): 6.5 clearance; b YFrame Tubing: 5.0 thread,6.3,ok,,M6x12 | M6x12
+F24-02,M6x12,screw,M6 x 12,10.0,-408.5,641.5,172.5,+X,a Body1 (20): 6.5 clearance; b YFrame Tubing: 5.0 thread,6.3,ok,,M6x12 | M6x12 (1)
+F25-01,M6x12,screw,M6 x 12,10.0,408.5,641.5,172.5,-X,a Body1 (22): 6.5 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (1) (1)
+F25-02,M6x12,screw,M6 x 12,10.0,409.0,641.5,187.5,-X,a Body1 (22): 6.5 clearance; b YFrame Tubing (1): 5.0 thread,6.3,ok,,M6x12 | M6x12 (2)
+F26-01,Y Splash Shields,screw,M6 x 20,10.0,-315.2,160.0,160.0,-X,a M6_Washer_1: 6.4 clearance; b Left Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_1: 6.4 clearance; d M6_Spacer_2: 6.4 clearance; e YFrame Tubing: NO HOLE,0.0,FAIL,"no hole in YFrame Tubing, 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_1
+F26-02,Y Splash Shields,screw,M6 x 20,10.0,-315.2,330.0,160.0,-X,a M6_Washer_2: 6.4 clearance; b Left Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_3: 6.4 clearance; d M6_Spacer_4: 6.4 clearance; e YFrame Tubing: NO HOLE,0.0,FAIL,"no hole in YFrame Tubing, 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_2
+F26-03,Y Splash Shields,screw,M6 x 20,10.0,-315.2,500.0,160.0,-X,a M6_Washer_3: 6.4 clearance; b Left Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_5: 6.4 clearance; d M6_Spacer_6: 6.4 clearance; e YFrame Tubing: NO HOLE,0.0,FAIL,"no hole in YFrame Tubing, 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_3
+F26-04,Y Splash Shields,screw,M6 x 20,10.0,-315.2,670.0,160.0,-X,a M6_Washer_4: 6.4 clearance; b Left Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_7: 6.4 clearance; d M6_Spacer_8: 6.4 clearance; e YFrame Tubing: NO HOLE,0.0,FAIL,"no hole in YFrame Tubing, 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_4
+F27-01,Y Splash Shields,screw,M6 x 20,10.0,315.2,160.0,160.0,+X,a M6_Washer_5: 6.4 clearance; b Right Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_9: 6.4 clearance; d M6_Spacer_10: 6.4 clearance; e YFrame Tubing (1): NO HOLE,0.0,FAIL,"no hole in YFrame Tubing (1), 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_5
+F27-02,Y Splash Shields,screw,M6 x 20,10.0,315.2,330.0,160.0,+X,a M6_Washer_6: 6.4 clearance; b Right Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_11: 6.4 clearance; d M6_Spacer_12: 6.4 clearance; e YFrame Tubing (1): NO HOLE,0.0,FAIL,"no hole in YFrame Tubing (1), 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_6
+F27-03,Y Splash Shields,screw,M6 x 20,10.0,315.2,500.0,160.0,+X,a M6_Washer_7: 6.4 clearance; b Right Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_13: 6.4 clearance; d M6_Spacer_14: 6.4 clearance; e YFrame Tubing (1): NO HOLE,0.0,FAIL,"no hole in YFrame Tubing (1), 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_7
+F27-04,Y Splash Shields,screw,M6 x 20,10.0,315.2,670.0,160.0,+X,a M6_Washer_8: 6.4 clearance; b Right Y Splash Shield 5mm PVC: 7.0 clearance; c M6_Spacer_15: 6.4 clearance; d M6_Spacer_16: 6.4 clearance; e YFrame Tubing (1): NO HOLE,0.0,FAIL,"no hole in YFrame Tubing (1), 6 mm of solid; no thread or nut anywhere on it",Y Splash Shields | M6x20_8
+F28-01,,stud or pin,M8 x 55,,-412.5,626.5,209.5,+Z,a M8 NPN-NC Inductive Sensor: 6.8 thread; b Body1 (19): 8.2 clearance; c Body2 (1): 6.8 thread,4.0,ok,,Body3
+F29-01,,screw,M6 x 12,10.0,-409.0,641.5,247.5,+X,a Body1 (19): 6.5 clearance; b Body1 (74): 5.0 thread,8.0,ok,,Body2 (36)
+F29-02,,screw,M6 x 12,10.0,-409.0,641.5,262.5,+X,a Body1 (19): 6.5 clearance; b Body1 (74): 5.0 thread,8.0,ok,,Body1 (92)
+F30-01,,screw,M5 x 14,8.5,-401.2,583.25,237.5,+X,a Body1 (74): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body1 (83)
+F30-02,,screw,M5 x 14,8.5,-401.2,603.25,237.5,+X,a Body1 (74): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body3 (19)
+F30-03,,screw,M5 x 14,8.5,-401.2,634.0,237.5,+X,a Body1 (74): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body5 (12)
+F30-04,,screw,M5 x 14,8.5,-401.2,671.25,237.5,+X,a Body1 (74): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body7 (6)
+F31-01,,screw,M6 x 25,10.0,-391.5,529.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC (1): 4.9 thread,9.5,ok,,Body1 (81)
+F31-02,,screw,M6 x 25,10.0,-391.5,569.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC (1): 4.9 thread,9.5,ok,,Body2 (25)
+F31-03,,screw,M6 x 25,10.0,-338.5,529.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC (1): 4.9 thread,9.5,ok,,Body5 (10)
+F31-04,,screw,M6 x 25,10.0,-338.5,569.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC (1): 4.9 thread,9.5,ok,,Body6 (8)
+F32-01,,screw,M6 x 25,10.0,-391.5,614.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC: 4.9 thread,9.5,ok,,Body3 (17)
+F32-02,,screw,M6 x 25,10.0,-391.5,654.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC: 4.9 thread,9.5,ok,,Body4 (15)
+F32-03,,screw,M6 x 25,10.0,-338.5,614.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC: 4.9 thread,9.5,ok,,Body7 (4)
+F32-04,,screw,M6 x 25,10.0,-338.5,654.0,245.0,-Z,a Body1 (71): 6.5 clearance; b HGW20CC: 4.9 thread,9.5,ok,,Body8 (4)
+F33-01,,screw,M5 x 18,8.5,-384.0,536.5,255.0,+Y,a Body6: 5.5 clearance; b Body1 (72): 4.2 thread,8.0,ok,,Body4 (21)
+F33-02,,screw,M5 x 18,8.5,-378.44,536.5,241.56,+Y,a Body6: 5.5 clearance; b Body1 (72): 4.2 thread,8.0,ok,,Body5 (16)
+F33-03,,screw,M5 x 18,8.5,-378.44,536.5,268.44,+Y,a Body6: 5.5 clearance; b Body1 (72): 4.2 thread,8.0,ok,,Body3 (23)
+F33-04,,screw,M5 x 18,8.5,-351.56,536.5,241.56,+Y,a Body6: 5.5 clearance; b Body1 (72): 4.2 thread,8.0,ok,,Body6 (14)
+F33-05,,screw,M5 x 18,8.5,-351.56,536.5,268.44,+Y,a Body6: 5.5 clearance; b Body1 (72): 4.2 thread,8.0,ok,,Body2 (31)
+F33-06,,screw,M5 x 18,8.5,-346.0,536.5,255.0,+Y,a Body6: 5.5 clearance; b Body1 (72): 4.2 thread,8.0,ok,,Body1 (87)
+F34-01,,screw,M5 x 14,8.5,-328.8,583.25,237.5,-X,a Body1 (75): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body2 (27)
+F34-02,,screw,M5 x 14,8.5,-328.8,603.25,237.5,-X,a Body1 (75): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body4 (17)
+F34-03,,screw,M5 x 14,8.5,-328.8,634.0,237.5,-X,a Body1 (75): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body6 (10)
+F34-04,,screw,M5 x 14,8.5,-328.8,671.25,237.5,-X,a Body1 (75): 5.5 clearance; b Body1 (71): 4.2 thread,9.8,ok,,Body8 (6)
+F35-01,,screw,M5 x 14,8.5,328.8,583.25,237.5,+X,a Body1 (79): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body1 (84)
+F35-02,,screw,M5 x 14,8.5,328.8,603.25,237.5,+X,a Body1 (79): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body3 (20)
+F35-03,,screw,M5 x 14,8.5,328.8,634.0,237.5,+X,a Body1 (79): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body5 (13)
+F35-04,,screw,M5 x 14,8.5,328.8,671.25,237.5,+X,a Body1 (79): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body7 (7)
+F36-01,,screw,M6 x 25,10.0,338.5,529.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (1) (3): 4.9 thread,9.5,ok,,Body1 (82)
+F36-02,,screw,M6 x 25,10.0,338.5,569.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (1) (3): 4.9 thread,9.5,ok,,Body2 (26)
+F36-03,,screw,M6 x 25,10.0,391.5,529.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (1) (3): 4.9 thread,9.5,ok,,Body5 (11)
+F36-04,,screw,M6 x 25,10.0,391.5,569.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (1) (3): 4.9 thread,9.5,ok,,Body6 (9)
+F37-01,,screw,M6 x 25,10.0,338.5,614.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (4): 4.9 thread,9.5,ok,,Body3 (18)
+F37-02,,screw,M6 x 25,10.0,338.5,654.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (4): 4.9 thread,9.5,ok,,Body4 (16)
+F37-03,,screw,M6 x 25,10.0,391.5,614.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (4): 4.9 thread,9.5,ok,,Body7 (5)
+F37-04,,screw,M6 x 25,10.0,391.5,654.0,245.0,-Z,a Body1 (76): 6.5 clearance; b HGW20CC (4): 4.9 thread,9.5,ok,,Body8 (5)
+F38-01,,screw,M5 x 18,8.5,346.0,536.5,255.0,+Y,a Body6 (2): 5.5 clearance; b Body1 (77): 4.2 thread,8.0,ok,,Body4 (22)
+F38-02,,screw,M5 x 18,8.5,351.56,536.5,241.56,+Y,a Body6 (2): 5.5 clearance; b Body1 (77): 4.2 thread,8.0,ok,,Body5 (17)
+F38-03,,screw,M5 x 18,8.5,351.56,536.5,268.44,+Y,a Body6 (2): 5.5 clearance; b Body1 (77): 4.2 thread,8.0,ok,,Body3 (24)
+F38-04,,screw,M5 x 18,8.5,378.44,536.5,241.56,+Y,a Body6 (2): 5.5 clearance; b Body1 (77): 4.2 thread,8.0,ok,,Body6 (15)
+F38-05,,screw,M5 x 18,8.5,378.44,536.5,268.44,+Y,a Body6 (2): 5.5 clearance; b Body1 (77): 4.2 thread,8.0,ok,,Body2 (32)
+F38-06,,screw,M5 x 18,8.5,384.0,536.5,255.0,+Y,a Body6 (2): 5.5 clearance; b Body1 (77): 4.2 thread,8.0,ok,,Body1 (88)
+F39-01,,screw,M5 x 14,8.5,401.2,583.25,237.5,-X,a Body1 (80): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body2 (28)
+F39-02,,screw,M5 x 14,8.5,401.2,603.25,237.5,-X,a Body1 (80): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body4 (18)
+F39-03,,screw,M5 x 14,8.5,401.2,634.0,237.5,-X,a Body1 (80): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body6 (11)
+F39-04,,screw,M5 x 14,8.5,401.2,671.25,237.5,-X,a Body1 (80): 5.5 clearance; b Body1 (76): 4.2 thread,9.8,ok,,Body8 (7)
+F40-01,,screw,M6 x 12,10.0,409.0,641.5,247.5,-X,a Body1 (23): 6.5 clearance; b Body1 (80): 5.0 thread,8.0,ok,,Body3 (27)
+F40-02,,screw,M6 x 12,10.0,409.0,641.5,262.5,-X,a Body1 (23): 6.5 clearance; b Body1 (80): 5.0 thread,8.0,ok,,Body4 (25)
+F41-01,,screw,M6 x 12,10.0,410.0,541.5,247.5,-X,a Y chain moving end support (PETG): 6.6 clearance; b Body1 (80): 5.0 thread,7.0,ok,,Body1 (91)
+F41-02,,screw,M6 x 12,10.0,410.0,541.5,262.5,-X,a Y chain moving end support (PETG): 6.6 clearance; b Body1 (80): 5.0 thread,7.0,ok,,Body2 (35)
+F42-01,,stud or pin,M8 x 55,,412.51,626.5,209.5,+Z,a M8 NPN-NC Inductive Sensor (2): 6.8 thread; b Body1 (23): 8.2 clearance; c Body2 (6): 6.8 thread,4.0,ok,,Body3 (3)
+F43-01,ATC Fork Pairs,screw,M5 x 12,8.5,-177.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 1 (X=-168): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_1: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_1
+F43-02,ATC Fork Pairs,screw,M5 x 12,8.5,-159.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 1 (X=-168): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_2: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_2
+F44-01,ATC Fork Pairs,screw,M5 x 12,8.5,-121.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 2 (X=-112): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_3: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_3
+F44-02,ATC Fork Pairs,screw,M5 x 12,8.5,-103.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 2 (X=-112): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_4: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_4
+F45-01,ATC Fork Pairs,screw,M5 x 12,8.5,-65.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 3 (X=-56): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_5: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_5
+F45-02,ATC Fork Pairs,screw,M5 x 12,8.5,-47.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 3 (X=-56): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_6: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_6
+F46-01,ATC Fork Pairs,screw,M5 x 12,8.5,-9.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 4 (X=0): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_7: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_7
+F46-02,ATC Fork Pairs,screw,M5 x 12,8.5,9.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 4 (X=0): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_8: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_8
+F47-01,ATC Fork Pairs,screw,M5 x 12,8.5,47.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 5 (X=56): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_9: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_9
+F47-02,ATC Fork Pairs,screw,M5 x 12,8.5,65.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 5 (X=56): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_10: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_10
+F48-01,ATC Fork Pairs,screw,M5 x 12,8.5,103.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 6 (X=112): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_11: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_11
+F48-02,ATC Fork Pairs,screw,M5 x 12,8.5,121.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 6 (X=112): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_12: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_12
+F49-01,ATC Fork Pairs,screw,M5 x 12,8.5,159.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 7 (X=168): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_13: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_13
+F49-02,ATC Fork Pairs,screw,M5 x 12,8.5,177.0,545.5,207.7,-Z,a ISO20 Modular Fork Pair 7 (X=168): 5.5 clearance; b Body1 (63): 5.5 clearance; c M5_Nyloc_14: 5.0 thread,4.5,FAIL,only 4.5 mm of thread for M5,ATC Fork Pairs | M5x12_14
+F50-01,ATC Top Cover,screw,M5 x 16,8.5,-313.8,510.0,215.0,-X,a M5_Washer_5: 5.3 clearance; b Body1 (66): 5.5 clearance; c Left Y Splash Shield 5mm PVC: 5.5 clearance; d M5_Nyloc_5: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_5
+F50-02,ATC Top Cover,screw,M5 x 16,8.5,-313.8,590.0,215.0,-X,a M5_Washer_6: 5.3 clearance; b Body1 (66): 5.5 clearance; c Left Y Splash Shield 5mm PVC: 5.5 clearance; d M5_Nyloc_6: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_6
+F50-03,ATC Top Cover,screw,M5 x 16,8.5,-313.8,670.0,215.0,-X,a M5_Washer_7: 5.3 clearance; b Body1 (66): 5.5 clearance; c Left Y Splash Shield 5mm PVC: 5.5 clearance; d M5_Nyloc_7: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_7
+F51-01,ATC Top Cover,screw,M5 x 16,8.5,313.8,510.0,215.0,+X,a M5_Washer_8: 5.3 clearance; b Body1 (66): 5.5 clearance; c Right Y Splash Shield 5mm PVC: 5.5 clearance; d M5_Nyloc_8: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_8
+F51-02,ATC Top Cover,screw,M5 x 16,8.5,313.8,590.0,215.0,+X,a M5_Washer_9: 5.3 clearance; b Body1 (66): 5.5 clearance; c Right Y Splash Shield 5mm PVC: 5.5 clearance; d M5_Nyloc_9: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_9
+F51-03,ATC Top Cover,screw,M5 x 16,8.5,313.8,670.0,215.0,+X,a M5_Washer_10: 5.3 clearance; b Body1 (66): 5.5 clearance; c Right Y Splash Shield 5mm PVC: 5.5 clearance; d M5_Nyloc_10: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_10
+F52-01,M5x20,screw,M5 x 20,8.5,-365.0,61.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (10)
+F52-02,M5x20,screw,M5 x 20,8.5,-365.0,121.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (9)
+F52-03,M5x20,screw,M5 x 20,8.5,-365.0,181.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (8)
+F52-04,M5x20,screw,M5 x 20,8.5,-365.0,241.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (7)
+F52-05,M5x20,screw,M5 x 20,8.5,-365.0,301.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (6)
+F52-06,M5x20,screw,M5 x 20,8.5,-365.0,361.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (5)
+F52-07,M5x20,screw,M5 x 20,8.5,-365.0,421.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (4)
+F52-08,M5x20,screw,M5 x 20,8.5,-365.0,481.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (3)
+F52-09,M5x20,screw,M5 x 20,8.5,-365.0,541.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (2)
+F52-10,M5x20,screw,M5 x 20,8.5,-365.0,601.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20 (1)
+F52-11,M5x20,screw,M5 x 20,8.5,-365.0,661.0,209.5,-Z,a Y HGR20 Rail: 6.0 clearance; b YFrame Tubing: 4.2 thread,6.3,ok,,M5x20 | M5x20
+F53-01,M5x20(Mirror),screw,M5 x 20,8.5,365.0,61.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (10) (1)
+F53-02,M5x20(Mirror),screw,M5 x 20,8.5,365.0,121.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (9)
+F53-03,M5x20(Mirror),screw,M5 x 20,8.5,365.0,181.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (8) (1)
+F53-04,M5x20(Mirror),screw,M5 x 20,8.5,365.0,241.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (7)
+F53-05,M5x20(Mirror),screw,M5 x 20,8.5,365.0,301.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (6)
+F53-06,M5x20(Mirror),screw,M5 x 20,8.5,365.0,361.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (5)
+F53-07,M5x20(Mirror),screw,M5 x 20,8.5,365.0,421.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (4)
+F53-08,M5x20(Mirror),screw,M5 x 20,8.5,365.0,481.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (3)
+F53-09,M5x20(Mirror),screw,M5 x 20,8.5,365.0,541.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (2)
+F53-10,M5x20(Mirror),screw,M5 x 20,8.5,365.0,601.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20 (1)
+F53-11,M5x20(Mirror),screw,M5 x 20,8.5,365.0,661.0,209.5,-Z,a Y HGR20 Rail (1): 6.0 clearance; b YFrame Tubing (1): 4.2 thread,6.3,ok,,M5x20(Mirror) | M5x20
+F54-01,M6x20,screw,M6 x 20,10.0,-412.5,634.0,203.5,+Y,a Body1 (20): 6.0 thread,15.0,ok,,M6x20 | M6x20
+F55-01,M6x20,screw,M6 x 20,10.0,412.5,634.0,203.5,+Y,a Body1 (22): 6.0 thread,15.0,ok,,M6x20 | M6x20 (1)
+F56-01,Y BK12 Risers to YFrame,screw,M6 x 20,10.0,-380.0,40.65,211.5,-Z,a Y1 Drive-Side BK12 Riser: 6.6 clearance; b YFrame Tubing: 5.0 thread,6.3,FAIL,thread in YFrame Tubing is 0.65 mm off,Y BK12 Risers to YFrame | M6x20_2
+F56-02,Y BK12 Risers to YFrame,screw,M6 x 20,10.0,-350.0,40.65,211.5,-Z,a Y1 Drive-Side BK12 Riser: 6.6 clearance; b YFrame Tubing: 5.0 thread,6.3,FAIL,thread in YFrame Tubing is 0.65 mm off,Y BK12 Risers to YFrame | M6x20_1
+F57-01,Y BK12 Risers to YFrame,screw,M6 x 30,10.0,-365.0,15.6,223.5,-Z,a Y1 Drive-Side BK12 Riser: 6.6 clearance; b YFrame Tubing: NO HOLE,0.0,FAIL,"no hole in YFrame Tubing, 7 mm of solid; no thread or nut anywhere on it",Y BK12 Risers to YFrame | M6x30_1
+F58-01,Y BK12 Risers to YFrame,screw,M6 x 20,10.0,350.0,40.65,211.5,-Z,a Y2 Drive-Side BK12 Riser: 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,FAIL,thread in YFrame Tubing (1) is 0.65 mm off,Y BK12 Risers to YFrame | M6x20_3
+F58-02,Y BK12 Risers to YFrame,screw,M6 x 20,10.0,380.0,40.65,211.5,-Z,a Y2 Drive-Side BK12 Riser: 6.6 clearance; b YFrame Tubing (1): 5.0 thread,6.3,FAIL,thread in YFrame Tubing (1) is 0.65 mm off,Y BK12 Risers to YFrame | M6x20_4
+F59-01,Y BK12 Risers to YFrame,screw,M6 x 30,10.0,365.0,15.6,223.5,-Z,a Y2 Drive-Side BK12 Riser: 6.6 clearance; b YFrame Tubing (1): NO HOLE,0.0,FAIL,"no hole in YFrame Tubing (1), 7 mm of solid; no thread or nut anywhere on it",Y BK12 Risers to YFrame | M6x30_2
+F60-01,Y Motor Belt Plates to Risers,screw,M6 x 20,10.0,-385.0,-8.0,215.0,+Y,a Y1 Belt Cover Base (PETG): 6.6 slot; b Y1 Motor Belt Plate 6mm (Slotted Riser): 6.6 slot; c Y1 Drive-Side BK12 Riser: 5.0 thread,12.0,FAIL,nothing under the head,Y Motor Belt Plates to Risers | DIN7984_M6x20_1
+F60-02,Y Motor Belt Plates to Risers,screw,M6 x 20,10.0,-345.0,-8.0,215.0,+Y,a Y1 Belt Cover Base (PETG): 6.6 slot; b Y1 Motor Belt Plate 6mm (Slotted Riser): 6.6 slot; c Y1 Drive-Side BK12 Riser: 5.0 thread,12.0,FAIL,nothing under the head,Y Motor Belt Plates to Risers | DIN7984_M6x20_2
+F61-01,Y Motor Belt Plates to Risers,screw,M6 x 20,10.0,345.0,-8.0,215.0,+Y,a Y2 Belt Cover Base (PETG): 6.6 slot; b Y2 Motor Belt Plate 6mm (Slotted Riser): 6.6 slot; c Y2 Drive-Side BK12 Riser: 5.0 thread,12.0,FAIL,nothing under the head,Y Motor Belt Plates to Risers | DIN7984_M6x20_3
+F61-02,Y Motor Belt Plates to Risers,screw,M6 x 20,10.0,385.0,-8.0,215.0,+Y,a Y2 Belt Cover Base (PETG): 6.6 slot; b Y2 Motor Belt Plate 6mm (Slotted Riser): 6.6 slot; c Y2 Drive-Side BK12 Riser: 5.0 thread,12.0,FAIL,nothing under the head,Y Motor Belt Plates to Risers | DIN7984_M6x20_4
+F62-01,,screw,M4 x 12,7.0,-400.8,551.5,280.0,+X,a Body1 (74): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body1 (85)
+F62-02,,screw,M4 x 12,7.0,-400.8,551.5,315.0,+X,a Body1 (74): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body3 (21)
+F62-03,,screw,M4 x 12,7.0,-400.8,551.5,365.0,+X,a Body1 (74): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body5 (14)
+F62-04,,screw,M4 x 12,7.0,-400.8,551.5,412.0,+X,a Body1 (74): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body7 (8)
+F63-01,,screw,M4 x 12,7.0,-400.8,681.5,280.0,+X,a Body1 (74): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body9 (4)
+F63-02,,screw,M4 x 12,7.0,-400.8,681.5,315.0,+X,a Body1 (74): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body11 (4)
+F63-03,,screw,M4 x 12,7.0,-400.8,681.5,365.0,+X,a Body1 (74): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body13 (2)
+F63-04,,screw,M4 x 12,7.0,-400.8,681.5,412.0,+X,a Body1 (74): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body15 (2)
+F64-01,,screw,M4 x 12,7.0,-329.2,551.5,280.0,-X,a Body1 (75): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body2 (29)
+F64-02,,screw,M4 x 12,7.0,-329.2,551.5,315.0,-X,a Body1 (75): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body4 (19)
+F64-03,,screw,M4 x 12,7.0,-329.2,551.5,365.0,-X,a Body1 (75): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body6 (12)
+F64-04,,screw,M4 x 12,7.0,-329.2,551.5,412.0,-X,a Body1 (75): 4.5 clearance; b Body1 (72): 3.3 thread,8.2,ok,,Body8 (8)
+F65-01,,screw,M4 x 12,7.0,-329.2,681.5,280.0,-X,a Body1 (75): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body10 (4)
+F65-02,,screw,M4 x 12,7.0,-329.2,681.5,315.0,-X,a Body1 (75): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body12 (4)
+F65-03,,screw,M4 x 12,7.0,-329.2,681.5,365.0,-X,a Body1 (75): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body14 (2)
+F65-04,,screw,M4 x 12,7.0,-329.2,681.5,412.0,-X,a Body1 (75): 4.5 clearance; b Body1 (73): 3.3 thread,8.2,ok,,Body16 (2)
+F66-01,,screw,M6 x 12,10.0,-267.0,541.25,286.5,+Y,a Body1 (26): 7.0 clearance; b Body1: 5.0 thread,3.0,FAIL,only 3.0 mm of thread for M6; head drawn 1.1 to 1.5 mm above its seat,M6x12 (4)
+F66-02,,screw,M6 x 12,10.0,-267.0,541.25,310.5,+Y,a Body1 (26): 7.0 clearance; b Body1: 5.0 thread,3.0,FAIL,only 3.0 mm of thread for M6; head drawn 1.1 to 1.5 mm above its seat,M6x12 (5)
+F66-03,,screw,M6 x 12,10.0,-235.0,541.25,286.5,+Y,a Body1 (26): 7.0 clearance; b Body1: 5.0 thread,3.0,FAIL,only 3.0 mm of thread for M6; head drawn 1.1 to 1.5 mm above its seat,M6x12
+F66-04,,screw,M6 x 12,10.0,-203.0,541.25,286.5,+Y,a Body1 (26): 7.0 clearance; b Body1: 5.0 thread,3.0,FAIL,only 3.0 mm of thread for M6; head drawn 1.1 to 1.5 mm above its seat,M6x12 (1)
+F66-05,,screw,M6 x 12,10.0,-203.0,541.25,310.5,+Y,a Body1 (26): 7.0 clearance; b Body1: 5.0 thread,3.0,FAIL,only 3.0 mm of thread for M6; head drawn 1.1 to 1.5 mm above its seat,M6x12 (2)
+F67-01,,screw,M4 x 12,7.0,329.2,551.5,280.0,+X,a Body1 (79): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body1 (86)
+F67-02,,screw,M4 x 12,7.0,329.2,551.5,315.0,+X,a Body1 (79): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body3 (22)
+F67-03,,screw,M4 x 12,7.0,329.2,551.5,365.0,+X,a Body1 (79): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body5 (15)
+F67-04,,screw,M4 x 12,7.0,329.2,551.5,412.0,+X,a Body1 (79): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body7 (9)
+F68-01,,screw,M4 x 12,7.0,329.2,681.5,280.0,+X,a Body1 (79): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body9 (5)
+F68-02,,screw,M4 x 12,7.0,329.2,681.5,315.0,+X,a Body1 (79): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body11 (5)
+F68-03,,screw,M4 x 12,7.0,329.2,681.5,365.0,+X,a Body1 (79): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body13 (3)
+F68-04,,screw,M4 x 12,7.0,329.2,681.5,412.0,+X,a Body1 (79): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body15 (3)
+F69-01,,screw,M4 x 12,7.0,400.8,551.5,280.0,-X,a Body1 (80): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body2 (30)
+F69-02,,screw,M4 x 12,7.0,400.8,551.5,315.0,-X,a Body1 (80): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body4 (20)
+F69-03,,screw,M4 x 12,7.0,400.8,551.5,365.0,-X,a Body1 (80): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body6 (13)
+F69-04,,screw,M4 x 12,7.0,400.8,551.5,412.0,-X,a Body1 (80): 4.5 clearance; b Body1 (77): 3.3 thread,8.2,ok,,Body8 (9)
+F70-01,,screw,M4 x 12,7.0,400.8,681.5,280.0,-X,a Body1 (80): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body10 (5)
+F70-02,,screw,M4 x 12,7.0,400.8,681.5,315.0,-X,a Body1 (80): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body12 (5)
+F70-03,,screw,M4 x 12,7.0,400.8,681.5,365.0,-X,a Body1 (80): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body14 (3)
+F70-04,,screw,M4 x 12,7.0,400.8,681.5,412.0,-X,a Body1 (80): 4.5 clearance; b Body1 (78): 3.3 thread,8.2,ok,,Body16 (3)
+F71-01,ATC Top Cover,screw,M5 x 16,8.5,-250.0,702.0,251.0,+Y,a M5_Washer_1: 5.3 clearance; b Body1 (66): 5.5 clearance; c M5_Nyloc_1: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_1
+F71-02,ATC Top Cover,screw,M5 x 16,8.5,-85.0,702.0,251.0,+Y,a M5_Washer_2: 5.3 clearance; b Body1 (66): 5.5 clearance; c M5_Nyloc_2: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_2
+F71-03,ATC Top Cover,screw,M5 x 16,8.5,85.0,702.0,251.0,+Y,a M5_Washer_3: 5.3 clearance; b Body1 (66): 5.5 clearance; c M5_Nyloc_3: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_3
+F71-04,ATC Top Cover,screw,M5 x 16,8.5,250.0,702.0,251.0,+Y,a M5_Washer_4: 5.3 clearance; b Body1 (66): 5.5 clearance; c M5_Nyloc_4: 5.0 thread,5.0,ok,,ATC Top Cover | M5x16_4
+F72-01,Y Front BK12 to Risers,screw,M6 x 35,10.0,-388.0,14.75,256.0,-Z,a Body1 (69): 6.6 clearance; b Y1 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_3
+F72-02,Y Front BK12 to Risers,screw,M6 x 35,10.0,-388.0,27.75,256.0,-Z,a Body1 (69): 6.6 clearance; b Y1 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_4
+F72-03,Y Front BK12 to Risers,screw,M6 x 35,10.0,-342.0,14.75,256.0,-Z,a Body1 (69): 6.6 clearance; b Y1 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_1
+F72-04,Y Front BK12 to Risers,screw,M6 x 35,10.0,-342.0,27.75,256.0,-Z,a Body1 (69): 6.6 clearance; b Y1 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_2
+F73-01,Y Front BK12 to Risers,screw,M6 x 35,10.0,342.0,14.75,256.0,-Z,a Body26 (1): 6.6 clearance; b Y2 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_5
+F73-02,Y Front BK12 to Risers,screw,M6 x 35,10.0,342.0,27.75,256.0,-Z,a Body26 (1): 6.6 clearance; b Y2 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_6
+F73-03,Y Front BK12 to Risers,screw,M6 x 35,10.0,388.0,14.75,256.0,-Z,a Body26 (1): 6.6 clearance; b Y2 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_7
+F73-04,Y Front BK12 to Risers,screw,M6 x 35,10.0,388.0,27.75,256.0,-Z,a Body26 (1): 6.6 clearance; b Y2 Drive-Side BK12 Riser: 5.0 thread,9.0,ok,,Y Front BK12 to Risers | M6x35_8
+F74-01,,screw,M6 x 16,10.0,-380.0,552.5,335.0,+Y,a Body1 (72): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body1 (89)
+F74-02,,screw,M6 x 16,10.0,-380.0,552.5,395.0,+Y,a Body1 (72): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body3 (25)
+F74-03,,screw,M6 x 16,10.0,-350.0,552.5,335.0,+Y,a Body1 (72): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body5 (18)
+F74-04,,screw,M6 x 16,10.0,-350.0,552.5,395.0,+Y,a Body1 (72): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body7 (10)
+F75-01,,screw,M6 x 16,10.0,-380.0,680.5,335.0,-Y,a Body1 (73): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body2 (33)
+F75-02,,screw,M6 x 16,10.0,-380.0,680.5,395.0,-Y,a Body1 (73): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body4 (23)
+F75-03,,screw,M6 x 16,10.0,-350.0,680.5,335.0,-Y,a Body1 (73): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body6 (16)
+F75-04,,screw,M6 x 16,10.0,-350.0,680.5,395.0,-Y,a Body1 (73): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body8 (10)
+F76-01,,screw,M4 x 16,7.0,-287.0,523.77,304.0,+Y,a 2Z HGR15 Rail: 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (8)
+F76-02,,screw,M4 x 16,7.0,-287.0,523.77,364.0,+Y,a 2Z HGR15 Rail: 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (6)
+F76-03,,screw,M4 x 16,7.0,-287.0,523.77,424.0,+Y,a 2Z HGR15 Rail: 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (4)
+F76-04,,screw,M4 x 16,7.0,-287.0,523.77,484.0,+Y,a 2Z HGR15 Rail: 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (2)
+F76-05,,screw,M4 x 16,7.0,-287.0,523.77,544.0,+Y,a 2Z HGR15 Rail: 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16
+F77-01,,screw,M4 x 16,7.0,-183.0,523.77,304.0,+Y,a 2Z HGR15 Rail (1): 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (9)
+F77-02,,screw,M4 x 16,7.0,-183.0,523.77,364.0,+Y,a 2Z HGR15 Rail (1): 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (7)
+F77-03,,screw,M4 x 16,7.0,-183.0,523.77,424.0,+Y,a 2Z HGR15 Rail (1): 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (5)
+F77-04,,screw,M4 x 16,7.0,-183.0,523.77,484.0,+Y,a 2Z HGR15 Rail (1): 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (3)
+F77-05,,screw,M4 x 16,7.0,-183.0,523.77,544.0,+Y,a 2Z HGR15 Rail (1): 4.5 clearance; b Body1 (26): NO HOLE,0.0,FAIL,"no hole in Body1 (26), 6 mm of solid; no thread or nut anywhere on it",M4x16 (1)
+F78-01,,screw,M6 x 16,10.0,350.0,552.5,335.0,+Y,a Body1 (77): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body1 (90)
+F78-02,,screw,M6 x 16,10.0,350.0,552.5,395.0,+Y,a Body1 (77): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body3 (26)
+F78-03,,screw,M6 x 16,10.0,380.0,552.5,335.0,+Y,a Body1 (77): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body5 (19)
+F78-04,,screw,M6 x 16,10.0,380.0,552.5,395.0,+Y,a Body1 (77): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body7 (11)
+F79-01,,screw,M6 x 16,10.0,350.0,680.5,335.0,-Y,a Body1 (78): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body2 (34)
+F79-02,,screw,M6 x 16,10.0,350.0,680.5,395.0,-Y,a Body1 (78): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body4 (24)
+F79-03,,screw,M6 x 16,10.0,380.0,680.5,335.0,-Y,a Body1 (78): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body6 (17)
+F79-04,,screw,M6 x 16,10.0,380.0,680.5,395.0,-Y,a Body1 (78): 6.5 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 8 mm of solid; no thread or nut anywhere on it",Body8 (11)
+F80-01,M5x20,screw,M5 x 20,8.5,-307.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (12)
+F80-02,M5x20,screw,M5 x 20,8.5,-247.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (1) (2)
+F80-03,M5x20,screw,M5 x 20,8.5,-187.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (2) (2)
+F80-04,M5x20,screw,M5 x 20,8.5,-127.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (3) (2)
+F80-05,M5x20,screw,M5 x 20,8.5,-67.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (4) (2)
+F80-06,M5x20,screw,M5 x 20,8.5,-7.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (5) (2)
+F80-07,M5x20,screw,M5 x 20,8.5,52.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (6) (2)
+F80-08,M5x20,screw,M5 x 20,8.5,112.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (7) (2)
+F80-09,M5x20,screw,M5 x 20,8.5,172.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (8) (2)
+F80-10,M5x20,screw,M5 x 20,8.5,232.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (9) (2)
+F80-11,M5x20,screw,M5 x 20,8.5,292.5,616.5,300.5,+Z,a X HGR20 Rail (1): 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (10) (2)
+F81-01,M6x12,screw,M6 x 12,10.0,0.0,681.5,372.5,-Y,a X chain support at X 0 (PETG): 6.6 clearance; b XGantry Tubing: 5.0 thread,7.0,ok,,M6x12 | M6x12 (3) (2)
+F81-02,M6x12,screw,M6 x 12,10.0,0.0,681.5,387.5,-Y,a X chain support at X 0 (PETG): 6.6 clearance; b XGantry Tubing: 5.0 thread,7.0,ok,,M6x12 | M6x12 (2) (2)
+F82-01,,stud or pin,M8 x 55,,-300.0,684.0,439.5,+Z,a M8 NPN-NC Inductive Sensor (1): 6.8 thread; b Body1 (17): 8.2 clearance; c Body2 (4): 6.8 thread,4.0,ok,,Body3 (2)
+F83-01,M5x20,screw,M5 x 20,8.5,-307.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (11)
+F83-02,M5x20,screw,M5 x 20,8.5,-247.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (1) (1)
+F83-03,M5x20,screw,M5 x 20,8.5,-187.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (2) (1)
+F83-04,M5x20,screw,M5 x 20,8.5,-127.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (3) (1)
+F83-05,M5x20,screw,M5 x 20,8.5,-67.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (4) (1)
+F83-06,M5x20,screw,M5 x 20,8.5,-7.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (5) (1)
+F83-07,M5x20,screw,M5 x 20,8.5,52.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (6) (1)
+F83-08,M5x20,screw,M5 x 20,8.5,112.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (7) (1)
+F83-09,M5x20,screw,M5 x 20,8.5,172.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (8) (1)
+F83-10,M5x20,screw,M5 x 20,8.5,232.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (9) (1)
+F83-11,M5x20,screw,M5 x 20,8.5,292.5,616.5,439.5,-Z,a X HGR20 Rail: 6.0 clearance; b XGantry Tubing: 4.2 thread,8.0,ok,,M5x20 | M5x20 (10) (1)
+F84-01,M6x30,screw,M6 x 30,10.0,-345.5,616.5,454.0,-Z,a Body1 (5): 6.5 clearance; b XGantry Tubing: 5.0 thread,6.0,ok,,M6x30 | M6x30 (3)
+F84-02,M6x30,screw,M6 x 30,10.0,-328.5,601.5,442.0,-Z,a Body1 (5): 6.5 clearance; b XGantry Tubing: 5.0 thread,8.0,ok,,M6x30 | M6x30 (2)
+F84-03,M6x30,screw,M6 x 30,10.0,-328.5,631.5,442.0,-Z,a Body1 (5): 6.5 clearance; b XGantry Tubing: 5.0 thread,8.0,ok,,M6x30 | M6x30 (2) (1)
+F85-01,X HM12-60 Riser to XGantry,screw,M6 x 25,10.0,313.5,601.45,448.0,-Z,a X HM12-60 Riser: 6.6 clearance; b XGantry Tubing: 5.0 thread,7.0,ok,,X HM12-60 Riser to XGantry | M6x25_1
+F85-02,X HM12-60 Riser to XGantry,screw,M6 x 25,10.0,313.5,631.45,448.0,-Z,a X HM12-60 Riser: 6.6 clearance; b XGantry Tubing: 5.0 thread,7.0,ok,,X HM12-60 Riser to XGantry | M6x25_2
+F85-03,X HM12-60 Riser to XGantry,screw,M6 x 25,10.0,376.0,601.45,448.0,-Z,a X HM12-60 Riser: 6.6 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 7 mm of solid; no thread or nut anywhere on it",X HM12-60 Riser to XGantry | M6x25_3
+F85-04,X HM12-60 Riser to XGantry,screw,M6 x 25,10.0,376.0,631.45,448.0,-Z,a X HM12-60 Riser: 6.6 clearance; b XGantry Tubing: NO HOLE,0.0,FAIL,"no hole in XGantry Tubing, 7 mm of solid; no thread or nut anywhere on it",X HM12-60 Riser to XGantry | M6x25_4
+F86-01,,screw,M6 x 30,10.0,-297.5,478.97,495.3,+Y,a 80mm 3 Hole Spindle Clamp: 7.0 clearance; b M6 Washer (2): 6.4 clearance; c Body1 (25): 5.0 thread,12.0,ok,,M6x30 (1) (1)
+F86-02,,screw,M6 x 30,10.0,-297.5,478.97,559.3,+Y,a 80mm 3 Hole Spindle Clamp: 7.0 clearance; b M6 Washer: 6.4 clearance; c Body1 (25): 5.0 thread,12.0,ok,,M6x30 (2)
+F86-03,,screw,M6 x 30,10.0,-172.5,478.97,495.3,+Y,a 80mm 3 Hole Spindle Clamp: 7.0 clearance; b M6 Washer (3): 6.4 clearance; c Body1 (25): 5.0 thread,12.0,ok,,M6x30 (3)
+F86-04,,screw,M6 x 30,10.0,-172.5,478.97,559.3,+Y,a 80mm 3 Hole Spindle Clamp: 7.0 clearance; b M6 Washer (1): 6.4 clearance; c Body1 (25): 5.0 thread,12.0,ok,,M6x30 (2) (1)
+F87-01,,screw,M4 x 16,7.0,370.25,620.5,494.0,-Y,a Body3 (1): 4.0 thread,11.2,supplier,clamp screw of the supplier's coupler,Body4 (2)
+F88-01,,screw,M4 x 16,7.0,396.25,607.38,478.38,+Z,a D30L40 8-10mm Coupler: 4.0 thread,8.5,supplier,clamp screw of the supplier's coupler,Body5 (2)
+F89-01,KSS Coolant Ring Clamp,screw,M5 x 25,8.5,-242.5,378.52,480.3,+X,a KSS 80mm Coolant Ring: 5.3 clearance; b M5_Nut_1: 5.0 thread,5.0,ok,,KSS Coolant Ring Clamp | M5x25_1
+F90-01,M6x12,screw,M6 x 12,10.0,-285.0,681.5,477.5,-Y,a Body1 (17): 6.5 clearance; b Back_Wall: 5.0 thread,7.0,FAIL,head drawn 0.7 to 1.1 mm above its seat,M6x12 | M6x12 (3) (4)
+F90-02,M6x12,screw,M6 x 12,10.0,-285.0,681.5,492.5,-Y,a Body1 (17): 6.5 clearance; b Back_Wall: 5.0 thread,7.0,FAIL,head drawn 0.7 to 1.1 mm above its seat,M6x12 | M6x12 (1) (4)
+F91-01,M6x12,screw,M6 x 12,10.0,-185.0,681.5,477.5,-Y,a X chain moving end support (PETG): 6.6 clearance; b Back_Wall: 5.0 thread,7.0,ok,,M6x12 | M6x12 (2) (4)
+F91-02,M6x12,screw,M6 x 12,10.0,-185.0,681.5,492.5,-Y,a X chain moving end support (PETG): 6.6 clearance; b Back_Wall: 5.0 thread,7.0,ok,,M6x12 | M6x12 (7)
+F92-01,M6x50,screw,M6 x 50,10.0,-344.75,593.5,491.0,-Z,a BF12 (1): 6.6 clearance; b Body1 (5): 6.0 thread,18.5,FAIL,thread in Body1 (5) is 0.75 mm off,M6x50 | M6x50 (3)
+F92-02,M6x50,screw,M6 x 50,10.0,-344.75,639.5,491.0,-Z,a BF12 (1): 6.6 clearance; b Body1 (5): 6.0 thread,18.5,FAIL,thread in Body1 (5) is 0.75 mm off,M6x50 | M6x50
+F93-01,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-313.0,553.5,490.0,+X,a End_Minus_X: 4.5 clearance; b Front_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #1
+F93-02,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-313.0,553.5,525.0,+X,a End_Minus_X: 4.5 clearance; b Front_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #2
+F94-01,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-313.0,671.5,490.0,+X,a End_Minus_X: 4.5 clearance; b Back_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #3
+F94-02,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-313.0,671.5,525.0,+X,a End_Minus_X: 4.5 clearance; b Back_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #4
+F95-01,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-312.0,570.0,467.5,+X,a End_Minus_X: 5.5 clearance; b Floor: 4.2 thread,13.5,ok,,Mod X-Roller Fasteners | 4x M5x18 (End->Floor) #1
+F95-02,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-312.0,660.0,467.5,+X,a End_Minus_X: 5.5 clearance; b Floor: 4.2 thread,13.5,ok,,Mod X-Roller Fasteners | 4x M5x18 (End->Floor) #2
+F96-01,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-297.5,590.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (3): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #1
+F96-02,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-297.5,643.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (3): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #2
+F96-03,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-257.5,590.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (3): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #3
+F96-04,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-257.5,643.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (3): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #4
+F97-01,Mod X-Roller Fasteners,screw,M6 x 16,10.0,-267.0,541.2,477.0,+Y,a Body1 (26): 7.0 clearance; b Front_Wall: 5.0 thread,8.7,FAIL,head drawn 1.1 to 1.5 mm above its seat,Mod X-Roller Fasteners | 6x M6x16 (ZPlate->Front_Wall) #1
+F97-02,Mod X-Roller Fasteners,screw,M6 x 16,10.0,-267.0,541.2,501.0,+Y,a Body1 (26): 7.0 clearance; b Front_Wall: 5.0 thread,8.7,FAIL,head drawn 1.1 to 1.5 mm above its seat,Mod X-Roller Fasteners | 6x M6x16 (ZPlate->Front_Wall) #2
+F97-03,Mod X-Roller Fasteners,screw,M6 x 16,10.0,-267.0,541.2,525.0,+Y,a Body1 (26): 7.0 clearance; b Front_Wall: 5.0 thread,8.7,FAIL,head drawn 1.1 to 1.5 mm above its seat,Mod X-Roller Fasteners | 6x M6x16 (ZPlate->Front_Wall) #3
+F97-04,Mod X-Roller Fasteners,screw,M6 x 16,10.0,-203.0,541.2,477.0,+Y,a Body1 (26): 7.0 clearance; b Front_Wall: 5.0 thread,8.7,FAIL,head drawn 1.1 to 1.5 mm above its seat,Mod X-Roller Fasteners | 6x M6x16 (ZPlate->Front_Wall) #4
+F97-05,Mod X-Roller Fasteners,screw,M6 x 16,10.0,-203.0,541.2,501.0,+Y,a Body1 (26): 7.0 clearance; b Front_Wall: 5.0 thread,8.7,FAIL,head drawn 1.1 to 1.5 mm above its seat,Mod X-Roller Fasteners | 6x M6x16 (ZPlate->Front_Wall) #5
+F97-06,Mod X-Roller Fasteners,screw,M6 x 16,10.0,-203.0,541.2,525.0,+Y,a Body1 (26): 7.0 clearance; b Front_Wall: 5.0 thread,8.7,FAIL,head drawn 1.1 to 1.5 mm above its seat,Mod X-Roller Fasteners | 6x M6x16 (ZPlate->Front_Wall) #6
+F98-01,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-260.0,672.0,467.5,-Y,a Back_Wall: 4.5 clearance; b Floor: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 2x M4x16 (Back_Wall->Floor) #1
+F98-02,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-220.0,672.0,467.5,-Y,a Back_Wall: 4.5 clearance; b Floor: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 2x M4x16 (Back_Wall->Floor) #2
+F99-01,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-212.5,590.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (1) (2): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #5
+F99-02,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-212.5,643.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (1) (2): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #6
+F99-03,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-172.5,590.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (1) (2): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #7
+F99-04,Mod X-Roller Fasteners,screw,M6 x 25,10.0,-172.5,643.0,475.0,-Z,a Floor: 6.5 clearance; b HGW20CC (1) (2): 4.9 thread,8.4,ok,,Mod X-Roller Fasteners | 8x M6x25 (Floor->HGW20CC) #8
+F100-01,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-158.0,570.0,467.5,-X,a End_Plus_X: 5.5 clearance; b Floor: 4.2 thread,13.5,ok,,Mod X-Roller Fasteners | 4x M5x18 (End->Floor) #3
+F100-02,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-158.0,660.0,467.5,-X,a End_Plus_X: 5.5 clearance; b Floor: 4.2 thread,13.5,ok,,Mod X-Roller Fasteners | 4x M5x18 (End->Floor) #4
+F101-01,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-157.0,553.5,490.0,-X,a End_Plus_X: 4.5 clearance; b Front_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #5
+F101-02,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-157.0,553.5,525.0,-X,a End_Plus_X: 4.5 clearance; b Front_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #6
+F102-01,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-157.0,671.5,490.0,-X,a End_Plus_X: 4.5 clearance; b Back_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #7
+F102-02,Mod X-Roller Fasteners,screw,M4 x 16,7.0,-157.0,671.5,525.0,-X,a End_Plus_X: 4.5 clearance; b Back_Wall: 3.3 thread,10.5,ok,,Mod X-Roller Fasteners | 8x M4x16 (End->Walls) #8
+F103-01,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-142.5,597.5,485.0,-X,a Body6 (1): 5.5 clearance; b End_Plus_X: 4.2 thread,8.0,ok,,Mod X-Roller Fasteners | 6x M5x18 (DFU1605->End_Plus_X) #1
+F103-02,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-142.5,603.1,471.6,-X,a Body6 (1): 5.5 clearance; b End_Plus_X: 4.2 thread,8.0,ok,,Mod X-Roller Fasteners | 6x M5x18 (DFU1605->End_Plus_X) #2
+F103-03,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-142.5,603.1,498.4,-X,a Body6 (1): 5.5 clearance; b End_Plus_X: 4.2 thread,8.0,ok,,Mod X-Roller Fasteners | 6x M5x18 (DFU1605->End_Plus_X) #3
+F103-04,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-142.5,629.9,471.6,-X,a Body6 (1): 5.5 clearance; b End_Plus_X: 4.2 thread,8.0,ok,,Mod X-Roller Fasteners | 6x M5x18 (DFU1605->End_Plus_X) #4
+F103-05,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-142.5,629.9,498.4,-X,a Body6 (1): 5.5 clearance; b End_Plus_X: 4.2 thread,8.0,ok,,Mod X-Roller Fasteners | 6x M5x18 (DFU1605->End_Plus_X) #5
+F103-06,Mod X-Roller Fasteners,screw,M5 x 18,8.5,-142.5,635.5,485.0,-X,a Body6 (1): 5.5 clearance; b End_Plus_X: 4.2 thread,8.0,ok,,Mod X-Roller Fasteners | 6x M5x18 (DFU1605->End_Plus_X) #6
+F104-01,X HM12-60 to Riser,screw,M6 x 45,10.0,348.2,593.45,495.0,-Z,a Body1 (70): 6.6 clearance; b X HM12-60 Riser: 5.0 thread,10.0,ok,,X HM12-60 to Riser | M6x45_1
+F104-02,X HM12-60 to Riser,screw,M6 x 45,10.0,348.2,639.45,495.0,-Z,a Body1 (70): 6.6 clearance; b X HM12-60 Riser: 5.0 thread,10.0,ok,,X HM12-60 to Riser | M6x45_2
+F104-03,X HM12-60 to Riser,screw,M6 x 45,10.0,361.2,593.45,495.0,-Z,a Body1 (70): 6.6 clearance; b X HM12-60 Riser: 5.0 thread,10.0,ok,,X HM12-60 to Riser | M6x45_3
+F104-04,X HM12-60 to Riser,screw,M6 x 45,10.0,361.2,639.45,495.0,-Z,a Body1 (70): 6.6 clearance; b X HM12-60 Riser: 5.0 thread,10.0,ok,,X HM12-60 to Riser | M6x45_4
+F105-01,X HM12-60 to Riser,screw,M6 x 35,10.0,391.2,593.45,484.0,-Z,a Body1 (70): 6.6 clearance; b X HM12-60 Riser: 5.0 thread,11.0,ok,,X HM12-60 to Riser | M6x35_1
+F105-02,X HM12-60 to Riser,screw,M6 x 35,10.0,391.2,639.45,484.0,-Z,a Body1 (70): 6.6 clearance; b X HM12-60 Riser: 5.0 thread,11.0,ok,,X HM12-60 to Riser | M6x35_2
+F106-01,X Motor to HM12-60,screw,M5 x 20,8.5,439.2,591.75,460.3,-X,a Body35 (1): 5.0 clearance; b Body1 (70): 4.2 thread,11.6,FAIL,head drawn 0.7 to 1.1 mm above its seat,X Motor to HM12-60 | M5x20_1
+F106-02,X Motor to HM12-60,screw,M5 x 20,8.5,439.2,591.75,509.7,-X,a Body35 (1): 5.0 clearance; b Body1 (70): 4.2 thread,11.6,FAIL,head drawn 0.7 to 1.1 mm above its seat,X Motor to HM12-60 | M5x20_2
+F106-03,X Motor to HM12-60,screw,M5 x 20,8.5,439.2,641.25,460.3,-X,a Body35 (1): 5.0 clearance; b Body1 (70): 4.2 thread,11.6,FAIL,head drawn 0.7 to 1.1 mm above its seat,X Motor to HM12-60 | M5x20_3
+F106-04,X Motor to HM12-60,screw,M5 x 20,8.5,439.2,641.25,509.7,-X,a Body35 (1): 5.0 clearance; b Body1 (70): 4.2 thread,11.6,FAIL,head drawn 0.7 to 1.1 mm above its seat,X Motor to HM12-60 | M5x20_4
+F107-01,,screw,M4 x 12,7.0,-300.0,497.97,514.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (2): 4.0 thread,4.5,ok,,M4x12 (11)
+F107-02,,screw,M4 x 12,7.0,-300.0,497.97,540.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (2): 4.0 thread,4.5,ok,,M4x12 (5) (1)
+F107-03,,screw,M4 x 12,7.0,-274.0,497.97,514.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (2): 4.0 thread,4.5,ok,,M4x12 (14)
+F107-04,,screw,M4 x 12,7.0,-274.0,497.97,540.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (2): 4.0 thread,4.5,ok,,M4x12 (8)
+F108-01,,stud or pin,M8 x 8,,-297.5,485.47,507.3,+Y,a 80mm 3 Hole Spindle Clamp: 6.8 thread,8.0,ok,,M8x8 Grub (1)
+F108-02,,stud or pin,M8 x 8,,-297.5,485.47,547.3,+Y,a 80mm 3 Hole Spindle Clamp: 6.8 thread,8.0,ok,,M8x8 Grub
+F108-03,,stud or pin,M8 x 8,,-172.5,485.47,507.3,+Y,a 80mm 3 Hole Spindle Clamp: 6.8 thread,8.0,ok,,M8x8 Grub (3)
+F108-04,,stud or pin,M8 x 8,,-172.5,485.47,547.3,+Y,a 80mm 3 Hole Spindle Clamp: 6.8 thread,8.0,ok,,M8x8 Grub (2)
+F109-01,,screw,M8 x 45,13.0,-280.85,410.54,527.3,+Y,a 80mm 3 Hole Spindle Clamp: 6.0 thread,19.9,FAIL,tip is 2.0 mm past the bottom of the hole in 80mm 3 Hole Spindle Clamp; nothing under the head,M8x45 (1)
+F109-02,,screw,M8 x 45,13.0,-280.85,415.54,502.3,+Y,a 80mm 3 Hole Spindle Clamp: 6.0 thread,18.6,FAIL,tip is 2.0 mm past the bottom of the hole in 80mm 3 Hole Spindle Clamp; head drawn 1.1 to 1.5 mm above its seat,M8x45 (2)
+F109-03,,screw,M8 x 45,13.0,-280.85,415.54,552.3,+Y,a 80mm 3 Hole Spindle Clamp: 6.0 thread,18.6,FAIL,tip is 2.0 mm past the bottom of the hole in 80mm 3 Hole Spindle Clamp; head drawn 1.1 to 1.5 mm above its seat,M8x45
+F110-01,,screw,M5 x 12,8.5,-252.5,498.72,547.3,+Y,a Body1 (25): 5.5 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 4.2 thread,7.8,ok,,M5x12 (1)
+F110-02,,screw,M5 x 12,8.5,-252.5,498.72,571.3,+Y,a Body1 (25): 5.5 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 4.2 thread,7.8,ok,,M5x12
+F110-03,,screw,M5 x 12,8.5,-217.5,498.72,547.3,+Y,a Body1 (25): 5.5 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 4.2 thread,7.8,ok,,M5x12 (3)
+F110-04,,screw,M5 x 12,8.5,-217.5,498.72,571.3,+Y,a Body1 (25): 5.5 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 4.2 thread,7.8,ok,,M5x12 (2)
+F111-01,,screw,M6 x 12,10.0,-235.0,493.47,527.3,+Y,a Body1 (25): 5.0 thread,12.0,ok,,M6x12 (3)
+F112-01,,screw,M4 x 12,7.0,-196.0,497.97,514.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (3): 4.0 thread,4.5,ok,,M4x12 (12)
+F112-02,,screw,M4 x 12,7.0,-196.0,497.97,540.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (3): 4.0 thread,4.5,ok,,M4x12 (6) (1)
+F112-03,,screw,M4 x 12,7.0,-170.0,497.97,514.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (3): 4.0 thread,4.5,ok,,M4x12 (15)
+F112-04,,screw,M4 x 12,7.0,-170.0,497.97,540.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (3): 4.0 thread,4.5,ok,,M4x12 (9)
+F113-01,,screw,M6 x 12,10.0,-300.0,487.47,591.3,+Y,a Body1 (24): 6.2 clearance; b Body1 (25): 5.0 thread,6.0,ok,,M6x12 (6)
+F113-02,,screw,M6 x 12,10.0,-274.0,487.47,591.3,+Y,a Body1 (24): 6.2 clearance; b Body1 (25): 5.0 thread,6.0,ok,,M6x12 (1) (1)
+F114-01,,screw,M4 x 12,7.0,-300.0,497.97,578.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA: 4.0 thread,4.5,ok,,M4x12 (2) (1)
+F114-02,,screw,M4 x 12,7.0,-300.0,497.97,604.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA: 4.0 thread,4.5,ok,,M4x12 (6)
+F114-03,,screw,M4 x 12,7.0,-274.0,497.97,578.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA: 4.0 thread,4.5,ok,,M4x12 (3) (1)
+F114-04,,screw,M4 x 12,7.0,-274.0,497.97,604.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA: 4.0 thread,4.5,ok,,M4x12 (1) (1)
+F115-01,,screw,M4 x 12,7.0,-251.0,517.47,585.3,-Z,a SFU1204 Ballscrew Nut: 4.8 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 3.2 thread,2.9,FAIL,only 2.9 mm of thread for M4,M4x12
+F115-02,,screw,M4 x 12,7.0,-246.31,506.16,585.3,-Z,a SFU1204 Ballscrew Nut: 4.8 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 3.2 thread,2.9,FAIL,only 2.9 mm of thread for M4,M4x12 (1)
+F115-03,,screw,M4 x 12,7.0,-246.31,528.78,585.3,-Z,a SFU1204 Ballscrew Nut: 4.8 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 3.2 thread,2.9,FAIL,only 2.9 mm of thread for M4,M4x12 (5)
+F115-04,,screw,M4 x 12,7.0,-223.69,506.16,585.3,-Z,a SFU1204 Ballscrew Nut: 4.8 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 3.2 thread,2.9,FAIL,only 2.9 mm of thread for M4,M4x12 (2)
+F115-05,,screw,M4 x 12,7.0,-223.69,528.78,585.3,-Z,a SFU1204 Ballscrew Nut: 4.8 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 3.2 thread,2.9,FAIL,only 2.9 mm of thread for M4,M4x12 (4)
+F115-06,,screw,M4 x 12,7.0,-219.0,517.47,585.3,-Z,a SFU1204 Ballscrew Nut: 4.8 clearance; b SFU1204 Ballscrew Nut Block 22mm Bore: 3.2 thread,2.9,FAIL,only 2.9 mm of thread for M4,M4x12 (3)
+F116-01,,screw,M4 x 10,7.0,-246.77,504.43,594.0,+Z,a HM10-60 part 1: 4.6 clearance; b LiMo HM10-60 mount: touches,0.0,supplier,inside the supplier's motor mount HM10-60,HM10-60 part 17
+F116-02,,screw,M4 x 10,7.0,-246.77,527.97,594.0,+Z,a HM10-60 part 1: 4.6 clearance; b LiMo HM10-60 mount: touches,0.0,supplier,inside the supplier's motor mount HM10-60,HM10-60 part 28
+F116-03,,screw,M4 x 10,7.0,-223.3,528.05,594.0,+Z,a HM10-60 part 1: 4.6 clearance; b LiMo HM10-60 mount: touches,0.0,supplier,inside the supplier's motor mount HM10-60,HM10-60 part 5
+F116-04,,screw,M4 x 10,7.0,-223.23,504.43,594.0,+Z,a HM10-60 part 1: 4.6 clearance; b LiMo HM10-60 mount: touches,0.0,supplier,inside the supplier's motor mount HM10-60,HM10-60 part 18
+F117-01,,stud or pin,M8 x 55,,-235.0,533.25,583.0,+Y,a Body1 (26): 8.0 clearance; b M8 NPN-NC Inductive Sensor (3): 6.8 thread; c Body1 (21): 8.2 clearance; d Body2 (10): 6.8 thread,4.0,ok,,Body3 (7)
+F118-01,,screw,M6 x 12,10.0,-196.0,487.47,591.3,+Y,a Body2 (13): 6.2 clearance; b Body1 (25): 5.0 thread,6.0,ok,,M6x12 (2) (1)
+F118-02,,screw,M6 x 12,10.0,-170.0,487.47,591.3,+Y,a Body2 (13): 6.2 clearance; b Body1 (25): 5.0 thread,6.0,ok,,M6x12 (3) (1)
+F119-01,,screw,M4 x 12,7.0,-196.0,497.97,578.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (1): 4.0 thread,4.5,ok,,M4x12 (10)
+F119-02,,screw,M4 x 12,7.0,-196.0,497.97,604.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (1): 4.0 thread,4.5,ok,,M4x12 (4) (1)
+F119-03,,screw,M4 x 12,7.0,-170.0,497.97,578.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (1): 4.0 thread,4.5,ok,,M4x12 (13)
+F119-04,,screw,M4 x 12,7.0,-170.0,497.97,604.3,+Y,a Body1 (25): 4.5 clearance; b HGH15CA (1): 4.0 thread,4.5,ok,,M4x12 (7)
+F120-01,M4x16,screw,M4 x 16,7.0,-247.0,551.75,583.0,-Y,a Body1 (21): 4.5 clearance; b Body1 (26): 3.3 thread,12.8,ok,,M4x16 | M4x16 (1)
+F120-02,M4x16,screw,M4 x 16,7.0,-223.0,551.75,583.0,-Y,a Body1 (21): 4.5 clearance; b Body1 (26): 3.3 thread,12.8,ok,,M4x16 | M4x16
+F121-01,,screw,M6 x 30,10.0,-287.0,487.47,605.4,-Z,a Body1 (24): 5.6 thread,10.5,FAIL,nothing under the head,M6x30
+F122-01,,screw,M6 x 30,10.0,-183.0,487.47,605.4,-Z,a Body2 (13): 5.6 thread,10.5,FAIL,nothing under the head,M6x30 (1)
+F123-01,,screw,M3 x 7.5,5.5,-268.64,428.82,730.3,-Z,a Body2 (14): 5.4 clearance,0.0,supplier,inside the supplier's part under the Z motor,Body1 (43)
+F123-02,,screw,M3 x 7.5,5.5,-268.59,448.32,730.3,-Z,a Body2 (14): 5.4 clearance,0.0,supplier,inside the supplier's part under the Z motor,Body1 (42)
+F123-03,,screw,M3 x 7.5,5.5,-248.03,405.98,730.3,-Z,a Body2 (14): 5.4 clearance,0.0,supplier,inside the supplier's part under the Z motor,Body1 (41)
+F123-04,,screw,M3 x 7.5,5.5,-230.8,473.22,730.3,-Z,a Body2 (14): 5.4 clearance,0.0,supplier,inside the supplier's part under the Z motor,Body1 (39)
+F123-05,,screw,M3 x 7.5,5.5,-201.36,448.12,730.3,-Z,a Body2 (14): 5.4 clearance,0.0,supplier,inside the supplier's part under the Z motor,Body1 (31)
+F123-06,,screw,M3 x 7.5,5.5,-201.17,429.49,730.3,-Z,a Body2 (14): 5.4 clearance,0.0,supplier,inside the supplier's part under the Z motor,Body1 (40)
+F124-01,,screw,M3 x 7.5,5.5,-249.01,438.47,733.3,-Z,a Body1 (32): 4.0 clearance; b Body2 (14): 2.0 thread,2.0,supplier,inside the supplier's part under the Z motor,Body1 (44)
