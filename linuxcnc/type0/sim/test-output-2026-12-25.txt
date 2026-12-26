@@ -1,7 +1,169 @@
 Full output behind docs/linuxcnc-sim-test-2026-12.md. LinuxCNC 1:2.9.10 (linuxcnc-uspace), Debian 12.15.
-Part 1: 26 Dec 2026 (UTC), type0.ini and machine.hal of commit 29101f3. Part 2 (below): 25 Dec 2026, before the safety fixes.
+Part 1: 26 Dec 2026 (UTC). Section S: the final runs, committed files of 57e0619. Sections K to R: files of 29101f3. Part 2 (below): 25 Dec 2026, before the safety fixes.
 
 ################ PART 1: 26 December 2026 ################
+
+===== S1. FINAL: committed files of 57e0619, run 1, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 0, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X536.3 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+PASS machine switches on again after homing was refused
+PASS X alone: no homing while Z is not home (moved 0.000 mm)
+PASS Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm)
+PASS stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 5.2, before 1.0)
+PASS and it cannot be reset before the gantry is squared
+
+0 failure(s)
+exit code 0, 150 s
+
+===== S2. FINAL: committed files of 57e0619, run 2, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 0, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X535.8 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+PASS machine switches on again after homing was refused
+PASS X alone: no homing while Z is not home (moved 0.000 mm)
+PASS Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm)
+PASS stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 7.2, before 1.0)
+PASS and it cannot be reset before the gantry is squared
+
+0 failure(s)
+exit code 0, 150 s
+
+===== S3. FINAL: committed files of 57e0619, run 3, fresh LinuxCNC start =====
+PASS cannot leave e-stop while machine-power-ok is false
+PASS PC alive output on with the power off, so reset can start the machine
+PASS welded contactor (power off, but not both dropped out): PC alive off
+PASS machine turns on when power is OK
+PASS PC alive output on (contactors agree)
+PASS drive-enable-out on
+PASS Z brake released after the delay
+PASS pump and fans on with the machine
+PASS e-stop while X is homing: no axis counts as homed when switched on again (X Y1 Z Y2: (0, 0, 0, 0))
+PASS all axes homed
+PASS after homing at X565 Y245 Z-2 (got 565.00 245.00 -2.00)
+PASS Y1 and Y2 joints level after homing (got 245.000 245.000)
+PASS Y1 homed on its own switch (switch at 14.900, found at 14.900)
+PASS Y2 homed on its own switch (switch at 15.900, found at 15.900)
+PASS Y2 motor ends as far past Y1 as its switch is (got 1.000 mm): gantry pulled square
+PASS G0 to X100 Y100 Z-50
+PASS move past soft limit X570 is refused
+PASS spindle allowed to run with flow
+PASS spindle at speed
+PASS feed move runs with flow
+PASS flow lost: spindle stopped
+PASS flow lost: feed held
+PASS flow lost for 5 s: e-stop
+PASS Z brake engaged in e-stop
+PASS drives disabled after the off delay
+PASS machine back on
+PASS Y drive alarm: e-stop
+PASS reset after alarm clears
+PASS Y2 drive alarm: e-stop
+PASS reset after Y2 alarm clears
+PASS homed again after the e-stops
+PASS VFD link lost with spindle on: e-stop
+PASS machine back on
+PASS VFD link lost with spindle off: no e-stop
+PASS homed again before the e-stop test
+PASS e-stop pressed during a move: stops on the way (at X536.4 of X200)
+PASS no axis counts as homed after the e-stop
+PASS PC alive stays on through an e-stop, so reset can work
+PASS G0 refused until homed again
+PASS homing after an e-stop: Z never below where it was (lowest 0.000 mm)
+PASS homing after an e-stop: X and Y wait until Z is home
+PASS G0 runs again after homing
+PASS the Z sensor fault is really set
+PASS broken Z sensor: nothing moves when homing all (X Y1 Z Y2 moved 0.000 0.000 0.000 0.000 mm)
+PASS machine switches on again after homing was refused
+PASS X alone: no homing while Z is not home (moved 0.000 mm)
+PASS Y1 and Y2 alone: no homing while Z is not home (moved 0.000 mm)
+PASS stuck Y2 sensor: e-stop, Y1 and Y2 at most 8 mm apart (got 7.2, before 1.0)
+PASS and it cannot be reset before the gantry is squared
+
+0 failure(s)
+exit code 0, 150 s
 
 ===== K1. Files as they are in 29101f3, run 1, fresh LinuxCNC start =====
 PASS cannot leave e-stop while machine-power-ok is false

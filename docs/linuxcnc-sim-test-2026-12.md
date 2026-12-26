@@ -1,29 +1,16 @@
 # LinuxCNC simulator test, 25 and 26 December 2026
 
-**Latest result (26 Dec, safety fixes of commit `29101f3`): LinuxCNC loads, and 43 of 49 checks pass, the same in three runs out of three. The 6 failures come from two faults in `machine.hal`.** With the 10 lines below in a scratch copy, **49 of 49 pass, three times**. The weld check, the 5 mm e-stop and the homing guard do their job (D-515 to D-517).
+**Result: 49 of 49 checks pass, in three runs out of three, on the committed files of `57e0619` (26 Dec 2026).** The safety fixes D-515 to D-517 work in the simulator. The run before it (`29101f3`) passed 43 of 49 and found two faults in `machine.hal`; both are now put right (below).
 
-Full output: `linuxcnc/type0/sim/test-output-2026-12-25.txt`, part 1 (letters below are its sections). `sim/make_sim_ini.py` changes nothing.
+Full output: `linuxcnc/type0/sim/test-output-2026-12-25.txt`, part 1 (letters below are its sections; the final runs are section S). `sim/make_sim_ini.py` changes nothing.
 
-## What must change in `machine.hal` (not changed here; tried in a copy, sections L and Q)
+## What was changed in `machine.hal` (ten lines, in `57e0619`)
 
-**Fault 1: once the homing guard trips, the machine cannot be switched on again until LinuxCNC is restarted** (5 failures; 4 of them are checks that could not run after it). LinuxCNC leaves `joint.0.homing` on after the switch-off, so the guard holds itself on. Nothing moves, so it fails on the safe side, but homing X before Z by mistake is enough to cause it (section M2). *Fix:* let the guard act only while the machine is on.
+**Fault 1: once the homing guard tripped, the machine could not be switched on again until LinuxCNC was restarted.** LinuxCNC leaves `joint.0.homing` on after the switch-off, so the guard held itself on. Homing X before Z by mistake was enough to cause it (section M2). *Now:* the guard acts only while the machine is on (`home-block-on`).
 
-**Fault 2: after an e-stop while an axis is homing, the axes homed before it still count as homed** (1 failure). LinuxCNC says "Cannot unhome while homing" and skips `VOLATILE_HOME` for all joints. Proved: e-stop while Y homes, home only Y again, and a G0 is accepted with X and Z never homed again. "Home All" is safe, it homes everything, Z first. *Fix:* un-home all joints at every switch-on.
+**Fault 2: after an e-stop while an axis was homing, the axes homed before it still counted as homed.** LinuxCNC says "Cannot unhome while homing" and skips `VOLATILE_HOME` for all joints. With an e-stop while Y homed, then only Y homed again, a G0 was accepted with X and Z never homed again (section P). *Now:* every switch-on un-homes all joints (`unhome-pulse`).
 
-```
-loadrt and2 names=spindle-run-ok,flow-block,vfd-comm-bad,home-block,home-block-on     # was: without home-block-on
-loadrt oneshot names=unhome-pulse                                                     # new
-addf home-block-on       servo-thread                                                 # new, before homing-allowed
-addf unhome-pulse        servo-thread                                                 # new, after homing-allowed
-# replace "net homing-blocked   home-block.out => homing-allowed.in" with:
-net homing-blocked   home-block.out => home-block-on.in0
-net machine-is-on    => home-block-on.in1
-net homing-cut       home-block-on.out => homing-allowed.in
-# after "net motion-allowed ...":
-setp unhome-pulse.width 0.3
-net machine-is-on    => unhome-pulse.in
-net unhome-all       unhome-pulse.out => halui.joint.0.unhome halui.joint.1.unhome halui.joint.2.unhome halui.joint.3.unhome
-```
+The lines are the ones tried before in a scratch copy (section Q). Apart from comments, only the place of `loadrt oneshot` differs, which changes nothing.
 
 ## The three questions (1 kHz traces, sections M to O)
 
@@ -31,11 +18,11 @@ net unhome-all       unhome-pulse.out => halui.joint.0.unhome halui.joint.1.unho
 |---|---|
 | a. Z sensor stuck "on target", Z low, Home All: does anything move? | **No.** X, Y1, Z and Y2 all moved 0.0000 mm. Z refuses, X asks to start, and the guard switches the machine off 1 ms later. |
 | b. The same without the `motion.enable` guard? | **Yes: X moved 30 mm and Y 20 mm** with Z still low. The guard is needed. |
-| c. A Y sensor stuck: how far apart do Y1 and Y2 end? | **5.6 to 6.0 mm** if it never trips, **6.3 to 6.7 mm** if it always reads "on target" (broken wire). Y1 or Y2 makes no difference (12 runs). The most seen, starting 1 mm apart, is 7.0 mm. It passes 5 mm because LinuxCNC takes up to 0.1 s to act. Reset is then refused, as meant. |
+| c. A Y sensor stuck: how far apart do Y1 and Y2 end? | **5.6 to 6.0 mm** if it never trips, **6.3 to 6.7 mm** if it always reads "on target" (broken wire). Y1 or Y2 makes no difference (12 runs). Starting 1 mm apart, as after a normal homing, it was 5.2 to 7.2 mm. It passes 5 mm because LinuxCNC takes up to 0.1 s to act. Reset is then refused, as meant. |
 
-## Results (three runs, all the same)
+## Results (three runs each, all the same)
 
-| Checks | Files as they are | With the lines above |
+| Checks | Before (`29101f3`) | Now (`57e0619`) |
 |---|---|---|
 | E-stop chain, PC alive (**and off with a welded contactor, new**), drive enable, brake, pump: 8 | 8 pass | 8 pass |
 | **E-stop while X is homing: nothing counts as homed (new)**: 1 | **fail** | pass |
@@ -48,7 +35,7 @@ net unhome-all       unhome-pulse.out => halui.joint.0.unhome halui.joint.1.unho
 | X alone and Y alone refuse while Z is not home: 2 | **not run** (machine stays off) | 2 pass |
 | Stuck Y2 sensor: e-stop within 8 mm, no reset: 2 | **not run** (machine stays off) | 2 pass |
 
-**The checks can fail** (section R, one thing taken out at a time from the copy that passes 49): `VOLATILE_HOME` out: 4 fail. `HOME_IS_SHARED` out: 1 fails, Z drove 39 mm **down**. 5 mm check out: 2 fail, Y1 and Y2 ended 180 mm apart. Guard out: 3 fail. Weld check disabled: 1 fails.
+**The checks can fail** (section R, one thing taken out at a time from the scratch copy that passed 49): `VOLATILE_HOME` out: 4 fail. `HOME_IS_SHARED` out: 1 fails, Z drove 39 mm **down**. 5 mm check out: 2 fail, Y1 and Y2 ended 180 mm apart. Guard out: 3 fail. Weld check disabled: 1 fails.
 
 **Mistakes fixed in `sim/`:** the "broken sensor" of the new checks was really a sensor that never trips (a negative `home-pos` turns the simulated switch round), so `sim_hw.hal` now has `stuck-on-*` and `stuck-clear-*` signals, and `in17-wrong` for a welded contactor. The Y2 check ran out of time before Y moved. "X alone does not home" passed only because the machine was off; such checks now fail as NOT RUN.
 
