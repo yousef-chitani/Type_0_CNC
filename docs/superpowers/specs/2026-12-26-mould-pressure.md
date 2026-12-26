@@ -1,5 +1,7 @@
 # Mould: do the walls bulge or leak, do the formers move? (must-verify 3.4, 26 Dec 2026)
 
+> **Corrected 26 Dec by a second check (`2026-12-26-mould-review.md`):** wall to floor screws 4 x 40 every 100 do NOT pass when the bottom layer is tamped (304 to 394 N against 291): use one every 50, or 5 x 70 every 100. Walls and uprights under the plate overhang must not stand above the mix.
+
 **Result.** There is no V6 mould drawing, so no mould has passed. By calculation, a mould built to the six rules below does not bulge more than 0.4 mm and its formers do not float or slide. **Leaking is not settled:** bare board joints fail; every joint needs a seal, and only a trial shows that the seal holds. The mix itself is harmless (0.002 MPa); the tamping sets every size.
 
 **Rules for the mould drawing**

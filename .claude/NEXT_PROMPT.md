@@ -19,7 +19,7 @@ How: one export of `Type_0_v6.1` feeds four separate checks; each prints pass or
   - **Fastener and hole numbers, tool and hand reach, covers last (D-513, D-514):** design `docs/superpowers/specs/2026-12-25-fastener-register-and-reach-design.md`; standard tool sizes are fine; published large-hand figures until the owner gives their own. Do the numbering first: the other checks use it. Then check early whether the splash tub and tool rack go in with the gantry on (line 4.12).
   - Not covered yet: 14 steps (bench, enclosure, electronics, console, pneumatics), tool access, smallest gaps. Runout's `poses` can do part 3's sweep.
 - [ ] **3. Motion:** the whole machine swept over its travel, driven by LinuxCNC; tool change; bending and ringing.
-- [ ] **4. Mould, before 1 March:** drawing and board cuts, build and demould order. Wall pressure, curing heat and plate bow are calculated (120th session, `docs/superpowers/specs/2026-12-26-mould-pressure.md`, `-cure-tent.md`, `-plate-bow.md`): use their rules in the drawing.
+- [ ] **4. Mould, before 1 March:** drawing and board cuts, build and demould order. Wall pressure, curing heat and plate bow are calculated (120th session, `docs/superpowers/specs/2026-12-26-mould-pressure.md`, `-cure-tent.md`, `-plate-bow.md`), then corrected by `-mould-review.md`: use the corrected rules in the drawing.
 
 ## Then this bundle: ends of the eight jobs
 - [ ] **1. Z motor `M10` is out of stock** (Wave 1). Owner, 25 Dec: keep it and `E05` as they are and look again close to ordering. If it is not back by the week of 18 Jan: `24E1KBK20-30` fits (`docs/v6-part-a-checks.md`, "In stock instead"). **Also:** UK import VAT on the German order (`M09`, `M14`, `E36`) is in no total: about £54.
