@@ -83,4 +83,58 @@ Six answers read (01 to 06). Prices inc VAT, read by Claude with curl on 26 Dec 
 **Order 3 and later, first finds:** F24 [DoRight -40 to 120 C](https://www.amazon.co.uk/dp/B0CMCM4HG5) 15.99 (saves 12.90); F10 [Wickes 18 x 500 x 2790](https://www.wickes.co.uk/MFC-White-Furniture-Panel---18-x-500-x-2790mm/p/236235) 26.00 + MDF 16.50 = 42.50 (saves 23.88, and is under half the price per m2, which helps F38); F35 [10 nuts M8 x 30](https://www.amazon.co.uk/dp/B07QDRMFPB) 3.79 for 9.37 (30 long, not 25: check the mould); X30 [14 mm bit](https://www.amazon.co.uk/dp/B0D4Z78NMQ) 4.68 (saves 3.30); E24 [CH340](https://www.amazon.co.uk/dp/B0DKDJ7X2F) 5.99 (saves 10.32, less proven against noise); X28 sourcing map 9.39 (A) for 27.50.
 **Westfield:** free delivery over £40 before VAT, else from £3.50. X20 + X21 are over it; X18 alone (order 7) and X25 + F35 (order 3) are not: move X18 to order 5. No cheaper packs found on Amazon in a short search.
 
-**Left:** read 07, 08, 09, 10 from the outbox; check them; batch 2; then apply what is approved.
+**Left:** see batch 2 below.
+
+## Batch 2: orders 3 to 8, waits for the owner's yes (26 Dec 2026)
+Answers 07, 09, 10 read; 08 (rails, screws) is still running (task 20261226063426-f5d003). Prices inc VAT, read by Claude with curl on 26 Dec unless marked (A) = read by Antigravity only. **Nothing here is in bom.csv.**
+
+**A. Same job (£187.73)**
+| Line | Now | Proposed | £ | Saves | Note |
+|---|---|---|---|---|---|
+| M11 | 183.71 | [Click Metal 6082-T6, 25.4 thick, 450 x 280](https://www.clickmetal.co.uk/products/aluminium-plate) (A), in one order with E12 | 90.62 | 93.09 | moves from order 7 to order 2, so E12 pays the delivery; 0.4 thicker; bought alone it saves 75.15. The size 450 x 280 must be final by 25 Jan |
+| N02 | 188.78 | foam PVC also from [Simply Plastics](https://www.simplyplastics.com/catalog/sheet/pvc-foam-board-(foamex)/white-pvc-foam-board/c-24/c-88/p-299), with the doors: 14.40 (A), one delivery | 159.30 | 29.48 | rectangles only: the owner cuts the 12 mm slope of the two sides with a knife |
+| X26 | 51.48 | 2 x [V-Tech threadlocker 6 ml](https://www.amazon.co.uk/dp/B0045UQ8GQ) 7.98 + [EP2 grease 400 g](https://www.toolstation.com/lithium-grease/p89691) 5.49 + 2 x [CarPlan Blue Star 2 L](https://www.amazon.co.uk/dp/B001CIXAWO) 19.98 | 33.45 | 18.03 | 4 L of glycol, not 5: enough for 16 L at 25 % |
+| F06 | 32.75 | [the same whiting, 10 kg](https://www.amazon.co.uk/dp/B00LW5H2HQ) | 16.99 | 15.76 | about 4.8 kg is needed (10 % of the stone in 54 kg of mix) |
+| F24 | 28.89 | [DoRight plug thermostat](https://www.amazon.co.uk/dp/B0CMCM4HG5) | 15.99 | 12.90 | -40 to 120 C, 13 A; one socket |
+| S05 S10 | 115.61 | [Discoball 60 W, 3000 L/h, UK plug](https://www.amazon.co.uk/dp/B07DMF48WN) 8.99 each for 12.60 | 108.39 | 7.22 | Amazon, not eBay; 3.8 of 5; outlet 21 or 24 mm, needs an adapter to the 8 mm hose |
+| F35 | 12.89 | [10 nuts M8 x 30](https://www.amazon.co.uk/dp/B07QDRMFPB) 3.79 + [10 plugs M8 x 10](https://www.amazon.co.uk/dp/B00SN3B4HE) 3.65 | 7.44 | 5.45 | 30 long, not 25: for the CAD session |
+| X30 | 7.98 | [14 mm bit](https://www.amazon.co.uk/dp/B0D4Z78NMQ) | 4.68 | 3.30 | no reviews, four holes |
+| F36 | 7.29 | [Toolstation M5 x 15](https://www.toolstation.com/stainless-steel-connector-nut/p28559) | 4.79 | 2.50 | |
+
+**Mould board, F10 and F38 together:** F10 (66.38) buys 1.28 m2 of about 2.98 needed, F38 has no price. Two [Wickes boards 18 x 600 x 2790](https://www.wickes.co.uk/MFC-White-Furniture-Panel---18-x-600-x-2790mm/p/110521) (31.00 each) + the same MDF 16.50 = **78.50 for all of it** (3.35 m2). The list goes up by 12.12 and the hole closes. The boards are 2.79 m long: carry or delivery.
+
+**B. Something changes (£74.93)**
+| Line | Now | Proposed | £ | Saves | What changes |
+|---|---|---|---|---|---|
+| P07 | 304.90 | [Scheppach HC51Si](https://www.toolden.co.uk/scheppach-new/scheppach-hc51si-silent-air-compressor-1500w-with-accessory-kit-13-pieces/), 50 L | 248.08 | 56.82 | 104 L/min at 7 bar (Einhell 98), but 8 bar at most (A), not 10. The pressure where it starts again is not stated: under 6 bar the tool may not release. Ask Scheppach before August |
+| X28 | 27.50 | [plain HSS reamer 8 H7](https://www.amazon.co.uk/dp/B0B7D1BNQG) | 9.39 | 18.11 | straight flutes, no-name; 32 holes in aluminium |
+
+**Not advised:** S02 MOLLOM drive (saves 57.30: vector control not stated, and LinuxCNC has no ready driver for it); E24 CH340 adapter (10.32: it carries the spindle signal); X24 findmall vise (27.84: no accuracy stated, 3.1 of 5); F01 IN2 epoxy (cures hotter, shrinkage not stated); 50 L compressors at 129.99 to 139.99 (8 bar, 3.4 of 5, no air flow curve).
+
+## Costs that are missing from the list
+1. **G16: K I Metals is in Birmingham, not Swansea** (its site: "collection only from our Birmingham warehouse"). Delivery is not in the line. It is free from £150 before VAT; the order is £120.93, so £29.07 short. Below that only the basket shows it.
+2. **M12, M17, M18 (JLCCNC): UK import VAT is not in the list,** about £103 if none is in the quotes (20 % of 121.21 + 283.86 + one delivery). One parcel by UPS instead of two by DHL: £109.48 for £195.42 (A, public calculator, 15.65 kg), saves £85.94. Its "monthly prototyping" offer, $2 to $7 a part, 10 parts a month, could bring the 15 plates of M17 and M18 from £283.86 to about £82 at the most. Only the owner's JLCONE account shows all three.
+3. **TLC order: £58.98, free delivery from £60, else £4.79.** One more metre of flex (£1.94) is cheaper.
+4. **RS order: only E25 and E28 are left (£13.98); RS charges delivery under £60, amount not seen.** From Amazon: [TVS](https://www.amazon.co.uk/dp/B0BL3VTGHT) 5.90 + [3 EMC glands](https://www.amazon.co.uk/dp/B0F21T2ZSC) 12.35 = 18.25, 4.27 more and no delivery (2 packs of glands left).
+5. **Westfield:** X18 alone (order 7) pays from £3.50: buy it with X20 and X21 in order 5. The screw list may still change (D-518), so no other shop was searched for it.
+6. **E32, E06 (TLA):** delivery not shown, shop closed until 4 January.
+7. **F03** is sold out on Amazon. The [same maker's own shop](https://www.industrialwaterequipment.co.uk/shop/filter-gravel/1-x-25kg-filter-gravel/) asks £16.18 a bag; delivery shows only in the basket.
+
+## Result for every line that costs money
+| Result | Lines |
+|---|---|
+| done, D-541 | M09 M14 E45 E13 E35 E41 E38 T18 E34 E17 E42 T07 E31 T12 T02 E44 T10 T11 |
+| done, D-542 | E12 E39 E40 E23 T03 |
+| done, D-540 | P01 P02 P03 P05 P06 |
+| batch 2 | M11 N02 X26 F06 F24 S05 S10 F35 X30 F36 F10 F38 P07 X28 |
+| already the cheapest found | E05 M10 E36 E06 E10 E18 E21 E37 E46 E43 T04 T05 T06 T09 T13 X01 X05 X10 X23 S07 S13 F04 F12 F17 F18 F22 S03 X25 X27 S01 S02 N01 G17 F01 X22 |
+| AliExpress price of 8 to 18 Dec, robot check stops a re-read; UK shops are dearer | E07 E08 X02 S06 A05 E15 N03 E14 E09 |
+| cheaper only with a real loss, not advised | E24 X24 |
+| one delivery to settle, see below | G16 M12 M17 M18 M19 E25 E28 E32 X18 X20 X21 |
+| being checked by Antigravity | M05 M01 M02 M03 M13 M08 M15 M16 A12 |
+| no price yet | F37 F39 X29 |
+| sold out on Amazon, see below | F03 |
+| £0, inside F01 or already owned | F02 F23 |
+| cheaper from Mesa only before shipping, not seen | E01 |
+| Hilka stays; a £3.49 set states no range | X06 |
+| igus is dear (£7.35 a metre before VAT), but no other cable that names moving chains was found | S04 |

@@ -8,11 +8,12 @@
 
 ## 26 Dec 2026 (120th session, task 41): air set in the list, price checks for the whole list sent
 - **Branch:** `claude/exciting-bhaskara-ade2a4`, pushed; it holds `claude/build-stages-336518`. Merge into main only on the owner's yes; fetch first.
-- **Done:** D-540, the £182.86 air set, is in `docs/bom.csv`. Old total £7,229.68, **new total £7,262.97**; order 6 £1,939.96, short by £322.71 there and £1,622.85 in all. Every total and the five generators follow it. `python tools/bom_orders.py` and `python tools/codemap.py --check` pass.
+- **Done:** D-540, the £182.86 air set, is in `docs/bom.csv`. Old total £7,229.68, £7,262.97 with it. **Batch 1 of savings (D-541, D-542, owner's yes 26 Dec) is in too: new total £7,073.49.** Orders 1 to 3 leave £191.21 of January; order 6 is £133.23 short, all eight £1,433.37. Every total and the five generators follow it. `python tools/bom_orders.py` and `python tools/codemap.py --check` pass.
 - **Sent:** ten price checks to Antigravity, £6,942.57 of the list, queued one after another. Task ids, first finds and price rises: `docs/bom-cost-cut.md`.
-- **Not done:** no saving is approved or in the list. Answers 01 to 06 are read and checked; 07 to 10 are not.
+- **Not done:** batch 2 (orders 3 to 8) waits for the owner. Answer 08 (rails, screws) runs again as task 20261226063426-f5d003; the other nine are read and checked.
 - **Waits for the owner:** ten chats at once needs a change to the bridge (one at a time, 10 an hour now).
-- **Exact next step:** the owner's yes or no to batch 1 (orders 1 and 2) in `docs/bom-cost-cut.md`: £119.11 with nothing lost, £70.40 with a change. Then read answers 07 to 10 in the outbox, check them with curl, show batch 2, and put what is approved in the list. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
+- **For other sessions:** `E34` has no red button now (hole in the console plate; `docs/electrical.md` line 53), the mains wire comes from `E35`, not `E13` (`docs/v6-wire-list.csv`, `tools/twin/wires.py`), `E23`'s pump relay is wider, pulls `T18` and stops `T19` have to be drawn for printing.
+- **Exact next step:** the owner's yes or no to batch 2 in `docs/bom-cost-cut.md`: £187.73 with nothing lost, £74.93 with a change, plus the missing costs listed there. Then answer 08 from the outbox, check it with curl, show batch 3, and put what is approved in the list. `.claude/NEXT_PROMPT.md` is not changed: it belongs to task 40.
 
 ## 26 Dec 2026 (119th session, task 41): stages and eight orders are in every file
 - **Branch:** `claude/build-stages-336518`, pushed; main (`claude/hopeful-sagan-28twty`) is merged into it. Merge back only when the owner says yes; fetch first.
