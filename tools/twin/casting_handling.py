@@ -15,7 +15,7 @@ RHO, STEEL = 2320, 7850                          # eg-mix-test-plan.md:35, void 
 DRAIN = (0, 660, 25)
 STUDS = [(x, 120) for x in (-180, 180)] + [(x, 80) for x in (-60, 60)] + [(x, 260) for x in (-180, -60, 60, 180)] + \
         [(x, y) for x in (-200, 200) for y in (480, 620)]          # 1 and 4 moved to Y 120 (must-verify 3.1)
-RACK = [(s * x, y) for s in (-1, 1) for x in (195, 231.5) for y in (335, 655)]   # 5.5 holes through plate and casting
+RACK = [(s * x, y) for s in (-1, 1) for x in (195, 231.5) for y in (335, 655)]   # 5.5 holes through plate and casting (cylinder mounts)
 Z_FRONT, Z_LOW, Y_LOW = 122, 110, 660            # floor; hole edges at X 231.5 end at Z 115.96 (Y 335) and 110.14 (Y 655)
 SLOPE = (Z_FRONT - Z_LOW) / Y_LOW
 floor = lambda y: max(Z_LOW, Z_FRONT - SLOPE * y)
@@ -37,7 +37,7 @@ def air():
     for n, r in (("as drawn", r0), ("20 vents", r1)):
         print(f"    {n:9s} farthest point {r:3.0f} mm from a hole: {t(r,.5e-3,.25):6.1f} / {t(r,.5e-3,25):6.0f} min")
     check("as drawn, air out within the 260 min the resin is liquid", t(r0, .5e-3, 25) <= 260, f"{t(r0,.5e-3,25):.0f} min")
-    check("20 vents of 8 mm, 4 x 5 grid, 163 x 142 apart", t(r1, .5e-3, 25) <= 260, f"{t(r1,.5e-3,25):.0f} min; nearest stud or rack hole {near:.0f} mm centre to centre")
+    check("20 vents of 8 mm, 4 x 5 grid, 163 x 142 apart", t(r1, .5e-3, 25) <= 260, f"{t(r1,.5e-3,25):.0f} min; nearest stud or mount hole {near:.0f} mm centre to centre")
     print(f"  bond area {area/100:.0f} cm2. One bubble 100 across costs {pi*50**2/area*100:.1f} %; one whole vent cell {W*D/20/area*100:.1f} %; the front {(335-0)*W/area*100:.0f} % has no hole now; the 20 vents cost {20*pi*16/area*100:.2f} %")
     print(f"  resin under the full plate weight could rise {p/(1100*G)*1000:.0f} mm, more than the 6 plate: it will show in the holes, and can overflow\n")
 
@@ -99,8 +99,8 @@ def film(q, s, nu):                              # m2/s per metre of width -> de
 
 def water():
     print("3.9  coolant")
-    print(f"  floor drawn Z {Z_FRONT} to {Z_LOW} over {Y_LOW}: {SLOPE*100:.2f} % ({degrees(atan(SLOPE)):.2f} deg), then LEVEL from Y 660 to 710")
-    trough, gap, run = .0918, .030, .189         # X 225 to 316.8; behind the rack plinths Y 680 to 710; X 225 to 36
+    print(f"  floor drawn Z {Z_FRONT} to {Z_LOW} over {Y_LOW}: {SLOPE*100:.2f} % ({degrees(atan(SLOPE)):.2f} deg), then LEVEL: the drain recess rim (X +-36, Y 624 to 696) is a full circle at Z 110")
+    trough, gap, run = .0918, .030, .189         # X 225 to 316.8; behind the rack plinths Y 680 to 710 (sketch v6_sump_sketch.py:100, not read from Fusion); X 225 to 36
     wall = .025                                  # the same with a 5 mm rear wall inside Y 710
     for name, lpm in (("4 L/min (D-509)", 4), ("12 L/min, three times", 12)):
         Q = lpm / 60000
