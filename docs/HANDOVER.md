@@ -8,7 +8,8 @@
 
 ## 26 Dec 2026 (120th session, task 40): six checks by parallel agents, no choices made
 - **Done (owner asked for short tasks by agents before the weekly reset at 02:00):** lines 3.4 to 3.9, 4.7 and 4.10 of `docs/must-verify.md` have results, none is ticked; `hm2.hal` was checked against the LinuxCNC source. Notes: `docs/superpowers/specs/2026-12-26-*.md`; scripts: `tools/twin/`. Calculated only: nothing measured. No BOM, Fusion, HAL or decision change, no D-number used.
-- **LinuxCNC would not start on the real board.** `hm2.hal` writes `[HOSTMOT2]BOARD.0`; LinuxCNC reads the dots as part of the name (`halcmd.c`, 2.9). 70 lines need `[HOSTMOT2](BOARD).0`. The simulator could not show it because it replaces that file. Also: a dead network link does not raise `board-fault`. The fix is safety-related: the owner approves it first.
+- **LinuxCNC would not start on the real board.** `hm2.hal` writes `[HOSTMOT2]BOARD.0`; LinuxCNC reads the dots as part of the name (`halcmd.c`, 2.9). 70 lines need `[HOSTMOT2](BOARD).0`. The simulator could not show it because it replaces that file. Also: a dead network link does not raise `board-fault`. The fix for both is ready on branch `agent/hm2-fix` (`d50d1de`), tested with `tools/twin/` only, never in LinuxCNC. Safety-related: merge only on the owner's yes, then run `sim/test_sim.py` on a LinuxCNC PC.
+- **Spindle drive (task 19):** the drive in the parts list needs `hy_gt_vfd`, not `hy_vfd`. On its factory setting (PC.05 = 1) the spindle keeps running when the serial link drops and LinuxCNC cannot stop it. Exact lines and settings: `2026-12-26-vfd-driver.md`. Not changed: owner's yes first.
 - **Curing tent (3.7) fails as bought.** PIR board all round fixes it with the same heater. A heater in a small tent for more than a day breaks the published fire advice: owner decides.
 - **Plate bow (3.6):** about 1.4 mm across the base is likely before finishing, so the rail seats are poured and the bed skimmed after the 50 °C cure. Its advice to screw the Y tubes on before the pour is **wrong** (second check, `2026-12-26-mould-review.md`): there is no room for the mould wall and almost no gain. Order: pour with the tubes off, post-cure, fill the gaps under the tubes, screw down, then pour the rail seats. New: the 20 tube screws sit only at the tube ends, none in the 508 mm between.
 - **Mould (3.4):** the casting is exactly as wide as the gap between the Y tubes: make the mould about 648 wide. Wall to floor screws every 50, not 100 (second check).
@@ -16,8 +17,8 @@
 - **Keyboard board: fit to order** (`2026-12-26-keyboard-board-check.md`); buy a real Raspberry Pi Pico or measure the DollaTek board before the housing is printed.
 - **Tool movement (4.7):** ±0.02 is likely only for light finishing cuts.
 - **For task 41 (parts list, not changed here):** the shortages in `2026-12-26-fastener-counts.md`; `F22` needs PIR board and its "24-hour post-cure" is wrong.
-- **Not back yet when this was written:** the spindle drive driver; tram plate thickness; the `hm2.hal` fix on `agent/hm2-fix`.
-- **Exact next step:** the owner's yes or no on the `hm2.hal` fix; then as before: put the wrong and missing holes right in `Type_0_v6.1`, the casting first (`.claude/NEXT_PROMPT.md`, "2. Assembly").
+- **Not back yet when this was written:** tram plate thickness (`agent/tram-plate`).
+- **Exact next step:** the owner's yes or no on the `hm2.hal` fix and on the spindle drive lines; then as before: put the wrong and missing holes right in `Type_0_v6.1`, the casting first (`.claude/NEXT_PROMPT.md`, "2. Assembly").
 
 ## 26 Dec 2026 (119th session, task 40): safety fixes in, every screw checked against its hole
 - **Done, on the owner's yes ("Make the fixes"):** the three safety fixes are in the LinuxCNC files, the circuit, the pin map and the bench steps. D-515: "PC alive" relay with weld check, alarms on when healthy, enable inverted. D-516: e-stop when Y1 and Y2 are over 5 mm apart. D-517: home again after an e-stop, Z first or nothing moves.
