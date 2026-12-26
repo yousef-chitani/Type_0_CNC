@@ -4,8 +4,8 @@
     python -X utf8 tools/fusion/v7c_enclosure.py build     # draws it again from zero, moves what comes along, hides what it replaces
 
 Outside stays 1035 x 910 (X -425 to 610, Y -100 to 810); the top is at Z 884 (v6.1: 894). CLS 38 x 63 is only cut square to length.
-White sheet is 3 thick and goes on the outside of the timber, so the timber stops 3 inside. The doors, bellows, hinges and the whole
-console are v6.1's. The kerb is the bottom rail: 63 high, because the machine now stands 74 lower. Left of the bed there is no room for
+White sheet is 3 thick and goes on the outside of the timber, so the timber stops 3 inside. The bellows, hinges, handles and the whole
+console are v6.1's; the front doors are drawn again, 4 thick. The kerb is the bottom rail: 63 high, because the machine now stands 74 lower. Left of the bed there is no room for
 a kerb (the cross tubes reach X -408), so the left wall stands on four blocks between them."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -15,9 +15,9 @@ from v7c_nest import SHEETS
 R = lambda a, b: list(range(a, b+1))
 REPLACED = {"enclosure panels: other sizes, on timber": [515, 516, 517, 519, 520, 521, 522, 531, 532, 533, 566, 567, 570, 571, 572, 574],
             "control panel and arm plate: on the front of the timber": [1206, 1279], "tool locker lid and its parts: 18 right, 10 lower": R(1505, 1530),
-            "mini PC screws: 25 long for the 18 ply": [1541, 1542]}
-MOVED = {"drip lip, onto the kerb": [(0, 0, -31), [514]], "front doors, handles, hinges, interlock": [(0, 3, -31), [518] + R(527, 530) + R(549, 560)], "LED bar": [(0, 0, -1), [573]],
-         "control panel parts": [(0, -22, 0), R(1145, 1205) + R(1207, 1210)], "monitor, arm, keyboard": [(0, -35, 0), R(1211, 1278) + R(1280, 1504)], "mini PC screws, hidden": [(0, 0, 0), [1541, 1542]]}
+            "mini PC screws: 25 long for the 18 ply": [1541, 1542], "front doors: 4 mm, not 6": [527, 529]}
+MOVED = {"drip lip, onto the kerb": [(0, 0, -31), [514]], "front doors, handles, hinges, interlock": [(0, 3, -31), [518, 528, 530] + R(549, 560)], "LED bar": [(0, 0, -1), [573]],
+         "control panel parts": [(0, -22, 0), R(1145, 1205) + R(1207, 1210)], "monitor, arm, keyboard": [(0, -35, 0), R(1211, 1278) + R(1280, 1504)], "mini PC screws, hidden": [(0, 0, 0), [1541, 1542]], "front doors, hidden": [(0, 0, 0), [527, 529]]}
 
 
 def cls(name, x0, x1, y0, y1, z0, z1): return ["%s, CLS 38x63, %g long" % (name, max(x1-x0, y1-y0, z1-z0)), [x0, x1, y0, y1, z0, z1], "wood"]
@@ -38,6 +38,7 @@ BOXES = [
     acm("bay roof", 866, 244, 363, 607, -59, 807, 537, 540), acm("bay side door", 830, 430, 607, 610, -60, 770, 54, 484),
     *[["Ledge %d under the bay roof, printed" % k, [363, 378, y, y+40, 522, 537], "white"] for k, y in enumerate((0, 335, 670), 1)],
     *[["Packer behind bay door hinge %d, 3 white sheet" % k, [607, 610, 771.5, 791.5, z-15, z+15], "white"] for k, z in ((1, 140), (2, 400))],
+    *[["French Door %s, 4 mm polycarbonate, 776 x 323" % n, [x, x+323, -97, -93, 65, 841], "clear"] for n, x in (("Left", -325), ("Right", 2))],      # outside face as v6.1's, for hinges and handles
 ]
 
 DATA = COMMON + r'''
@@ -52,7 +53,7 @@ def run(_context):
     t0 = time.time(); doc, D = design(); doc.activate(); root = D.rootComponent; comps = comps_of(root); M = comps["Machine (unchanged)"].bRepBodies
     of = lambda s: next(c for n, c in comps.items() if n.startswith(s)).bRepBodies
     enc, con, loc, cha = of("Enclosure (smaller"), of("Console A"), of("Tool locker"), of("Cable chains")
-    look = dict(white=M.itemByName("Left Y Splash Shield 5mm PVC").appearance, wood=of("Bench (1035").itemByName("Side Apron L").appearance, printed=cha.itemByName("X chain fixed end support (PETG)").appearance); C = fresh(root, NAME)
+    look = dict(white=M.itemByName("Left Y Splash Shield 5mm PVC").appearance, wood=of("Bench (1035").itemByName("Side Apron L").appearance, printed=cha.itemByName("X chain fixed end support (PETG)").appearance, clear=enc.itemByName("PC French Door Left (6mm)").appearance); C = fresh(root, NAME)
     def put(name, b, a):
         n = C.bRepBodies.add(b); n.name = name; a = look[a] if isinstance(a, str) else a
         if a: n.appearance = a

@@ -1,7 +1,7 @@
 """Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before_boxes.json."""
 
 REPLACED = {"Y tubes: the bed has them with M8 holes": [0, 3], "tub walls: the bed has them down to the floor": [185, 186, 187],
-            "rack cylinder mounts: the bed has them cut flat at Z 140": [215, 216, 217, 218]}
+            "rack cylinder mounts: the bed has them cut flat at Z 140": [215, 216, 217, 218], "fixture plate: 3 shorter at the back": [183]}
 
 BUILD = r'''
 def holder(x0, x1, y0, y1, floor, wall, nuts, posts):
@@ -57,7 +57,7 @@ def run(_context):
         cut(b, *[rod(x, y, 78, 86, 9) for x, y in at], *[rod(x, y, 134, 142, 14) for x, y in at],
             *[rod(s*RX, 351+60*k, 134, 142, 3.3) for k in range(6)],                        # M4, rail 350 long: six holes, 25 from each end (D-520)
             *[rod(s*x, y, 134, 142, 4.2) for x, y in MOUNT])                                  # M5, cylinder mounts
-        put("Rack riser %s, 60x60x4, 360 long" % side, b)
+        put("Rack riser %s, 60x60x4, 363 long" % side, b)
         put("Cap 60x60x4, rack riser %s, rear" % side, lay(cap(60, 4, RY1, 2), "Y", s*RX, 110), "white")
         put("Cap 60x60x4, rack riser %s, front" % side, lay(cap(60, 4, -RY0, 2), "Y", s*RX, 110, -1), "white")
 
@@ -73,13 +73,20 @@ def run(_context):
     m = adsk.core.Matrix3D.create(); m.translation = V(0, 70.5, 0); T.transform(r, m)
     put("Tub wall rear, 5 mm PVC, 634 x 105 (new)", r, "white")
 
+    p = old("Fixture Plate 6082 450x280x25"); look["plate"] = M.itemByName("Fixture Plate 6082 450x280x25").appearance; put("Fixture plate 6082, 450x277x25", cut(p, box(-300, 300, PE, 340, 130, 170)), "plate")
+
     # rack cylinder mounts: the legs that hung beside the casting are cut off at Z 140
     for n, what in (("Body1 (47)", "left front"), ("Body2 (17)", "left rear"), ("Body3 (11)", "right front"), ("Body4 (9)", "right rear")):
         s, y = (-1 if "left" in what else 1), (MY if "front" in what else 655)
         b = join(cut(old(n), box(-250, 250, 300, 700, 100, 140)), *[rod(s*x, 335 if y < 400 else y, 140, 197, 5.7) for x in (195, 231.5)])   # v6.1's holes filled, drilled again
+        if y < 400:                                                                               # grown by its own slices, so that the cylinder's hole goes on through
+            grow = lambda c, *d: join(b, away(c, *d)); slab = lambda *q: (lambda c: (T.booleanOperation(c, box(*q), B.IntersectionBooleanType), c)[1])(T.copy(b))
+            grow(slab(-250, 250, 325, 329.1, 139, 198), 0, -3); grow(slab(-250, 250, 322, 325.1, 165.9, 198), 0, -1.6)
+            join(b, box(*sorted((s*186.5, s*189.1)), 323, 344, 140, 197), box(*sorted((s*186.5, s*189.1)), 321.4, 323.1, 165.9, 197))
+            under = T.createBox(adsk.core.OrientedBoundingBox3D.create(P(s*21, 32.24-.7071, 16.69-.7071), V(1, 0, 0), V(0, .70711, -.70711), 7, 2, 2)); T.booleanOperation(under, box(-250, 250, 310, 323, 160, 175), B.IntersectionBooleanType); cut(b, under)   # the lip's underside at 45 degrees: prints without support
         for x in (195, 228):
             cone = T.createCylinderOrCone(P(s*x/10, y/10, 19.35), .25, P(s*x/10, y/10, 19.61), .51)
-            if x == 195 and "front" in what and STOP < 339: cut(b, box(*sorted((s*191, s*231)), STOP, 340, 139, 168), box(*sorted((s*188, s*239)), 341, 345, 139, 171.5))     # the stop, and room for the arch above and beside it
+            if x == 195 and "front" in what and STOP < 339: cut(b, box(*sorted((s*191, s*231)), STOP, 340, 139, 168), box(*sorted((s*186, s*239)), 341, 345, 139, 171.5))     # the stop, and room for the arch above and beside it
             cut(b, rod(s*x, y, 139, 198, 5.5), cone, rod(s*x, y, 196.1, 198, 10.2))
             c = T.createCylinderOrCone(P(s*x/10, y/10, 19.35), .25, P(s*x/10, y/10, 19.6), .5)
             put("Screw M5x60 countersunk, cylinder mount %s, X %d" % (what, s*x), join(rod(s*x, y, 136, 193.6, 5), c))

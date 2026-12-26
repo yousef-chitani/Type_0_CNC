@@ -1,14 +1,14 @@
 """v7C, CAD task 9: every check of Type_0_v7C in one go. Changes nothing. Fusion must be open with the document loaded.
 
     python -X utf8 tools/v7c_check.py                 # all of them, one after the other (Fusion takes one script at a time), about 2 minutes
-    python -X utf8 tools/v7c_check.py whole travel    # only these: whole bed plates rack bench enclosure screws rollers fasteners travel change nest budget map
+    python -X utf8 tools/v7c_check.py whole travel    # only these: whole bed plates rack bench enclosure screws rollers shown fasteners travel change nest budget map
 
 "whole" is done here: every v6.1 body is still in its place, or moved, or hidden with a reason (cad/v7c/before_boxes.json, moved.json,
 dropped.json), v6.1 parts that were moved do not run into each other or into those that stayed, and bed and gantry go together from the bench up,
 each part straight down (STEPS). New parts: their own checks."""
 import collections, concurrent.futures, json, pathlib, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "tools/fusion"))
-SCRIPTS = {**{n: "tools/fusion/v7c_%s.py check" % f for n, f in (("bed", "bed_cad"), ("plates", "plates"), ("rack", "rack"), ("bench", "bench"), ("enclosure", "enclosure"), ("screws", "screws"), ("rollers", "rollers"))},
+SCRIPTS = {**{n: "tools/fusion/v7c_%s.py check" % f for n, f in (("bed", "bed_cad"), ("plates", "plates"), ("rack", "rack"), ("bench", "bench"), ("enclosure", "enclosure"), ("screws", "screws"), ("rollers", "rollers"), ("shown", "show"))},
            "fasteners": "tools/v7c_fasteners.py", "travel": "tools/v7c_travel.py", "change": "tools/v7c_change.py", "nest": "tools/v7c_nest.py", "budget": "tools/v7c_budget.py", "map": "tools/codemap.py --check"}
 
 def whole():

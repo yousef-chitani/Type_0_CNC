@@ -243,14 +243,14 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_zplate_15.py` (197) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
   design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink(), pocket()
-- `tools/fusion/v7c_bed_build.py` (122) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
-- `tools/fusion/v7c_bed_cad.py` (129) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
+- `tools/fusion/v7c_bed_build.py` (129) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
+- `tools/fusion/v7c_bed_cad.py` (136) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
 - `tools/fusion/v7c_bench.py` (184) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
   runs()
 - `tools/fusion/v7c_boxes.py` (36) Exports the box, volume and visibility of every body of an open Fusion document (read-only), millimetres.  
   export(out, doc)
-- `tools/fusion/v7c_enclosure.py` (149) Type_0_v7C, CAD task 7, second half: timber frame, kerb, white panels, locker lid and right bay, in "Enclosure  
+- `tools/fusion/v7c_enclosure.py` (150) Type_0_v7C, CAD task 7, second half: timber frame, kerb, white panels, locker lid and right bay, in "Enclosure  
   cls(name, x0, x1, y0, y1, z0, z1), acm(name, a, b, *box), sizes(names)
 - `tools/fusion/v7c_hide.py` (53) Type_0_v7C, CAD task 2: hides (never deletes) what v7C drops from v6.1, and marks each body with the reason.  
   hide(drop)
@@ -260,7 +260,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(table)
 - `tools/fusion/v7c_plates.py` (166) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
 - `tools/fusion/v7c_rack.py` (155) Type_0_v7C, CAD task 6: the tool rack without bent sheet (design section 3.4), component "Tool rack (v7C)".
-- `tools/fusion/v7c_rollers.py` (194) Type_0_v7C, CAD task 4 and final v7 (D-559): closed Y and X rollers from tube, end plates and rods, in "Roller
+- `tools/fusion/v7c_rollers.py` (194) Type_0_v7C, CAD task 4 and final v7 (D-561): Y and X rollers from tube with printed end caps, in "Rollers (v7C
 - `tools/fusion/v7c_save.py` (19) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
 - `tools/fusion/v7c_screws.py` (112) Type_0_v7C, CAD task 8: rails, beam holes and screws put right, in "Rails and screws (v7C)".
 - `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
@@ -318,7 +318,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   bolt(d, As, grip, soft), comp(p, tr, ro), class Set, chain(soft, i, stick, rigid, lift), static(soft, i, stick), mass(items, drop), modes(soft, i, rigid), source(n)
 - `tools/twin/tram_plate.py` (193) Tram plate (BOM M12) as a bending plate: how far it lets the tool tip move, by thickness.  
   smear(x, z, t), class Plate, lines(h), disc(c, r0, r1), solve(t, E, nu, held, foot, h, tip, lever, footz), validate(), old(soft)
-- `tools/twin/v7_final.py` (55) Stiffness of the final v7 and its neighbours, on v7_stiffness.py's model plus three things that one leaves out  
+- `tools/twin/v7_final.py` (63) Stiffness of the final v7 and its neighbours, on v7_stiffness.py's model plus three things that one leaves out  
   bend(c, slot), one(n), main()
 - `tools/twin/v7_stiffness.py` (139) One stiffness model for v6.1, v7C, v7G and the mix: same assumptions for all, only sizes differ.  
   solid(), sway(b, h, t, L), closed(b, h, t), web(h, t, L), tram(blocks), bed(kind), move(v, soft, i, plates), main()
@@ -396,8 +396,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
 - `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
   rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)
-- `tools/v7c_travel.py` (107) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
-  group(path, name, l), suspects(rows, as_), pieces(rows), grid(w, n)
+- `tools/v7c_travel.py` (144) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
+  group(path, name, l), suspects(rows, as_), bellows(rows), area(G), pieces(rows), grid(w, n)
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()
 - `tools/zplate_steel_steps.py` (38) Z plate in steel, for quoting (14 Dec 2026): the exported 12 mm plate with 3 or 8 added inside its front face.  

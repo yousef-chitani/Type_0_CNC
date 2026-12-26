@@ -69,7 +69,7 @@ def run(_context):
     seen = {}
     for i, v in hits: k = (ask[i][0][1][:40], ask[i][1][1][:40]); seen.setdefault(k, []).append((v, what[i]))
     for (a, b), L in seen.items(): print("  MEET: %s / %s: up to %.0f mm3, %d places, first %s" % (a, b, max(L)[0], len(L), L[0][1]))
-    plate = next(q for q in rows if q[1].startswith("Fixture Plate 6082") and q[0].startswith("Machine")); nose = min(q[7] for q in rows if q[0].startswith("Machine") and q[1] == "Body1 (27)") + DZ
+    plate = next(q for q in rows if q[1].startswith("Fixture plate 6082") and q[0].startswith("Bed")); nose = min(q[7] for q in rows if q[0].startswith("Machine") and q[1] == "Body1 (27)") + DZ
     y = ROWS[0][0] - STROKE - 14.5; tools = 2 * (y - plate[6])
     print("  nose on a tool: Z %.1f, %.1f of travel left; front row out of the fork at Y %.1f: tools hanging more than %.0f below the nose at most %.0f wide (plate's edge at Y %.0f, top Z %.0f)" % (nose, 220 + DZ, y, nose - plate[8], tools, plate[6], plate[8]))
     print("  rear row out of the fork: gantry %.2f from its rear end" % (AX[1] - (ROWS[1][0] - STROKE + 14.5)))

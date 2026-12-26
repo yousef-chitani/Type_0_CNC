@@ -4,12 +4,16 @@
     python -X utf8 tools/v7c_travel.py BOXES.json # boxes exported before (tools/fusion/v7c_boxes.py); solids still come from Fusion
 
 Drawn: gantry at the back, X far left, Z up. Travel from there: X +452, Y -452 (2 more than the 450 asked for), Z -220. The rack stays
-parked (its stroke: v7c_rack.py). Hoses, bellows and the hanging loop are not in the model. Stops with FAIL (exit 1) if solids meet, unless both are v6.1's own and meet there too."""
+parked (its stroke: v7c_rack.py). Hoses and the hanging loop are not in the model; the bellows fold with the gantry (bellows()). Stops with FAIL (exit 1) if solids
+meet, unless both are v6.1's own and meet there too. The whole work area must be free down to the lowest nose, also beside the rack (AREA)."""
 import json, pathlib, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "tools/fusion"))
 from v7c_lib import COMMON, TT, Fusion
 import v7c_boxes
 TX, TY, TZ = 452, -452, -220
+AREA = (-200, 200, 55, 305)                                                              # work area 400 x 250 of the spindle's axis: X, Y (60 to 310 until D-561)
+SCREWS = 1.75                                                                           # the nose may not go this last bit down over the cover's four front M3 heads (Z 202; 8.2 in v6.1): for LinuxCNC's limits
+GROWN = {"Rack cylinder mount left front": (2.6, 4.7), "Rack cylinder mount right front": (2.6, 4.7)}   # this much bigger than v6.1's in X and Y (D-561)
 RIDE = {"fixed": (0, 0, 0), "Y": (0, 1, 0), "X": (1, 1, 0), "Z": (1, 1, 1)}
 STILL = ("Y HGR20 Rail", "Y 1610 Ballscrew", "Y BF12", "Y1 ", "Y2 ")                   # beside the gantry, but on the Y tubes
 COVER = ("Body1 (66)", "Body1 (67)", "Body2 (21)", "Body3 (13)", "Body4 (11)")          # cover and curtain of the rack
@@ -45,6 +49,34 @@ def suspects(rows, as_=None):
                     w.append((lo, hi))
                 else: out.append((a, p, b, q, w))
     return G, out
+
+def bellows(rows):
+    """They fold: the inner end goes with the beam. So what rides must stay between them at rest, and the rear ones, drawn out, must pass what stands still.
+    The front ones only get shorter than drawn, and drawn they are checked by v7c_enclosure.py."""
+    B = [q for q in rows if q[1].startswith("Accordion Bellows")]; bad = [] if len(B) == 4 else ["%d bellows shown, 4 wanted" % len(B)]
+    meet = lambda a, b: all(a[2*k] < b[2*k+1] - .05 and b[2*k] < a[2*k+1] - .05 for k in range(3))
+    for b in B:
+        for q in rows:
+            if q in B: continue
+            l, r, g = b[3:9], list(q[3:9]), group(q[0], q[1], q[3:9])
+            if g == "fixed":
+                if l[2] < 600 or meet(l, r): continue
+                l = [l[0], l[1], l[2] + TY, *l[3:]]
+            else:
+                if g in "XZ": r[1] += TX
+                if g == "Z": r[4] += TZ
+            if meet(l, r): bad.append("%s / %s (%s)" % (b[1], q[1][:50], g))
+    return bad
+
+def area(G):
+    """Pairs of the head and what stands still whose boxes meet with the spindle inside AREA, at any height."""
+    s = next(q for q in G["Z"] if q[1] == "Body1 (33)"); ax, ay = (s[3]+s[4])/2, (s[5]+s[6])/2; R = [(AREA[0]-ax, AREA[1]-ax), (AREA[2]-ay, AREA[3]-ay), (TZ, 0)]; out = []
+    for p in G["fixed"]:
+        for q in G["Z"]:
+            z = SCREWS if p[1].startswith("ATC Way Covers | M3x10") and q[1] == "Body1 (27)" else 0
+            w = [(max(p[3+2*k] - q[4+2*k] + .05, R[k][0] + z*(k == 2)), min(p[4+2*k] - q[3+2*k] - .05, R[k][1])) for k in range(3)]
+            if all(lo <= hi for lo, hi in w): out.append((p, q, w))
+    return out
 
 def pieces(rows):
     """Cables as short boxes along their run, everything else as it is."""
@@ -89,7 +121,9 @@ if __name__ == "__main__":
         for u in came(p, moved):
             for v in came(q, moved):
                 for _, _, _, _, z in [x for x in suspects([[p[0], "@" + u[1], *u[2:]], [q[0], "@" + v[1], *v[2:]]], (a, b))[1]]:
-                    if all(l0 - t <= l and h <= h0 + t for (l0, h0), (l, h), t in zip(z, w, (1, 1 + moved * (TT - 12), 1))): return True
+                    gx, gy = next((v for n, v in GROWN.items() if moved and p[1].startswith(n)), (0, 0))
+                    if all(l0 - t <= l and h <= h0 + t for (l0, h0), (l, h), t in zip(z, w, (1 + gx, 1 + gy + moved * (TT - 12), 1))): return True
+    fold = bellows(rows); rows = [q for q in rows if not q[1].startswith("Accordion Bellows")]; print("  bellows:", "4, free over the whole travel" if not fold else fold)
     G, S = suspects(rows); n = len(S); S = [x for x in S if not (same(x[1]) and same(x[3]))]; m = len(S); S = [x for x in S if not before(*x)]
     print({k: len(v) for k, v in G.items()}, "bodies and cable pieces;", n, "pairs of boxes meet somewhere;", n - len(S), "of them as in v6.1")
     ask = [[[p[0][:9], p[1]], [q[0][:9], q[1]], grid(w)] for a, p, b, q, w in S]; bad = []
@@ -104,4 +138,7 @@ if __name__ == "__main__":
         clear += v <= 1; bad += [i] * (v > 1)
         if v > 1: print("  MEET: %s / %s, %d places tried, %.0f mm3 at shift %s" % (ask[i][0][1][:40], ask[i][1][1][:40], k, v, d))
     print("  tried on the solids: %d pairs clear, %d are blocks on their own rail, %d meet as they did in v6.1" % (clear, rail, known))
-    print("FAIL, %d" % len(bad) if bad else "PASS: X %d, Y %d, Z %d, rack parked, doors closed" % (TX, TY, TZ)); sys.exit(bool(bad))
+    A = area(G); hit = [(A[i], v, d) for i, v, d, k in (json.loads(Fusion().script(SOLID.replace("ASKED", repr(json.dumps([[[p[0][:9], p[1]], [q[0][:9], q[1]], grid(w)] for p, q, w in A]))))) if A else []) if v > 1]
+    for (p, q, w), v, d in hit: print("  MEET in the work area: %s / %s, %.0f mm3 at shift %s" % (p[1][:44], q[1][:30], v, d))
+    print("  work area X %d to %d, Y %d to %d:" % AREA, "%d pairs tried on the solids, %d meet; not the last %.2f of Z over the cover's front screws" % (len(A), len(hit), SCREWS))
+    n = len(bad) + len(fold) + len(hit); print("FAIL, %d" % n if n else "PASS: X %d, Y %d, Z %d, rack parked, doors closed" % (TX, TY, TZ)); sys.exit(bool(n))
