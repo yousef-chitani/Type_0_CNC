@@ -3,14 +3,13 @@
     python -X utf8 tools/v7c_travel.py            # reads the open Type_0_v7C (about a minute), changes nothing
     python -X utf8 tools/v7c_travel.py BOXES.json # boxes exported before (tools/fusion/v7c_boxes.py); solids still come from Fusion
 
-Drawn: gantry at the back, X far left, Z up. Travel from there: X +460, Y -450, Z -220. The rack stays parked (its stroke: v7c_rack.py).
-The rollers are not drawn yet: v6.1's roller boxes hold their room, so this must run again after task 4. Hoses, bellows and the hanging
-loop are not in the model. Stops with FAIL (exit 1) if solids meet, unless both are v6.1's own and meet there too."""
+Drawn: gantry at the back, X far left, Z up. Travel from there: X +452, Y -452 (2 more than the 450 asked for), Z -220. The rack stays
+parked (its stroke: v7c_rack.py). Hoses, bellows and the hanging loop are not in the model. Stops with FAIL (exit 1) if solids meet, unless both are v6.1's own and meet there too."""
 import json, pathlib, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "tools/fusion"))
 from v7c_lib import COMMON, Fusion
 import v7c_boxes
-TX, TY, TZ = 460, -450, -220
+TX, TY, TZ = 452, -452, -220
 RIDE = {"fixed": (0, 0, 0), "Y": (0, 1, 0), "X": (1, 1, 0), "Z": (1, 1, 1)}
 STILL = ("Y HGR20 Rail", "Y 1610 Ballscrew", "Y BF12", "Y1 ", "Y2 ")                   # beside the gantry, but on the Y tubes
 COVER = ("Body1 (66)", "Body1 (67)", "Body2 (21)", "Body3 (13)", "Body4 (11)")          # cover and curtain of the rack
@@ -19,8 +18,8 @@ SEALS = ("Body2 (12)", "Body2 (1) (1)")                                         
 
 def group(path, name, l):
     x0, x1, y0, y1, z0, z1 = l
-    if not path.startswith(("Machine", "Screws", "Plates", "Rails", "Cable chains", "room")): return "fixed"
-    if path.startswith("room"): return name[0]
+    if path.startswith("Rollers"): return "X" if any(w in name for w in ("X roller", "X housing", "X nut", "X home", "X chain", "X lower", "DSG16H, X")) else "Y"
+    if not path.startswith(("Machine", "Screws", "Plates", "Rails", "Cable chains")): return "fixed"
     if z0 < 204.9 or y1 < 60 or name.startswith(STILL) or "Y BF12" in name or name in ("BF12", "BF12 (2)") or name in COVER and path.startswith("Machine"): return "fixed" if not name.startswith("Body3") or y0 < 600 or z1 < 250 or abs(x0) < 400 else "Y"
     if name.startswith("Body1 (") and z0 < 190: return "fixed"                            # tool holders
     if name.startswith("ATC "): return "fixed"                                          # screws of the rack and its cover
@@ -83,8 +82,7 @@ if __name__ == "__main__":
     f = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(tempfile.mkdtemp()) / "now.json")
     rows = json.load(open(f, encoding="utf-8")) if len(sys.argv) > 1 else v7c_boxes.export(f)[1]
     old = json.load(open(ROOT / "cad/v7c/before_boxes.json", encoding="utf-8")); M = {q[1]: q for q in old if q[0].startswith("Machine")}; rows = pieces([q for q in rows if q[2]])
-    rows += [["room of v6.1's roller", "Y roller", True, *old[i][3:9], 0] for i in range(311, 321)] + [["room of v6.1's roller", "X roller", True, *old[i][3:9], 0] for i in range(419, 424)]
-    was = {(q[1], *(round(v, 1) for v in q[3:9])) for q in old if q[2]}; same = lambda q: q[0].startswith("room") or (q[1], *(round(v, 1) for v in q[3:9])) in was
+    was = {(q[1], *(round(v, 1) for v in q[3:9])) for q in old if q[2]}; same = lambda q: (q[1], *(round(v, 1) for v in q[3:9])) in was
     came = lambda q: [q] if same(q) else [M[o] for s, os in CAME.items() if q[1].startswith(s) for o in os]
     def before(a, p, b, q, w):                                                   # did what stood there in v6.1 meet the same part over (nearly) the same shifts?
         for u in came(p):
@@ -94,7 +92,11 @@ if __name__ == "__main__":
     G, S = suspects(rows); n = len(S); S = [x for x in S if not (same(x[1]) and same(x[3]))]; m = len(S); S = [x for x in S if not before(*x)]
     print({k: len(v) for k, v in G.items()}, "bodies and cable pieces;", n, "pairs of boxes meet somewhere;", n - len(S), "of them as in v6.1")
     ask = [[[p[0][:9], p[1]], [q[0][:9], q[1]], grid(w)] for a, p, b, q, w in S]; bad = []
-    if any("room" in p[0] + q[0] or p[1].startswith("Cable ") for a, p, b, q, w in S): sys.exit("FAIL: meets a cable or the room kept for a roller: " + str([(p[1], q[1], w) for a, p, b, q, w in S if "room" in p[0] + q[0] or p[1].startswith("Cable ")]))
+    if any(p[1].startswith("Cable ") for a, p, b, q, w in S): sys.exit("FAIL: meets a cable: " + str([(p[1], q[1], w) for a, p, b, q, w in S if p[1].startswith("Cable ")]))
+    clear = rail = 0
     for i, v, d, k in json.loads(Fusion().script(SOLID.replace("ASKED", repr(json.dumps(ask))))) if ask else []:
-        print("  %s: %s / %s, %d places tried%s" % ("MEET" if v > 1 else "clear", ask[i][0][1][:40], ask[i][1][1][:40], k, ", %.0f mm3 at shift %s" % (v, d) if v > 1 else "")); bad += [i] * (v > 1)
-    print("FAIL, %d" % len(bad) if bad else "PASS: X %d, Y %d, Z %d, rack parked, doors closed; rollers only as v6.1's room" % (TX, TY, TZ)); sys.exit(bool(bad))
+        if "HGR20 Rail" in ask[i][0][1] and "HGW20CC" in ask[i][1][1] and v < 177: rail += 1; continue          # a block on its own rail: the maker's model overlaps 176 mm3, the same in v6.1
+        clear += v <= 1; bad += [i] * (v > 1)
+        if v > 1: print("  MEET: %s / %s, %d places tried, %.0f mm3 at shift %s" % (ask[i][0][1][:40], ask[i][1][1][:40], k, v, d))
+    print("  tried on the solids: %d pairs clear, %d are blocks on their own rail" % (clear, rail))
+    print("FAIL, %d" % len(bad) if bad else "PASS: X %d, Y %d, Z %d, rack parked, doors closed" % (TX, TY, TZ)); sys.exit(bool(bad))

@@ -38,5 +38,7 @@
 "screws of the Y chain supports": ["M6x12 | M6x12 (3)", "M6x12 | M6x12 (1) (2)", "M6x12 | M6x12 (2) (1)", "M6x12 | M6x12 (3) (1)", "M6x12 | M6x12 (4)", "M6x12 | M6x12 (5)", "Body1 (91)", "Body2 (35)"],
 "BF12 risers: bearing holes 0.75 off": ["Body1 (4)", "Body1 (5)", "Body1 (6)"],
 "beam: riser holes where the riser has them": ["XGantry Tubing", "X HM12-60 Riser to XGantry | M6x25_1", "X HM12-60 Riser to XGantry | M6x25_2"],
-"bucket lid: the bucket moves, the drain hole does not": ["S10 Lid, two 65 holes: drain, pump hose and lead"]
+"bucket lid: the bucket moves, the drain hole does not": ["S10 Lid, two 65 holes: drain, pump hose and lead"],
+"bent X roller bottom, its screws; lower X blocks (v6.1 drilled their threads out)": ["Body1", "HGW20CC (2)", "HGW20CC (1) (1)", "M6x12 | M6x12 (6)", "M6x12 | M6x12 (1) (3)", "M6x12 | M6x12 (2) (3)", "M6x12 | M6x12 (3) (3)", "M6x12 | M6x12 (4) (1)", "M6x12 | M6x12 (1) (1) (1)", "M6x12 | M6x12 (2) (1) (1)", "M6x12 | M6x12 (3) (1) (1)", "M6x12 | M6x12 (5) (1)", "M6x12 | M6x12 (1) (2) (1)", "M6x12 | M6x12 (2) (2) (1)", "M6x12 | M6x12 (3) (2) (1)", "M6x12 | M6x12 (4) (1) (1)", "M6x12 | M6x12 (1) (1) (1) (1)", "M6x12 | M6x12 (2) (1) (1) (1)", "M6x12 | M6x12 (3) (1) (1) (1)"],
+"X chain and X sensor screws: 20 long, through packers": ["M6x12 | M6x12 (7)", "M6x12 | M6x12 (1) (4)", "M6x12 | M6x12 (2) (4)", "M6x12 | M6x12 (3) (4)"]
 }

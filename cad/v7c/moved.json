@@ -20,5 +20,10 @@
 "mini PC screws, hidden": [[0, 0, 0], [1541, 1542]],
 "Y motors, onto the holes of their belt plates": [[0, 0, -0.38], [274, 275]],
 "pneumatics, on the rear apron left of the coolant bucket": [[-345, -38, 42], [1076, 1077, 1078, 1079, 1080, 1081, 1082, 1083, 1084, 1085, 1086, 1087, 1088, 1089, 1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099, 1100, 1101, 1102, 1103, 1104]],
-"coolant bucket and pump: 15 forward, 10 left, clear of the pneumatics": [[-10, -15, 0], [1137, 1140]]
+"coolant bucket and pump: 15 forward, 10 left, clear of the pneumatics": [[-10, -15, 0], [1137, 1140]],
+"ball nuts, to their housings": [[0, 21.5, 0], [9, 10, 11, 12, 13, 42, 43, 44, 45, 46]],
+"X ball nut, to its housing": [[-60, 0, 0], [19, 20, 21, 22, 23]],
+"front Y blocks, room for the housing": [[0, -7, 0], [6, 40]],
+"X upper left block": [[-1, 0, 0], [33]],
+"X upper right block, room for the housing": [[6, 0, 0], [34]]
 }

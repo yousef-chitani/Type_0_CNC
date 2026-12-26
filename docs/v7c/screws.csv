@@ -1,0 +1,36 @@
+line,screw,needed,buy,price_gbp,basis
+X21,M4x12 cap,16,20,2.40,scaled
+X21,M4x16 cap,22,28,3.55,read
+X21,M5x12 cap,4,20,2.68,read
+X21,M5x16 cap,8,10,1.60,read
+X21,M5x20 cap (22 beside the 44 of X20),22,25,2.69,scaled
+X21,M5x16 countersunk,12,14,2.50,scaled
+X21,M6x12 cap,61,65,7.64,scaled
+X21,M6x16 button,4,5,2.00,scaled
+X21,M6x20 cap,28,30,6.50,scaled
+X21,M6x20 button,5,6,2.00,scaled
+X21,M6x25 cap,4,5,2.16,scaled
+X21,M6x30 cap,15,15,3.62,read
+X21,M6x30 button,6,8,2.50,scaled
+X21,M6x35 cap,12,12,3.43,read
+X21,M6x45 cap,4,5,2.16,read
+X21,M6x50 cap,6,6,3.14,read
+X21,M8x30 cap (fixture plate; the model still shows v6.1's x45),8,10,3.38,read
+X21,M8x45 cap (spindle clamp),3,3,1.54,read
+X21,M6 nyloc nut,20,25,3.50,scaled
+X21,M5 washer,16,20,1.32,read
+X21,M6 washer,4,20,2.35,read
+X18,M3x10 cap A2,8,20,2.35,read
+X18,M3x12 countersunk A2,8,20,2.05,read
+X18,M3x16 countersunk A2,4,10,1.50,scaled
+X18,M3x25 A2,2,5,1.20,scaled
+X18,M4x10 countersunk A2,12,16,2.36,scaled
+X18,M4x20 cap A2,12,12,2.50,read
+X18,M5x16 cap A2,10,12,1.90,scaled
+X18,M5x20 cap A2,22,25,4.35,scaled
+X18,M5x25 cap A2,1,4,1.44,read
+X18,M5x60 countersunk A2,8,8,4.40,scaled
+X18,M6x20 cap A2,8,8,3.12,read
+X18,M5 nyloc nut A2,33,35,4.48,scaled
+X18,M5 washer A2,18,20,1.75,read
+X18,M6 washer A2,24,24,3.02,read

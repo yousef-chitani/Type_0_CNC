@@ -4,7 +4,7 @@
     python -X utf8 tools/fusion/v7c_screws.py build     # draws it again from zero, moves and hides what goes with it
 
 What v6.1 has wrong: the four 350 long HGR15 rails get six holes, 25 from each end (D-520); the BF12 risers' bearing holes go 0.75; the ball
-nut's M4 are 16 long; 16 screws nobody had drawn (rear Y bearings and their risers, X chain, X home target). What v7C's own plates change: two beam holes go 1 (314.5), belt plate screws are M6 x 16, the Z motor mount is
+nut's M4 are 16 long; 16 screws nobody had drawn (rear Y bearings and their risers, X chain, X home target). What v7C's own plates change: two beam holes go 1 (314.5), belt plate screws are M6 x 16 with button heads (3.3 high, not 4: more room for the belt), the Z motor mount is
 bolted to the Z plate itself. Holes are moved by filling them and cutting their own shape again. The whole model is judged by tools/v7c_fasteners.py."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -46,6 +46,8 @@ def run(_context):
     for name, old, (z0, z1), was, now in BF:
         b = M.itemByName(old); put(name, cut(join(T.copy(b), *[bar("Z", p, z0, z1, 7) for p in was]), *[bar("Z", p, z0-1, z1+1, 5.04) for p in now]), b)
     b = M.itemByName("XGantry Tubing"); q = join(T.copy(b), *[bar("Z", (x, y), 422, 430, 5.6) for x in (313.5, 393.5) for y in (601.5, 631.5)])
+    join(q, *[bar("Z", (s*x, y), 310, 318, 7) for s in S2 for x, y in ((337, 579.5), (393, 579.5), (365, 616.5), (337, 653.5), (393, 653.5))])          # holes to the rollers: 24 from their middle, not 28
+    cut(q, *[bar("Z", (s*x, y), 309, 319, 6.5) for s in S2 for x, y in ((341, 579.5), (389, 579.5), (365, 616.5), (341, 653.5), (389, 653.5))], *[bar("Y", (s*x, z), 556, 565, 5.04) for s in S2 for x in (337, 393) for z in (328, 373)])
     put("Beam 120x120x8, 810 long", cut(q, *[bar("Z", (x, y), 421, 431, 5.04) for x in (314.5, 376) for y in (601.45, 631.45)]), b)
     a, e, c = find("M6x50 | M6x50"), find("Y BK12 Risers to YFrame | M6x20_3"), find("Y BK12 Risers to YFrame | M6x30_2")          # v6.1 has none here
     for k, x in enumerate((-388, -342, 342, 388), 1): put("Screw M6x50, Y BF12 to riser #%d" % k, away(a, x+344.75, 698.25-639.5, 261-491), a)
@@ -55,7 +57,7 @@ def run(_context):
     for what, x, y, z in (("X chain support", -190, 0, 0), ("X chain fixed end", 285, 0, 0), ("X home sensor target", 170, -1, 30)):
         for k, b in enumerate((a, e), 1): put("Screw M6x12, %s #%d" % (what, k), away(b, x, y, z), b)
     for k in (1, 2): b = find("X HM12-60 Riser to XGantry | M6x25_%d" % k); put("Screw M6x25, X HM12 riser #%d" % k, away(b, 1), b)
-    for k in range(1, 5): b = find("Y Motor Belt Plates to Risers | DIN7984_M6x20_%d" % k); l = lim(b); put("Screw M6x16 low head, belt plate #%d" % k, cut(T.copy(b), box(l[0]-1, l[1]+1, l[3]-4, l[3]+1, l[4]-1, l[5]+1)), b)
+    for k in range(1, 5): b = find("Y Motor Belt Plates to Risers | DIN7984_M6x20_%d" % k); l = lim(b); uv = ((l[0]+l[1])/2, (l[4]+l[5])/2); put("Screw M6x16 button, belt plate #%d" % k, join(bar("Y", uv, l[2]+4, l[2]+20, 6), bar("Y", uv, l[2]+.7, l[2]+4, 10.5)), b)
     for k, n in enumerate(["M4x12"] + ["M4x12 (%d)" % k for k in range(1, 6)]): b = M.itemByName(n); l = lim(b); put("Screw M4x16, ball nut #%d" % (k+1), join(T.copy(b), rod((l[0]+l[1])/2, (l[2]+l[3])/2, l[4]-4, l[4]+2, 4)), b)
     like = M.itemByName("M6x30")
     for x in (-258, -212):
@@ -72,6 +74,12 @@ def run(_context):
     for stem, n in (("Z rail", 2), ("Rack rail", 2), ("Screw M4x16, Z rail", 12), ("Screw M4x20, Rack rail", 12), ("X BF12", 1), ("Y BF12", 2), ("Beam", 1), ("Screw M6x50, Y BF12", 4), ("Screw M6x20, Y BF12", 4), ("Screw M6x30, Y BF12", 2), ("Screw M6x12", 6), ("Screw M6x25", 2), ("Screw M6x16", 4), ("Screw M4x16, ball nut", 6), ("Screw M6x35", 2), ("Screw M6x30, Z motor", 2)):
         k = sum(x.startswith(stem) for x in mine)
         if k != n: bad.append("%s: %d drawn, %d wanted" % (stem, k, n))
+    for s in S2:                                                   # beam to rollers: 6.5 holes below, M6 through the front wall
+        for x, y in ((341, 579.5), (389, 579.5), (365, 616.5), (341, 653.5), (389, 653.5)):
+            if common(bar("Z", (s*x, y), 309, 319, 6), mine["Beam 120x120x8, 810 long"]) > .5: bad.append("beam: no hole to the roller at X %d Y %.1f" % (s*x, y))
+        for x in (337, 393):
+            for z in (328, 373):
+                if common(bar("Y", (s*x, z), 556, 565, 4.6), mine["Beam 120x120x8, 810 long"]) > .5: bad.append("beam: front hole not through at X %d Z %d" % (s*x, z))
     for name, old, ax, ends, places, sh, more, screws in RAILS:
         if name not in mine: continue
         for k in range(6):                                          # open at each new place, solid at each old one; same outside
