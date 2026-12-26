@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (129th session, task 44): v7C against v7G, facts gathered, not scored
+- **Owner's task:** with Gemini, compare v7G and v7C in a weighted matrix and end with one final v7, the most performance inside £5,500.
+- **Done:** both designs read and put side by side in `docs/v7-compare.md`; prices by `tools/v7_compare.py`; Gemini has its first brief (bridge task `20261226212028-30dfb7`).
+- **Main finds:** v7C's open Y rollers are too soft sideways and need v7G's end plates; v7G's "41 % stiffer" is nearer 27 % on equal inputs; £2,033 of v7G's £5,305 are estimates; its Z blocks 100 apart are worth taking. All calculated or read, nothing measured.
+- **Not done:** weights, scores, common stiffness model, the mix, its price, the design. No decision, no change in Fusion or in either price list. Stopped at the context limit.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: write Claude's own weights and scores, then open Gemini's reply. Do not order steel for v7C before the final v7 is agreed.
+
 ## 26 Dec 2026 (128th session, task 43): v7C CAD finished, tasks 4 to 11 done, £5,501.58 (D-553 to D-558)
 - **Fusion:** `Type_0_v7C` has the whole machine: bed, flat-bar plates, rollers, tool rack, bench, timber enclosure, cables, every screw. Version 11. `Type_0_v6.1` still version 24; `docs/bom.csv` not changed; `Type_0_v7G` not touched.
 - **Checked:** `python -X utf8 tools/v7c_check.py` (about 4 minutes, Fusion open) runs every check: v6.1's parts all accounted for, no overlaps, order of assembly, every screw in a hole with a thread or nut, travel 452 x 452 x 220 clear, sheets and timber fit, budget, code map.
@@ -14,15 +21,6 @@
 - **Not proved:** stiffness of the bolted joints (bed, and beam to rollers), sag of the printed rack arches, seal of tub and enclosure, a spanner in the real tube, LiMo's nut and housing as delivered.
 - **For the LinuxCNC limits:** two zones where a long tool hits the parked rack or the front tub wall, same in v6.1: plan, task 9.
 - **Exact next step:** the owner looks at the two sketches and asks LiMo two questions; then `.claude/NEXT_PROMPT.md`.
-
-## 26 Dec 2026 (127th session, task 43): v7C bed drawn, CAD tasks 1 to 3 done (D-551)
-- **Fusion:** `Type_0_v7C` is a copy of `Type_0_v6.1` version 24, saved as version 4. v6.1 was only opened and copied: still version 24. `docs/bom.csv` not changed.
-- **Done:** 178 bodies v7C drops are hidden and marked, not deleted (`cad/v7c/dropped.json`). The bed is drawn in its own component, 175 bodies: 4 cross tubes, 4 risers, new Y tubes, tub, caps, screws, printed nut holders and sand plugs. Sketch: `docs/v7c/bed_sketch.png`.
-- **Checked:** `python -X utf8 tools/fusion/v7c_bed_cad.py check` prints PASS: heights as v6.1, no overlap of the bed with itself or with the parts v7C keeps, a key or spanner reaches every screw. Left on purpose: the bench (moves down in task 7), two motor leads (task 7), the rack rails' old holes (task 8).
-- **Design changed in three places** (D-551): floor round the risers, not under them; lead holes at Y 145; tub walls to the floor and a rear wall.
-- **Money: £5,503.77.** The longer tub walls add £4.73 of PVC by area. **Owner: buy it, the £4 over the limit is accepted (D-552).** C5 screws stay; C7 only above £5,504.
-- **Not proved:** the joints in a simulation, spanner access with a real tube, the seal round the risers. Nothing yet holds the cross tubes to the bench.
-- **Exact next step:** `.claude/NEXT_PROMPT.md` (tasks 5 and 6; task 4 waits for LiMo's housing drawing).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

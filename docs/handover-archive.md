@@ -2,6 +2,15 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (127th session, task 43): v7C bed drawn, CAD tasks 1 to 3 done (D-551)
+- **Fusion:** `Type_0_v7C` is a copy of `Type_0_v6.1` version 24, saved as version 4. v6.1 was only opened and copied: still version 24. `docs/bom.csv` not changed.
+- **Done:** 178 bodies v7C drops are hidden and marked, not deleted (`cad/v7c/dropped.json`). The bed is drawn in its own component, 175 bodies: 4 cross tubes, 4 risers, new Y tubes, tub, caps, screws, printed nut holders and sand plugs. Sketch: `docs/v7c/bed_sketch.png`.
+- **Checked:** `python -X utf8 tools/fusion/v7c_bed_cad.py check` prints PASS: heights as v6.1, no overlap of the bed with itself or with the parts v7C keeps, a key or spanner reaches every screw. Left on purpose: the bench (moves down in task 7), two motor leads (task 7), the rack rails' old holes (task 8).
+- **Design changed in three places** (D-551): floor round the risers, not under them; lead holes at Y 145; tub walls to the floor and a rear wall.
+- **Money: £5,503.77.** The longer tub walls add £4.73 of PVC by area. **Owner: buy it, the £4 over the limit is accepted (D-552).** C5 screws stay; C7 only above £5,504.
+- **Not proved:** the joints in a simulation, spanner access with a real tube, the seal round the risers. Nothing yet holds the cross tubes to the bench.
+- **Exact next step:** `.claude/NEXT_PROMPT.md` (tasks 5 and 6; task 4 waits for LiMo's housing drawing).
+
 ## 26 Dec 2026 (126th session, task 43): v7C designed and priced, £5,499.04, CAD not started (D-549)
 - **Branch `claude/v7c`, worktree `.claude/worktrees/v7c`.** `docs/bom.csv` and `Type_0_v6.1` are not changed: v7C's prices are in `docs/v7c/budget.csv`.
 - **Done:** design, budget, bed calculation, CAD steps. The casting, base plate, machined rollers and JLCCNC plates are replaced by bolted stock steel; everything that moves stays as v6.1.

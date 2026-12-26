@@ -1,34 +1,38 @@
-# Next session: v7C, before steel is ordered
+# Next session: the final v7, best of v7C and v7G
 
 ## Context (≤5 lines)
-You are v7C: Claude's v7 of the mill, on branch `claude/v7c`, in the worktree `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Work there, not in the main folder.
-The CAD plan is finished: `Type_0_v7C` version 11 in Fusion has the whole machine, every check passes, total £5,501.58 (limit £5,500; up to £5,504 accepted, D-552).
-Gemini makes its own v7 (`Type_0_v7G`): do not read or copy its plan, and stay out of its files and document.
+Owner's task (26 Dec 2026): with Gemini, compare v7G with v7C in a weighted design matrix and other tools, and end with one final v7 with the most performance inside £5,500.
+Work on branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Facts are gathered in `docs/v7-compare.md`; nothing is scored or decided.
+Gemini has the first brief: bridge task `20261226212028-30dfb7`. The rule "do not read Gemini's plan" has ended.
 
-## Needs the owner first
-- A yes or changes to D-553 to D-558 (`docs/decisions.md`), from the two sketches in `docs/v7c/`.
-- LiMo's answers: does the DFU1605 set come with the DSG16H steel housing, and has the nut's flange two flats, 40 across?
-
-## Do this bundle: close design section 7
-- [ ] Put LiMo's answers in. If the housing or nut differs, the rollers change: `tools/fusion/v7c_rollers.py` (check first, then draw).
-- [ ] Stiffness of the bolted joints with the bolts drawn: bed (line 7), and beam to Y rollers (one front brace and five bolts a side; never calculated).
-- [ ] v7C limits for LinuxCNC: the forbidden zones in plan task 9. Travel ends: X block 453.2 to the right bearing riser, Y rear 1.1 spare.
-- [ ] If the owner agrees: drilling sheets and a cut list for the 25 steel pieces, from the model. Four are ordered long and filed (design section 5).
+## Do this bundle: decide the final v7
+- [ ] Start `listen.mjs` in the background (owner's rule when working with Gemini).
+- [ ] Write your own weights and scores first, into `docs/v7-compare.md`; only then read Gemini's reply (command there, step 2).
+- [ ] One stiffness model for v6.1, v7C, v7G and the mix, same assumptions for all (step 3).
+- [ ] Agree weights with Gemini, score, vary the weights at random, pick the best set per subsystem under £5,500 (steps 4 and 5).
+- [ ] Price the mix, check that the parts fit each other, write the design in `docs/superpowers/specs/`, and ask the owner to approve it. No CAD before that.
 
 ## Files to load
-- Plan `docs/superpowers/plans/2026-12-26-v7c-cad.md`: tasks 4 and 9. Design `docs/superpowers/specs/2026-12-26-v7c-design.md`: sections 3.2, 5 and 7.
-- `tools/v7c_bed.py`: the bed calculation. `tools/fusion/v7c_lib.py`: how a script draws in Fusion.
+- `docs/v7-compare.md`: all of it.
+- `docs/superpowers/specs/2026-12-26-v7c-design.md`: sections 3, 5 and 6. `D:/Repos/Type_0_CNC_v7G/docs/v7G-plan.md`: sections 1 to 3; its `v7G-cad-brief.md` section 3 for sizes.
+- `tools/twin/tool_deflection.py`: `chain()`; `D:/Repos/Type_0_CNC_v7G/tools/twin/v7g_deflection.py`: `chain_v7g()`.
 
 ## Already known (don't re-investigate)
-- `python -X utf8 tools/v7c_check.py` runs every check (about 4 minutes, Fusion open; run it in the background). One name after it runs one check.
-- Each drawing script takes `check` or `build`; `build` redraws its own component from zero. v6.1's bodies are only moved (`v7c_move.py`) or hidden (`v7c_hide.py`), never deleted.
-- The three far-end bearing risers are in no price list: printed first; £8.04 more in steel goes over £5,504, so ask.
-- Two weight-based steel prices (flat 130 x 12 and 80 x 6) and £54 of the screws are worked out, not read on a page. No new price search without the owner.
-- **Never move hole faces with `moveFeatures`: it crashed Fusion.**
+- `python -X utf8 tools/v7_compare.py` prints every line where the two price lists differ.
+- v7G's files are Gemini's: read only. Its Fusion scripts are not committed. One writer at a time.
+- Owner approved in the v7G plan: bolted steel bed, tube rollers, fixed 10-tool rack, DFU1605 on all axes, Mesa 7I96S. Owner approved for v7C: D-549 to D-552. D-553 to D-558 not seen yet.
+- `tools/v7c_check.py` needs Fusion open and about 4 minutes: run it in the background, only after a change to the model.
+- Never move hole faces with `moveFeatures`: it crashed Fusion.
 - `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the owner's `*.step` files or `.superpowers/`.
 
 ## Done when
-- Section 7 lines 1 and 7 are answered with a source or a calculation; `tools/v7c_check.py` prints ALL PASS; `Type_0_v6.1` still version 24; `python tools/codemap.py --check` passes.
+- One final v7 is written down with its matrix, stiffness figures, price under £5,500 and Gemini's agreement or its open objections, and the owner has been asked to approve it.
+- `python tools/codemap.py --check` passes.
+
+## After that: still open from v7C
+- LiMo: does the DFU1605 set come with the DSG16H steel housing, and has the nut's flange two flats, 40 across?
+- Stiffness of the bolted joints with bolts drawn; LinuxCNC limits (CAD plan, task 9); drilling sheets and cut list. Details: `git show 0dd13f6:.claude/NEXT_PROMPT.md`.
+- **No steel is ordered for v7C before the final v7 is agreed.**
 
 ## Then
-Hand over (CLAUDE.md) and write the next NEXT_PROMPT.md. Buy nothing: steel is ordered by the owner.
+Hand over (CLAUDE.md) and write the next NEXT_PROMPT.md.
