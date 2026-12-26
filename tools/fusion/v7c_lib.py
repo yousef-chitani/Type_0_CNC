@@ -73,6 +73,9 @@ def hexagon(x, y, af, z0, z1):
         else: assert T.booleanOperation(b, q, B.IntersectionBooleanType)
     return b
 
+def home(b):
+    """Copy of a v6.1 body at its v6.1 place, also after move() has taken the body itself elsewhere."""
+    a = b.attributes.itemByName("v7C", "moved"); return away(b, *(-v for v in (json.loads(a.value) if a else (0, 0, 0))))
 def away(b, dx=0, dy=0, dz=0):
     """A copy, moved."""
     c = T.copy(b); m = adsk.core.Matrix3D.create(); m.translation = V(dx/10, dy/10, dz/10); T.transform(c, m); return c

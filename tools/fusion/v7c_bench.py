@@ -19,14 +19,14 @@ REPLACED = {"bench: 56 lower, one 18 ply top, white sheet for the 12 ply": [1105
             "bench doors: lower, on the spare 38 x 30 hinges": [575, 576, 577, 578, 579, 580, 581, 583, 584, 585, 586, 587, 588, 589] + R(591, 597),
             "one 500 W supply: three of 250 W come with the UK motor kit": [693, 1061],
             "cables: new heights, no Y chain": R(1544, 1559), "Y chain and its supports: a hanging loop instead (D-547)": R(1536, 1540),
-            "brackets of the older cable chains": R(57, 65), "drain pipe: shorter": [1141],
+            "brackets of the older cable chains": R(57, 65), "drain pipe: shorter": [1141], "bucket lid: the bucket moves, the drain hole does not": [1138],
             "standoffs of the electronics plate: it stands on timber feet": R(696, 703), "mains trunking: cut to 410": [1566, 1567],
             "old monitor and controls, hidden in v6.1 already": R(599, 689)}
 EL = [i for i in R(691, 1075) if i not in (693, 1061) and not 696 <= i <= 703]
 MOVED = {"standoffs of the electronics plate, hidden": [(0, 0, 0), R(696, 703)], "electronics, down with the bench top": [(0, 0, -56), [i for i in EL if B[i][7] < 0]], "mini PC, with its plate": [(4, -29, 0), [i for i in EL if B[i][7] > 0]],
          "trunking in the cabinet": [(0, 0, -56), [1560, 1561, 1562, 1563, 1570]], "trunking under the bench top": [(0, 13, -56), [1564, 1565]],
          "mains trunking: drawn again, 410 long, beside the kerb": [(0, 0, 0), [1566, 1567]], "signal trunking on the bench top": [(0, 0, -74), [1568, 1569]], "cable hood, 10 left of its old place: the kerb is there": [(-10, 0, -74), [1543]],
-         "pneumatics, now on the rear apron, left of the right joist": [(-184, -38, 42), R(1076, 1104)], "drain strainer, onto the floor of the tub": [(0, 0, -22), [1142]], "door pulls": [(0, 0, -56), [582, 590]]}
+         "pneumatics, on the rear apron left of the coolant bucket": [(-345, -38, 42), R(1076, 1104)], "coolant bucket and pump: 15 forward, 10 left, clear of the pneumatics": [(-10, -15, 0), [1137, 1140]], "drain strainer, onto the floor of the tub": [(0, 0, -22), [1142]], "door pulls": [(0, 0, -56), [582, 590]]}
 
 
 def runs():
@@ -104,16 +104,17 @@ def run(_context):
     leaf, pin = "Hinge 2020 38x30 (Vendor Drawing):2", "Hinge 2020 38x30 (Vendor Drawing):2 (1)"
     for side, dx in (("left", -11), ("right", 858)):
         for k, z in enumerate((-525, -173)):
-            for n in (leaf, pin): put("Hinge 38x30, electronics door %s %d%s" % (side, k+1, " pin" if n == pin else ""), away(enc.itemByName(n), dx, 0, z-220), enc.itemByName(n).appearance)
+            for n in (leaf, pin): put("Hinge 38x30, electronics door %s %d%s" % (side, k+1, " pin" if n == pin else ""), away(home(enc.itemByName(n)), dx, 0, z-220), enc.itemByName(n).appearance)
     for k, z in enumerate((-540, -176)):
         for n in (leaf, pin):
-            q = away(enc.itemByName(n), 325, 100, z-220); q = turned(q, (0, 0), 90); put("Hinge 38x30, sump door %d%s" % (k+1, " pin" if n == pin else ""), away(q, 610, 708, 0), enc.itemByName(n).appearance)
+            q = away(home(enc.itemByName(n)), 325, 100, z-220); q = turned(q, (0, 0), 90); put("Hinge 38x30, sump door %d%s" % (k+1, " pin" if n == pin else ""), away(q, 610, 708, 0), enc.itemByName(n).appearance)
     # cross tubes held down from below: M8 x 30, big washer, thread in the tube's 4 mm wall
     for k, (x, y) in enumerate(HOLD):
         put("Bolt M8x30, bench to cross tube #%d" % (k+1), join(rod(x, y, -20, 10, 8), hexagon(x, y, 13, -25.3, -20))); put("Washer M8 24 wide, bench to cross tube #%d" % (k+1), cut(rod(x, y, -20, -18, 24), rod(x, y, -21, -17, 8.4)))
     # drain: the strainer's skirt goes through the floor into a printed collar, sealed under the sheet; the pipe ends inside the collar
     q = cut(rod(0, 660, 58, 80, 70), box(-40, 40, 600, 631, 50, 90), rod(0, 660, 50, 74, 41.4), rod(0, 660, 73.9, 90, 48.6))
     s = [(21*sx, 660+21*sy) for sx in S2 for sy in S2]; cut(q, *[rod(x, y, 66, 90, 2.5) for x, y in s]); put("Drain collar, printed", q, "white")
+    put("Lid of the coolant bucket, 330 across, holes 65 for drain and pump", cut(rod(50, 585, -276, -273, 330), rod(0, 660, -277, -272, 65), rod(91, 544, -277, -272, 65)), "white")
     put("Drain pipe 41 outside, 330 long", cut(rod(0, 660, -256, 74, 41), rod(0, 660, -257, 75, 37)), "white")
     for k, (x, y) in enumerate(s): put("Screw M3x16 countersunk, drain collar #%d" % (k+1), join(rod(x, y, 69, 83.5, 3), T.createCylinderOrCone(P(x/10, y/10, 8.35), .15, P(x/10, y/10, 8.5), .3)))
     duct = next(c for n, c in comps.items() if n.startswith("Cable trunking")).bRepBodies
@@ -134,7 +135,7 @@ def run(_context):
     t0 = time.time(); doc, D = design(); root = D.rootComponent; comps = comps_of(root); bad = []
     if NAME not in comps: print(json.dumps(dict(result="FAIL", bad=["no bench drawn"]))); return
     mine = {b.name: b for b in comps[NAME].bRepBodies}; L = {n: lim(b) for n, b in mine.items()}
-    if len(mine) != len(BOXES) + 1 + 2 + 12 + 16 + 6 + 2 + len(RUNS): bad.append("%d bodies" % len(mine))
+    if len(mine) != len(BOXES) + 1 + 2 + 12 + 16 + 7 + 2 + len(RUNS): bad.append("%d bodies" % len(mine))
     # sizes: real timber, tubes stand on the top, floor where it was, inside 1035 x 910
     for n, l in L.items():
         s = sorted((l[1]-l[0], l[3]-l[2], l[5]-l[4]))
@@ -166,7 +167,7 @@ def run(_context):
                     v = common(q, b)
                     if v > 5: bad.append("%s open %d degrees hits %s: %.0f mm3" % (n0[:22], deg, cn[:50], v))
     # air hose of the compressor, 20 thick, from behind to the inlet side of the filter regulator
-    hose = join(lay(rod(0, 0, 726, 900, 20), "Y", -20, -120), T.createSphere(P(-2, 72.6, -12), 1), rod(-20, 726, -120, -82, 20), T.createSphere(P(-2, 72.6, -8.2), 1), lay(rod(0, 0, -20, 21, 20), "X", 726, -82)); k = lim(hose)
+    hose = join(lay(rod(0, 0, 726, 900, 20), "Y", -181, -120), T.createSphere(P(-18.1, 72.6, -12), 1), rod(-181, 726, -120, -82, 20), T.createSphere(P(-18.1, 72.6, -8.2), 1), lay(rod(0, 0, -181, -140, 20), "X", 726, -82)); k = lim(hose)
     for cn, b, l in all_:
         if near(k, l) and common(hose, b) > 1: bad.append("air hose hits " + cn[:60])
     for x, y in HOLD:

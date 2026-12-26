@@ -87,7 +87,7 @@ def run(_context):
         put("Locker: " + name, q, loc.itemByName(name).appearance)
     for k, z in enumerate((140, 400)):       # hinges of the bay door: the last two 38 x 30
         for n in ("Hinge 2020 38x30 (Vendor Drawing):2", "Hinge 2020 38x30 (Vendor Drawing):2 (1)"):
-            put("Hinge 38x30, bay door %d%s" % (k+1, " pin" if n.endswith("(1)") else ""), away(turned(away(enc.itemByName(n), 325, 100-lim(enc.itemByName("PC French Door Left (6mm)"))[2]-100, z-189 if lim(enc.itemByName(n))[4] < 190 else z-220), (0, 0), 90), 610, 771, 0), enc.itemByName(n).appearance)
+            put("Hinge 38x30, bay door %d%s" % (k+1, " pin" if n.endswith("(1)") else ""), away(turned(away(home(enc.itemByName(n)), 325, 100, z-220), (0, 0), 90), 610, 771, 0), enc.itemByName(n).appearance)
     print(json.dumps(dict(bodies=C.bRepBodies.count, tilt=round(TILT, 2), lumps=[b.name for b in C.bRepBodies if b.lumps.count != 1], secs=round(time.time()-t0))))
 '''
 
