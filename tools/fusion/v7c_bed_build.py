@@ -1,0 +1,136 @@
+"""Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before_boxes.json."""
+
+REPLACED = {"Y tubes: the bed has them with M8 holes": [0, 3], "tub walls: the bed has them down to the floor": [185, 186, 187],
+            "rack cylinder mounts: the bed has them cut flat at Z 140": [215, 216, 217, 218]}
+
+BUILD = r'''
+def prism(w, h, r, z0, z1):
+    """Upright bar centred on the origin, w in X, h in Y, corner radius r."""
+    b = box(-w/2, w/2, -h/2+r, h/2-r, z0, z1)
+    return join(b, box(-w/2+r, w/2-r, -h/2, h/2, z0, z1), *[rod(sx*(w/2-r), sy*(h/2-r), z0, z1, 2*r) for sx in S2 for sy in S2])
+
+def lay(b, axis, u, v, sign=1):
+    """Turns an upright bar so that its Z runs along +-X (u, v = Y, Z) or +-Y (u, v = X, Z)."""
+    m = adsk.core.Matrix3D.create()
+    if axis == "X": o, x, y, z = P(0, u/10, v/10), V(0, sign, 0), V(0, 0, 1), V(sign, 0, 0)
+    else:           o, x, y, z = P(u/10, 0, v/10), V(-sign, 0, 0), V(0, 0, 1), V(0, sign, 0)
+    m.setWithCoordinateSystem(o, x, y, z); assert T.transform(b, m); return b
+
+def tube(s, t, a0, a1): return cut(prism(s, s, 2*t, a0, a1), prism(s-2*t, s-2*t, t, a0-1, a1+1))
+
+def cap(s, t, end, flange):
+    """Printed end cap: flange outside the end, a hollow plug 10 deep with 0.3 of play all round."""
+    i = s - 2*t - 0.6
+    return cut(join(prism(s, s, 2*t, end, end+flange), prism(i, i, t, end-10, end)), prism(i-5, i-5, max(t-2.5, .5), end-11, end))
+
+def hexagon(x, y, af, z0, z1):
+    b = None
+    for k in range(3):
+        a = math.radians(60*k); q = T.createBox(adsk.core.OrientedBoundingBox3D.create(P(x/10, y/10, (z0+z1)/20), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0), af/10, 5, (z1-z0)/10))
+        if b is None: b = q
+        else: assert T.booleanOperation(b, q, B.IntersectionBooleanType)
+    return b
+
+def holder(x0, x1, y0, y1, floor, wall, nuts, posts):
+    """Printed table inside a tube: holds nuts up against the top wall. wall = underside of that wall."""
+    b = box(x0, x1, y0, y1, wall-16, wall-.5)
+    join(b, *[box(x-5, x+5, y-5, y+5, floor, wall-16) for x, y in posts])
+    return b
+
+def run(_context):
+    t0 = time.time(); doc, D = design(); doc.activate(); root = D.rootComponent
+    for o in list(root.occurrences):
+        if o.component.name == BED: o.deleteMe()
+    M = next(o.component for o in root.occurrences if o.component.name == "Machine (unchanged)").bRepBodies
+    look = {"steel": M.itemByName("YFrame Tubing").appearance, "white": M.itemByName("Left Y Splash Shield 5mm PVC").appearance}
+    C = root.occurrences.addNewComponent(adsk.core.Matrix3D.create()).component; C.name = BED
+    def put(name, b, a="steel"):
+        n = C.bRepBodies.add(b); n.name = name
+        if a in look: n.appearance = look[a]
+        return n
+    old = lambda n: T.copy(M.itemByName(n))
+
+    # cross tubes: 9 mm holes in the top wall only
+    for i, yc in enumerate(CROSS, 1):
+        b = lay(tube(80, 4, -405, 405), "X", yc, 40)
+        at = [(s*x, yc+q*20) for s in S2 for x in YB for q in S2]
+        at += [(s*x, yc+q*14) for s in S2 for x in PR for q in S2] if i < 3 else [(s*RX+q*14, yc) for s in S2 for q in S2]
+        cut(b, *[rod(x, y, 74, 82, 9) for x, y in at])
+        put("Cross tube %d, 80x80x4, 810 long, Y %d" % (i, yc), b)
+        for s in S2:
+            put("Cap 80x80x4, cross tube %d, X %+d" % (i, s), lay(cap(80, 4, 405, 3), "X", yc, 40, s), "white")
+            p = lay(prism(71.4, 71.4, 4, 300, 312), "X", yc, 40, s)
+            put("Sand plug, cross tube %d, X %+d" % (i, s), p, "white")
+
+    # Y tubes: v6.1's tube, underside made whole, then M8 tap holes and the lead holes
+    for n, s, side in (("YFrame Tubing", -1, "left"), ("YFrame Tubing (1)", 1, "right")):
+        b = join(old(n), box(*sorted((s*338, s*392)), 0, 710, 80, 86.3))
+        cut(b, *[rod(s*x, yc+q*20, 79, 88, 6.8) for x in YB for yc in CROSS for q in S2], *[rod(s*360, y, 79, 88, 14) for y in LEAD])
+        put("Y tube %s, 120x80x6, 710 long" % side, b)
+
+    # risers: 9 mm below, 14 mm above each screw for the key
+    HD = [75, 175]
+    for i, yc in enumerate(CROSS[:2], 1):
+        b = lay(tube(60, 4, -225, 225), "X", yc, 110); at = [(s*x, yc+q*14) for s in S2 for x in PR for q in S2]
+        cut(b, *[rod(x, y, 78, 86, 9) for x, y in at], *[rod(x, y, 134, 142, 14) for x, y in at], *[rod(s*x, yc, 134, 142, 9) for s in S2 for x in HD])
+        put("Plate riser %d, 60x60x4, 450 long" % i, b)
+        for s in S2: put("Cap 60x60x4, plate riser %d, X %+d" % (i, s), lay(cap(60, 4, 225, 2), "X", yc, 110, s), "white")
+    for s, side in ((-1, "left"), (1, "right")):
+        b = lay(tube(60, 4, RY0, RY1), "Y", s*RX, 110); at = [(s*RX+q*14, yc) for q in S2 for yc in CROSS[2:]]
+        cut(b, *[rod(x, y, 78, 86, 9) for x, y in at], *[rod(x, y, 134, 142, 14) for x, y in at],
+            *[rod(s*RX, 351+60*k, 134, 142, 3.3) for k in range(6)],                        # M4, rail 350 long: six holes, 25 from each end (D-520)
+            *[rod(s*x, y, 134, 142, 4.2) for x in (195, 231.5) for y in (335, 655)])         # M5, cylinder mounts, as v6.1
+        put("Rack riser %s, 60x60x4, 360 long" % side, b)
+        put("Cap 60x60x4, rack riser %s, rear" % side, lay(cap(60, 4, RY1, 2), "Y", s*RX, 110), "white")
+        put("Cap 60x60x4, rack riser %s, front" % side, lay(cap(60, 4, -RY0, 2), "Y", s*RX, 110, -1), "white")
+
+    # floor and walls of the tub
+    b = box(-324, 324, 0, 710, 80, 85)
+    cut(b, *[box(-228, 228, yc-31, yc+31, 79, 86) for yc in CROSS[:2]], *[box(s*RX-31, s*RX+31, RY0-3, RY1+3, 79, 86) for s in S2], rod(0, 660, 79, 86, 50))
+    put("Floor of the tub, 5 mm foam PVC, 648 x 710", b, "white")
+    for n, x0, x1, side in (("Left Y Splash Shield 5mm PVC", -321.8, -316.8, "left"), ("Right Y Splash Shield 5mm PVC", 316.8, 321.8, "right")):
+        put("Tub wall %s, 5 mm PVC, 710 x 185" % side, join(old(n), box(x0, x1, 0, 710, 85, 123)), "white")
+    f = join(old("Front Splash Wall 5mm PVC (Z122..190)"), box(-316.8, 316.8, 0, 5, 85, 123)); r = T.copy(f)
+    put("Tub wall front, 5 mm PVC, 634 x 105", f, "white")
+    m = adsk.core.Matrix3D.create(); m.translation = V(0, 70.5, 0); T.transform(r, m)
+    put("Tub wall rear, 5 mm PVC, 634 x 105 (new)", r, "white")
+
+    # rack cylinder mounts: the legs that hung beside the casting are cut off at Z 140
+    for n, what in (("Body1 (47)", "left front"), ("Body2 (17)", "left rear"), ("Body3 (11)", "right front"), ("Body4 (9)", "right rear")):
+        put("Rack cylinder mount %s, flat at Z 140" % what, cut(old(n), box(-250, 250, 300, 700, 100, 140)))
+
+    # bolts, washers, nuts (plain shapes, no thread): ISO 4017, 7089, 4762, 4032
+    k = 0
+    for i, yc in enumerate(CROSS, 1):
+        for s in S2:
+            for x in YB:
+                for q in S2:
+                    k += 1; X, Y = s*x, yc+q*20
+                    put("Bolt M8x16, Y tube, cross tube %d #%d" % (i, k), join(rod(X, Y, 74.4, 90.4, 8), hexagon(X, Y, 13, 69.1, 74.4)))
+                    put("Washer M8, Y tube, cross tube %d #%d" % (i, k), cut(rod(X, Y, 74.4, 76, 16), rod(X, Y, 74, 77, 8.4)))
+    k = 0
+    def screw(X, Y, what):
+        nonlocal k; k += 1
+        put("Screw M8x20 cap head, %s #%d" % (what, k), cut(join(rod(X, Y, 64, 84, 8), rod(X, Y, 84, 92, 13)), hexagon(X, Y, 6, 88, 93)))
+        put("Nut M8, %s #%d" % (what, k), cut(hexagon(X, Y, 13, 69.2, 76), rod(X, Y, 69, 77, 8)))
+    for i, yc in enumerate(CROSS[:2], 1):
+        for s in S2:
+            for x in PR:
+                for q in S2: screw(s*x, yc+q*14, "plate riser %d" % i)
+            for x in HD: put("Nut M8, hold-down, riser %d, X %+d" % (i, s*x), cut(hexagon(s*x, yc, 13, 129.2, 136), rod(s*x, yc, 129, 137, 8)))
+            b = holder(*sorted((s*110, s*215)), yc-25, yc+25, 4, 76, 0, [(s*x, yc+q*19) for x in (116, 209) for q in S2])
+            cut(b, *[hexagon(s*x, yc+q*14, 13.3, 69.2, 77) for x in PR for q in S2], *[rod(s*x, yc+q*14, 62, 70, 9) for x in PR for q in S2])
+            put("Nut holder, cross tube %d, X %+d (printed)" % (i, s), b, "white")
+            b = join(box(*sorted((s*63, s*110)), yc-10, yc+10, 120, 135.5), box(*sorted((s*110, s*140)), yc-5.5, yc+5.5, 120, 135.5), box(*sorted((s*140, s*187)), yc-10, yc+10, 120, 135.5),
+                     *[box(s*x-5, s*x+5, yc-5, yc+5, 84, 120) for x in (100, 150)])
+            cut(b, *[hexagon(s*x, yc, 13.3, 129.2, 137) for x in HD], *[rod(s*x, yc, 119, 130, 9) for x in HD])
+            put("Nut holder, plate riser %d, X %+d (printed)" % (i, s), b, "white")
+    for s, side in ((-1, "left"), (1, "right")):
+        for i, yc in ((3, CROSS[2]), (4, CROSS[3])):
+            for q in S2: screw(s*RX+q*14, yc, "rack riser %s, cross tube %d" % (side, i))
+            b = holder(s*RX-30, s*RX+30, yc-14, yc+14, 4, 76, 0, [(s*RX+q*25, yc+w*9) for q in S2 for w in S2])
+            cut(b, *[hexagon(s*RX+q*14, yc, 13.3, 69.2, 77) for q in S2], *[rod(s*RX+q*14, yc, 62, 70, 9) for q in S2])
+            put("Nut holder, cross tube %d, X %+d (printed)" % (i, s), b, "white")
+    faces = {b.name: b.faces.count for b in C.bRepBodies if b.name.startswith(("Cross", "Plate r", "Rack r", "Y tube", "Floor", "Tub"))}
+    print(json.dumps(dict(bodies=C.bRepBodies.count, faces=faces, lumps=[b.name for b in C.bRepBodies if b.lumps.count != 1], secs=round(time.time()-t0))))
+'''

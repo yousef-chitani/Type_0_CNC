@@ -6,19 +6,21 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (127th session, task 43): v7C bed drawn, CAD tasks 1 to 3 done (D-551)
+- **Fusion:** `Type_0_v7C` is a copy of `Type_0_v6.1` version 24, saved as version 4. v6.1 was only opened and copied: still version 24. `docs/bom.csv` not changed.
+- **Done:** 178 bodies v7C drops are hidden and marked, not deleted (`cad/v7c/dropped.json`). The bed is drawn in its own component, 175 bodies: 4 cross tubes, 4 risers, new Y tubes, tub, caps, screws, printed nut holders and sand plugs. Sketch: `docs/v7c/bed_sketch.png`.
+- **Checked:** `python -X utf8 tools/fusion/v7c_bed_cad.py check` prints PASS: heights as v6.1, no overlap of the bed with itself or with the parts v7C keeps, a key or spanner reaches every screw. Left on purpose: the bench (moves down in task 7), two motor leads (task 7), the rack rails' old holes (task 8).
+- **Design changed in three places** (D-551): floor round the risers, not under them; lead holes at Y 145; tub walls to the floor and a rear wall.
+- **Money:** the longer walls are about £5 more PVC by area. Not in the budget file yet; it would make about £5,504, £4 over the limit. Owner's decision asked.
+- **Not proved:** the joints in a simulation, spanner access with a real tube, the seal round the risers. Nothing yet holds the cross tubes to the bench.
+- **Exact next step:** `.claude/NEXT_PROMPT.md` (tasks 5 and 6; task 4 waits for LiMo's housing drawing).
+
 ## 26 Dec 2026 (126th session, task 43): v7C designed and priced, £5,499.04, CAD not started (D-549)
 - **Branch `claude/v7c`, worktree `.claude/worktrees/v7c`.** `docs/bom.csv` and `Type_0_v6.1` are not changed: v7C's prices are in `docs/v7c/budget.csv`.
 - **Done:** design, budget, bed calculation, CAD steps. The casting, base plate, machined rollers and JLCCNC plates are replaced by bolted stock steel; everything that moves stays as v6.1.
 - **Money:** £0.96 under the hard £5,500, so no real room; £247 of it is estimated. £5,000 is not reached. Held back, each with a loss: C7 screws £209, cheaper spindle drive £44, louder compressor £39. **Owner, 26 Dec: C7 is the fallback, only if the total passes £5,500; C5 stays for now (D-550).**
 - **Not proved:** LiMo's nut housing size, the spindle's seal air, VAT in the UK motor shop's basket (£46), spanner access in the tubes, bolted joints. Table in section 7 of the design.
 - **Exact next step:** tasks 1 to 3 of `docs/superpowers/plans/2026-12-26-v7c-cad.md`, in a new session on this branch: see `.claude/NEXT_PROMPT.md`. Before it, or beside it: ask LiMo for the DFU1605 housing drawing.
-
-## 26 Dec 2026 (125th session): second check put into the parts list, £6,851.05 (D-548)
-- **Done, on the owner's yes:** screws, moved prices, `E36` VAT, new gravel (`F03`) and tape (`F22`), wrong link of `E13`. Antigravity found the replacements; Claude read them again. Totals changed in every file that quotes them. Details: `docs/price-check-2026-12-26.md`.
-- **Money:** £118.03 left after order 3, £170.61 short at order 6, £1,210.93 short in all.
-- **Left:** lengths of 8 M5 (rack cylinder mounts) and 2 M6 (Z motor mount, motor side); `F37` and `F39` have no price; the crimper and wire of `E13` have no listing.
-- **Owner's decision, not taken:** the curing tent fails its calculation as bought (`docs/must-verify.md` 3.7): it needs PIR board all round.
-- **Exact next step (parts list):** find the crimper and the 18 AWG wire of `E13` before order 1 (18 Jan). For the machine: `.claude/NEXT_PROMPT.md` (task 40, not changed).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

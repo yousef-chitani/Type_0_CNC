@@ -21,7 +21,7 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (325 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (328 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
@@ -29,24 +29,25 @@ cad/  (325 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
   v6/  (88 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
+  v7c/  (3 files)
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (294 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (295 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (30 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (1 files)
+  v7c/  (2 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (116 files)  # calc scripts, BOM generators, hook
+tools/  (121 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (43 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (47 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
   twin/  (18 files)
 ```
@@ -242,6 +243,13 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_zplate_15.py` (197) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
   design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink(), pocket()
+- `tools/fusion/v7c_bed_build.py` (136) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
+- `tools/fusion/v7c_bed_cad.py` (142) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
+  show(message)
+- `tools/fusion/v7c_boxes.py` (36) Exports the box, volume and visibility of every body of an open Fusion document (read-only), millimetres.  
+  export(out, doc)
+- `tools/fusion/v7c_hide.py` (53) Type_0_v7C, CAD task 2: hides (never deletes) what v7C drops from v6.1, and marks each body with the reason.  
+  hide(drop)
 - `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
 - `tools/gen_phase1_cost.py` (27) Regenerate docs/phase1-cost.md from docs/bom.csv: cost by order (all lines, D-533).
@@ -351,6 +359,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   brick(a, b, c, E, nu), parts(mat, t, lid, up), joints(t, up), class Model, check_brick()
 - `tools/v7c_bed.py` (73) v7C bolted steel bed: how far the fixture plate moves under a cutting force, against the v6.1 machine.  
   tube(w, h, t), centre_deflection(p, i_end, i_mid, fixed), bed(t), main()
+- `tools/v7c_bed_sketch.py` (50) Sketch of the v7C bed for the owner, from the model's own sizes (cad/v7c/bed_boxes.json) -> docs/v7c/bed_sketc  
+  rect(ax, l, i, j, c, z)
 - `tools/v7c_budget.py` (68) v7C budget: docs/bom.csv (v6.1, not changed) plus the changes in docs/v7c/budget.csv.  
   money(text), load(), check(bom, rows), main()
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
