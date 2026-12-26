@@ -1,0 +1,47 @@
+id,use,v61,v7c,basis,what,source
+F01,plan,177.02,0,none,"No cast base, so no casting epoxy",design 3.1
+F03,plan,49.98,0,none,No quartz,design 3.1
+F06,plan,16.99,0,none,No whiting,design 3.1
+F10,plan,78.50,0,none,No pouring mould,design 3.1
+F12,plan,13.54,0,none,No release wax and tape,design 3.1
+F17,plan,5.99,0,none,No mixing paddle,design 3.1
+F22,plan,4.99,0,none,No curing tent,design 3.1
+F24,plan,15.99,0,none,No tent thermostat,design 3.1
+F35,plan,7.44,0,none,No cast-in plate inserts: the plate bolts to the riser tubes,design 3.1
+F36,plan,4.79,0,none,No cast-in cylinder mount inserts,design 3.1
+X30,plan,4.68,0,none,14 mm drill was for the casting,design 3.1
+X25,plan,3.98,0,none,Y frame no longer screwed to a base plate,design 3.1
+G17,plan,115.20,0,none,No 6 mm base plate,design 3.1
+G16,plan,147.93,322.2,live,"All frame steel cut to length, 19 pieces: Y tubes, beam, 4 cross tubes, 4 risers, Y and X roller tubes, angles",K I Metals live prices 26 Dec 2026: table in design section 5
+M17,plan,195.75,0,none,Y rollers are cut tube (in G16),design 3.2
+M18,plan,88.11,0,none,X roller is cut tube (in G16),design 3.2
+M19,plan,87.32,0,none,No machined plates to deliver,design 3.2
+A12,plan,175.85,131.56,list,"Rack bridge from steel angle (in G16) and printed covers: the 44.29 sheet metal pack goes; cylinders, valve and rails stay",A12 line
+F39,plan,0,41.78,list,Rail seats: 1.26 kg Ampreg 30 pack 31.04 + courier 8.95 ex VAT; v6.1 had no price for this,"F01 line, basket of 8 Dec 2026"
+B01,plan,,30.00,estimate,"M8 bolts, nuts and washers for the bed, 38 mm hole saw",no page read
+E12,plan,60.63,0,none,"Backplate from the bench's leftover 18 mm ply, faced with leftover white aluminium sheet",design 3.5
+M09,plan,247.73,199.06,live,"UK stock kit 3-CLYS40-V20: same 4 Nm motors; page says VAT handled, confirm in the basket",stepperonline.co.uk 26 Dec 2026: 167.33 + 31.73 UK stock; 3 left
+M14,plan,34.22,32.33,live,Fourth drive CL57Y-V20 from UK stock; same VAT note,stepperonline.co.uk 26 Dec 2026: 26.48 + 5.85 UK stock; 1 left
+E45,plan,56.39,0,none,No German motor order so no import VAT,M09 and M14 above
+P07,plan,248.08,149.00,live,"Scheppach HC26Si 24 L, 8 bar, oil free, quiet; gives 50 L/min at 6 bar. Restart pressure not stated: if under 6 bar take the HC24V (139.00, 10 bar, restarts at 8, louder)","Amazon UK B0D7CHC2X8 and B01KFNIKZI; scheppach.co.uk, 26 Dec 2026"
+X24,plan,198.12,162.39,list,Parallels dropped: mill a pair on the machine,X24 line: 34.74 + 0.99
+X05,plan,49.97,0,none,"No straightedge: the level X02 stepped along the rail, and a stretched wire",docs/knowledge/04-metrology.md
+E14,plan,59.18,29.59,list,One metre of cable chain: Y hangs in a loop (D-547),E14 line
+T05,plan,77.10,35.80,list,One sheet of 18 mm ply (top and shelf),T05 line
+T06,plan,27.65,0,none,Bench panels from the 2.2 m2 of white sheet left over in N02,N02 line
+T18,plan,14.97,0,none,Printed hinges or screws for the lighter panels,design 3.5
+T13,plan,23.98,11.99,list,One tin of varnish,T13 line
+T04,plan,7.50,45.00,list,"CLS 38 x 63: 12 lengths at 3.75 for bench rails, enclosure frame and the 74 mm kerb",T04 line
+N01,plan,184.62,54.27,live,"Bellows 35.60, hinges 11.38, catches 2.79 kept; foam door strip 4.50; the aluminium extrusion becomes CLS",N01 line; Amazon UK B0H8D1Y86Z 26 Dec 2026
+N02,plan,159.30,176.70,estimate,"Plus a 5 mm foam PVC floor 650 x 710, by area from the four panels already priced",N02 line
+M12,plan,229.31,0,none,No JLCCNC order: plates come cut to size (C01),design 3.3
+M11,plan,90.62,108.56,list,"Same fixture plate, now with its own delivery (17.94)","M11 line, 26 Dec 2026"
+C01,plan,,45.07,live,"Plates and risers sawn from flat bar, same delivery as G16: Z plate, tram plate, 3 bearing risers, 2 belt plates; owner drills them",K I Metals live prices 26 Dec 2026: table in design section 5
+S01,plan,1154.36,1172.85,quote,Same Jianken quote of 1500 USD at the exchange rate of 26 Dec 2026,docs/bom-cost-cut.md item 8
+X01FX,plan,,20.56,estimate,LiMo rails and screws at the exchange rate of 26 Dec 2026,docs/bom-cost-cut.md item 8
+D01,plan,,20.00,estimate,Deliveries that no page shows (E36 from Germany; E32 and E06),docs/bom-cost-cut.md item 6
+X21,plan,69.65,55.39,list,"Three screw sizes only the machined rollers used: M5x14 low, M5x18, M6x16",X21 line
+M10,plan,127.92,119.24,live,Brake motor 24E1KBK20-30 from German stock with E36: 83.94 + 15.43 + 20 % import VAT; 1 left,stepperonline.co.uk 26 Dec 2026
+M05,reserve,472.06,263.0,live,"Rolled C7 screws, same DFU1605 sets: 53.46 USD each instead of 159.57 (5 % code instead of 10 %). Looser: 0.050 per 300 mm",https://limobearing.com/dfu1605-2005-2505-double-nut-ball-screw 26 Dec 2026
+S02,reserve,171.08,126.79,list,Huanyang HY02D223B drive: gives back the sensorless vector drive chosen in D-417,D-417; price of 2 Dec 2026
+P07,reserve,248.08,109.99,live,"Einhell TC-AC 190/24/8, 24 L, 8 bar, oil free: not a quiet model, flow at 6 bar and restart pressure not stated",https://www.toolstation.com/einhell-24l-8-bar-oil-free-compressor/pAH821 26 Dec 2026

@@ -55,10 +55,10 @@ def main():
     print(f"to the target  {TARGET - total:9.2f}")
     print(f"under the cap  {CAP - total:9.2f}")
     held = [r for r in rows if r["use"] == "reserve"]
-    print(f"held back      {sum(money(r['v61']) - money(r['v7c']) for r in held):9.2f}   ({len(held)} more savings)")
+    print(f"held back      {sum(new[r['id']] - money(r['v7c']) for r in held):9.2f}   ({len(held)} more savings)")
     if "--reserve" in sys.argv:
         for r in held:
-            print(f"  {r['id']:8} {money(r['v61']) - money(r['v7c']):8.2f}  {r['what'][:110]}")
+            print(f"  {r['id']:8} {new[r['id']] - money(r['v7c']):8.2f}  {r['what'][:110]}")
     if total > CAP:
         sys.exit("FAIL: over the cap")
     print("PASS: under the cap")

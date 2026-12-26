@@ -43,7 +43,7 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (114 files)  # calc scripts, BOM generators, hook
+tools/  (116 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (43 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
@@ -348,6 +348,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   box(ax, a0, a1, z0, z1, c)
 - `tools/v6_z_stiffness.py` (286) V6 Z plate and X roller stiffness (A5, A6): how far the tool moves at 200 N.  
   brick(a, b, c, E, nu), parts(mat, t, lid, up), joints(t, up), class Model, check_brick()
+- `tools/v7c_bed.py` (73) v7C bolted steel bed: how far the fixture plate moves under a cutting force, against the v6.1 machine.  
+  tube(w, h, t), centre_deflection(p, i_end, i_mid, fixed), bed(t), main()
+- `tools/v7c_budget.py` (68) v7C budget: docs/bom.csv (v6.1, not changed) plus the changes in docs/v7c/budget.csv.  
+  money(text), load(), check(bom, rows), main()
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()
 - `tools/zplate_steel_steps.py` (38) Z plate in steel, for quoting (14 Dec 2026): the exported 12 mm plate with 3 or 8 added inside its front face.  

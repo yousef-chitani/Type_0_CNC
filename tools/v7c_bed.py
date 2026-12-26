@@ -1,7 +1,8 @@
 """v7C bolted steel bed: how far the fixture plate moves under a cutting force, against the v6.1 machine.
 
 Hand calculation (beam theory), nothing measured. Two 80 x 80 cross tubes carry the fixture plate, each with
-a 450 long 100 x 60 riser tube bolted on top, lying flat: 60 tall keeps every v6.1 height above the frame. Real joints lie between the two end cases and
+a 450 long 60 x 60 riser tube bolted on top: 60 tall keeps every v6.1 height. Two more cross tubes stand
+behind them (rack and rear) and are left out here. Real joints lie between the two end cases and
 between "riser slips" and "riser acts as one with the tube". Run: python -X utf8 tools/v7c_bed.py
 """
 E = 210_000.0        # N/mm2, steel
@@ -35,8 +36,8 @@ def centre_deflection(p, i_end, i_mid, fixed):
 
 def bed(t):
     a1, i1 = tube(80, 80, t)                    # cross tube, the same both ways
-    a2, i2 = tube(100, 60, 4)                   # riser, up and down
-    i2s = tube(60, 100, 4)[1]                   # riser, sideways
+    a2, i2 = tube(60, 60, 4)                    # riser, up and down
+    i2s = tube(60, 60, 4)[1]                    # riser, sideways
     c = 70 * a2 / (a1 + a2)                     # centres are 40 + 30 = 70 apart
     joined = i1 + i2 + a1 * c ** 2 + a2 * (70 - c) ** 2     # tube and riser acting as one
     out = {}
@@ -44,7 +45,7 @@ def bed(t):
         up = centre_deflection(1.0, i1, mid, fixed)         # mm per N on one tube
         side = centre_deflection(1.0, i1, i1 + i2s, fixed)
         tilt = 2 * up * (ARM / SPACING) ** 2                # a Y force at the tool tips the pair
-        out[name] = (up / 2 * 1000, (side / 2 + tilt) * 1000)
+        out[name] = (up / 2 * 1000, (side / 2 + tilt) * 1000, up * 1000)  # last: all on one tube
     return out
 
 
@@ -61,9 +62,10 @@ def main():
             y = [b[k][1] * f for k in ("stiff", "soft")]
             lo, hi = V61_Y[f]
             print(f"  {f:5.0f} N: Z {z[0]:.2f} to {z[1]:.2f}, Y {y[0]:.2f} to {y[1]:.2f}"
-                  f"   (rest of the machine in Y: {lo} to {hi})")
-    m = (2.43 * tube(80, 80, 4)[0] + 1.62 * tube(100, 60, 4)[0]) * 7.85e-3
-    sand = (2.43 * 72 * 72 + 1.62 * 92 * 52) / 1e3 * 1.6
+                  f"   (rest of the machine in Y: {lo} to {hi}); Z over the front tube"
+                  f" {b['stiff'][2] * f:.2f} to {b['soft'][2] * f:.2f}")
+    m = (3.24 * tube(80, 80, 4)[0] + 1.62 * tube(60, 60, 4)[0]) * 7.85e-3
+    sand = (3.24 * 72 * 72 + 1.62 * 52 * 52) / 1e3 * 1.6
     print(f"mass: bed tubes {m:.0f} kg, dry sand in them {sand:.0f} kg; v6.1 casting and plate about 73 kg")
 
 
