@@ -31,23 +31,23 @@ cad/  (325 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (88 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (282 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (285 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (66 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (23 files)  # specs/ and plans/ (design docs and step plans, dated)
+  superpowers/  (26 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (109 files)  # calc scripts, BOM generators, hook
+tools/  (110 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (42 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
-  twin/  (16 files)
+  twin/  (17 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -260,6 +260,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
+- `tools/twin/casting_handling.py` (147) Casting: air under the steel plate (3.5), lifting and turning (3.8), coolant to the drain and the seam (3.9) o  
+  check(name, ok, text), air(), lift(), film(q, s, nu), water()
 - `tools/twin/cure_tent.py` (189) Curing tent: heat loss, warm-up, lag and self-heating of the V6.1 casting (docs/must-verify.md 3.7).  
   ua(size, case, layers, wall_pir, floor_pir), rate(kin, T, a, cap), run(UA, pmax, mat, kin, raised, h_air, t_first, vent, dt, dx, adiabatic, cap, max_h), main()
 - `tools/twin/fastener_check.py` (204) Digital twin part 2: does every screw in Type_0_v6.1 fit its holes? (docs/must-verify.md 4.3 and 4.10)  
