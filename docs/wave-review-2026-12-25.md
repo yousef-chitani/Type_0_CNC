@@ -90,7 +90,7 @@ All sums are before the unpriced parts. January has only £111.62 for the memory
 
 ## Ready for the change to stages (119th session, 25 Dec 2026)
 
-Nothing here is in `docs/bom.csv` yet, and the owner has not yet said yes to the final orders.
+**26 Dec: carried on in the same session. The cast-in parts below are decided (D-534, D-535); the final list is `docs/phase1-schedule.md`.**
 
 **The eight orders, checked by script against `docs/bom.csv`:** 104 lines, each in one order; the sums equal the table above before its extras (order 2 without the VAT, order 4 without the delivery). The other 18 lines cost nothing or are bought (`E02`).
 ```
@@ -106,7 +106,7 @@ Nothing here is in `docs/bom.csv` yet, and the owner has not yet said yes to the
 
 **New lines to propose with the final orders** (the last IDs used are `E38`, `F34`, `X28`): memory and disk, order 1; 48 V wire and screened signal wire (runs C11, C54, C71), order 2; M20 gland for the mains flex and a 14 mm HSS bit (`owner-todo.txt`), order 2 or 3; cast-in parts and more mould board, order 3; Z brake cable (C21, about 3.5 m, moving), rail seat epoxy and the missing screws, order 5. Lines whose size is not decided go in without a price, so they show as "to price". Also to propose: `X09` (glasses, masks) moves to order 1, because sawing starts on 18 Jan; `E22` is deleted (D-91); the JLCCNC delivery (£87.32) and the import VAT become lines, so the totals are true.
 
-**The import VAT of "about £54" could not be worked out again.** 20 % of `M09` + `M14` is £49.38, with `E36` £58.18, with `E04` too £68.99. Read it in the basket.
+**The import VAT is £60.19,** 20 % of `E04` + `M09` + `M14` as listed (£300.93), the same figure as in the old run-up page. The "about £54" above is out of date.
 
 **Cast-in parts: what the repo already holds, to put to the owner**
 | Part | Found | Suggestion (not decided) |

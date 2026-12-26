@@ -20,7 +20,7 @@ because they grow every session.
 ## Directory tree
 <!-- AUTO:tree -->
 ```
-.claude/  (6 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
+.claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
 cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
@@ -31,19 +31,19 @@ cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (284 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (276 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (66 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (17 files)  # specs/ and plans/ (design docs and step plans, dated)
-  tasks/  (29 files)  # one file per task + README.md (task table, rules, state)
+  tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (98 files)  # calc scripts, BOM generators, hook
+tools/  (99 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (41 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
@@ -56,7 +56,7 @@ tools/  (98 files)  # calc scripts, BOM generators, hook
   rules, last D-number) → the task file. `docs/HANDOVER.md` = last two sessions; older in
   `docs/handover-archive.md`.
 - **Keyboard firmware (QMK, never compiled):** `firmware/keyboard/type0_60/` (readme inside); board: `cad/pcb/`.
-- **Owner's list:** `docs/owner-todo.txt`. **Dated plan:** `docs/commissioning-timeline.md`; order waves: `docs/phase1-schedule.md`. Open design issues: `docs/design-issues.md`,
+- **Owner's list:** `docs/owner-todo.txt`. **Dated plan:** `docs/commissioning-timeline.md`; the eight orders: `docs/phase1-schedule.md` (check: `python tools/bom_orders.py`). Open design issues: `docs/design-issues.md`,
   `docs/open-questions.md`, `docs/spec-gaps.md`.
 - **BOM edit:** `docs/bom.csv` → hook `tools/bom_hook.py` (PostToolUse on Write|Edit, in
   `.claude/settings.json`) → the 5 generators.
@@ -144,6 +144,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   render(view, out, samples, percent), render_stills(out_dir, views, samples, percent, prefix), render_animation(view, out_dir, samples, percent), check_is_finished()
 - `tools/bom_hook.py` (51) Claude Code hook: re-run the BOM generators after docs/bom.csv is edited.  
   main()
+- `tools/bom_orders.py` (78) The eight orders and the stages of the build (D-531, D-533), shared by the BOM generators.  
+  load(), price(r), in_order(rows, n), problems(rows), main()
 - `tools/build_fusion_parts.py` (46) Build exact parts for Type_0_v3 from the vendor STEP files.  
   rail(length, pitch), main()
 - `tools/build_open_links.py` (23) Rebuild tools/open_links.py with the current parts list embedded. Run: python tools/build_open_links.py  
@@ -241,7 +243,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/gen_phase1_xlsx.py` (61) Regenerate docs/phase1-bom.xlsx from docs/bom.csv. Run from the repo root: python tools/gen_phase1_xlsx.py (th  
   label(u), put(r, c, v, bold, fmt, col)
 - `tools/gen_tube_grinding_drawing.py` (41) Drawing for a grinding quote: the three V6 tubes that carry rails. Sizes from docs/bom.csv G16 and
-- `tools/gen_wave1_sheet.py` (107) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
+- `tools/gen_wave1_sheet.py` (110) Write docs/wave1-order-sheet.md from docs/bom.csv (task 15).  
   sched_total(), vendor(link), cell(s), main()
 - `tools/nameplate_sketch.py` (114) Sketch: two brass plates for the Type 0 with no shared information (25 Dec 2026, proposal): an oval works plat  
   glyphs(s, cap, fp), line(ax, s, x, y, cap, fp, col, ha), arc(ax, s, a, b, cap, fp, col, gap, top), boss(ax, x, y, r, hole), works(ax), data(ax), fields(draw), opened(m...
@@ -356,7 +358,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - V5 part list (PrintNC name → V5 part, how made) → `docs/v5-parts.md`
 - V5 numbers → `docs/v5-sizes.md`; beam/price → `docs/price-check-v5.md`
 - A price or vendor → `docs/bom.csv` columns `price_gbp,date_checked,link` (CRLF, `""` quotes)
-- Phase 1 total → `docs/phase1-cost.md` (generated)
+- Cost by order → `docs/phase1-cost.md` (generated)
 - Cable and hose runs (V6) → `docs/v6-cable-schedule.md`; every wire with pins, size, length → `docs/v6-wire-list.csv` (check: `tools/twin/wires.py`); wiring, pins, VFD → `docs/electrical.md`; LinuxCNC set-up → `docs/linuxcnc.md`
 - Vendor CAD and drawings → `cad/vendor/README.md`, `cad/vendor/drawings/README.md`
 - Supplier message drafts → `docs/supplier-messages.md`
@@ -365,7 +367,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 
 ## Docs map (`docs/`; read only what a task names)
-- **Live:** `must-verify.md` (what must be proved before each order wave, D-511), `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
+- **Live:** `must-verify.md` (what must be proved before each order, D-511), `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
   `requirements.md`, `owner-todo.txt`, `open-questions.md`, `design-issues.md`, `spec-gaps.md`,
   `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `cnc-books-review.md` (Kief and Overby books: window, taper, commissioning notes), `printnc-community-review.md`, `v6-improvements.md` (ranked list), `cad-check-list.md` (run on every CAD change: thin walls, holes, motion), `run-up-to-order.md` (order of work to 15 Jan 2027; purchase order review and just-in-time draft), `tooling-list.md` (workholding and cutting tools, preliminary, not priced), `commissioning-timeline.md` (dated plan 16 Dec 2026 to commissioning, exams blocked out, critical path), `pre-order-audit-2026-12-24.md` (110 checked findings on BOM, waves, CAD, wiring and LinuxCNC; owner questions; bench cutting plan), `v6-part-a-checks.md` (Z plate sum, taller roller, error budget, hose, A10 to A12, prices 14 Dec), `v6-night-check-2026-12-14.md` (measured rail gaps, Z screw, Z plate), `knowledge/` (its 8 source reports),
   `feedback-discord-2026-11-2*.md`, `supplier-messages.md`, `electrical.md`, `linuxcnc.md`,

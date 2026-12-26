@@ -1,15 +1,15 @@
-TYPE 0 CNC - WHAT I NEED YOU TO DO (rewritten 25 Dec 2026)
+TYPE 0 CNC - WHAT I NEED YOU TO DO (rewritten 26 Dec 2026)
 
-The old list (V3 to V6, 4 January orders, Dyfed Steels) is in git history.
 The CAD is Type_0_v6.1 in Fusion. The dated plan is
 docs/commissioning-timeline.md; the orders are in docs/phase1-schedule.md.
-
+There are no phases or waves any more: eight orders, one for each stage of
+the build (D-531, D-533).
 
 Each order has a whole week (D-506), so there is time to fix a part that is out
 of stock or dearer.
 
 
-=== WEEK OF 18 TO 24 JAN: ORDER WAVE 1 (GBP 1,177.03) ===
+=== WEEK OF 18 TO 24 JAN: ORDER 1 (GBP 1,269.62) ===
 List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 0. Z MOTOR (M10) IS OUT OF STOCK at StepperOnline (stock 0, backorder, seen
    25 Dec). Look again in this week: it may be back after the holidays. If not,
@@ -20,58 +20,72 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 3. T18 hinges: the Screwfix price was not confirmed on the page.
 4. T05 / T06 plywood: one waste strip is narrower than B&Q's 230 mm minimum
    cut. Ask at the desk.
+5. Memory (E39): pick the NEW offer; the same page also shows a used one.
 
 
-=== WEEK OF 25 TO 31 JAN: ORDER WAVE 2 (GBP 572.04) ===
+=== WEEK OF 25 TO 31 JAN: ORDER 2 (GBP 632.18) ===
 1. E32 trunking: 4 pieces of 2 m from TLA, in one order with E06 (shop closed
    until 4 Jan). I took the price as per metre (GBP 22.68); if the basket says
    per piece it is GBP 11.34. Read the delivery there too.
 2. E35 plug and flex: measure from the wall socket to where the control panel
    will be. I assumed 5 m of flex; about 3.2 m of it is used inside the machine,
    so the socket must be within about 1.8 m of the rear panel, or buy more.
-3. RAM and SSD for the mini PC (E02).
-4. E-STOP: five open problems are at the end of section 2 of
-   docs/electrical.md. Nothing was changed. The first one matters most: as
-   drawn, the machine cannot start.
+3. The German motor order: about GBP 60 of UK import VAT is asked on delivery
+   (E45, already in the sum).
 
 
-=== WEEK OF 1 TO 7 MARCH: ORDER WAVE 3 (GBP 570.16) ===
+=== WEEK OF 1 TO 7 MARCH: ORDER 3 (GBP 580.93) ===
 1. Base plate G17 and the two Y tubes: four 14 mm holes for the Y motor cables
-   (docs/v6-bench-cutlist.md). You need a 14 mm HSS bit. Also buy one M20 gland
-   for the mains flex (11.9 mm) in the rear panel; it is in no line yet.
+   (docs/v6-bench-cutlist.md). The drill bit is X30: skip it if you have one.
 2. Rack stop, (a) or (b). (b) moves a hole in the casting, so it must be
    settled before the mould drawing. Suggested: (a).
 3. When the frame tubes arrive: measure them (straightness, and the corner
    radius of the gantry tube; it is drawn as 10 mm).
+4. When the spindle clamp S03 arrives: measure its holes and its height, before
+   the plates of order 4 are ordered.
+5. JANUARY MONEY: GBP 17.27 left after this order, before the studs (F37) and
+   more mould board (F38), which have no price yet.
 
 
-=== WEEK OF 26 APRIL TO 2 MAY: ORDER WAVE 4 (GBP 1,100.80 + JLCCNC delivery, about 87) ===
-1. M17 and M18: quoted 25 Dec, GBP 283.85 + 87.32 DHL (JLCONE). Re-quote on the day.
+=== WEEK OF 26 APRIL TO 2 MAY: ORDER 4 (GBP 1,216.41) ===
+1. M17 and M18: quoted 25 Dec, GBP 283.85 + 87.32 DHL (JLCONE), both in the
+   sum. Re-quote on the day.
 2. LiMo: M13 motor mounts, class H rails, and sea shipping for the four screws.
    Look on the site and in the basket first.
-3. S03 spindle clamp (GBP 21.99): buy it early and measure it? It holds the
-   spindle 5 mm closer to the gantry than the model, and the plate behind it is
-   ordered in this wave. Suggested: yes.
 
 
-=== WEEK OF 28 JUNE TO 4 JULY: ORDER WAVE 5 (GBP 2,055.61) ===
+=== WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 283.73) ===
+Nothing for you to settle now. Two lines have no price yet: the rail seats (F39)
+and a few screws (X29).
+
+
+=== WEEK OF 16 TO 22 AUGUST: ORDER 6, SPINDLE AND AIR (GBP 1,906.67) ===
+MONEY: this order goes GBP 289.42 past what you have. All eight orders: GBP 1,589.56
+past it. A job, or else another loan (D-532).
 1. Ask Jianken: "How many litres of air per minute does the JGL-80 2.2 kW seal
    use, and at what pressure?" The answer picks the compressor (P07).
 2. Drawbar release: a hand valve, or a solenoid valve that only works with the
    spindle stopped? Suggested: the solenoid valve.
-3. Coolant inlet fitting (G1/8 male to 8 mm barb, 15 mm or less across its
-   corners): choose it and get a STEP or drawing. Then the collar can be tested
-   in PETG.
-4. Ask Jianken if glycol antifreeze (X26) is allowed in the spindle water.
-5. Wafer at Jianken has not said which pull stud the spindle needs (asked
+3. Ask Jianken if glycol antifreeze (X26) is allowed in the spindle water.
+4. Wafer at Jianken has not said which pull stud the spindle needs (asked
    12 Dec). Or measure the one on the holder that comes with the spindle.
 
 
+=== WEEK OF 6 TO 12 SEPTEMBER: ORDER 7 (GBP 847.00) ===
+Tool rack, tool holders, fixture plate, tooling. Only when the money is there.
+
+
+=== WEEK OF 27 SEPTEMBER TO 3 OCTOBER: ORDER 8 (GBP 453.14) ===
+1. Enclosure: who cuts the white sheets (N02)? You have no jigsaw or circular
+   saw, and the parts list needs two full sheets cut into panels.
+2. Coolant inlet fitting (G1/8 male to 8 mm barb, 15 mm or less across its
+   corners): choose it and get a STEP or drawing. Then the collar can be tested
+   in PETG.
+
+
 === LATER ===
-1. Enclosure (Phase 2): who cuts the white sheets (N02)? You have no jigsaw or
-   circular saw, and the parts list needs two full sheets cut into panels.
-2. Brass plates (D-493): confirm "Swansea", "001" and "2027".
-3. Keyboard: Enter, Backspace, Space, Shift and Tab are not on the drawn key
+1. Brass plates (D-493): confirm "Swansea", "001" and "2027".
+2. Keyboard: Enter, Backspace, Space, Shift and Tab are not on the drawn key
    caps, so the firmware puts them behind Fn. Say if you want keys for them.
 
 

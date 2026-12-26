@@ -6,13 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 25 Dec 2026 (119th session, task 41): prices asked, orders checked, stopped at the context limit
-- **Branch:** `claude/build-stages-336518`, pushed. Cut from `claude/waves-and-phases-d9dc6e`, which it contains. Merge into `claude/hopeful-sagan-28twty` only when the owner says yes; fetch first.
-- **Done:** the eight orders checked by script (104 lines, each once). Two price tasks sent to Antigravity; the answers were not in when this was written. Cast-in parts, new lines and generator changes worked out: `docs/wave-review-2026-12-25.md`, "Ready for the change to stages".
-- **Found:** the fixture plate's M8 x 45 screws (`X21`) are too long for the inserts chosen in November; the "about £54" import VAT could not be worked out again.
-- **Not changed:** `docs/bom.csv`, the generators, the schedule files, `docs/must-verify.md`. No new D-number; the next free one is D-534.
-- **Waiting for the owner:** does "October of 2026" mean 2027 (D-532)? The cast-in parts (table in that section).
-- **Exact next step:** read that section, then the two answers in `C:/Users/FQN/claude-antigravity/outbox/`. Check them by curl, propose one air set instead of `P07`'s filters and the panel's, and show the owner the final orders with totals. After the yes: generators, `docs/bom.csv`, the schedule files, `docs/must-verify.md` last. This is not in `.claude/NEXT_PROMPT.md`: the simulations session owns that file.
+## 26 Dec 2026 (119th session, task 41): stages and eight orders are in every file
+- **Branch:** `claude/build-stages-336518`, pushed; main (`claude/hopeful-sagan-28twty`) is merged into it. Merge back only when the owner says yes; fetch first.
+- **Done:** Phase 1, Phase 2 and the waves are gone. `docs/bom.csv` has `stage` and `order`; the schedule, timeline, run-up page, owner list, requirements and must-verify follow it. Decisions D-534 to D-539. The file names (`phase1-*`, `wave1-order-sheet.md`) are kept so that links work.
+- **Totals:** whole list £7,229.68. Orders 1 to 3 leave £17.27 of January's £2,500; order 6 goes £289.42 past the money, all eight £1,589.56 (job or loan, D-532).
+- **Checks run:** `python tools/bom_orders.py` (every line to buy in exactly one order, sums equal to the schedule), the five generators, `python tools/codemap.py --check`. Prices of the new lines read live on 26 Dec by curl, except `X30` (Amazon search page only) and the parts already priced in December.
+- **Not verified:** the M8 x 30 plate screws were checked from the model's coordinates, not in Fusion; `E40`'s key type and `E42`'s wire size are only in pictures; delivery for `E43` and for `E36` on its own.
+- **No price yet:** `F37`, `F38` (need the mould drawing), `F39` (needs the measured tubes), `X29` (needs a count from the model).
+- **For the CAD session:** `Type_0_v6.1` still has M8 x 45 plate screws and no inserts, studs or tapped strips (D-534, D-535).
+- **Exact next step:** choose one air set for order 6: `P01`, `P02`, `P03` and `P06` are placeholders and overlap the filters in `P07` (£56.97). Antigravity's answer comes in `C:/Users/FQN/claude-antigravity/outbox/20261225233303-bbb87d.json`; check it by curl, then ask the owner. Then the owner's yes to merge. The next task for a new session stays the one in `.claude/NEXT_PROMPT.md` (task 40's file).
 
 ## 25 Dec 2026 (118th session, task 40): electronics simulated; fixes wait for the owner
 - **Done:** every line of part 1 has a result, in `docs/must-verify.md` (1.1 to 1.4, 2.1 to 2.5). Details, limits and assumed values: top of `docs/superpowers/specs/2026-12-25-digital-twin-part1-electronics-design.md`. Checks: `tools/twin/` (all together under a minute). Simulated or calculated only: nothing is wired or measured, nothing was ordered, no e-stop, brake, BOM or CAD change. No D-number used.
