@@ -12,6 +12,7 @@
 - **Totals:** whole list £7,229.68. Orders 1 to 3 leave £17.27 of January's £2,500; order 6 goes £289.42 past the money, all eight £1,589.56 (job or loan, D-532).
 - **Checks run:** `python tools/bom_orders.py` (every line to buy in exactly one order, sums equal to the schedule), the five generators, `python tools/codemap.py --check`. Prices of the new lines read live on 26 Dec by curl, except `X30` (Amazon search page only) and the parts already priced in December.
 - **Not verified:** the M8 x 30 plate screws were checked from the model's coordinates, not in Fusion; `E40`'s key type and `E42`'s wire size are only in pictures; delivery for `E43` and for `E36` on its own.
+- **Two gaps from the wire check, no line added:** the console's earth joint (runs C01 and C02; the 13 spare Wago connectors in `E31` may do, not checked for an earth), and the HDMI lead, taken to come with the monitor.
 - **No price yet:** `F37`, `F38` (need the mould drawing), `F39` (needs the measured tubes), `X29` (needs a count from the model).
 - **For the CAD session:** `Type_0_v6.1` still has M8 x 45 plate screws and no inserts, studs or tapped strips (D-534, D-535).
 - **Exact next step:** choose one air set for order 6: `P01`, `P02`, `P03` and `P06` are placeholders and overlap the filters in `P07` (£56.97). Antigravity's answer comes in `C:/Users/FQN/claude-antigravity/outbox/20261225233303-bbb87d.json`; check it by curl, then ask the owner. Then the owner's yes to merge. The next task for a new session stays the one in `.claude/NEXT_PROMPT.md` (task 40's file).
