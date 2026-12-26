@@ -32,12 +32,12 @@ cad/  (331 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (5 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (298 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (299 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (30 files)  # specs/ and plans/ (design docs and step plans, dated)
+  superpowers/  (31 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
   v7c/  (4 files)
 firmware/  (4 files)
@@ -45,11 +45,11 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (138 files)  # calc scripts, BOM generators, hook
+tools/  (142 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (56 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
-  twin/  (20 files)
+  twin/  (22 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -318,6 +318,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   bolt(d, As, grip, soft), comp(p, tr, ro), class Set, chain(soft, i, stick, rigid, lift), static(soft, i, stick), mass(items, drop), modes(soft, i, rigid), source(n)
 - `tools/twin/tram_plate.py` (193) Tram plate (BOM M12) as a bending plate: how far it lets the tool tip move, by thickness.  
   smear(x, z, t), class Plate, lines(h), disc(c, r0, r1), solve(t, E, nu, held, foot, h, tip, lever, footz), validate(), old(soft)
+- `tools/twin/v7_final.py` (55) Stiffness of the final v7 and its neighbours, on v7_stiffness.py's model plus three things that one leaves out  
+  bend(c, slot), one(n), main()
 - `tools/twin/v7_stiffness.py` (139) One stiffness model for v6.1, v7C, v7G and the mix: same assumptions for all, only sizes differ.  
   solid(), sway(b, h, t, L), closed(b, h, t), web(h, t, L), tram(blocks), bed(kind), move(v, soft, i, plates), main()
 - `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
@@ -374,6 +376,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   brick(a, b, c, E, nu), parts(mat, t, lid, up), joints(t, up), class Model, check_brick()
 - `tools/v7_compare.py` (45) Price lines of v7C and v7G side by side, both against docs/bom.csv (v6.1). Changes nothing.  
   racking(h, t, length, e), lists(), main()
+- `tools/v7_matrix.py` (30) Weighted matrix for the final v7: v7C, v7G and the final design with 14 sliding or 10 fixed tools. Seconds to   
+  main()
+- `tools/v7_options.py` (43) Picks the set of options that adds most to v7C under £5,500 (tries every set). Prices inc VAT, 26 Dec 2026.  
+  main()
 - `tools/v7c_bed.py` (73) v7C bolted steel bed: how far the fixture plate moves under a cutting force, against the v6.1 machine.  
   tube(w, h, t), centre_deflection(p, i_end, i_mid, fixed), bed(t), main()
 - `tools/v7c_bed_sketch.py` (50) Sketch of the v7C bed for the owner, from the model's own sizes (cad/v7c/bed_boxes.json) -> docs/v7c/bed_sketc  
@@ -439,7 +445,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 
 ## Docs map (`docs/`; read only what a task names)
-- **Final v7 (task 44):** `docs/v7-compare.md`, v7C against v7G side by side, what was found, how to finish.
+- **Final v7 (task 44):** `docs/superpowers/specs/2026-12-26-v7-final-design.md` (the design, D-559, for the owner to approve); how it was found: `docs/v7-compare.md`; numbers: `tools/twin/v7_final.py`, `tools/v7_matrix.py`, `tools/v7_options.py`.
 - **Live:** `must-verify.md` (what must be proved before each order, D-511), `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
   `requirements.md`, `owner-todo.txt`, `open-questions.md`, `design-issues.md`, `spec-gaps.md`,
   `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `cnc-books-review.md` (Kief and Overby books: window, taper, commissioning notes), `printnc-community-review.md`, `v6-improvements.md` (ranked list), `cad-check-list.md` (run on every CAD change: thin walls, holes, motion), `run-up-to-order.md` (order of work to 15 Jan 2027; purchase order review and just-in-time draft), `tooling-list.md` (workholding and cutting tools, preliminary, not priced), `commissioning-timeline.md` (dated plan 16 Dec 2026 to commissioning, exams blocked out, critical path), `pre-order-audit-2026-12-24.md` (110 checked findings on BOM, waves, CAD, wiring and LinuxCNC; owner questions; bench cutting plan), `v6-part-a-checks.md` (Z plate sum, taller roller, error budget, hose, A10 to A12, prices 14 Dec), `v6-night-check-2026-12-14.md` (measured rail gaps, Z screw, Z plate), `knowledge/` (its 8 source reports),

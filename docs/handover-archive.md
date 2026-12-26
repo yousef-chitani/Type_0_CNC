@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (129th session, task 44): v7C against v7G, facts gathered, not scored
+- **Owner's task:** with Gemini, compare v7G and v7C in a weighted matrix and end with one final v7, the most performance inside £5,500.
+- **Done:** both designs read and put side by side in `docs/v7-compare.md`; prices by `tools/v7_compare.py`; Gemini has its first brief (bridge task `20261226212028-30dfb7`).
+- **Main finds:** v7C's open Y rollers are too soft sideways and need v7G's end plates; v7G's "41 % stiffer" is nearer 27 % on equal inputs; £2,033 of v7G's £5,305 are estimates; its Z blocks 100 apart are worth taking. All calculated or read, nothing measured.
+- **Not done:** weights, scores, common stiffness model, the mix, its price, the design. No decision, no change in Fusion or in either price list. Stopped at the context limit.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: write Claude's own weights and scores, then open Gemini's reply. Do not order steel for v7C before the final v7 is agreed.
+
 ## 26 Dec 2026 (128th session, task 43): v7C CAD finished, tasks 4 to 11 done, £5,501.58 (D-553 to D-558)
 - **Fusion:** `Type_0_v7C` has the whole machine: bed, flat-bar plates, rollers, tool rack, bench, timber enclosure, cables, every screw. Version 11. `Type_0_v6.1` still version 24; `docs/bom.csv` not changed; `Type_0_v7G` not touched.
 - **Checked:** `python -X utf8 tools/v7c_check.py` (about 4 minutes, Fusion open) runs every check: v6.1's parts all accounted for, no overlaps, order of assembly, every screw in a hole with a thread or nut, travel 452 x 452 x 220 clear, sheets and timber fit, budget, code map.

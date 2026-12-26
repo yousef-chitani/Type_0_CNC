@@ -6,19 +6,19 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 26 Dec 2026 (131st session, task 44): final v7 written, Claude and Gemini agree, owner to approve
+- **Done:** `docs/superpowers/specs/2026-12-26-v7-final-design.md`: v7C with closed Y and X rollers, Z blocks 80 apart on 400 rails, the clamp 10.5 lower on the spindle, the head 17 higher, a 15 mm tram plate if it fits. Tool moves 19 to 22 % less than in v7C (calculated, not measured). Total £5,497.54, no reserve; the three steel BF12 risers (£8.04) do not fit in it.
+- **Matrix** (`tools/v7_matrix.py`): final 7.16, v7C 6.50, v7G 5.60 of 10; wins every time when the weights vary by up to half.
+- **Finds:** the mix of the last session does not fit (rails hit the rack cover, block screws land on the clamp's screws); v7G's rack lid cannot open; v7G's own script reaches 2 to 16 %, not 22 %; LiMo's Z set holds two bearings nothing uses.
+- **Not done:** no solid check, only boxes (design section 7); no change in Fusion, `docs/bom.csv` or `docs/v7c/budget.csv`; D-559 is a proposal.
+- **Exact next step:** the owner approves the design and chooses 14 sliding or 10 fixed tools; then `.claude/NEXT_PROMPT.md`.
+
 ## 26 Dec 2026 (130th session, task 44): both sides scored, one stiffness model; final v7 not chosen yet
 - **Done:** Claude's scores written before Gemini's were read (commit 4cad46c); Gemini's reply summed up; `tools/twin/v7_stiffness.py` puts v6.1, v7C, v7G and the mix on the same assumptions. All in `docs/v7-compare.md`.
 - **Result so far:** both put v7C ahead overall. In movement at the tool (calculated, cutter left out) v7G is 22 % better than v7C, and v7C with three cheap changes is 21 % better: end plates on the rollers, Z blocks 100 apart, a brace behind the Z plate.
 - **New finds:** the Z blocks must spread both ways, raising one gains nothing; v7G's X end plates do not reach its Z plate; its fixed rack has more room over v7C's bed than over its own (by hand, not in the model).
 - **Not done:** agreed weights, random weights, price of the mix, fit checks, the design, Gemini's agreement, the owner's approval. No decision, no change in Fusion or in any price list. Stopped at the context limit.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: send Gemini round 2.
-
-## 26 Dec 2026 (129th session, task 44): v7C against v7G, facts gathered, not scored
-- **Owner's task:** with Gemini, compare v7G and v7C in a weighted matrix and end with one final v7, the most performance inside £5,500.
-- **Done:** both designs read and put side by side in `docs/v7-compare.md`; prices by `tools/v7_compare.py`; Gemini has its first brief (bridge task `20261226212028-30dfb7`).
-- **Main finds:** v7C's open Y rollers are too soft sideways and need v7G's end plates; v7G's "41 % stiffer" is nearer 27 % on equal inputs; £2,033 of v7G's £5,305 are estimates; its Z blocks 100 apart are worth taking. All calculated or read, nothing measured.
-- **Not done:** weights, scores, common stiffness model, the mix, its price, the design. No decision, no change in Fusion or in either price list. Stopped at the context limit.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`: write Claude's own weights and scores, then open Gemini's reply. Do not order steel for v7C before the final v7 is agreed.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

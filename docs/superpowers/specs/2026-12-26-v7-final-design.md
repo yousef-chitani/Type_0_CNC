@@ -6,7 +6,7 @@ Owner's task: the best of v7C and v7G, most performance inside £5,500. How it w
 ## 1. In short
 - **v7C as drawn, with stiffer rollers and a better placed Z axis.** Everything else of v7C stays: bed, 14-tool sliding rack, 7I76EU, 4 Nm motors, bench, enclosure (`2026-12-26-v7c-design.md`).
 - **The tool moves 19 % less than in v7C at the same force, 22 % less if the thicker tram plate fits.** Calculated, not measured. v6.1 was 3 % better than v7C, so this also beats v6.1, by about 17 to 20 %.
-- **Price: @@TOTAL@@.**
+- **Price: £5,497.54,** £2.46 under the limit. That is no reserve: see section 6.
 - From v7G come the closed rollers and the wider Z blocks on 400 rails. Both had to be changed to fit.
 
 ## 2. What changes against v7C
@@ -20,7 +20,7 @@ mm; Z heights are those of the model, head at the top of its travel. Fixture pla
 | 4 | Clamp on the spindle | 74 above the nose | 63.5 above the nose (Jianken allows 42 to 162, D-213); printed coolant ring 72 tall becomes 61.5 | 2.3 of the 6.1 |
 | 5 | Height of the head | nose 29 to 249 above the fixture plate | **nose 46 to 266**, travel still 220; the tram plate sits 6.5 higher over the roller | makes room for row 3 |
 | 6 | Tram plate | 130 x 12 bar | 130 x 15 bar, **only if** the rack's front stops can be 3 shorter (stroke 158.3); if not, 12 | 2.1 |
-| 7 | Three far-end screw risers (BF12) | printed | sawn from the 60 x 30 bar | not in the model |
+| 7 | Enclosure doors | 6 mm polycarbonate | 4 mm, as v7G | none, saves £14.62 |
 | 8 | Z screw | set with BK10 and BF10, which nothing in the model uses | screw, nut and aluminium nut housing only; the HM10-60 mount is the bearing | none, saves £9.02 |
 
 Stay where they are: Z plate (390 long), Z motor, HM10-60 mount, Z screw, Z sensor. In the tram plate the screw nut's holes and the slot move 6.5 down, the two tram blocks 7 up.
@@ -66,11 +66,30 @@ It wins with either side's scores alone. With each weight varied by up to half a
 
 ## 5. Tools: 14 sliding or 10 fixed (owner's choice)
 **Both sides advise the 14.** v7G's fixed rack was approved with a lid that opens by itself. **That lid cannot open:** with the spindle on a tool, the Z carriage fills Y 480 to 550 from Z 278 up, and the open lid stands at Y 495. Hinged at the front it blocks the spindle.
-So the choice is really 14 tools, covered, or 10 tools open to chips and coolant, for @@FIXED@@ less.
+So the choice is really 14 tools, covered, or 10 tools open to chips and coolant, for about £82 less (£50 of that sum is Gemini's guess).
 A lid that slides back would clear on paper (Gemini: 6 over the pull studs, 12 under the rails) but needs rails and springs, about £20 to £35 (its guess), and is not drawn.
 
 ## 6. Money
-@@MONEY@@
+`python -X utf8 tools/v7_options.py` tries every set of options under £5,500. All its best sets hold the roller plates, the Z rails and the thicker tram plate.
+Its first pick also swaps the quiet compressor for the Einhell (£39 less) and buys the steel risers, the brace and a plate behind the beam: worth 0.02 of a point in 10 more, on judged figures.
+**Not taken:** the Einhell's flow at 6 bar and restart pressure are not stated, and releasing a tool depends on them. Prices inc VAT, 26 Dec 2026.
+
+| | £ | Source |
+|---|---:|---|
+| v7C (D-558) | 5,501.58 | `tools/v7c_budget.py` |
+| 4 end plates for the Y rollers, tubes 12 shorter | +4.06 | K I Metals, 80 x 6 flat £9.27 a metre ex VAT, one strip, one cut; the owner saws it |
+| 2 end plates for the X roller, tube 12 shorter | +3.32 | the same |
+| 3 m of M6 rod, nuts, washers | +9.95 | Toolstation [2.19 each](https://www.toolstation.com/x/p56775), 1.19, 2.19, in stock |
+| Z rails 400, not 350 | +0.96 | [LiMo](https://limobearing.com/linear-guide-set-hgh15-20-25-30) $33.80 against $32.43 |
+| Tram plate 130 x 15, not 12 | +1.31 | K I Metals, £37.64 a metre against 30.13 |
+| Z screw [without bearing supports](https://limobearing.com/sfu1204-1605-1610-2005-2505-ground-c5-ball-screw) $54.89, with [housing](https://limobearing.com/aluminum-ball-screw-housing) $3.69 on offer, not the set at $71.39 | -9.02 | LiMo, live; £6.42 if the offer ends |
+| Two doors 776 x 323 in 4 mm, not 6 | -14.62 | [Simply Plastics](https://www.simplyplastics.com/catalog/sheet/polycarbonate-sheet/clear-polycarbonate-sheet/c-24/c-90/p-256), 19.43 against 26.74 each, read in the browser |
+| **Final v7, 14 sliding tools** | **5,497.54** | |
+| With 10 fixed tools, open | about 5,416 | |
+
+- LiMo at 10 % off and $1 = £0.782, as in v7C's list. Slope strips and riser collars are printed or cut from scrap: £0.
+- **The three far-end screw risers (BF12) stay printed, as in v7C's list.** In steel they cost £8.04 and would make it £5,505.58. Both sides want them: they are the first thing to add when any line comes in £6 cheaper.
+- **The risks of v7C stay:** up to £196 more (compressor 99, motor VAT 46, delivery 42, Z motor 9), and £351 of the list stands on lines with an estimate. The answer is v7C's rule (D-550): buy the ball screws last; if the total then passes £5,500, take the rolled C7 ones, £209 less, with a looser lead.
 
 ## 7. Fit, checked by size
 Boxes of all 1,932 visible bodies of `Type_0_v7C`, read from Fusion on 26 Dec 2026 without changing it, against the new parts. Not a solid check: CAD must repeat it.
@@ -112,5 +131,5 @@ Order of building: nut and screw into the roller, bolt the nut, then slide the f
 | Laser-cut plates | Dearer than sawn bar: £140 to £220 by Gemini's own later guess |
 
 ## 10. Gemini's last word
-"AGREE with final-14 as the final v7", if these pass: 153 long tubes against the cutting tolerance, the lower rods beside the housing, the coolant ring's nozzles, the moved nut holes, the 15 mm plate against doors, bellows and stroke; BF12 risers in the price; C7 screws kept as the last reserve. All are in sections 6 to 8. No open objection.
+"AGREE with final-14 as the final v7", if these pass: 153 long tubes against the cutting tolerance, the lower rods beside the housing, the coolant ring's nozzles, the moved nut holes, the 15 mm plate against doors, bellows and stroke; BF12 risers in the price (they did not fit: £5.58 too much); C7 screws kept as the last reserve. All are in sections 6 to 8. **Open: the BF12 risers.** No other objection.
 Two of its figures rest on a slip in Claude's message (tram plate 17 higher; it is 6.5) and on v7G's shorter coolant ring (25, ours is 72): corrected above.
