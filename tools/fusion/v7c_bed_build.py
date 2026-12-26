@@ -28,7 +28,7 @@ def run(_context):
         b = lay(tube(80, 4, -405, 405), "X", yc, 40)
         at = [(s*x, yc+q*20) for s in S2 for x in YB for q in S2]
         at += [(s*x, yc+q*14) for s in S2 for x in PR for q in S2] if i < 3 else [(s*RX+q*14, yc) for s in S2 for q in S2]
-        cut(b, *[rod(x, y, 74, 82, 9) for x, y in at])
+        cut(b, *[rod(x, y, 74, 82, 9) for x, y in at], *[rod(x, yc, -2, 6, 6.8) for x in HOLD])
         put("Cross tube %d, 80x80x4, 810 long, Y %d" % (i, yc), b)
         for s in S2:
             put("Cap 80x80x4, cross tube %d, X %+d" % (i, s), lay(cap(80, 4, 405, 3), "X", yc, 40, s), "white")
@@ -59,7 +59,8 @@ def run(_context):
 
     # floor and walls of the tub
     b = box(-324, 324, 0, 710, 80, 85)
-    cut(b, *[box(-228, 228, yc-31, yc+31, 79, 86) for yc in CROSS[:2]], *[box(s*RX-31, s*RX+31, RY0-3, RY1+3, 79, 86) for s in S2], rod(0, 660, 79, 86, 50))
+    cut(b, *[box(-228, 228, yc-31, yc+31, 79, 86) for yc in CROSS[:2]], *[box(s*RX-31, s*RX+31, RY0-3, RY1+3, 79, 86) for s in S2], rod(0, 660, 79, 86, 50),
+        *[join(rod(21*i, 660+21*j, 79, 86, 3.4), T.createCylinderOrCone(P(2.1*i, 66+2.1*j, 8.33), .16, P(2.1*i, 66+2.1*j, 8.51), .325)) for i in S2 for j in S2])   # countersunk M3 of the drain collar
     put("Floor of the tub, 5 mm foam PVC, 648 x 710", b, "white")
     for n, x0, x1, side in (("Left Y Splash Shield 5mm PVC", -321.8, -316.8, "left"), ("Right Y Splash Shield 5mm PVC", 316.8, 321.8, "right")):
         put("Tub wall %s, 5 mm PVC, 710 x 185" % side, join(old(n), box(x0, x1, 0, 710, 85, 123)), "white")

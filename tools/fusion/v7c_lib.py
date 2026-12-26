@@ -73,6 +73,15 @@ def hexagon(x, y, af, z0, z1):
         else: assert T.booleanOperation(b, q, B.IntersectionBooleanType)
     return b
 
+def away(b, dx=0, dy=0, dz=0):
+    """A copy, moved."""
+    c = T.copy(b); m = adsk.core.Matrix3D.create(); m.translation = V(dx/10, dy/10, dz/10); T.transform(c, m); return c
+
+def turned(b, at, deg, axis="Z"):
+    """A copy, turned about an upright axis through at = (x, y), or about a line along Y through at = (x, z)."""
+    c = T.copy(b); m = adsk.core.Matrix3D.create(); o, a = (P(at[0]/10, at[1]/10, 0), V(0, 0, 1)) if axis == "Z" else (P(at[0]/10, 0, at[1]/10), V(0, 1, 0))
+    m.setToRotation(math.radians(deg), a, o); T.transform(c, m); return c
+
 def comps_of(root): return {o.component.name: o.component for o in root.occurrences}
 
 def shown(comps, but=()):

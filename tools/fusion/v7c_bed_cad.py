@@ -17,6 +17,7 @@ PR = [125, 200]                          # X of the bolts of a plate riser, both
 RX, RY0, RY1 = 210, 326, 686             # rack risers: X centre, ends in Y
 LEAD = [35, 145]                         # Y of the motor lead holes in the Y tubes (145 was 112: over cross tube 1)
 MOUNT = [(x, y) for x in (195, 228) for y in (332.5, 655)]     # M5 of the printed rack cylinder mounts, both sides (v6.1: X 231.5 on the riser's round corner, Y 335 too near the recess)
+HOLD = [-356, 270]                       # X of the M8 threads in the floor of each cross tube: the bench is bolted on from below (task 7)
 BED = "Bed (v7C)"
 '''
 
@@ -67,7 +68,8 @@ def run(_context):
                     if v <= 1: continue
                     was = next((o for s, o in FROM if n.startswith(s)), None)                        # drawn again from a v6.1 body:
                     if was and v <= common(M.itemByName(was), b) + 1: same += 1; continue               # the same overlap was there before
-                    later = "the bench moves down in task 7" if cn.startswith("Bench") else "redrawn with the bench, task 7" if cn.startswith("Power") else "rail holes, task 8 (D-520)" if "HGR15 Rails" in b.name else None
+                    if b.name.startswith("Bolt M8x30, bench") and n.startswith("Cross tube"): continue    # thread in the cross tube
+                    later = "rail holes, task 8 (D-520)" if "HGR15 Rails" in b.name else None
                     line = "%s: %s / %s: %.0f mm3" % (cn[:14], b.name[:52], n, v)
                     if later: known[later] = known.get(later, []) + [line]
                     else: bad.append(line)
@@ -76,6 +78,11 @@ def run(_context):
             for n, z0, z1, d in (("Rack riser " + ("left" if s < 0 else "right") + ", 60x60x4, 360 long", 136, 140, 4.2), ("Rack cylinder mount %s %s, flat at Z 140" % ("left" if s < 0 else "right", "front" if y < 400 else "rear"), 141, 180, 5.5)):
                 w = wall(bed[n], "Z", (s*x, y), z0, z1, d/2)
                 if w < 3 or common(bed[n], rod(s*x, y, z0, z1, d-.1)) > .5: bad.append("M5 hole at X %d Y %.1f in %s: wall %.2f" % (s*x, y, n, w))
+    for i, yc in enumerate(CROSS, 1):
+        b = next(b for n, b in bed.items() if n.startswith("Cross tube %d," % i))
+        for x in HOLD:
+            w = wall(b, "Z", (x, yc), 0, 4, 3.4, 8)
+            if w < 8 or common(b, rod(x, yc, 0, 4, 6.7)) > .5: bad.append("M8 hold-down hole at X %d in cross tube %d: wall %.2f" % (x, i, w))
     # 3. tools: a 6 mm key straight down on every riser screw; nothing of the bed in the way (fixture plate and rail not on yet)
     for n in names:
         if n.startswith("Screw M8x20"):
