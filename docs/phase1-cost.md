@@ -1,21 +1,21 @@
 # Cost by order (generated from bom.csv)
 
-**Priced total: £6,822.95** (target £5,500, D-468). Not priced yet: F37, F39, X29. eBay allowed for new items only (no second-hand).
+**Priced total: £6,829.16** (target £5,500, D-468). Not priced yet: F37, F39, X29. eBay allowed for new items only (no second-hand).
 
 Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name so that links to it still work.
 
 | Order | £ |
 |---|---|
-| Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027) | £1,155.13 |
-| Order 2: Electronics and motors (25 to 31 Jan 2027) | £663.35 |
+| Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027) | £1,159.40 |
+| Order 2: Electronics and motors (25 to 31 Jan 2027) | £665.29 |
 | Order 3: Structure: base plate, mould, casting (1 to 7 Mar 2027) | £553.14 |
 | Order 4: Mechanics: rails, screws, plates (26 Apr to 2 May 2027) | £1,216.41 |
-| Order 5: Mechanics: screws, chains, rail seats (28 Jun to 4 Jul 2027) | £250.16 |
+| Order 5: Mechanics: screws, chains, rail seats (28 Jun to 4 Jul 2027) | £277.97 |
 | Order 6: Pneumatics and spindle (16 to 22 Aug 2027) | £1,879.53 |
-| Order 7: System test: tool rack, holders, tooling (6 to 12 Sep 2027) | £645.18 |
+| Order 7: System test: tool rack, holders, tooling (6 to 12 Sep 2027) | £617.37 |
 | Order 8: Enclosure and coolant (27 Sep to 3 Oct 2027) | £420.05 |
 | Bought already | £40.00 |
-| **Total** | **£6,822.95** |
+| **Total** | **£6,829.16** |
 
 ## Order 1: Benchtop, steel to drill, mini PC, first electronics (18 to 24 Jan 2027)
 
@@ -24,8 +24,8 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | M10 | electronic | NEMA 24 closed-loop stepper with 24 V brake | 1 set | £127.92 |
 | E01 | electronic | Mesa 7i76EU | 1 pcs | £257.74 |
 | E05 | electronic | 24 V DC PSU, DIN rail (Mean Well HDR-150-24) | 1 pcs | £27.62 |
-| E25 | electronic | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.57 |
-| E28 | electronic | EMC gland M20 for the spindle cable screen (Lapp) | 1 set | £11.41 |
+| E25 | electronic | TVS diode for the Z brake coil | 5 pcs (1 pack) | £5.90 |
+| E28 | electronic | EMC gland M20 for the spindle cable screen (3 pack) | 1 pack of 3 | £12.35 |
 | E07 | electronic | Contactors with 24 V coil, two in series | 2 pcs | £54.38 |
 | E08 | electronic | E-stop buttons 2 NC (×5) | 1 set | £11.80 |
 | E10 | electronic | Inductive proximity switches M8, PNP normally closed, 24 V | 5 pcs | £21.45 |
@@ -67,7 +67,7 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | E31 | electronic | Wago 221-415 5-way lever connectors (12×) + 4× 3-way DIN rail holders (V6 Open Backplate) | 1 lot | £9.72 |
 | E32 | electronic | Slotted PVC trunking with lid, 4 pieces of 2 m (cabinet and every long cable run) | 4 × 2 m | £22.68 |
 | E34 | electronic | Main isolator: 63 A panel-mount rotary (V6 HMI Console) | 1 pcs | £14.99 |
-| E35 | electronic | Mains plug and flex, earth wire, network cable, DIN rail (TLC-Direct) | 1 lot | £33.66 |
+| E35 | electronic | Mains plug and flex, earth wire, network cable, DIN rail (TLC-Direct) | 1 lot | £35.60 |
 | E37 | electronic | 24 V fuse terminals and 2 A fuses | 1 lot | £12.18 |
 | E38 | electronic | Flexible earth wire for the gantry, 4 mm2, 5 m | 5 m | £4.55 |
 | E41 | electronic | 48 V wire, 1.5 mm2 tri-rated, 3 m red and 3 m black (run C11) | 1 lot | £11.46 |
@@ -123,6 +123,7 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | ID | Stage | Item | Qty | £ |
 |---|---|---|---|---|
 | E14 | mechanical | Cable chains X and Y: MHTNC 25x77 R75, bridges open (D-475) | 2 m | £59.18 |
+| X18 | system test | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring) | 1 lot | £27.81 |
 | X20 | mechanical | Rail screws M5 x 20 socket cap (X and Y HGR20 rails: 44 needed, 50 bought, Type_0_v6) | 50 pcs | £5.38 |
 | X21 | mechanical | Type_0_v6 structural 12.9 fasteners (BK12/HM12 risers, belt plates, motors, fixture plate, Mod Y-Rollers, Mod X-Roller) | 1 lot | £64.35 |
 | E36 | electronic | X and Z motor extension cables, 4.7 m (motor and encoder) | 2 sets | £44.00 |
@@ -156,7 +157,6 @@ Regenerate with `python tools/gen_phase1_cost.py`. The file keeps its old name s
 | S07 | system test | ER16 collet set (D-414) | 1 set | £16.06 |
 | S13 | system test | Extra ER16 collets, 6 mm | 4 pcs | £21.36 |
 | A05 | system test | Tool length setter (wired switch) | 1 pcs | £16.49 |
-| X18 | system test | Type_0_v6 wet-zone A2 stainless fasteners (ATC, splash shields, KSS ring) | 1 lot | £27.81 |
 | A12 | system test | Type_0_v6 14-tool sliding ATC kit: 2× CY3B10-200 cylinders (£82.38) + JLCCNC 4-piece ATC rack & covers (£44.29) + reed switches, throttles, 5/2 valve, 2× 350 mm HGR15 | 1 lot | £176.05 |
 | X22 | enclosure and commissioning | Digital outside micrometer 0-25 mm, 0.001 mm (KATSU 401330A) | 1 pcs | £29.99 |
 | X24 | enclosure and commissioning | Workholding and cutting tools: FUYUMIC QH80 bolt-down milling vise, parallels, M8 clamp kit, 8 mm dowels, carbide end mills, chamfer mill, spot drill, deburring tool (docs/tooling-list.md) | 1 lot | £198.12 |

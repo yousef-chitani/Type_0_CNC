@@ -1,8 +1,8 @@
 # Lowest cost pass over the whole parts list (started 26 Dec 2026)
 
-Owner: "overhaul the BOM to get the price over everything down as low as humanly possible". Rules: the bom.csv changes only after the owner's yes; prices only from a live page; no eBay (D-85); worse accuracy, safety or life is listed apart. D-546 to D-549 are free.
+Owner: "overhaul the BOM to get the price over everything down as low as humanly possible". Rules: the bom.csv changes only after the owner's yes; prices only from a live page; no eBay (D-85); worse accuracy, safety or life is listed apart. D-547 to D-549 are free.
 
-**Start:** £7,229.68. With the air set (D-540): **£7,262.97**. Batch 1 (D-541, D-542): £7,073.49. Batch 2 (D-543 to D-545): **£6,822.95**, £440.02 less than with the air set.
+**Start:** £7,229.68. With the air set (D-540): **£7,262.97**. Batch 1 (D-541, D-542): £7,073.49. Batch 2 (D-543 to D-545): £6,822.95. Delivery fixes (D-546): **£6,829.16**, £433.81 less than with the air set.
 
 ## Price checks sent to Antigravity, 26 Dec 2026, 00:54
 They run one after another. Answers land in `C:/Users/FQN/claude-antigravity/outbox/<task id>.json` (field `reply`). To wait for one: `node C:/Users/FQN/claude-antigravity/ask.mjs --wait <task id>`. **Do not send them again.** Order they run in = order of this table.
@@ -114,9 +114,9 @@ All ten answers read (07 and 08 were finished in a second round: 20261226063424-
 ## Costs that are missing from the list
 1. **G16: K I Metals is in Birmingham, not Swansea** (its site: "collection only from our Birmingham warehouse"). Delivery is not in the line. It is free from £150 before VAT; the order is £120.93, so £29.07 short. Below that only the basket shows it.
 2. **M12, M17, M18 (JLCCNC): UK import VAT is not in the list,** about £103 if none is in the quotes (20 % of 121.21 + 283.86 + one delivery). One parcel by UPS instead of two by DHL: £109.48 for £195.42 (A, public calculator, 15.65 kg), saves £85.94. Its "monthly prototyping" offer, $2 to $7 a part, 10 parts a month, could bring the 15 plates of M17 and M18 from £283.86 to about £82 at the most. Only the owner's JLCONE account shows all three.
-3. **TLC order: £58.98, free delivery from £60, else £4.79.** One more metre of flex (£1.94) is cheaper.
-4. **RS order: only E25 and E28 are left (£13.98); RS charges delivery under £60, amount not seen.** From Amazon: [TVS](https://www.amazon.co.uk/dp/B0BL3VTGHT) 5.90 + [3 EMC glands](https://www.amazon.co.uk/dp/B0F21T2ZSC) 12.35 = 18.25, 4.27 more and no delivery (2 packs of glands left).
-5. **Westfield:** X18 alone (order 7) pays from £3.50: buy it with X20 and X21 in order 5. The screw list may still change (D-518), so no other shop was searched for it.
+3. **Done (D-546).** **TLC order: £58.98, free delivery from £60, else £4.79.** One more metre of flex (£1.94) is cheaper.
+4. **Done (D-546).** **RS order: only E25 and E28 are left (£13.98); RS charges delivery under £60, amount not seen.** From Amazon: [TVS](https://www.amazon.co.uk/dp/B0BL3VTGHT) 5.90 + [3 EMC glands](https://www.amazon.co.uk/dp/B0F21T2ZSC) 12.35 = 18.25, 4.27 more and no delivery (2 packs of glands left).
+5. **Done (D-546).** **Westfield:** X18 alone (order 7) pays from £3.50: buy it with X20 and X21 in order 5. The screw list may still change (D-518), so no other shop was searched for it.
 6. **E32, E06 (TLA):** delivery not shown, shop closed until 4 January.
 7. **F03** is sold out on Amazon. The [same maker's own shop](https://www.industrialwaterequipment.co.uk/shop/filter-gravel/1-x-25kg-filter-gravel/) asks £16.18 a bag; delivery shows only in the basket.
 8. **The pound fell:** the LiMo lines and the spindle were worked out at $1 = £0.756 and £0.770; it is £0.782 today. At today's rate LiMo (M01 to M08, M13, A12's rails, with $129 shipping) is £20.56 dearer and the spindle £18.49. The list is not changed; read the rate in the order week.
@@ -139,7 +139,8 @@ All ten answers read (07 and 08 were finished in a second round: 20261226063424-
 | already the cheapest found | E05 M10 E36 E06 E10 E18 E21 E37 E46 E43 T04 T05 T06 T09 T13 X01 X05 X10 X23 S07 S13 F04 F12 F17 F18 F22 S03 X25 X27 S01 S02 N01 G17 F01 X22 |
 | AliExpress price of 8 to 18 Dec, robot check stops a re-read; UK shops are dearer | E07 E08 X02 S06 A05 E15 N03 E14 E09 |
 | cheaper only with a real loss, not advised | E24 X24 |
-| one delivery to settle, see below | G16 M12 M17 M18 M19 E25 E28 E32 X18 X20 X21 |
+| one delivery to settle, see below | G16 M12 M17 M18 M19 E32 |
+| done, D-546 | E25 E28 X18 X20 X21 |
 | already the cheapest found (LiMo, AliExpress); dearer in pounds today, see 8 below | M05 M01 M02 M03 M13 M08 M15 M16 A12 |
 | no price yet | F37 F39 X29 |
 | sold out on Amazon, see below | F03 |

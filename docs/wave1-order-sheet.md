@@ -8,13 +8,6 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 |---|---|---|---|---|---|---|---|---|
 | ☐ | E01 | Mesa 7i76EU | 1 pcs | €309.31 = £257.74 incl. import VAT (owner-confirmed price, not yet bought) | 257.74 | 2026-11-05 | [page](https://store.mesanet.com/index.php?route=product/product&product_id=399) |  |
 
-## RS Components (free delivery over £60): £13.98
-
-| ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
-|---|---|---|---|---|---|---|---|---|
-| ☐ | E25 | TVS diode for the Z brake coil | 10 pcs (1 pack) | £2.14 ex / £2.57 inc VAT per pack of 10 (RS 486-4656, ST P6KE33CA) | 2.57 | 2026-11-08 | [page](https://uk.rs-online.com/web/p/tvs-diodes/4864656) | One RS order with T02 and E28: one delivery |
-| ☐ | E28 | EMC gland M20 for the spindle cable screen (Lapp) | 1 set | Gland £6.92 + locknuts, pack of 5, £4.49 = £11.41 inc VAT (RS Components UK, live browser 2 Dec 2026) | 11.41 | 2026-12-02 | [page](https://uk.rs-online.com/web/p/cable-glands/8395340) |  |
-
 ## StepperOnline: £155.54
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
@@ -35,10 +28,12 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | X01 | Dial test indicator + magnetic base | 1 set | £21.09 inc VAT, free shipping (AliExpress logged in, 2in 1set lever DTI 0.01 mm + flex mag base, 8 Dec 2026) | 21.09 | 2026-12-08 | [page](https://www.aliexpress.com/item/32873269605.html) |  |
 | ☐ | X02 | Precision level 200 mm (AliExpress) | 1 pcs | £18.09 + £17.85 shipping = £35.94 inc VAT (AliExpress logged in, 0-200mm, 8 Dec 2026) | 35.94 | 2026-12-08 | [page](https://www.aliexpress.com/item/32814850915.html) | Read its sensitivity per metre before paying |
 
-## Other: £535.61
+## Other: £553.86
 
 | ✓ | ID | Item | Qty | Price as listed (option) | £ | Seen | Link | Check |
 |---|---|---|---|---|---|---|---|---|
+| ☐ | E25 | TVS diode for the Z brake coil | 5 pcs (1 pack) | £5.90 inc VAT for 5, free delivery, in stock (Amazon UK, live curl 26 Dec 2026) | 5.90 | 2026-12-26 | [page](https://www.amazon.co.uk/dp/B0BL3VTGHT) | One RS order with T02 and E28: one delivery |
+| ☐ | E28 | EMC gland M20 for the spindle cable screen (3 pack) | 1 pack of 3 | £12.35 inc VAT for 3, free delivery, 2 left (Amazon UK, live curl 26 Dec 2026) | 12.35 | 2026-12-26 | [page](https://www.amazon.co.uk/dp/B0F21T2ZSC) |  |
 | ☐ | T02 | Anti-vibration feet | 4 pcs | £8.29 inc VAT for 4 (Amazon UK, live curl 26 Dec 2026) | 8.29 | 2026-12-26 | [page](https://www.amazon.co.uk/dp/B0B5D9ZVSN) |  |
 | ☐ | T03 | CLS timber 38 x 89 x 2.4 m (bench frame) | 7 lengths | £5.75 each inc VAT (Travis Perkins, Antigravity in its browser, 26 Dec 2026; the page gives curl nothing) | 40.25 | 2026-12-26 | [page](https://www.travisperkins.co.uk/cls-studwork-timber/bsw-contract-cls-50-x-100mm-x-2-4m-38-x-89-fin/p/944393) | Price of 8 Nov: check at the desk |
 | ☐ | T04 | CLS timber 38 x 63 x 2.4 m (bench rails) | 2 lengths | £3.75 each inc VAT (B&Q live curl 8 Dec 2026; was £3.97) | 7.50 | 2026-12-08 | [page](https://www.diy.com/departments/essentials-smooth-planed-c16-whitewood-spruce-cls-timber-l-2-4m-w-63mm-t-38mm/1798294_BQ.prd) |  |
@@ -58,4 +53,4 @@ Generated from `docs/bom.csv` by `tools/gen_wave1_sheet.py`: edit the BOM, not t
 | ☐ | E39 | Memory for the mini PC, 4 GB DDR4-2400 SODIMM | 1 pcs | £31.55 inc VAT, free delivery, 15 left (Amazon UK, live curl 26 Dec 2026) | 31.55 | 2026-12-26 | [page](https://www.amazon.co.uk/dp/B019FRDKWI) | Pick the NEW offer; the page also shows a used one |
 | ☐ | E40 | Disk for the mini PC, 128 GB M.2 2280 NVMe | 1 pcs | £21.67 inc VAT, free delivery (Amazon UK, live curl 26 Dec 2026) | 21.67 | 2026-12-26 | [page](https://www.amazon.co.uk/dp/B0GLGJZMPW) |  |
 
-**Order 1 total: £1,155.13** (31 lines, 0 not priced; phase1-schedule.md says £1,155.13)
+**Order 1 total: £1,159.40** (31 lines, 0 not priced; phase1-schedule.md says £1,159.40)

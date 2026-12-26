@@ -156,6 +156,14 @@ Sketch: `docs/sketches/v6-chain-too-small.png`.
 - **Length:** 1,504 for both, plus end connectors. The 2 x 1 m in `E14` is enough.
 - **Not known:** the link pitch and the end connectors (so the links and connector holes are not drawn; drill from the real chain), sag, how far the cables fill it, the real Y travel (460 assumed).
 
+**Y axis as a hanging loop, X keeps its chain (D-546, owner, 26 Dec 2026).** Calculated by `tools/v6_hanging_loop.py`, sketch `docs/sketches/v6-y-hanging-loop.png`. **Not in the model:** it still shows the Y chain and its four supports; do not print those four before the test.
+- **Place:** fixed clamp Y 690, Z 430, X 510; moving clamp on the gantry at Y 540, Z 430 (gantry at the back), both pointing straight down. The loop hangs under the X motor. A loop in front of the gantry does not fit: it touches the motor or the bench.
+- **One bundle 45 thick, free length 720 to 740:** 17 to 23 clear of the X motor and the bench top, tightest bend 72 to 90. With 60 thick 12 clear; swinging 15 still 19 clear. A very limp bundle is worse: bend 55 to 62, 8 clear at 740.
+- **Power and signal apart (D-508): two bundles of 32 at X 490 and 545,** 23 between them, 18 clear of trunking 4 and 5.
+- **X does not fit:** 460 travel + 150 for the bend + 45 bundle = 655, against 620 between the rear bellows.
+- **ASSUMED:** thickness, weight (1.3 kg a metre) and stiffness of the bundle, 460 of travel. **Not checked:** the clamps' brackets, how the lines get from the moving clamp to the X chain, how they come up to the fixed clamp, wear.
+- **Hose test, before the second metre of chain leaves `E14`:** hang the hoses and cables between two clamps at the same height, 730 free, and move one from 150 to 610 away. Pass: the loop hangs no more than 335 below the clamps, no hose kinks, no bend is tighter than its maker allows (spindle cable 71), and nothing rubs. The chain is in order 5 (28 Jun) and the spindle hose in order 6 (Aug), so use a similar hose, 13 to 14 outside and filled with water, or order one metre of chain first.
+
 Another generic R55 25 x 77 (Amazon B01LXNJ7NM, £32.59 a metre) states 39 x 94 outside: no clearance on the X axis, and 4 taller than igus. AliExpress 1005011994630695 is said to offer radius 75; its price could not be opened. Only igus gives real sizes and a STEP, so only igus can be proved in the model before buying.
 
 **Owner, 12 Dec (D-452):** proposal 3 approved, seal open. Proposal 2 changes to the right side seen from the front: version 65 has no fixed panel there, only the two doors (lower door Y 296 to 808 as modelled open, Z 96 to 518), their 2020 frame and the hinges at Y 771 to 809. So an entry needs a fixed strip beside the door, or the right-hand end of the rear panel. Proposal 1, the bench hole: not confirmed.

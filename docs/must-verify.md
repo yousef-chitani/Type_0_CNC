@@ -24,7 +24,7 @@
 | 6 | The machine is finished but does not hold ±0.02 (4.7) | Everything |
 | 7 | The spindle arrives and cannot be used: air, pull stud, drive settings (5.1 to 5.4) | £1,154.36 + £171.29 |
 
-## Order 1: 18 to 24 Jan 2027, £1,155.13 (benchtop, steel to drill, mini PC, first electronics)
+## Order 1: 18 to 24 Jan 2027, £1,159.40 (benchtop, steel to drill, mini PC, first electronics)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 1.1 | [x] E-stop, reset, both contactors, Z brake and "PC alive" work together, also with one contactor welded, a broken wire, or the PC dead | SIM, OWNER | **Passes since D-515 (26 Dec), simulated with the real LinuxCNC files,** 1,059 runs; four known limits in `electrical.md` §2. Bench steps 3 to 9 prove it before mains. **To buy:** one more relay like `E23` | `electrical.md` §2; `tools/twin/` |
@@ -34,7 +34,7 @@
 | 1.6 | [ ] The frame tubes are still right with rail seats, and all their holes are in the model | SIM | Reported: about 30 M6 holes missing. Order lengths checked | Gemini, 18 Dec; audit §6 |
 | 1.7 | [ ] The level `X02` states its sensitivity | ASK | Open | `owner-todo.txt` |
 
-## Order 2: 25 to 31 Jan 2027, £663.35 (electronics and motors)
+## Order 2: 25 to 31 Jan 2027, £665.29 (electronics and motors)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 2.1 | [x] X and Y motors have the torque at cutting and rapid speed, with the real moving weight | SIM, ASK | **Passes on the maker's curves:** 2.6 times the torque needed for a 300 N cut at 3.5 m/min, moving 71 kg in Y | `v6-improvements.md` C7; `tools/twin/` |
@@ -74,10 +74,11 @@
 | 4.11 | [ ] A real tool fits and turns on every screw, and a hand can get to it, at its own step and for servicing | SIM, then **TEST** the doubtful ones | About 10 tight places reported by Gemini, not checked | D-513 |
 | 4.12 | [ ] Covers can go on last, and the tool rack, splash tub and coolant ring can be added to the moving machine without taking the gantry off | SIM | Not checked. The December draft order fits the rack and the splash shields before the gantry | D-514 |
 
-## Order 5: 28 Jun to 4 Jul 2027, £250.16 (mechanics: screws, chains, rail seats)
+## Order 5: 28 Jun to 4 Jul 2027, £277.97 (mechanics: screws, chains, rail seats)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 5.6 | [ ] Screw counts from the assembly steps match the parts list | SIM | Needs 4.5 | plan Task 6 |
+| 5.7 | [ ] The Y cables and hoses hang in a loop without kinking or rubbing; if so, `E14` drops from 2 m to 1 m | **TEST** with real hoses | Calculated 26 Dec: about 20 clear, tightest bend 75 to 90. The spindle hose comes in order 6, so test with a similar one | D-546, `v6-cable-schedule.md` |
 
 ## Order 6: 16 to 22 Aug 2027, £1,879.53 (pneumatics and spindle)
 | # | Verify | How | State today | Source |
@@ -89,7 +90,7 @@
 | 5.5 | [ ] The water loop keeps the spindle cool for a normal job | SIM | Accepted: about 1 to 2 hours of hard cutting | D-135 |
 | 5.7 | [ ] The air parts that are bought fit the panel, and their threads fit the fittings | SIM, ASK | The panel is drawn with SMC parts (Rc 1/8 and 1/4). The parts are chosen (D-540, fittings R 1/4); the panel is not redrawn for them yet | D-410, `P01` |
 
-## Order 7: 6 to 12 Sep 2027, £645.18 (system test: tool rack, holders, tooling)
+## Order 7: 6 to 12 Sep 2027, £617.37 (system test: tool rack, holders, tooling)
 | # | Verify | How | State today | Source |
 |---|---|---|---|---|
 | 6.1 | [ ] The vise bolts to the plate's hole grid | SIM, ASK | Vise hole spacing not known | `tooling-list.md` |

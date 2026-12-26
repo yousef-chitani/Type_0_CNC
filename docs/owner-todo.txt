@@ -9,7 +9,7 @@ Each order has a whole week (D-506), so there is time to fix a part that is out
 of stock or dearer.
 
 
-=== WEEK OF 18 TO 24 JAN: ORDER 1 (GBP 1,155.13) ===
+=== WEEK OF 18 TO 24 JAN: ORDER 1 (GBP 1,159.40) ===
 List to order from: docs/wave1-order-sheet.md. Read its Check column first.
 0. Z MOTOR (M10) IS OUT OF STOCK at StepperOnline (stock 0, backorder, seen
    25 Dec). Look again in this week: it may be back after the holidays. If not,
@@ -26,7 +26,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    before VAT; the tubes are GBP 120.93.
 
 
-=== WEEK OF 25 TO 31 JAN: ORDER 2 (GBP 663.35) ===
+=== WEEK OF 25 TO 31 JAN: ORDER 2 (GBP 665.29) ===
 1. E32 trunking: 4 pieces of 2 m from TLA, in one order with E06 (shop closed
    until 4 Jan). I took the price as per metre (GBP 22.68); if the basket says
    per piece it is GBP 11.34. Read the delivery there too.
@@ -50,7 +50,7 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    radius of the gantry tube; it is drawn as 10 mm).
 4. When the spindle clamp S03 arrives: measure its holes and its height, before
    the plates of order 4 are ordered.
-5. JANUARY MONEY: GBP 128.38 left after this order, before the studs (F37),
+5. JANUARY MONEY: GBP 122.17 left after this order, before the studs (F37),
    which have no price yet.
 6. Mould board (F10): two Wickes boards, 2.79 m long. Who cuts them into the
    narrow mould boards? You have no jigsaw or circular saw. Ask at the desk.
@@ -64,13 +64,13 @@ List to order from: docs/wave1-order-sheet.md. Read its Check column first.
    out the BK12 of the X screw and the BK10 of the Z screw (M13 replaces them).
 
 
-=== WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 250.16) ===
+=== WEEK OF 28 JUNE TO 4 JULY: ORDER 5 (GBP 277.97) ===
 Nothing for you to settle now. Two lines have no price yet: the rail seats (F39)
 and a few screws (X29).
 
 
 === WEEK OF 16 TO 22 AUGUST: ORDER 6, SPINDLE AND AIR (GBP 1,879.53) ===
-MONEY: this order goes GBP 117.60 past what you have. All eight orders: GBP 1,182.83
+MONEY: this order goes GBP 151.62 past what you have. All eight orders: GBP 1,189.04
 past it. A job, or else another loan (D-532).
 1. Ask Jianken: "How many litres of air per minute does the JGL-80 2.2 kW seal
    use, and at what pressure?" The answer picks the compressor (P07).
@@ -83,7 +83,7 @@ past it. A job, or else another loan (D-532).
    12 Dec). Or measure the one on the holder that comes with the spindle.
 
 
-=== WEEK OF 6 TO 12 SEPTEMBER: ORDER 7 (GBP 645.18) ===
+=== WEEK OF 6 TO 12 SEPTEMBER: ORDER 7 (GBP 617.37) ===
 Tool rack, tool holders, tooling. Only when the money is there.
 
 

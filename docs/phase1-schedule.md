@@ -10,16 +10,16 @@
 
 | Order | Order during | What | Lines | £ |
 |---|---|---|---|---|
-| 1 | 18 to 24 Jan 2027 | Benchtop, steel to drill, mini PC, first electronics | M10, E01, E05, E25, E28, E07, E08, E10, E13, E18, E21, T02, T03, T04, T05, T06, T07, T09, T10, T11, T12, T13, X01, X02, X05, X10, X06, G16, T18, E39, E40 | £1,155.13 |
-| 2 | 25 to 31 Jan 2027 | Electronics and motors; the fixture plate, with the backplate | M09, M14, E17, E23, E06, E12, E31, E32, E34, E35, E37, E38, E41, E42, E44, E45, E46, M11 | £663.35 |
+| 1 | 18 to 24 Jan 2027 | Benchtop, steel to drill, mini PC, first electronics | M10, E01, E05, E25, E28, E07, E08, E10, E13, E18, E21, T02, T03, T04, T05, T06, T07, T09, T10, T11, T12, T13, X01, X02, X05, X10, X06, G16, T18, E39, E40 | £1,159.40 |
+| 2 | 25 to 31 Jan 2027 | Electronics and motors; the fixture plate, with the backplate | M09, M14, E17, E23, E06, E12, E31, E32, E34, E35, E37, E38, E41, E42, E44, E45, E46, M11 | £665.29 |
 | 3 | 1 to 7 Mar 2027 | Structure: base plate, mould, casting | F01, F02, F03, F04, F06, F10, F12, F17, F18, F22, F23, F24, S03, G17, X25, X27, F35, F36, F37, X30 | £553.14 |
 | 4 | 26 Apr to 2 May 2027 | Mechanics: rails, screws, plates | M01, M02, M03, M05, M08, M15, M16, M12, M17, M18, M13, M19 | £1,216.41 |
-| 5 | 28 Jun to 4 Jul 2027 | Mechanics: screws, chains, rail seats | E14, X20, X21, E36, X26, E43, F39, X29 | £250.16 |
+| 5 | 28 Jun to 4 Jul 2027 | Mechanics: screws, chains, rail seats | E14, X18, X20, X21, E36, X26, E43, F39, X29 | £277.97 |
 | 6 | 16 to 22 Aug 2027 | Pneumatics and spindle | S01, S02, S04, S05, P01, P02, P03, P05, P06, P07, E24, E09 | £1,879.53 |
-| 7 | 6 to 12 Sep 2027 | System test: tool rack, holders, tooling | S06, S07, S13, A05, X18, A12, X22, X24, X28, X23 | £645.18 |
+| 7 | 6 to 12 Sep 2027 | System test: tool rack, holders, tooling | S06, S07, S13, A05, A12, X22, X24, X28, X23 | £617.37 |
 | 8 | 27 Sep to 3 Oct 2027 | Enclosure and coolant | E15, N01, N02, N03, S10 | £420.05 |
 
-**Total £6,822.95** in `docs/bom.csv`: the eight orders £6,782.95 and the £40 mini PC, already bought. The target is £5,500 (D-468). `python tools/bom_orders.py` checks that every line to buy is in one order and that this table agrees.
+**Total £6,829.16** in `docs/bom.csv`: the eight orders £6,789.16 and the £40 mini PC, already bought. The target is £5,500 (D-468). `python tools/bom_orders.py` checks that every line to buy is in one order and that this table agrees.
 
 **Not priced yet, so in no sum:** `F37` (base plate studs: 12 M8 countersunk screws from below, with a nut each, order 3); `F39` (rail seats: levelling epoxy, or grinding, order 5); `X29` (screws not counted yet: 2 Y BF12 supports, Z motor mount, X BF12 riser, 4 M8 x 8 grub screws, order 5).
 
@@ -27,15 +27,15 @@
 | | £ |
 |---|---|
 | January payment, the part for the CNC (D-472) | 2,500.00 |
-| Orders 1 to 3 | 2,371.62 |
-| Left | 128.38 |
+| Orders 1 to 3 | 2,377.83 |
+| Left | 122.17 |
 | April payment, all of it (D-472) | 3,100.12 |
-| Orders 4 and 5 | 1,466.57 |
-| Left before order 6 | 1,761.93 |
+| Orders 4 and 5 | 1,494.38 |
+| Left before order 6 | 1,727.91 |
 | Order 6 (spindle and air) | 1,879.53 |
-| **Short by 22 August** | **117.60** |
-| Orders 7 and 8 | 1,065.23 |
-| **Short in all** | **1,182.83** |
+| **Short by 22 August** | **151.62** |
+| Orders 7 and 8 | 1,037.42 |
+| **Short in all** | **1,189.04** |
 
 The gap is closed with a job; failing that, with another maintenance loan (D-532). Orders 7 and 8 wait for that money.
 
@@ -45,7 +45,8 @@ The gap is closed with a job; failing that, with another maintenance loan (D-532
 - **Before Chinese New Year (6 Feb):** place the AliExpress and StepperOnline orders of order 1 on Mon 18 Jan, first.
 - **Z motor `M10` and 24 V supply `E05`:** `M10` was out of stock on 25 Dec: check in the order week. If it is not back, `24E1KBK20-30` fits (`docs/v6-part-a-checks.md`, "In stock instead").
 - **Mesa 7i76EU:** £257.74 including import VAT. Needed first for the LinuxCNC bench tests.
-- **One RS order:** `T02`, `E25` and `E28` together in order 1, so delivery is paid once.
+- **No RS order any more** (D-541, D-546): `T02` is from another shop, `E25` and `E28` are from Amazon.
+- **One TLC order in order 2:** `E17`, `E31`, `E35`, `E46`, £60.92; delivery is free from £60, so do not drop a line.
 - **Spindle clamp `S03`** is in order 3: measure its holes before the plates of order 4 are ordered.
 - **LiMo:** order 4, by sea, 30 to 45 working days, so about 7 to 28 June. Measure the parts against the CAD when they arrive.
 - **Spindle:** order 6, about 21 working days, so about 14 September. Check price and delivery again before ordering. The Chinese holiday (1 to 7 October) is close behind.
