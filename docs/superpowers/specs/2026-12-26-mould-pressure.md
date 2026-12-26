@@ -3,7 +3,7 @@
 **Result.** There is no V6 mould drawing, so no mould has passed. By calculation, a mould built to the six rules below does not bulge more than 0.4 mm and its formers do not float or slide. **Leaking is not settled:** bare board joints fail; every joint needs a seal, and only a trial shows that the seal holds. The mix itself is harmless (0.002 MPa); the tamping sets every size.
 
 **Rules for the mould drawing**
-1. Walls of 18 mm board with an upright at least every 200 mm (230 is the limit). This is the old "batten every 200 mm" rule (`eg-moulds.md:55`, written for V2); it holds for V6.1.
+1. Walls of 18 mm board with an upright at least every 200 mm (230 is the limit). This is the old "batten every 200 mm" rule (`eg-moulds.md:56`, written for V2); it holds for V6.1.
 2. Upright: an offcut 60 high and 100 deep behind the wall, 3 screws 4 x 40 up through the mould floor.
 3. Wall to floor: one 4 x 40 every 100 mm. Corners: 2 screws 5 x 70, drilled first.
 4. Each former: 3 screws 4 x 30 or more, up through the floor. Drain former: 2 screws 5 x 70, not one.
