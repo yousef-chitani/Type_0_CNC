@@ -1,28 +1,26 @@
-# Next session: the final v7, best of v7C and v7G
+# Next session: the final v7, from scores to one design
 
 ## Context (≤5 lines)
-Owner's task (26 Dec 2026): with Gemini, compare v7G with v7C in a weighted design matrix and other tools, and end with one final v7 with the most performance inside £5,500.
-Work on branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Facts are gathered in `docs/v7-compare.md`; nothing is scored or decided.
-Gemini has the first brief: bridge task `20261226212028-30dfb7`. The rule "do not read Gemini's plan" has ended.
+Owner's task (26 Dec 2026): with Gemini, compare v7G with v7C and end with one final v7 with the most performance inside £5,500.
+Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Both sides have scored on their own; one stiffness model is done. Nothing is decided.
+Likely answer: v7C with end plates on the rollers, Z blocks 100 apart and a brace behind the Z plate. Bed, rack and pan are open.
 
-## Do this bundle: decide the final v7
+## Do this bundle: decide and write the final v7
 - [ ] Start `listen.mjs` in the background (owner's rule when working with Gemini).
-- [ ] Write your own weights and scores first, into `docs/v7-compare.md`; only then read Gemini's reply (command there, step 2).
-- [ ] One stiffness model for v6.1, v7C, v7G and the mix, same assumptions for all (step 3).
-- [ ] Agree weights with Gemini, score, vary the weights at random, pick the best set per subsystem under £5,500 (steps 4 and 5).
-- [ ] Price the mix, check that the parts fit each other, write the design in `docs/superpowers/specs/`, and ask the owner to approve it. No CAD before that.
+- [ ] Do the five steps left under "How to finish" in `docs/v7-compare.md`. Send Gemini round 2 first; price and check the fit while it works.
+- [ ] Ask the owner: 14 sliding tools or 10 fixed; and to approve the design. No CAD before that.
 
 ## Files to load
-- `docs/v7-compare.md`: all of it.
-- `docs/superpowers/specs/2026-12-26-v7c-design.md`: sections 3, 5 and 6. `D:/Repos/Type_0_CNC_v7G/docs/v7G-plan.md`: sections 1 to 3; its `v7G-cad-brief.md` section 3 for sizes.
-- `tools/twin/tool_deflection.py`: `chain()`; `D:/Repos/Type_0_CNC_v7G/tools/twin/v7g_deflection.py`: `chain_v7g()`.
+- `docs/v7-compare.md`: all of it. It holds Gemini's reply in short: do not load the full text again.
+- `docs/superpowers/specs/2026-12-26-v7c-design.md`: sections 3, 5 and 6 only.
+- For the fit: `tools/fusion/v7c_rollers.py` lines 1 to 40 and `v7c_rack.py` lines 1 to 25. Not `tool_deflection.py`, `v6_z_stiffness.py` or v7G's plan: they are long and already used.
 
 ## Already known (don't re-investigate)
+- The stiffness table, and that the bed and a 1605 Z screw hardly change it. A new case is one line in `V` (and in `SOLID`) of `tools/twin/v7_stiffness.py`.
+- v7C is £1.58 over £5,500 today, so every addition needs a saving. Money that can be freed: rack -82 (guess), bellows -16 (guess). The 7I96S (-110, estimate) costs a new safety setup.
 - `python -X utf8 tools/v7_compare.py` prints every line where the two price lists differ.
 - v7G's files are Gemini's: read only. Its Fusion scripts are not committed. One writer at a time.
 - Owner approved in the v7G plan: bolted steel bed, tube rollers, fixed 10-tool rack, DFU1605 on all axes, Mesa 7I96S. Owner approved for v7C: D-549 to D-552. D-553 to D-558 not seen yet.
-- `tools/v7c_check.py` needs Fusion open and about 4 minutes: run it in the background, only after a change to the model.
-- Never move hole faces with `moveFeatures`: it crashed Fusion.
 - `git commit` needs `-c user.name=Claude -c user.email=noreply@anthropic.com`. Never commit the owner's `*.step` files or `.superpowers/`.
 
 ## Done when
