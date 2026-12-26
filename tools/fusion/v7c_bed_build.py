@@ -4,33 +4,6 @@ REPLACED = {"Y tubes: the bed has them with M8 holes": [0, 3], "tub walls: the b
             "rack cylinder mounts: the bed has them cut flat at Z 140": [215, 216, 217, 218]}
 
 BUILD = r'''
-def prism(w, h, r, z0, z1):
-    """Upright bar centred on the origin, w in X, h in Y, corner radius r."""
-    b = box(-w/2, w/2, -h/2+r, h/2-r, z0, z1)
-    return join(b, box(-w/2+r, w/2-r, -h/2, h/2, z0, z1), *[rod(sx*(w/2-r), sy*(h/2-r), z0, z1, 2*r) for sx in S2 for sy in S2])
-
-def lay(b, axis, u, v, sign=1):
-    """Turns an upright bar so that its Z runs along +-X (u, v = Y, Z) or +-Y (u, v = X, Z)."""
-    m = adsk.core.Matrix3D.create()
-    if axis == "X": o, x, y, z = P(0, u/10, v/10), V(0, sign, 0), V(0, 0, 1), V(sign, 0, 0)
-    else:           o, x, y, z = P(u/10, 0, v/10), V(-sign, 0, 0), V(0, 0, 1), V(0, sign, 0)
-    m.setWithCoordinateSystem(o, x, y, z); assert T.transform(b, m); return b
-
-def tube(s, t, a0, a1): return cut(prism(s, s, 2*t, a0, a1), prism(s-2*t, s-2*t, t, a0-1, a1+1))
-
-def cap(s, t, end, flange):
-    """Printed end cap: flange outside the end, a hollow plug 10 deep with 0.3 of play all round."""
-    i = s - 2*t - 0.6
-    return cut(join(prism(s, s, 2*t, end, end+flange), prism(i, i, t, end-10, end)), prism(i-5, i-5, max(t-2.5, .5), end-11, end))
-
-def hexagon(x, y, af, z0, z1):
-    b = None
-    for k in range(3):
-        a = math.radians(60*k); q = T.createBox(adsk.core.OrientedBoundingBox3D.create(P(x/10, y/10, (z0+z1)/20), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0), af/10, 5, (z1-z0)/10))
-        if b is None: b = q
-        else: assert T.booleanOperation(b, q, B.IntersectionBooleanType)
-    return b
-
 def holder(x0, x1, y0, y1, floor, wall, nuts, posts):
     """Printed table inside a tube: holds nuts up against the top wall. wall = underside of that wall."""
     b = box(x0, x1, y0, y1, wall-16, wall-.5)
@@ -79,7 +52,7 @@ def run(_context):
         b = lay(tube(60, 4, RY0, RY1), "Y", s*RX, 110); at = [(s*RX+q*14, yc) for q in S2 for yc in CROSS[2:]]
         cut(b, *[rod(x, y, 78, 86, 9) for x, y in at], *[rod(x, y, 134, 142, 14) for x, y in at],
             *[rod(s*RX, 351+60*k, 134, 142, 3.3) for k in range(6)],                        # M4, rail 350 long: six holes, 25 from each end (D-520)
-            *[rod(s*x, y, 134, 142, 4.2) for x in (195, 231.5) for y in (335, 655)])         # M5, cylinder mounts, as v6.1
+            *[rod(s*x, y, 134, 142, 4.2) for x, y in MOUNT])                                  # M5, cylinder mounts
         put("Rack riser %s, 60x60x4, 360 long" % side, b)
         put("Cap 60x60x4, rack riser %s, rear" % side, lay(cap(60, 4, RY1, 2), "Y", s*RX, 110), "white")
         put("Cap 60x60x4, rack riser %s, front" % side, lay(cap(60, 4, -RY0, 2), "Y", s*RX, 110, -1), "white")
@@ -97,7 +70,14 @@ def run(_context):
 
     # rack cylinder mounts: the legs that hung beside the casting are cut off at Z 140
     for n, what in (("Body1 (47)", "left front"), ("Body2 (17)", "left rear"), ("Body3 (11)", "right front"), ("Body4 (9)", "right rear")):
-        put("Rack cylinder mount %s, flat at Z 140" % what, cut(old(n), box(-250, 250, 300, 700, 100, 140)))
+        s, y = (-1 if "left" in what else 1), (332.5 if "front" in what else 655)
+        b = join(cut(old(n), box(-250, 250, 300, 700, 100, 140)), *[rod(s*x, 335 if y < 400 else y, 140, 197, 5.7) for x in (195, 231.5)])   # v6.1's holes filled, drilled again
+        for x in (195, 228):
+            cone = T.createCylinderOrCone(P(s*x/10, y/10, 19.35), .25, P(s*x/10, y/10, 19.61), .51)
+            cut(b, rod(s*x, y, 139, 198, 5.5), cone, rod(s*x, y, 196.1, 198, 10.2))
+            c = T.createCylinderOrCone(P(s*x/10, y/10, 19.35), .25, P(s*x/10, y/10, 19.6), .5)
+            put("Screw M5x60 countersunk, cylinder mount %s, X %d" % (what, s*x), join(rod(s*x, y, 136, 193.6, 5), c))
+        put("Rack cylinder mount %s, flat at Z 140" % what, b)
 
     # bolts, washers, nuts (plain shapes, no thread): ISO 4017, 7089, 4762, 4032
     k = 0

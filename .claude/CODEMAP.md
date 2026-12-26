@@ -45,9 +45,9 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (121 files)  # calc scripts, BOM generators, hook
+tools/  (125 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (47 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (51 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
   twin/  (18 files)
 ```
@@ -243,13 +243,18 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   run(_c)
 - `tools/fusion/v6_zplate_15.py` (197) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
   design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink(), pocket()
-- `tools/fusion/v7c_bed_build.py` (136) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
-- `tools/fusion/v7c_bed_cad.py` (142) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
+- `tools/fusion/v7c_bed_build.py` (116) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
+- `tools/fusion/v7c_bed_cad.py` (111) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
 - `tools/fusion/v7c_boxes.py` (36) Exports the box, volume and visibility of every body of an open Fusion document (read-only), millimetres.  
   export(out, doc)
 - `tools/fusion/v7c_hide.py` (53) Type_0_v7C, CAD task 2: hides (never deletes) what v7C drops from v6.1, and marks each body with the reason.  
   hide(drop)
+- `tools/fusion/v7c_lib.py` (128) Shared by the v7C drawing scripts: text that runs inside Fusion before each of them (COMMON), and two small he  
+  say(message)
+- `tools/fusion/v7c_plates.py` (153) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
+- `tools/fusion/v7c_rack.py` (148) Type_0_v7C, CAD task 6: the tool rack without bent sheet (design section 3.4), component "Tool rack (v7C)".
+- `tools/fusion/v7c_save.py` (17) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
 - `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
 - `tools/gen_phase1_cost.py` (27) Regenerate docs/phase1-cost.md from docs/bom.csv: cost by order (all lines, D-533).

@@ -7,54 +7,17 @@ Millimetres, machine coordinates of Type_0_v6.1. Tube corners: EN 10219 (cold fo
 Thread holes are drawn at the tap drill size, like the rest of the model, so a screw overlaps the metal it bites into.
 Joints are steel on steel: the floor sheet has an opening round each riser, so no plastic is clamped and every v6.1 height stays."""
 import json, pathlib, sys
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "tools" / "twin"), str(ROOT / "tools" / "fusion")]
-from fusion_export import Fusion
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from v7c_lib import COMMON as LIB, Fusion
 
-COMMON = r'''
-import adsk.core, adsk.fusion, json, math, time
-P, V, B = adsk.core.Point3D.create, adsk.core.Vector3D.create, adsk.fusion.BooleanTypes
-T = adsk.fusion.TemporaryBRepManager.get()
+COMMON = LIB + r'''
 CROSS = [85, 285, 385, 590]              # Y centres of the cross tubes
 YB = [345, 385]                          # X of the bolts into a Y tube, both sides; 20 each side of the cross tube centre in Y
 PR = [125, 200]                          # X of the bolts of a plate riser, both sides; 14 each side of its centre in Y
 RX, RY0, RY1 = 210, 326, 686             # rack risers: X centre, ends in Y
 LEAD = [35, 145]                         # Y of the motor lead holes in the Y tubes (145 was 112: over cross tube 1)
+MOUNT = [(x, y) for x in (195, 228) for y in (332.5, 655)]     # M5 of the printed rack cylinder mounts, both sides (v6.1: X 231.5 on the riser's round corner, Y 335 too near the recess)
 BED = "Bed (v7C)"
-S2 = (-1, 1)
-
-def design():
-    app = adsk.core.Application.get()
-    doc = next(d for d in app.documents if d.name.split(" v")[0] == "Type_0_v7C")
-    return doc, adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
-
-def box(x0, x1, y0, y1, z0, z1):
-    return T.createBox(adsk.core.OrientedBoundingBox3D.create(P((x0+x1)/20, (y0+y1)/20, (z0+z1)/20), V(1,0,0), V(0,1,0), (x1-x0)/10, (y1-y0)/10, (z1-z0)/10))
-
-def rod(x, y, z0, z1, d):
-    return T.createCylinderOrCone(P(x/10, y/10, z0/10), d/20, P(x/10, y/10, z1/10), d/20)
-
-def join(a, *bs):
-    for b in bs: assert T.booleanOperation(a, b, B.UnionBooleanType)
-    return a
-
-def cut(a, *bs):
-    for b in bs: assert T.booleanOperation(a, b, B.DifferenceBooleanType)
-    return a
-
-def common(a, b):
-    """Volume both bodies fill, mm3."""
-    c = T.copy(a)
-    try: ok = T.booleanOperation(c, b if b.isTemporary else T.copy(b), B.IntersectionBooleanType)
-    except Exception: return 0.0
-    return c.volume * 1000 if ok and c.faces.count else 0.0
-
-def lim(b):
-    p, q = b.boundingBox.minPoint, b.boundingBox.maxPoint
-    return [p.x*10, q.x*10, p.y*10, q.y*10, p.z*10, q.z*10]
-
-def near(a, b, gap=-0.01):
-    return all(a[2*k] < b[2*k+1] + gap and b[2*k] < a[2*k+1] + gap for k in range(3))
 '''
 
 CHECK = COMMON + r'''
@@ -73,7 +36,7 @@ def run(_context):
     bed = {b.name: b for b in comps[BED].bRepBodies}; L = {n: lim(b) for n, b in bed.items()}
     # 1. what must be there, and what carries what
     for stem, n in (("Cross tube", 4), ("Plate riser", 2), ("Rack riser", 2), ("Y tube", 2), ("Floor", 1), ("Cap", 16), ("Bolt M8x16", 32), ("Washer M8", 32),
-                    ("Screw M8x20", 24), ("Nut M8", 32), ("Tub", 4), ("Rack cylinder mount", 4), ("Nut holder", 12), ("Sand plug", 8)):
+                    ("Screw M8x20", 24), ("Nut M8", 32), ("Tub", 4), ("Rack cylinder mount", 4), ("Screw M5x60", 8), ("Nut holder", 12), ("Sand plug", 8)):
         k = sum(x.startswith(stem) for x in bed)
         if k != n: bad.append("%s: %d drawn, %d wanted" % (stem, k, n))
     for n, l in L.items():
@@ -89,6 +52,7 @@ def run(_context):
                 pairs += 1; v = common(bed[a], bed[b])
                 if v > 1 and {a.split()[0], b.split()[0]} == {"Bolt", "Y"}: continue                    # thread in the Y tube
                 if v > 1 and "Nut M8" in (a[:6], b[:6]) and (screw(a) or screw(b)): continue            # thread in the nut
+                if v > 1 and a.startswith("Rack riser") and b.startswith("Screw M5x60"): continue       # thread in the riser's top wall
                 if v > 1: bad.append("overlap %s / %s: %.0f mm3" % (a, b, v))
     big = [min(l[0] for l in L.values()), max(l[1] for l in L.values()), min(l[2] for l in L.values()), max(l[3] for l in L.values()), min(l[4] for l in L.values()), max(l[5] for l in L.values())]
     for cn, c in comps.items():
@@ -107,6 +71,11 @@ def run(_context):
                     line = "%s: %s / %s: %.0f mm3" % (cn[:14], b.name[:52], n, v)
                     if later: known[later] = known.get(later, []) + [line]
                     else: bad.append(line)
+    for s in S2:
+        for x, y in MOUNT:
+            for n, z0, z1, d in (("Rack riser " + ("left" if s < 0 else "right") + ", 60x60x4, 360 long", 136, 140, 4.2), ("Rack cylinder mount %s %s, flat at Z 140" % ("left" if s < 0 else "right", "front" if y < 400 else "rear"), 141, 180, 5.5)):
+                w = wall(bed[n], "Z", (s*x, y), z0, z1, d/2)
+                if w < 3 or common(bed[n], rod(s*x, y, z0, z1, d-.1)) > .5: bad.append("M5 hole at X %d Y %.1f in %s: wall %.2f" % (s*x, y, n, w))
     # 3. tools: a 6 mm key straight down on every riser screw; nothing of the bed in the way (fixture plate and rail not on yet)
     for n in names:
         if n.startswith("Screw M8x20"):
