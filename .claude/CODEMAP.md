@@ -20,34 +20,34 @@ because they grow every session.
 ## Directory tree
 <!-- AUTO:tree -->
 ```
-.claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (324 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+.claude/  (6 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
+cad/  (325 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
     out/  (87 files)  # generated STEP/PNG/SVG/JSON from cad/v2 scripts
   v4/  (31 files)
     jlc-step/  (31 files)  # V4 per-part STEP for JLC quotes (task 29, on hold), README inside
-  v6/  (87 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
+  v6/  (88 files)  # jlc-step/ (V6 STEPs for JLC, README inside), print/ (P1S jigs, X-roller lid), mod_x_roller.py (X-roller data), mod_*_roller_jigs.py
   vendor/  (69 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (277 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (300 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
-  sketches/  (66 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (17 files)  # specs/ and plans/ (design docs and step plans, dated)
-  tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
+  sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
+  superpowers/  (28 files)  # specs/ and plans/ (design docs and step plans, dated)
+  tasks/  (29 files)  # one file per task + README.md (task table, rules, state)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (99 files)  # calc scripts, BOM generators, hook
+tools/  (114 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (41 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (43 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
-  twin/  (6 files)
+  twin/  (18 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -129,8 +129,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (235) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
-  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), home(joint, timeout), mdi(cmd, timeout), motors()
+- `linuxcnc/type0/sim/test_sim.py` (266) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), home(joint, timeout), mdi(cmd, timeout), motors(), check_on(label, on, ok)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
@@ -167,6 +167,10 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   move(dx_mm), turn_about_y(x_mm, z_mm), placed(t1, extra), run(_context)
 - `tools/fusion/v5_y_seats.py` (66) Y rail seats (V5 plan Task 7, bundle E2): the cured epoxy seat under each Y HGR20, as bodies. Run through fusi  
   run(_context)
+- `tools/fusion/v61_holes_right.py` (137) Type_0_v6.1: draws the missing holes and puts the wrong ones right (task 40, D-520; tables a and b of  
+  at(ax, t, uv), ring(ax, t, uv, r, n), shift(tmp, b, d), run(_context)
+- `tools/fusion/v6_add_screws.py` (62) Puts the screws, nuts and washers of Type_0_v6 that never reached Type_0_v6.1 into it (26 Dec 2026, D-518).  
+  main()
 - `tools/fusion/v6_atc_change_check.py` (213) Read-only checks of the gantry, splash tub and ATC cover in Type_0_v6 (high-priority fixes plan,  
   bodies(root, match), moved(body, dx, dy, dz), boxes_touch(a, b), overlap(a, b), report(ok, text), check_gantry(root), box(x0, x1, y0, y1, z0, z1), common(a, b), rack_s...
 - `tools/fusion/v6_bellows_265.py` (71) Side bellows 265 tall, folds 15 deep inwards (D-447, 12 Dec 2026). Run inside Fusion AFTER exec of  
@@ -260,14 +264,38 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
-- `tools/twin/hal_sim.py` (156) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
-  read_ini(path), parse(text, ini), class Hal, board_pins(text)
+- `tools/twin/casting_handling.py` (147) Casting: air under the steel plate (3.5), lifting and turning (3.8), coolant to the drain and the seam (3.9) o  
+  check(name, ok, text), air(), lift(), film(q, s, nu), water()
+- `tools/twin/cure_tent.py` (189) Curing tent: heat loss, warm-up, lag and self-heating of the V6.1 casting (docs/must-verify.md 3.7).  
+  ua(size, case, layers, wall_pir, floor_pir), rate(kin, T, a, cap), run(UA, pmax, mat, kin, raised, h_air, t_first, vent, dt, dx, adiabatic, cap, max_h), main()
+- `tools/twin/fastener_check.py` (209) Digital twin part 2: does every screw in Type_0_v6.1 fit its holes? (docs/must-verify.md 4.3 and 4.10)  
+  frame(a), points(q), probe(d, F, cache), judge(d, F, P), register(F, path), plant(d, F), main()
+- `tools/twin/fastener_counts.py` (113) Digital twin part 2: screws, nuts and washers needed against the parts list (docs/must-verify.md 4.10).  
+  bought(), needed(F), unregistered(d, F, used), table(N0, N1, T, P, U, src, joints, verbose), main()
+- `tools/twin/fasteners.py` (134) Digital twin part 2: finds every screw, stud, nut and washer in Type_0_v6.1 by its shape (D-513).  
+  off_axis(p, o, a), class Cyl, columns(b, hole, tol), nominal(d), recognise(b), load(path)
+- `tools/twin/fusion_export.py` (101) Digital twin part 2: exports every round face of the open Type_0_v6.1 from Fusion (read-only).  
+  class Fusion, main()
+- `tools/twin/hal_sim.py` (202) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
+  read_ini(path), fill_ini(l, ini), parse(text, ini), class Hal, board_pins(text)
+- `tools/twin/hm2_names.py` (203) Checks the names and nets of hm2.hal and the other real HAL files without a board.  
+  read_ini(path), replace_vars(l, ini), main(cfg, show)
+- `tools/twin/hole_check.py` (164) Digital twin part 2: every hole with no screw in it (docs/must-verify.md 4.10).  
+  class Hole, holes(b), fill(H, screws, B), size(h), sort_kinds(E, H, screwed), main()
 - `tools/twin/motors.py` (78) Motor torque against speed for X, Y and Z (docs/must-verify.md 1.4 and 2.1). Run: python -X utf8 tools/twin/mo  
   need(m, lead, force, j, up), at(name, rpm), main()
+- `tools/twin/mould_pressure.py` (145) Mould walls, formers and joints while the casting is tamped (docs/must-verify.md 3.4).  
+  check(name, ok, text), pull(d, l, k), side(d, l), bay(s, h, load, bottom, q, nx, nz, modes, terms), widest(h, load, q), main()
+- `tools/twin/plate_bow.py` (200) How far the steel base plate bows once the casting is bonded to it (docs/must-verify.md 3.6).  
+  solve(a, b), curvature(layers, beams), tube(), bow(strain, e, k, tp, plinth, tubes), strip(E1, t1, E2, t2, strain, L), parts(c), slip(c), bed(c, bolted), rigid(c), sof...
 - `tools/twin/power.py` (85) 48 V supply with braking, 13 A plug, heat in the electronics bay (docs/must-verify.md 2.2 to 2.4).  
   supply(), rectifier(p, r, l, c, cycles, dt), plug(), heat()
-- `tools/twin/safety_circuit.py` (299) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
+- `tools/twin/safety_circuit.py` (307) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
   hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
+- `tools/twin/tool_deflection.py` (237) How far the tool moves under load and where it may ring (docs/must-verify.md, line 4.7).  
+  bolt(d, As, grip, soft), comp(p, tr, ro), class Set, chain(soft, i, stick, rigid), static(soft, i, stick), mass(items, drop), modes(soft, i, rigid), source(n)
+- `tools/twin/tram_plate.py` (193) Tram plate (BOM M12) as a bending plate: how far it lets the tool tip move, by thickness.  
+  smear(x, z, t), class Plate, lines(h), disc(c, r0, r1), solve(t, E, nu, held, foot, h, tip, lever, footz), validate(), old(soft)
 - `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
   say(ok, text, bad), groups(pairs, ends), main()
 - `tools/v4_frame_stiffness.py` (549) V4 frame options (Task 2): mass and hand stiffness of the base tray and upright choices.  
@@ -298,6 +326,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   springs(tool, items), screw(root, length), z_axis(tool, drop), x_axis(tool), y_axis(tool), beam(tool), joint(tool, k)
 - `tools/v6_fluid_runs_sketch.py` (81) Plan-view sketch of the proposed coolant and air runs (D-451), from positions measured in Type_0_v6 v65.  
   box(ax, x0, x1, y0, y1, label, fc, ls, fs, ty), run(ax, pts, colour, ls), num(ax, x, y, n), main(out)
+- `tools/v6_hanging_loop.py` (94) Hanging cable loop for the Y axis instead of a cable chain (D-547): shape, tightest bend and clearance over 46  
+  shape(gap, L, EI, kg_m, guess), boxes(), nearest(X, Y, Z, names, Q), sweep(L, EI, dia, X, kg_m, sway), sketch(path)
 - `tools/v6_inboard_enclosure_sketch.py` (219) True-scale 3-view sketch comparing the compact inboard gantry-slot enclosure  
   add_rect(ax, x0, y0, x1, y1, fc, ec, lw, ls, alpha, hatch, zorder), dim_h(ax, x0, x1, y, label, color, off, fs), dim_v(ax, x, y0, y1, label, color, off, fs), build()
 - `tools/v6_monitor_console_sketch.py` (208) True-scale 3-view sketch of the 27-inch vertical (portrait) monitor (15 mm bezel)  

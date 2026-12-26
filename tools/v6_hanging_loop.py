@@ -1,4 +1,4 @@
-"""Hanging cable loop for the Y axis instead of a cable chain (D-546): shape, tightest bend and clearance over 460 travel.
+"""Hanging cable loop for the Y axis instead of a cable chain (D-547): shape, tightest bend and clearance over 460 travel.
 
 Each bundle is a 2D rod with weight and bending stiffness, clamped pointing straight down at both ends (fixed clamp at the rear of
 the right bay, moving clamp on the gantry in front of the X motor). Gaps are to the bounding boxes of version 9 of Type_0_v6.1

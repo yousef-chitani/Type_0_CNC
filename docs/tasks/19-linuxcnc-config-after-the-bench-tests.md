@@ -14,7 +14,7 @@
 1. Apply the measured ENA and ALM polarity, VFD parameters and minimum spindle rpm. Re-run `linuxcnc/type0/sim/test_sim.py` (26 checks). Do not change the e-stop chain or brake logic: report instead.
    **Before the first homing, check that `home-x`, `home-y`, `home-z` and `home-y2` all read false** (sensors are normally closed, D-448; a true signal sends Z down).
    **Written 25 Dec 2026 (D-496), not run:** Z `SCALE` 400, the four home inputs inverted, and all of point 2 except the travel and the measured `HOME_OFFSET`. X is sequence 1 and the Y pair is **-2**, not -1: with -1, X would be tied into the Y pair's final move (LinuxCNC manual, HOME_SEQUENCE).
-   **Still to do here:** `spindle.hal` needs the `hy_gt_vfd` driver for the GT drive (D-417); `VOLATILE_HOME = 1` on every joint; the "both dropped out" weld check (D-494) as an input.
+   **Still to do here:** `spindle.hal` needs the `hy_gt_vfd` driver for the GT drive (D-417); the travel limits. `VOLATILE_HOME` and the weld check are in (D-515, D-517).
 2. **Second Y motor (D-137, D-284, D-285).** The config was the old 3-joint machine. Change it to 4 joints, keeping Z as joint 2 so the brake and homing nets barely move:
    - `type0.ini`: `[KINS] KINEMATICS = trivkins coordinates=XYZY kinstype=BOTH`, `JOINTS = 4`; `[TRAJ] COORDINATES = XYZY`; add `[JOINT_3]` (Y2) as a copy of `[JOINT_1]`. Joint 0 X, 1 Y1, 2 Z, 3 Y2.
    - Homing: `HOME_SEQUENCE = -1` on `[JOINT_1]` and `[JOINT_3]` (negative = the two Y joints home together and square the gantry), X stays 1, Z stays 0. Each Y joint gets its own `HOME_OFFSET`, measured when the gantry is squared on the machine.

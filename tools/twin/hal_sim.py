@@ -26,6 +26,20 @@ def read_ini(path=CFG / "type0.ini"):
     return d
 
 
+INI_NAME = re.compile(r"\[([^\]]*)\](?:\(([^)]*)\)|([0-9A-Za-z._-]*))")
+
+
+def fill_ini(l, ini):
+    """[SEC]NAME and [SEC](NAME) as halcmd does it (halcmd.c:721-815): without round brackets, dots,
+    dashes and underscores belong to the name. A name that is not in the INI file stops LinuxCNC."""
+    def one(m):
+        k = m[1], m[2] if m[2] is not None else m[3]
+        if k not in ini:
+            raise ValueError(f"Ini variable '[{k[0]}]{k[1]}' not found, LinuxCNC stops here: {l}")
+        return ini[k]
+    return INI_NAME.sub(one, l)
+
+
 def parse(text, ini):
     """-> parts {name: (kind, personality)}, order [names], pin2sig, params {pin: value}"""
     parts, order, pin2sig, params = {}, [], {}, {}
@@ -34,7 +48,7 @@ def parse(text, ini):
         l = raw.split("#", 1)[0].strip()
         if not l:
             continue
-        l = re.sub(r"\[(\w+)\](\w+)", lambda m: ini.get((m[1], m[2]), m[0]), l)
+        l = fill_ini(l, ini)
         w = l.split()
         if w[0] == "loadrt" and w[1] in OUTS:
             if w[1] in seen_kind:
@@ -115,6 +129,11 @@ class Hal:
             elif kind == "wcomp":
                 x, a, b = (self._num(f"{n}.{k}") for k in ("in", "min", "max"))
                 o(n + ".out", a < x < b); o(n + ".under", x <= a); o(n + ".over", x >= b)
+            elif kind == "oneshot":      # LinuxCNC's default: starts on the rising edge, a new edge starts it again
+                was, left = getattr(self, "_shot", {}).get(n, (False, 0.0)); now = bool(self._num(n + ".in"))
+                left = self._num(n + ".width") if now and not was else left - self.dt
+                if not hasattr(self, "_shot"): self._shot = {}
+                self._shot[n] = (now, left); o(n + ".out", left > 0)
             else: raise NotImplementedError(kind)
 
 
@@ -147,8 +166,35 @@ if __name__ == "__main__":
     h.sig["r"] = False; h.step(); h.sig["r"] = True; h.step(); assert h.sig["q"]
     h.sig["f"] = True; h.step(); h.sig["f"] = False; h.step(); assert not h.sig["q"]   # stays latched
     ini = read_ini()
-    Hal((CFG / "machine.hal").read_text(encoding="utf-8"), ini)
-    ins, outs = board_pins((CFG / "hm2.hal").read_text(encoding="utf-8"))
+    # INI names: the form hm2.hal had until 26 Dec 2026 must fail, as it does in halcmd
+    old, new = "setp hm2_[HOSTMOT2]BOARD.0.watchdog.timeout_ns 5000000", "setp hm2_[HOSTMOT2](BOARD).0.watchdog.timeout_ns 5000000"
+    try:
+        parse(old, ini)
+        raise SystemExit("FAIL the old line without round brackets was accepted")
+    except ValueError as e:
+        assert "[HOSTMOT2]BOARD.0.watchdog.timeout_ns" in str(e), e
+    assert parse(new, ini)[3] == {"hm2_7i76e.0.watchdog.timeout_ns": "5000000"}
+    assert fill_ini("a [A]B-C_D b=[A](B).x", {("A", "B-C_D"): "1", ("A", "B"): "2"}) == "a 1 b=2.x"
+    print("PASS the old line [HOSTMOT2]BOARD.0. is refused, the new line [HOSTMOT2](BOARD).0. is accepted")
+    text = {f: (CFG / f).read_text(encoding="utf-8") for f in ("hm2.hal", "machine.hal", "spindle.hal", "sim/sim_hw.hal", "sim/sim_spindle.hal")}
+    real = parse("\n".join(text[f] for f in ("hm2.hal", "machine.hal", "spindle.hal")), ini)
+    parse("\n".join(text[f] for f in ("sim/sim_hw.hal", "machine.hal", "sim/sim_spindle.hal")), ini)
+    print("PASS every INI name in the real and the simulator HAL files is found")
+    # a lost network link: e-stop within 2 ms, and it stays until the signal is gone AND reset is pressed again
+    assert real[2]["hm2_7i76e.0.packet-error-exceeded"] == real[2]["fault-or.in-08"] == "link-lost"
+    h = Hal(text["machine.hal"], ini)
+    h.sig["machine-power-ok"] = True
+    h.sig["link-lost"] = True; h.step(); h.sig["link-lost"] = False      # a false alarm at start-up, then gone
+    for _ in range(3): h.step()
+    assert not h.sig["any-fault"]
+    h.sig["estop-reset"] = True; h.step(); assert h.sig["estop-ok"]      # does not block leaving e-stop
+    h.sig["estop-reset"] = False; h.step()
+    h.sig["link-lost"] = True; h.step(); h.step(); assert not h.sig["estop-ok"]
+    h.sig["estop-reset"] = True; h.step(); h.step(); assert not h.sig["estop-ok"]   # reset while the link is lost
+    h.sig["link-lost"] = False; h.step(); h.step(); assert not h.sig["estop-ok"]    # link back: still latched
+    h.sig["estop-reset"] = False; h.step(); h.sig["estop-reset"] = True; h.step(); assert h.sig["estop-ok"]
+    print("PASS lost link: e-stop in 2 cycles, latched; a short false alarm at start-up does not block reset")
+    ins, outs = board_pins(text["hm2.hal"])
     homes = {n: ins.get(n) for n in (0, 1, 2, 15)}
     ok = homes == {0: ("home-x", True), 1: ("home-y", True), 2: ("home-z", True), 15: ("home-y2", True)}
     print("PASS" if ok else "FAIL", "1.3 (part): the four home inputs are inverted and on the pins of electrical.md")
