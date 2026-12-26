@@ -114,7 +114,8 @@ net both-dropped-out <= hm2_[HOSTMOT2](BOARD).0.7i76.0.0.input-17
 net board-fault      <= hm2_[HOSTMOT2](BOARD).0.watchdog.has_bit
 # Network link lost: on after 5 lost packets in a row (5 ms). The driver then stops reading, so
 # has_bit above never comes on and every input keeps its last value. It stays on until LinuxCNC is
-# restarted (or: halcmd setp hm2_7i76e.0.io_error 0, then halcmd sets board-fault 0).
+# restarted. From the driver source, not tried: with the link back, halcmd setp hm2_7i76e.0.io_error 0,
+# then halcmd sets board-fault 0, then e-stop reset.
 net link-lost        <= hm2_[HOSTMOT2](BOARD).0.packet-error-exceeded
 
 # ---------------------------------------------------------------------------

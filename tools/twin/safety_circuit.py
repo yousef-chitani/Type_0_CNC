@@ -280,9 +280,10 @@ def main():
         jobs += [(v, f, w, "estop", {}) for f in fs for w in (T0, 2.3)] + [(v, f, 2.3, "pc", {}) for f in fs]
     with ProcessPoolExecutor(12) as ex:
         res = list(ex.map(job, jobs, chunksize=8))
-    verdict = {}
+    verdict, seen = {}, {}
     for v in VARIANTS:
         R, base = judge(v, [r for r in res if r["variant"] == v])
+        seen[v] = {(k, limit(x) or x) for k, bad in R.items() for x in bad}
         lim = {limit(x) for bad in R.values() for x in bad} - {None} if v == BEST else set()
         if v == BEST: R = {k: [x for x in bad if not limit(x)] for k, bad in R.items()}
         verdict[v] = R
@@ -292,9 +293,8 @@ def main():
             print(f"  {'FAIL' if bad else 'PASS'} {k}" + ("" if not bad else ": " + "; ".join(sorted(set(bad))[: None if verbose else 5]) + (f"; and {len(set(bad)) - 5} more" if len(set(bad)) > 5 and not verbose else "")))
     print("\nLimits of the recommended circuit, not cured:")
     for k in sorted(lims): print(f"  LIMIT {k}: {LIMITS[k]}")
-    passes = {k for k, bad in verdict[BEST].items() if not bad}
-    caught = all(any(verdict[v][k] for k in passes) for v in VARIANTS if v.startswith("wrong"))
-    print(f"\n{'PASS' if caught else 'FAIL'} each circuit that is wrong on purpose fails a rule the recommended one passes ({len(jobs)} runs)")
+    caught = all(seen[v] - seen[BEST] for v in VARIANTS if v.startswith("wrong"))   # an accepted limit both have does not count
+    print(f"\n{'PASS' if caught else 'FAIL'} each circuit that is wrong on purpose fails in a way the recommended one does not ({len(jobs)} runs)")
     a, b, best = (list(verdict)[i] for i in (1, 2, 4))
     print("\nLines of docs/must-verify.md")
     print("  NOTE 1.1 the circuit before D-515 could not start")
