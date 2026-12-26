@@ -129,8 +129,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `cad/v6/mod_y_roller_jigs.py` (167) PETG edge drill jigs for the V6 Mod Y-Roller plates (P2 step 1e; D-426, D-428).  
   box(x0, x1, y0, y1, z0, z1), jig(p), move(shape, rows), plate_in_jig(p, other_edge), check(name, p, j), main()
 - `linuxcnc/type0/sim/make_sim_ini.py` (34) Write ../type0_sim.ini from ../type0.ini, swapping the hardware HAL files for the
-- `linuxcnc/type0/sim/test_sim.py` (183) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
-  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), mdi(cmd, timeout)
+- `linuxcnc/type0/sim/test_sim.py` (266) Checks the Type 0 config in the simulator. Start LinuxCNC first:  
+  hal(cmd), sig(name), pin(name), check(label, ok), wait(cond, timeout), machine_on(), home(joint, timeout), mdi(cmd, timeout), motors(), check_on(label, on, ok)
 - `tools/atc_carrier_stiffness.py` (63) ATC front carrier: hand estimate of fork displacement at the pickup (D-303, D-304).  
   cant(EI, L), fk12_tilt(k_theta), report(name, parts)
 - `tools/bellows_height_sketch.py` (45) Sketch for the owner: 245 against 265 tall side bellows, to scale (sizes read from Type_0_v6, 12 Dec 2026).  
@@ -258,13 +258,13 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   convert(path)
 - `tools/task28_sketches.py` (147) Task 28 sketches: Z and X motor belt folds, and the footprint comparison.  
   svg(w, h, body, vb), rect(x0, y0, x1, y1, fill, stroke, dash, label, ls, op), text(x, y, t, size, anchor, color), line(x0, y0, x1, y1, color, w, dash), z_fold(), x_fol...
-- `tools/twin/hal_sim.py` (146) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
+- `tools/twin/hal_sim.py` (156) Runs the logic of the real LinuxCNC HAL files (linuxcnc/type0/) without LinuxCNC.  
   read_ini(path), parse(text, ini), class Hal, board_pins(text)
 - `tools/twin/motors.py` (78) Motor torque against speed for X, Y and Z (docs/must-verify.md 1.4 and 2.1). Run: python -X utf8 tools/twin/mo  
   need(m, lead, force, j, up), at(name, rpm), main()
 - `tools/twin/power.py` (85) 48 V supply with braking, 13 A plug, heat in the electronics bay (docs/must-verify.md 2.2 to 2.4).  
   supply(), rectifier(p, r, l, c, cycles, dt), plug(), heat()
-- `tools/twin/safety_circuit.py` (302) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
+- `tools/twin/safety_circuit.py` (299) Safety circuit of docs/electrical.md section 2 in every fault state (docs/must-verify.md 1.1, 1.2).  
   hal_texts(o), circuit(o), class Net, run(variant, fault, when, scen, t1, t2, end), faults(o), limit(text), job(a), judge(variant, rs), main()
 - `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
   say(ok, text, bad), groups(pairs, ends), main()
@@ -345,7 +345,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Mod X-Roller plates/holes/fasteners data → `cad/v6/mod_x_roller.py:49`
 - Mod X-Roller edge jigs: per-jig table → `cad/v6/mod_x_roller_jigs.py:56`
 - Mod X-Roller port into Type_0_v6: kept/hidden lists → `tools/fusion/v6_mod_x_roller_port.py:27`
-- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:117`
+- LinuxCNC joints (X, Y, Z) → `linuxcnc/type0/type0.ini:120`
 - LinuxCNC HAL file list → `linuxcnc/type0/type0.ini:63`
 - LinuxCNC Mesa board config → `linuxcnc/type0/type0.ini:53`
 - Sim checks → `linuxcnc/type0/sim/test_sim.py:27`

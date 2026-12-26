@@ -29,18 +29,45 @@ setp sim-home-y.home-pos 15
 setp sim-home-z.home-pos 5
 # Y2 trips 1 mm after Y1, as on a gantry that starts out of square
 setp sim-home-y2.home-pos 16
-net home-x sim-home-x.home-sw
-net home-y sim-home-y.home-sw
-net home-z sim-home-z.home-sw
-net home-y2 sim-home-y2.home-sw
+
+# Broken home sensors, one lut5 per joint: home = (switch and not stuck-clear) or stuck-on
+#   halcmd sets stuck-on-z 1     always "on target" (broken wire, unplugged or no 24 V)
+#   halcmd sets stuck-clear-z 1  never "on target"
+# (Moving sim-home-*.home-pos cannot do this: a negative value turns the switch round.)
+loadrt lut5 names=sim-sw-x,sim-sw-y,sim-sw-z,sim-sw-y2,sim-dropped-out
+addf sim-sw-x  servo-thread
+addf sim-sw-y  servo-thread
+addf sim-sw-z  servo-thread
+addf sim-sw-y2 servo-thread
+setp sim-sw-x.function  0xCE
+setp sim-sw-y.function  0xCE
+setp sim-sw-z.function  0xCE
+setp sim-sw-y2.function 0xCE
+net switch-x  sim-home-x.home-sw  => sim-sw-x.in-0
+net switch-y  sim-home-y.home-sw  => sim-sw-y.in-0
+net switch-z  sim-home-z.home-sw  => sim-sw-z.in-0
+net switch-y2 sim-home-y2.home-sw => sim-sw-y2.in-0
+net stuck-on-x  => sim-sw-x.in-1
+net stuck-on-y  => sim-sw-y.in-1
+net stuck-on-z  => sim-sw-z.in-1
+net stuck-on-y2 => sim-sw-y2.in-1
+net stuck-clear-x  => sim-sw-x.in-2
+net stuck-clear-y  => sim-sw-y.in-2
+net stuck-clear-z  => sim-sw-z.in-2
+net stuck-clear-y2 => sim-sw-y2.in-2
+net home-x  sim-sw-x.out
+net home-y  sim-sw-y.out
+net home-z  sim-sw-z.out
+net home-y2 sim-sw-y2.out
 
 # Inputs from the cabinet (start values are set in sim_init.hal, loaded last)
 newsig machine-power-ok bit
-# "Both contactors dropped out" is simply the opposite here (lut5 as a NOT: machine.hal loads "not")
-loadrt lut5 names=sim-dropped-out
+# "Both contactors dropped out" (IN17) is the opposite here, or wrong on purpose:
+#   halcmd sets in17-wrong 1     with the power off: a welded contactor
 addf sim-dropped-out servo-thread
-setp sim-dropped-out.function 1
+setp sim-dropped-out.function 0x9
 net machine-power-ok => sim-dropped-out.in-0
+net in17-wrong       => sim-dropped-out.in-1
 net both-dropped-out sim-dropped-out.out
 newsig alarm-x bit
 newsig alarm-y bit
