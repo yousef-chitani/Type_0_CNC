@@ -6,6 +6,14 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 27 Dec 2026 (133rd session, task 44): printed roller end caps, thicker front rack mounts, all final parts visible (D-561)
+- **Done:** the owner's three wishes are drawn in `Type_0_v7C` version 15: PrintNC's printed end caps instead of the steel plates, 3.75 mm of plastic beside the front cylinder mounts' screws, every final part visible (2,006 shown, 556 replaced ones hidden). All 15 checks pass. Total £5,488.39, £11.61 left.
+- **What the caps cost:** tool moves 12 % less than in v7C, not 19 %; 8 % if the rods work loose (calculated). The owner chose them knowing they are printed; do not propose the steel plates again.
+- **Follows from it:** fixture plate 450 x 277, work area at Y 55 to 305, front row tools Ø36 again. The owner has been told and has not answered. No answer either on D-560's nose range, 35.5 to 255.5.
+- **New:** `tools/fusion/v7c_caps.py` (makes the caps, files in `cad/v7c/print/`), `tools/fusion/v7c_show.py` (visibility), check `shown`; `tools/v7c_travel.py` now folds the bellows and checks the work area beside the rack.
+- **Not proved:** the caps in print and their hold on the rods, LiMo's parts against their drawings, stiffness of the bolted joints, the plate's price at 277, anything measured. The video of 26 Dec still shows the steel plates.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: the owner's answers and LiMo; then the bolted joints. No steel before that.
+
 ## 26 Dec 2026 (132nd session, task 44): final v7 drawn, all checks pass; five changes to the approved design (D-560)
 - **Done:** `Type_0_v7C` version 14 holds the final v7: closed Y and X rollers, 400 Z rails, blocks 80 apart, 15 mm tram plate, rack stroke 158.3. Every v7C check passes on solids. Total £5,499.02.
 - **Changed against the approved design:** the clamp and the coolant ring stay as in v7C, because lower the ring hits the rack cover at the 7 rear tools. So the head goes 6.5 up, not 17: nose 35.5 to 255.5, not 46 to 266. Tool moves 19 % less than in v7C, not 22 % (calculated). X end plates 80 high, tram blocks just over the clamp. All in the design's section 11.
@@ -13,14 +21,6 @@
 - **New tools:** `tools/v7c_change.py` (tool change with the whole machine, 11 s). `tools/twin/fusion_export.py` no longer loses Fusion's print output after many scripts.
 - **Not proved:** LiMo's parts against their drawings, stiffness of the bolted joints, anything measured. The roller tubes must be filed to 153 and 159.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: the owner looks at D-560 and asks LiMo; then the bolted joints. No steel before that.
-
-## 26 Dec 2026 (131st session, task 44): final v7 approved with 14 sliding tools, price list done, CAD next
-- **Done:** `docs/superpowers/specs/2026-12-26-v7-final-design.md`: v7C with closed Y and X rollers, Z blocks 80 apart on 400 rails, the clamp 10.5 lower on the spindle, the head 17 higher, a 15 mm tram plate if it fits. Tool moves 19 to 22 % less than in v7C (calculated, not measured). Total £5,499.03 with the three BF12 risers in steel; no reserve.
-- **Matrix** (`tools/v7_matrix.py`): final 7.16, v7C 6.50, v7G 5.60 of 10; wins every time when the weights vary by up to half.
-- **Finds:** the mix of the last session does not fit (rails hit the rack cover, block screws land on the clamp's screws); v7G's rack lid cannot open; v7G's own script reaches 2 to 16 %, not 22 %; LiMo's Z set holds two bearings nothing uses.
-- **Approved by the owner** ("Approve, 14 sliding", D-559). `docs/v7c/budget.csv` holds the final v7: £5,499.02, check passes. `docs/requirements.md` has the new nose range beside v6's.
-- **Not done:** nothing drawn, no solid check, only boxes (design section 7); Fusion and `docs/bom.csv` not changed; nothing bought. The memory's page does not say new: confirm before buying.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`: draw the rollers with end plates and rods in `Type_0_v7C`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

@@ -4,7 +4,7 @@ The V4 version (fixed gantry) is in git history, commit `a003892`. "Measured" me
 
 | Item | Requirement | Notes |
 |---|---|---|
-| Work area | **400 × 250** in X and Y (`D-79`, `D-344`) | Fixture plate 450 × 280 × 25 takes keyboard cases from 40 % to 1800 layout (`D-385`) |
+| Work area | **400 × 250** in X and Y (`D-79`, `D-344`) | Fixture plate 450 × 280 × 25 takes keyboard cases from 40 % to 1800 layout (`D-385`). **v7: plate 450 × 277, work area at Y 55 to 305 in the model** (`D-561`) |
 | Axis travel | **X 450, Y 450 nominal; Z 220** (`D-388`) | X and Y are the model's `XCuttingArea` and `YCuttingArea`; real travel between stops is not checked yet. Y includes reaching the tool rack |
 | Nose above plate | **29 to 249** (`D-393`); **v7: 35.5 to 255.5** (`D-560`) | With the Jianken JGL-80 ATC spindle (`D-414`). v7: drawn, 46 to 266 (`D-559`) did not fit |
 | Materials | Aluminium, brass, mild and alloy steel | Small, high-precision parts |

@@ -1,7 +1,7 @@
 # Final v7: v7C, stiffened
 
-**State: approved by the owner with 14 sliding tools (26 Dec 2026, D-559). Drawn in `Type_0_v7C`, all checks pass (D-560); nothing ordered.**
-**What is drawn differs in five places: section 11. Where another section disagrees, section 11 is right.**
+**State: approved by the owner with 14 sliding tools (26 Dec 2026, D-559). Drawn in `Type_0_v7C`, all checks pass (D-560, D-561); nothing ordered.**
+**What is drawn differs: sections 11 and 12. Where sections disagree, the later one is right: 12, then 11.**
 Owner's task: the best of v7C and v7G, most performance inside £5,500. How it was compared: `docs/v7-compare.md`.
 
 ## 1. In short
@@ -142,6 +142,8 @@ Order of building: nut and screw into the roller, bolt the nut, then slide the f
 Two of its figures rest on a slip in Claude's message (tram plate 17 higher; it is 6.5) and on v7G's shorter coolant ring (25, ours is 72): corrected above.
 
 ## 11. As drawn (D-560)
+**Section 12 is newer (D-561): roller ends, front cylinder mounts, front row tools, fixture plate, price.**
+
 `Type_0_v7C` version 14. `python -X utf8 tools/v7c_check.py` passes all 14 checks, on solids.
 
 | # | Design | Drawn | Why |
@@ -159,3 +161,25 @@ Two of its figures rest on a slip in Claude's message (tram plate 17 higher; it 
 - **Travel 452 x 452 x 220:** 162 pairs of parts come close and are clear on solids. 28 pairs meet as they did in v6.1: tool holder or coolant ring down onto the parked rack, its cover and cylinder mounts, or the front tub wall. LinuxCNC's limits must prevent that.
 - **Rods as drawn:** Y at Z 290, below at 275 on the home sensor's side and 245 on the other; X at Z 472 and 508.
 - Room below the lower rail ends and the vise is as in section 7. If the 15 mm bar must go: `TT = 12` in `tools/fusion/v7c_lib.py`, then `build` again.
+
+## 12. After the owner looked at it (D-561)
+`Type_0_v7C` version 15. `python -X utf8 tools/v7c_check.py` passes all 15 checks. The owner asked for three things: PrintNC's printed end caps instead of the steel plates, thicker front rack cylinder mounts, and every final part visible.
+
+| What | Section 11 | Now | Why |
+|---|---|---|---|
+| Y roller ends | 4 steel plates, tubes 153 | **4 printed caps, tubes 150,** same 8 rods M6 x 180 | the owner's choice; the cap is 7.5 thick outside the tube, the plate was 6 |
+| X roller ends | 2 steel plates, 4 rods, tube 159 | **2 printed caps pressed in, tube 163,** no rods | PrintNC's X cap is made to press in; 4 outside |
+| Front rack cylinder mounts | 2.25 of plastic beside the screws, heads break out at the front edge | **3.75 beside the screws, at least 3 round the heads** | they looked thin to the owner, and were |
+| Fixture plate | 450 x 280 x 25 | **450 x 277 x 25,** 3 off the rear edge, no hole lost | room for the thicker mounts |
+| Rack risers | 360 long | 363 | they reach to the plate's new edge |
+| Work area 400 x 250 | Y 60 to 310 | **Y 55 to 305** | the mounts' lip starts at Y 321.4 and the tool holder is Ø30 |
+| Front row tools hanging more than 48 below the nose | at most Ø30 | **at most Ø36,** as in D-435 | follows from the new mounts |
+| Front doors | drawn 6 thick | drawn 4 thick, as bought | the drawing was behind the price list |
+
+- **PrintNC's caps, changed** (`tools/fusion/v7c_caps.py`, from its V4.0.33 file). Y, "Y 1610 Fill Plate": plug 71 wide for our 4 mm wall, its six M5 holes filled, six M6 holes for our rods, room for screw heads and nuts. One part does for all four ends, so two of its holes stay empty on each. X, "XGantry Endcap": a slot for the ball screw, left and right mirrored.
+- **Print:** `cad/v7c/print/` as STL and STEP: `roller_cap_y` four times, `roller_cap_x_left` and `roller_cap_x_right` once each. About 460 g of PETG if solid.
+- **Stiffness, calculated: 61.5 µm, 12 % less than v7C** (section 3's method). With steel plates it was 56.5 and 19 %; v6.1 is 67.7. If the Y rods work loose: 64.5 and 8 %. How well rods hold printed caps is assumed, not known. PETG creeps, so retighten the rods after the first weeks and look at them now and then.
+- **Money: £5,488.39,** £10.63 less than before and £11.61 under the limit. The fixture plate is still priced at 280; 277 was not asked.
+- **Visible:** 2,006 parts of the final design; 556 replaced ones stay hidden (`tools/fusion/v7c_show.py`, check `shown`).
+- **For LinuxCNC's limits:** in the two rear corners of the work area the last 1.7 mm of Z would put the nose on the rack cover's four front M3 screws (8.2 in v6.1). Everywhere else the work area is free down to the lowest nose. The 28 pairs of section 11 stay.
+- **Not proved:** the caps in print, their hold on the rods, anything measured.
