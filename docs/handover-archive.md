@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 28 Dec 2026 (135th session, task 44): enclosure from first principles, approved, plan written (D-563)
+- **Done:** the owner asked to hide the enclosure and rebuild it: shield the mechanics and electronics, easy access to fixturing and maintenance, X motor folded. Design: `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`, sketch `docs/v7c/enclosure_concept.png`. **Approved with the motor folded, cap £5,514. Nothing drawn.** Plan: `docs/superpowers/plans/2026-12-28-v7-enclosure.md`.
+- **In Fusion:** "Enclosure (v7C)" and "Enclosure (smaller)" are switched off in `Type_0_v7C`, not deleted and **not saved** (version 16 still shows them). While they are off, the checks `shown` and `whole` will report it; they were not run.
+- **Found:** the X motor fits behind the screw and outside the wet cell; the enclosure becomes 950 wide, not 885, because of the Y cable loops. £5,513.71, £13.71 over the cap; without the fold £5,497.89.
+- **Not done:** prices read again (Antigravity was not running); everything in the design's section 8.
+- **Exact next step:** Task 1 of the plan, the folded X motor. The kit's motor is the one in the model (body 122, checked). The cut list waits for it: X screw, riser, one more plate.
+
 ## 28 Dec 2026 (134th session, task 44): clean numbers, bolted joints, v7's own order list (D-562)
 - **Done:** the owner approved D-560 and D-561 and asked for clean numbers: nose 35 to 255, fixture plate 450 x 275, drawn in `Type_0_v7C`. Behind Y 290 the nose stops at 38 (coolant ring against the rack cover's front screws). All v7C checks pass.
 - **Bolted joints:** 62.1 µm at 200 N, not 61.5; nothing slips at 1,000 N (calculated). `tools/twin/v7_joints.py`, design section 13. **Steel may be ordered in the order week.**

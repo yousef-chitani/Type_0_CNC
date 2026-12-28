@@ -59,6 +59,55 @@ Sheet: rear panel 732x881; roof 910x732; left cover side 910x583 (X -435 to -432
 
 Doors: two leaves 776x323x4, hinges on the left post and between the leaves, catch and interlock at the right post. Hidden: locker, its lid, struts and triangles.
 
+### Task 2, corrected positions (28 Dec 2026, 137th session): use these, not the two paragraphs above
+Calculated on boxes outside Fusion, **not drawn and not checked on solids**. They touch neither each other nor any part of the machine or console; they do meet cables and the cable hood, which Task 3 moves. White parts fit two sheets (77 %), CLS 38x63 fits ten lengths (22.1 m).
+
+Why the plan's positions fail:
+- The control panel's switches and sockets fill X 439 to 557, Y -97 to -41, Z 78 to 160. The right front post and the console post ran through them.
+- The left front post ran into the belt cover lid of Y1 (X -405, Y -40).
+- The cell posts reach X +-388, so covers 910 long run into them. The covers are shorter, with small fixed caps at the corners.
+- The right door could not swing past a console post in front of it. It ends at Y -30 now.
+
+Unchanged from `BOXES`: four cell posts, side top rails, middle rails, front and rear kerbs, upper inner walls, cheeks.
+
+| Part | X | Y | Z |
+|---|---|---|---|
+| stub left front low | -432 to -388 | -97 to -59 | 0 to 63 |
+| stub left front high | -432 to -388 | -97 to -59 | 517 to 580 |
+| post left rear | -432 to -394 | 744 to 807 | 0 to 542 |
+| post right front | 449 to 512 | -38 to 0 | 0 to 542 |
+| post right rear | 449 to 512 | 769 to 807 | 0 to 542 |
+| console post | 569 to 607 | -97 to -34 | 0 to 580 |
+| rail right flat | 449 to 512 | -38 to 807 | 542 to 580 |
+| rail console front | 388 to 569 | -97 to -59 | 517 to 580 |
+| top front | -366 to 366 | -97 to -34 | 843 to 881 |
+| top rear | -366 to 366 | 744 to 807 | 843 to 881 |
+| kerb console front | 388 to 569 | -97 to -59 | 0 to 63 |
+| kerb rear right | 388 to 449 | 769 to 807 | 0 to 63 |
+| kerb right | 474 to 512 | 0 to 769 | 0 to 63 |
+| sheet: rear panel | -366 to 366 | 807 to 810 | 0 to 881 |
+| sheet: roof | -366 to 366 | -100 to 810 | 881 to 884 |
+| sheet: left cover side | -435 to -432 | -100 to 810 | -20 to 583 |
+| sheet: left cover top | -432 to -363 | -58 to 807 | 580 to 583 |
+| sheet: left cap | -432 to -388 | -100 to -58 | 580 to 583 |
+| sheet: front strip left | -432 to -363 | -100 to -97 | 0 to 580 |
+| sheet: rear strip left | -432 to -366 | 807 to 810 | 0 to 583 |
+| sheet: rear strip right | 366 to 512 | 807 to 810 | 0 to 583 |
+| sheet: right door | 512 to 515 | -30 to 770 | 3 to 583 |
+| sheet: right door packer | 512 to 515 | 772 to 810 | 0 to 583 |
+| sheet: console back | 512 to 607 | -34 to -31 | 0 to 580 |
+| sheet: right roof | 363 to 512 | -34 to 768 | 580 to 583 |
+| sheet: console cap | 388 to 607 | -97 to -34 | 580 to 583 |
+| sheet: right rear cap | 388 to 512 | 769 to 807 | 580 to 583 |
+| sheet: beam lip | -405 to 405 | 553.5 to 556.5 | 427 to 457 |
+
+- **Console stays exactly where it is** (no 3 mm shift): front rail and console post keep their faces at Y -97. The control panel and the arm plate close the front right, so there is no front strip there. The pocket behind them reaches X 607; the rest of the enclosure ends at X 515.
+- Left front: two short stubs instead of a post. The left side sheet hangs 20 below the bench top (603 high, not 583).
+- **Doors:** left leaf keeps v6.1's three hinges (pin X -325, Y -101.5). The three right hinges are hidden and drawn again, turned 180 degrees, on the inside of the joint (pin X 0, Y -88.5), so the leaves fold inside to inside, 9 apart. `move.py` only shifts, so turned copies are needed. Right handle +266 in X; left handle hidden, it would hit the front strip at 180 degrees. Interlock +302 in X.
+- Right door: pin X 519.5, Y 771, as the old bay door less 95 in X.
+- Head skirt 300 x 120: position still open. Lip and skirt ride with the gantry and head: `group()` in `v7c_travel.py` calls everything in "Enclosure (v7C)" fixed, so put them in a component of their own and add it there.
+- **`enclosure` cannot pass before Task 3's cables are moved.** Do Tasks 2 and 3 together, one commit. Two mains cables run at X 562, now outside the cover, and must enter the pocket through holes in the back sheet. The right front post (X 449 to 512, Y -38 to 0) stands in the way of the console cables. The loop at X 482 needs a look against the right kerb (X 474 to 512, up to Z 63).
+
 - [ ] Write the new sizes into the check first. FAIL.
 - [ ] Add checks: outside is X -435 to 515, Y -100 to 810, top 884, sides 583; left cover at least 10 from the Y home sensor (X -420); door leaves at 0, 45, 90 and 180 degrees touch nothing with the monitor in place; each panel's lower edge laps the kerb, tub or bench.
 - [ ] Draw. `v7c_check.py enclosure nest bench travel` PASS.

@@ -45,9 +45,9 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (147 files)  # calc scripts, BOM generators, hook
+tools/  (148 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
-  fusion/  (58 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
+  fusion/  (59 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
   twin/  (23 files)
 ```
@@ -266,6 +266,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v7c_save.py` (19) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
 - `tools/fusion/v7c_screws.py` (112) Type_0_v7C, CAD task 8: rails, beam holes and screws put right, in "Rails and screws (v7C)".
 - `tools/fusion/v7c_show.py` (30) Type_0_v7C: everything that is in the final design is shown; only what v7C replaces is hidden (the owner's wis
+- `tools/fusion/v7c_xfold.py` (108) Type_0_v7C, enclosure plan task 1 (D-563): the X motor folded behind its screw, in "X drive (v7C)".
 - `tools/gen_bom_md.py` (52) Regenerate docs/bom.md from docs/bom.csv. Run from the repo root: python tools/gen_bom_md.py  
   esc(s)
 - `tools/gen_phase1_cost.py` (27) Regenerate docs/phase1-cost.md from docs/bom.csv: cost by order (all lines, D-533).
