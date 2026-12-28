@@ -5,25 +5,25 @@ Prices: `docs/bom.csv` and `docs/v7c/budget.csv`, which also says what each line
 
 | Order | Week | What | Lines | Sum | Money left after it |
 |---|---|---|---:|---:|---:|
-| 1 | 18 to 24 Jan 2027 | Bench, steel, Z motor, mini PC, first electronics | 32 | £1,329.36 | £1,170.64 |
-| 2 | 25 to 31 Jan 2027 | Electronics and motors | 16 | £427.09 | £743.55 |
-| 3 | 1 to 7 Mar 2027 | Bolt the bed and gantry frame | 4 | £117.40 | £626.15 |
-| 4 | 26 Apr to 2 May 2027 | Rails, screws, mounts, fixture plate | 12 | £750.32 | £2,975.95 |
-| 5 | 28 Jun to 4 Jul 2027 | Mechanics: screws, chains, rail seats | 6 | £187.33 | £2,788.62 |
-| 6 | 16 to 22 Aug 2027 | Pneumatics and spindle | 12 | £1,799.43 | £989.19 |
-| 7 | 6 to 12 Sep 2027 | System test: tool rack, holders, tooling | 9 | £538.45 | £450.74 |
-| 8 | 27 Sep to 3 Oct 2027 | Enclosure and coolant | 5 | £299.01 | £151.73 |
+| 1 | 18 to 24 Jan 2027 | Bench, steel, Z motor, mini PC, first electronics | 32 | £1,335.36 | £1,164.64 |
+| 2 | 25 to 31 Jan 2027 | Electronics and motors | 16 | £427.09 | £737.55 |
+| 3 | 1 to 7 Mar 2027 | Bolt the bed and gantry frame | 4 | £117.40 | £620.15 |
+| 4 | 26 Apr to 2 May 2027 | Rails, screws, mounts, fixture plate | 12 | £760.28 | £2,959.99 |
+| 5 | 28 Jun to 4 Jul 2027 | Mechanics: screws, chains, rail seats | 6 | £187.33 | £2,772.66 |
+| 6 | 16 to 22 Aug 2027 | Pneumatics and spindle | 12 | £1,799.43 | £973.23 |
+| 7 | 6 to 12 Sep 2027 | System test: tool rack, holders, tooling | 9 | £538.45 | £434.78 |
+| 8 | 27 Sep to 3 Oct 2027 | Enclosure and coolant | 5 | £307.87 | £126.91 |
 
-**Orders £5,448.39 and £40.00 already bought: £5,488.39.** No loan or job is needed if the prices hold.
+**Orders £5,473.21 and £40.00 already bought: £5,513.21.** No loan or job is needed if the prices hold.
 
 Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drilled); `E36` to 1 (same German parcel as M10: that is how both were priced); `C01` to 1 (same delivery as G16); `X27` to 1 (to drill the steel); `B01` to 3 (bolts the bed together); `D01` to 2 (deliveries of E32 and E06; the part for E36 falls in order 1); `M11` to 4 (no longer shares a delivery with E12, so it can wait: eases January); `B02` to 4 (clamps the roller caps); `X01FX` to 4 (exchange rate of the LiMo lines); `X20` to 4 (rails go on as soon as they arrive); `X21` to 3 (the rollers, beam and risers are bolted before the rails come).
 
 **`docs/must-verify.md` was written for v6.1.** For v7 these fall away with the casting and the machined plates: 3.1 to 3.9, 4.9. Of 1.6 the holes are drawn and checked; the height of the rail seats (4.1) is still open. Line 4.7 and the joints: `tools/twin/v7_joints.py`. The boxes below are what still has to be settled; the other lines stay open as written there.
 
-## Order 1: 18 to 24 Jan 2027, £1,329.36
+## Order 1: 18 to 24 Jan 2027, £1,335.36
 - [ ] Read in the basket: `E21` is the 2 NO contact option; `X02` states its sensitivity (if not, do not buy); `E39` is new, not used.
 - [ ] `M10` with `E36`: 1 left in Germany on 26 Dec. Holes are on 50, the mount is drilled 49.5: open them up.
-- [ ] `G16` and `C01`: lengths and allowances are in section 5 of `docs/superpowers/specs/2026-12-26-v7c-design.md`, **with these newer sizes:** Y roller tubes 150, X roller tube 163, rack risers 363, tram plate 130 x 15, three far-end risers 35.5 from the 60 x 30 bar.
+- [ ] `G16` and `C01`: lengths and allowances are in section 5 of `docs/superpowers/specs/2026-12-26-v7c-design.md`, **with these newer sizes:** Y roller tubes 150, X roller tube 163, rack risers 363, tram plate 130 x 15, three far-end risers 35.5 from the 60 x 30 bar, **X bearing riser 147, X motor plate 80 x 6 x 165 (D-564).**
 - [ ] Run the LinuxCNC simulation once more: `machine.hal` changed after the last run (D-519).
 
 | Line | What | £ | Price is | Page |
@@ -59,7 +59,7 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | X27 | Cutting oil for drilling and tapping, 400 ml | 8.30 | list | [page](https://www.toolstation.com/wd-40-specialist-cutting-oil-smart-straw/p56345) |
 | E39 | Memory for the mini PC, 4 GB (Hynix) | 25.00 | live | [page](https://www.amazon.co.uk/dp/B09B2L1KTV) |
 | E40 | Disk for the mini PC, 128 GB M.2 2280 NVMe | 21.67 | list | [page](https://www.amazon.co.uk/dp/B0GLGJZMPW) |
-| C01 | Flat bar for plates and risers, cut to length | 52.48 | live | budget.csv |
+| C01 | Flat bar for plates and risers, cut to length | 58.48 | live | budget.csv |
 
 ## Order 2: 25 to 31 Jan 2027, £427.09
 - [ ] 13 A plug: a 16 A circuit, or the spindle held to about 900 W (owner).
@@ -96,7 +96,7 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | X21 | Structural screws, 12.9 | 62.66 | estimate | budget.csv |
 | B01 | M8 bolts, nuts and washers for the bed, hole saw | 30.00 | estimate | budget.csv |
 
-## Order 4: 26 Apr to 2 May 2027, £750.32
+## Order 4: 26 Apr to 2 May 2027, £760.28
 - [ ] LiMo: does the DFU1605 set include the DSG16H steel housing; two flats 40 across on its flange; does the SFU1204 nut fit the DSG1204 housing; same end machining without supports?
 - [ ] Measure the clamp `S03`, then drill the tram plate.
 - [ ] `M11`: ask the price at 450 x 275; the sum still has that of 280.
@@ -106,12 +106,12 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | M01 | HGR20 rail set Y: 2 × 625 mm cut to length + 4 HGW20CC blocks | 30.53 | list | [page](https://limobearing.com/linear-guide-set-hgw15-20-25-30) |
 | M02 | HGR20 rail set X: 2 × 625 mm cut to length + 4 HGW20CC blocks | 30.53 | list | [page](https://limobearing.com/linear-guide-set-hgw15-20-25-30) |
 | M03 | HGR15 rail set Z, 2 x 400 mm, 4 HGH15CA | 23.04 | list | budget.csv |
-| M05 | Ball screws: 3 sets DFU1605 C5, 1 SFU1204 with housing | 463.04 | list | budget.csv |
+| M05 | Ball screws: 3 sets DFU1605 C5 (X 850, cut to 825), 1 SFU1204 with housing | 471.21 | list | budget.csv |
 | M08 | Flexible couplings D25L35: X 10 x 10, Z 8 x 10, one spare 10 x 10 | 6.56 | list | [page](https://limobearing.com/) |
-| M15 | HTD-5M timing pulleys 20T, 15 mm belt, 10 mm bore | 17.36 | list | [page](https://www.aliexpress.com/item/1005001814162235.html) |
-| M16 | HTD 300-5M-15 timing belts, 15 mm wide, 60T | 11.13 | list | [page](https://www.aliexpress.com/item/1005008251503633.html) |
+| M15 | HTD 5M pulleys 20T, 6 | 26.04 | list | budget.csv |
+| M16 | Belts HTD 5M-300 x 15, 3 | 17.27 | list | budget.csv |
 | M11 | Fixture plate 6082, 450 x 275 x 25 | 108.56 | list | budget.csv |
-| M13 | Motor mounts with fixed bearing: X HM12-60-V, Z HM10-60 | 25.87 | list | [page](https://limobearing.com/motor-integrated-mounts-bracket) |
+| M13 | Motor mount HM10-60 (Z only) | 12.84 | list | budget.csv |
 | X20 | Rail screws M5 x 20 socket cap | 5.38 | list | [page](https://www.westfieldfasteners.co.uk/BZP-12.9-ScrewBolt-SHCap-M.html) |
 | X01FX | LiMo lines: change in the exchange rate | 20.56 | estimate | budget.csv |
 | B02 | M6 rod, nuts, washers for the Y roller caps | 7.76 | live | budget.csv |
@@ -161,13 +161,13 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | X28 | 8 mm H7 machine reamer | 9.39 | list | [page](https://www.amazon.co.uk/dp/B0B7D1BNQG) |
 | X23 | 3D touch probe, 6 mm shank, NPN normally closed | 67.79 | list | [page](https://www.aliexpress.com/item/1005012453880147.html) |
 
-## Order 8: 27 Sep to 3 Oct 2027, £299.01
+## Order 8: 27 Sep to 3 Oct 2027, £307.87
 - [ ] Who cuts the white sheets.
 
 | Line | What | £ | Price is | Page |
 |---|---|---:|---|---|
 | E15 | Enclosure door switch | 9.29 | list | [page](https://www.aliexpress.com/item/1005006072968001.html) |
-| N01 | Bellows, hinges, catches, door strip | 54.27 | live | budget.csv |
+| N01 | Bellows, hinges, catches, 2 rolls of door strip, M6 wood inserts | 63.13 | live | budget.csv |
 | N02 | White sheets, PVC floor and walls, 4 mm doors | 166.81 | estimate | budget.csv |
 | N03 | LED light | 12.59 | list | [page](https://www.aliexpress.com/item/1005013221981188.html) |
 | S10 | Flood-coolant loop: 20 L bucket, pump, filter socks, drain pipe, coolant oil budget | 56.05 | list | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) |

@@ -45,7 +45,7 @@ firmware/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (148 files)  # calc scripts, BOM generators, hook
+tools/  (150 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (59 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
@@ -246,14 +246,14 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v7c_bed_build.py` (129) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
 - `tools/fusion/v7c_bed_cad.py` (137) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
-- `tools/fusion/v7c_bench.py` (184) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
-  runs()
+- `tools/fusion/v7c_bench.py` (203) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
+  runs(), apart(R)
 - `tools/fusion/v7c_boxes.py` (36) Exports the box, volume and visibility of every body of an open Fusion document (read-only), millimetres.  
   export(out, doc)
 - `tools/fusion/v7c_caps.py` (71) Printed roller end caps (D-561): PrintNC's own parts, fitted to v7C's tubes. Writes cad/v7c/print/roller_cap_*  
   parts(path, names), box(x0, x1, y0, y1, z0, z1), rod(ax, u, v, a, b, d), slot(x), y_cap(b), x_cap(b, side)
-- `tools/fusion/v7c_enclosure.py` (150) Type_0_v7C, CAD task 7, second half: timber frame, kerb, white panels, locker lid and right bay, in "Enclosure  
-  cls(name, x0, x1, y0, y1, z0, z1), acm(name, a, b, *box), sizes(names)
+- `tools/fusion/v7c_enclosure.py` (168) Type_0_v7C, enclosure (D-563, D-565): a sealed cell round the wet middle, low dry covers on both sides, in "En  
+  cls(name, x0, x1, y0, y1, z0, z1, long), acm(name, a, b, *box), sizes(names)
 - `tools/fusion/v7c_hide.py` (53) Type_0_v7C, CAD task 2: hides (never deletes) what v7C drops from v6.1, and marks each body with the reason.  
   hide(drop)
 - `tools/fusion/v7c_lib.py` (142) Shared by the v7C drawing scripts: text that runs inside Fusion before each of them (COMMON), and two small he  
@@ -324,9 +324,9 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   smear(x, z, t), class Plate, lines(h), disc(c, r0, r1), solve(t, E, nu, held, foot, h, tip, lever, footz), validate(), old(soft)
 - `tools/twin/v7_final.py` (63) Stiffness of the final v7 and its neighbours, on v7_stiffness.py's model plus three things that one leaves out  
   bend(c, slot), one(n), main()
-- `tools/twin/v7_joints.py` (121) Bolted joints of the final v7 with the bolts as drawn: bed, beam to Y rollers, printed end caps with their rod  
+- `tools/twin/v7_joints.py` (122) Bolted joints of the final v7 with the bolts as drawn: bed, beam to Y rollers, printed end caps with their rod  
   wall(b, t, pts, d, held, h), joint(pts, w1, w2, d, As, grip, head), frame(soft, J, arm, at), top(j, soft, p), main()
-- `tools/twin/v7_stiffness.py` (139) One stiffness model for v6.1, v7C, v7G and the mix: same assumptions for all, only sizes differ.  
+- `tools/twin/v7_stiffness.py` (142) One stiffness model for v6.1, v7C, v7G and the mix: same assumptions for all, only sizes differ.  
   solid(), sway(b, h, t, L), closed(b, h, t), web(h, t, L), tram(blocks), bed(kind), move(v, soft, i, plates), main()
 - `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
   say(ok, text, bad), groups(pairs, ends), main()
@@ -386,6 +386,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   main()
 - `tools/v7_options.py` (44) Picks the set of options that adds most to v7C under £5,500 (tries every set). Prices inc VAT, 26 Dec 2026.  
   main()
+- `tools/v7c_access.py` (131) v7C: can a hand with its tool reach every service point (enclosure spec, section 6), with only the named panel  
+  boxes(p, d, tool, via, flat), main()
 - `tools/v7c_bed.py` (73) v7C bolted steel bed: how far the fixture plate moves under a cutting force, against the v6.1 machine.  
   tube(w, h, t), centre_deflection(p, i_end, i_mid, fixed), bed(t), main()
 - `tools/v7c_bed_sketch.py` (50) Sketch of the v7C bed for the owner, from the model's own sizes (cad/v7c/bed_boxes.json) -> docs/v7c/bed_sketc  
@@ -398,7 +400,9 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   whole(), order(rows), run(n)
 - `tools/v7c_fasteners.py` (54) v7C, CAD task 8: does every screw in Type_0_v7C sit in a hole, reach a thread or nut and have a seat; is any j  
   main()
-- `tools/v7c_nest.py` (81) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
+- `tools/v7c_loops.py` (46) v7C: the two hanging cable loops of the Y axis (D-547) inside the narrower right cover (D-565): room and tight  
+  main(f, quiet)
+- `tools/v7c_nest.py` (83) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
 - `tools/v7c_orders.py` (56) The final v7's orders: docs/bom.csv (v6.1, not changed) with the changes of docs/v7c/budget.csv, split into th  
   lines(), main()

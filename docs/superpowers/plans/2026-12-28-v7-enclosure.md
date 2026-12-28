@@ -59,6 +59,8 @@ Sheet: rear panel 732x881; roof 910x732; left cover side 910x583 (X -435 to -432
 
 Doors: two leaves 776x323x4, hinges on the left post and between the leaves, catch and interlock at the right post. Hidden: locker, its lid, struts and triangles.
 
+**Done 28 Dec 2026. What was drawn differs in places: section 10 of the spec (D-565).**
+
 ### Task 2, corrected positions (28 Dec 2026, 137th session): use these, not the two paragraphs above
 Calculated on boxes outside Fusion, **not drawn and not checked on solids**. They touch neither each other nor any part of the machine or console; they do meet cables and the cable hood, which Task 3 moves. White parts fit two sheets (77 %), CLS 38x63 fits ten lengths (22.1 m).
 
@@ -119,33 +121,33 @@ Found by reading `v7c_enclosure.py`, `v7c_move.py`, `v7c_hide.py`, `v7c_nest.py`
 - **Monitor arm plate** (Z 300 to 537) was screwed to the old rail at Z 474 to 537. The new front rail is at Z 517 to 580, so only 20 of height is left to screw into: look at it while drawing.
 - **Task 3:** hood row 1543 goes to (-74, 0, -74) in all, its hole from X 520 to 456. Trunking 5 stands at X 546 to 569, outside the new cover (X 515). `tools/v6_hanging_loop.py` reads v6.1's boxes: give it v7C's (`now.json`), clamps at Z 430.
 
-- [ ] Write the new sizes into the check first. FAIL.
-- [ ] Add checks: outside is X -435 to 515, Y -100 to 810, top 884, sides 583; left cover at least 10 from the Y home sensor (X -420); door leaves at 0, 45, 90 and 180 degrees touch nothing with the monitor in place; each panel's lower edge laps the kerb, tub or bench.
-- [ ] Draw. `v7c_check.py enclosure nest bench travel` PASS.
-- [ ] Head skirt against rack, vise and tub at every end of travel, on solids. If it hits, shorten the skirt and say so in the spec.
-- [ ] Screenshot front, back, left, right. Commit.
+- [x] Write the new sizes into the check first. FAIL.
+- [x] Add checks: outside is X -435 to 515, Y -100 to 810, top 884, sides 583; left cover at least 10 from the Y home sensor (X -420); door leaves at 0, 45, 90 and 180 degrees touch nothing with the monitor in place; each panel's lower edge laps the kerb, tub or bench.
+- [x] Draw. `v7c_check.py enclosure nest bench travel` PASS.
+- [x] Head skirt against rack, vise and tub at every end of travel, on solids. If it hits, shorten the skirt and say so in the spec.
+- [x] Screenshot front, back, left, right. Commit.
 
 ## Task 3: cables
 **Files:** modify `tools/fusion/v7c_bench.py`.
 
-- [ ] Hood and its bench hole: from X 474 to 566 to X 410 to 502. Trunking 3 and 5 and the cables follow. Trunking 5 (mains) stays 23 or more from signal, as D-508.
-- [ ] Two loops, 32 thick, at X 442 and 482, clamps at Z 430. Check with `tools/v6_hanging_loop.py`'s sums over 452 of Y travel: at least 5 clear of belt cover, trunking 4, roller and right door; bend at least 72.
-- [ ] If they do not fit: stop, tell the owner; do not widen the enclosure without asking.
-- [ ] `v7c_check.py bench enclosure` PASS. Commit.
+- [x] Hood and its bench hole: from X 474 to 566 to X 410 to 502. Trunking 3 and 5 and the cables follow. Trunking 5 (mains) stays 23 or more from signal, as D-508.
+- [x] Two loops, 32 thick, at X 442 and 482, clamps at Z 430. Check with `tools/v6_hanging_loop.py`'s sums over 452 of Y travel: at least 5 clear of belt cover, trunking 4, roller and right door; bend at least 72.
+- [x] If they do not fit: stop, tell the owner; do not widen the enclosure without asking.
+- [x] `v7c_check.py bench enclosure` PASS. Commit.
 
 ## Task 4: access
 **Files:** create `tools/v7c_access.py`; modify `v7c_check.py` (`access`).
 
 **Interface:** `SERVICE: list[(job, body names, panels opened, tool box in mm, direction)]`, one row or more for every row of the spec's section 6.
 
-- [ ] Write it: for each job, hide only the named panels and sweep the tool box (hex key or grease gun, plus a hand 100 x 60) from outside to the part. PASS when it meets nothing; print what blocks it. Real sizes of the grease gun: ask, or take the one on the list.
-- [ ] Also: each lift-off panel moves 100 straight out without touching anything.
-- [ ] Fix what fails in Task 2's parts, or list it for the owner. Commit.
+- [x] Write it: for each job, hide only the named panels and sweep the tool box (hex key or grease gun, plus a hand 100 x 60) from outside to the part. PASS when it meets nothing; print what blocks it. Real sizes of the grease gun: ask, or take the one on the list.
+- [x] Also: each lift-off panel moves 100 straight out without touching anything.
+- [x] Fix what fails in Task 2's parts, or list it for the owner. Commit.
 
 ## Task 5: money, checks, papers
 **Files:** `docs/v7c/budget.csv`, `tools/v7c_orders.py`, `tools/fusion/v7c_show.py` data, `cad/v7c/dropped.json`, `moved.json`, spec, tasks README, handover.
 
-- [ ] Budget rows from the spec's section 7: `M05` +8.17, `M13` -13.03, `M15` +8.54, `M16` +6.14, `C01` +6.00 (estimate), `N01` +9.50 (4.50 list, 5.00 estimate). Total £5,513.71. Read pulley, belt, foam and insert prices again (Antigravity must be open).
-- [ ] `tools/twin/v7_joints.py`: longer X screw and riser; expected about 62.6 µm.
-- [ ] `python -X utf8 tools/v7c_check.py` with every check: PASS, including `shown` and `whole`.
-- [ ] Hand over. Then the cut list, with the new riser, plate and screw.
+- [x] Budget rows from the spec's section 7: `M05` +8.17, `M13` -13.03, `M15` +8.54, `M16` +6.14, `C01` +6.00 (estimate), `N01` +9.50 (4.50 list, 5.00 estimate). Total £5,513.71. Read pulley, belt, foam and insert prices again (Antigravity must be open).
+- [x] `tools/twin/v7_joints.py`: longer X screw and riser; expected about 62.6 µm.
+- [x] `python -X utf8 tools/v7c_check.py` with every check: PASS, including `shown` and `whole`.
+- [x] Hand over. Then the cut list, with the new riser, plate and screw.

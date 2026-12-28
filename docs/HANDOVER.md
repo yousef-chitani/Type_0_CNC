@@ -6,11 +6,14 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 28 Dec 2026 (138th session, task 44): enclosure not drawn again, notes for the script written
-- **Done:** read the scripts, and wrote down what has to change in them: section "Task 2, what to change in the script" in `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. Found by reading only; not run.
-- **Not done:** nothing is drawn; tasks 2 to 5 are all open. `Type_0_v7C` and the scripts are unchanged. No v7C checks were run.
-- **Why it stopped:** context limit, the second time running. The session measured 79k tokens before it read any project file, so the 130k limit leaves about 50k for work. This session then used about 100k on reading, part of it on files that `NEXT_PROMPT.md` says to skip (the executing-plans skill, CODEMAP).
-- **Exact next step:** step A in `.claude/NEXT_PROMPT.md`.
+## 28 Dec 2026 (138th session, task 44): enclosure drawn, checked and priced (plan done, D-565)
+- **Done:** tasks 2 to 5 of `docs/superpowers/plans/2026-12-28-v7-enclosure.md`, in `Type_0_v7C`, saved. £5,513.21 against the cap of £5,514. Every v7C check passes. Picture: `docs/v7c/enclosure_drawn.png`.
+- **Differs from the approved design:** the table in section 10 of `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`. The head skirt is gone; the right door is 529 high.
+- **New checks:** `loops` (hanging cable loops) and `access` (a hand with its tool at every service point).
+- **Not solved:** a Y motor only comes out after its front post. **Not proved:** the loops with real hoses, sag of the folding doors, watertightness; tool sizes in `access` are assumed.
+- **Prices:** Antigravity was not running. Foam and inserts were read by curl on 28 Dec; pulleys and belt are the readings of 26 Dec.
+- **Context limit is 300k now** (owner, 28 Dec 2026).
+- **Exact next step:** the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
 
 ## 28 Dec 2026 (137th session, task 44): enclosure positions corrected, nothing drawn (plan task 2)
 - **Done:** every new timber and sheet of the enclosure has a position tried against the model's boxes: section "Task 2, corrected positions" in `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. Two sheets and ten CLS lengths still do.

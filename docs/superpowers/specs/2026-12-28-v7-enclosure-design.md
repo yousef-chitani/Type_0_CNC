@@ -1,6 +1,6 @@
 # Final v7: enclosure from first principles, X motor folded
 
-**State: approved by the owner on 28 Dec 2026 with the motor folded, cap £5,514 (D-563). Not drawn yet;** plan: `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. The old enclosure is only hidden in `Type_0_v7C`, not deleted. Sketch: `docs/v7c/enclosure_concept.png`. mm, machine coordinates as in `2026-12-26-v7-final-design.md`: X left to right, Y front to back, Z 0 on the bench top.
+**State: approved by the owner on 28 Dec 2026 with the motor folded, cap £5,514 (D-563). Drawn and checked 28 Dec 2026: section 10 is newest (D-565);** plan: `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. The old enclosure is only hidden in `Type_0_v7C`, not deleted. Sketch: `docs/v7c/enclosure_concept.png`. mm, machine coordinates as in `2026-12-26-v7-final-design.md`: X left to right, Y front to back, Z 0 on the bench top.
 
 ## 1. What it is for
 The owner, 28 Dec 2026: shield the mechanical and electrical components; easy access to fixturing and maintenance; make it smaller by folding the X motor.
@@ -117,3 +117,24 @@ Timber is CLS 38 x 63, varnished. Sheet is 3 mm white, all rectangles.
 
 ## 9. Left to the builder
 Hinge and knob positions, insert type, foam size, the shape of the belt cover, tool holders and pegs, and the corner joints of the timber.
+
+## 10. As drawn (28 Dec 2026, D-565): this replaces what differs above
+In `Type_0_v7C`, by `tools/fusion/v7c_enclosure.py` and `v7c_bench.py`. Outside 950 x 910 x 884, sides 583, as approved; the console pocket reaches X 607 as before.
+
+| What | Above | Drawn | Why |
+|---|---|---|---|
+| Right door | 910 x 583 | 800 x 529, from Z 54 | the mains trunking (48 high) stands in its swing; it laps the kerb by 9 |
+| Right kerb | full length | Y 160 to 715, a strip of sheet at each end | cable hood in front, power cables behind |
+| Head skirt | 300 x 120 | **none** | tried on the solids: 300 wide hits both bellows, 120 high hits the plate and the racked tools. 140 x 30 fits, but hides behind the coolant ring |
+| Beam lip | 30 high | 45, of which 18 on the beam | 3 of overlap cannot be fixed |
+| Covers | 910 long | shorter, with small fixed caps | the cell posts reach X +-388 |
+| Front doors | two of 323 | 323 and 321 | 2 free at the right post; they fold from 0 to 180 past the monitor |
+| Cable loops | clamps Y 690 and 540, Z 430 | Y 665 and 515, Z 420, 740 to 760 free | room 5 or more, tightest bend 75 (`tools/v7c_loops.py`) |
+| Y belt covers | off by hand | new lid, open at the bottom, lifts straight up | 19 free in front, 27 needed |
+
+- **Money: £5,513.21.** Pulleys 4.34 each (26 Dec), inserts 4.36 and foam 4.50 (Amazon, 28 Dec).
+- **Stiffness: 62.4 µm**, and about 0.1 more for the belt.
+- **Access** (`tools/v7c_access.py`): 41 jobs reached and 14 parts come off, on the solids. The tool sizes are assumed.
+- **Not solved: the Y motors.** They only come out forward, and the front posts stand in the way, as in the enclosure before this one. Those two posts are screwed, not glued.
+- **More than the table in section 6 says:** cleaning the drain strainer needs the rack cover off.
+- **Not proved:** the loop with real hoses, the way from the bench holes up into the fixed clamps, the sag of the doors, the brackets of the clamps, and that it is watertight.

@@ -97,6 +97,9 @@ V['mix, blocks centred, bed C'] = dict(M, rx=closed(80, 80), z=MID, plate='mix, 
 V['mix, blocks centred, bed G'] = dict(M, rx=closed(80, 80), z=MID, plate='mix, centred', bed='G')
 
 
+XLONG = 0       # X screw longer between nut and fixed bearing than with the motor in line; v7_joints.py sets it for the folded motor
+
+
 def move(v, soft, i, plates):
     """{part: um in X, Y, Z at 200 N} at the tool tip."""
     down = (0., 110., 220.)[i]; drop = down - v.get('lift', 0); tip, tool, (spin, head, _, gan) = td.chain(soft, i, lift=v.get('lift', 0)); a = 0 if soft else 1; pick = lambda p, q: p if soft else q
@@ -108,7 +111,7 @@ def move(v, soft, i, plates):
                 + [((0, 516.2, 560 - down), Z, [('Z screw, nut, bearing', td.ES * math.pi * root ** 2 / 4 / (34 + down)), ('Z screw, nut, bearing', nut), ('Z screw, nut, bearing', brg)])])
     P, piv, arm = [q * 1e-3 / F for q in plates[v['plate']][1 if soft else 0][i]], (z1 + z2) / 2 - drop, 541 - td.AX; d2 = (piv - tip) ** 2
     pl = td.comp((0, 541, piv), (0, 0, max(P[2] - P[1] / d2 * arm ** 2, 0)), (P[1] / d2, P[0] / d2, 0))
-    xs = [('X screw, nut, bearing', td.ES * math.pi * 12.8 ** 2 / 4 / pick(520, 271)), ('X screw, nut, bearing', pick(157e3, 628e3)), ('X screw, nut, bearing', pick(48e3, 104e3))]
+    xs = [('X screw, nut, bearing', td.ES * math.pi * 12.8 ** 2 / 4 / pick(520 + XLONG, 271 + XLONG)), ('X screw, nut, bearing', pick(157e3, 628e3)), ('X screw, nut, bearing', pick(48e3, 104e3))]
     xb = td.Set([((x, td.BY, z), d, [('X blocks', h20)]) for x in (-v['xp'], v['xp']) for z in (292.5, 447.5) for d in (Y, Z)] + [((70, td.BY, 485), X, xs)])
     ys = [('Y screws, nuts, bearings', td.ES * math.pi * 12.8 ** 2 / 4 / pick(565, 340)), ('Y screws, nuts, bearings', pick(157e3, 628e3)), ('Y screws, nuts, bearings', pick(48e3, 104e3))]
     yb = td.Set([((x, y, 217.5), d, [('Y blocks', h20)]) for x in (-365, 365) for y in v['yy'] for d in (X, Z)] + [((x, 580, 255), Y, ys) for x in (-365, 365)])

@@ -84,6 +84,7 @@ def main():
     for n, j in J.items(): print("%-6s soft: %4.0f kN/mm up, %.1e Nmm/rad about X, %.1e about Y" % (n, j["z"]/1e3, j["rx"], j["ry"]))
     B = [np.diag(frame(s, J))*1e3*F for s in (True, False)]
     print("\nBed at the work, um at %d N, X Y Z: soft %s, stiff %s; before %s, %s (X left out)" % (F, *(b.round(1) for b in B), *(b.round(1) for b in v.bed("C"))))
+    v.XLONG = 76.     # folded X motor (D-564): fixed bearing at X 431, was about 355 in the HM12-60. The belt, about 0.1 um more, is not in the sum (as on Y)
     pl = json.loads(f.OUT.read_text()); n = "printed caps (D-561)"; c1, c2, rise, slide, *_ = f.CASES[n]; c = (c1, c2); up = rise-slide
     lever = 527.3-(td.NOSE-td.STICK); q = f.bend(c, f.SLOT-up)/f.bend((527.3, 591.3), f.SLOT)/v.tram(c); tube, cap = v.sway(80, 80, 4, 150), 2*f.PETG*15; res = {}
     for hold in (1, 0):
