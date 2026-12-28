@@ -4,11 +4,9 @@
 "mini PC screws": [[4, -35, 0], [1541, 1542]],
 "trunking in the cabinet": [[0, 0, -56], [1560, 1561, 1562, 1563, 1570]],
 "trunking under the bench top": [[0, 13, -56], [1564, 1565]],
-"mains trunking, beside the kerb": [[-33, 0, -74], [1566, 1567]],
 "signal trunking and hood on the bench top": [[0, 0, -74], [1543, 1568, 1569]],
 "drain strainer, onto the floor of the tub": [[0, 0, -22], [1142]],
 "door pulls": [[0, 0, -56], [582, 590]],
-"mains trunking: drawn again, 410 long, beside the kerb": [[0, 0, 0], [1566, 1567]],
 "signal trunking on the bench top": [[0, 0, -74], [1568, 1569]],
 "standoffs of the electronics plate, hidden": [[0, 0, 0], [696, 697, 698, 699, 700, 701, 702, 703]],
 "drip lip, onto the kerb": [[0, 0, -31], [514]],
@@ -34,5 +32,6 @@
 "interlock, to the right post": [[302, 3, -31], [518]],
 "right door hinges and left handle, hidden": [[0, 0, 0], [555, 556, 557, 558, 559, 560, 528]],
 "cable hood, 74 left of its old place: inside the narrower right cover": [[-74, 0, -74], [1543]],
-"right door handle, near the free edge, left of the monitor": [[216, 3, -31], [530]]
+"right door handle, near the free edge, left of the monitor": [[216, 3, -31], [530]],
+"mains trunking on the bench, hidden": [[0, 0, 0], [1566, 1567]]
 }

@@ -5,7 +5,7 @@
 
 Outside X -435 to 515, Y -100 to 810; the cell X -366 to 366 is 884 high, the sides 583; the console's own pocket reaches X 607. CLS 38 x 63 is
 only cut square to length. White sheet is 3 thick, plain rectangles, on the outside of the timber. The bellows, hinges, handles and the whole console
-are v6.1's. The front doors are two 4 mm leaves hinged to each other: they fold to the left. The right door ends above the mains trunking on the bench
+are v6.1's. The front doors are two 4 mm leaves hinged to each other: they fold to the left. The right door ends above the mains lead on the bench
 and laps the right kerb by 9; the kerb is short, for the cable hood in front and the power cables behind: a strip of sheet closes each end.
 Not drawn: knobs, pegs, inserts, foam, catch, tool holders."""
 import json, pathlib, sys

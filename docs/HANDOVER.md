@@ -9,6 +9,7 @@
 ## 28 Dec 2026 (138th session, task 44): enclosure drawn, checked and priced (plan done, D-565)
 - **Done:** tasks 2 to 5 of `docs/superpowers/plans/2026-12-28-v7-enclosure.md`, in `Type_0_v7C`, saved. £5,513.21 against the cap of £5,514. Every v7C check passes. Picture: `docs/v7c/enclosure_drawn.png`.
 - **Differs from the approved design:** the table in section 10 of `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`. The head skirt is gone; the right door is 529 high.
+- **After the owner looked (D-566):** the mains trunking is now a low printed cover, `docs/v7c/mains_cover.png`. **Open:** a mains connector. Proposed: IEC C20 inlet, screw fixing, about £2 to £3, and a C19 lead 3 m with 13 A plug, £6.30 (kenable, 28 Dec), less the plug of `E35`, £2.04; plus delivery, so over the cap. The inlet prices are from a web search, not read on the shop pages. It needs a place and a real part file before drawing.
 - **New checks:** `loops` (hanging cable loops) and `access` (a hand with its tool at every service point).
 - **Not solved:** a Y motor only comes out after its front post. **Not proved:** the loops with real hoses, sag of the folding doors, watertightness; tool sizes in `access` are assumed.
 - **Prices:** Antigravity was not running. Foam and inserts were read by curl on 28 Dec; pulleys and belt are the readings of 26 Dec.

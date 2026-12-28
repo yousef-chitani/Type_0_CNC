@@ -21,12 +21,12 @@ REPLACED = {"bench: 56 lower, one 18 ply top, white sheet for the 12 ply": [1105
             "one 500 W supply: three of 250 W come with the UK motor kit": [693, 1061],
             "cables: new heights, no Y chain": R(1544, 1559), "Y chain and its supports: a hanging loop instead (D-547)": R(1536, 1540),
             "brackets of the older cable chains": R(57, 65), "drain pipe: shorter": [1141], "bucket lid: the bucket moves, the drain hole does not": [1138],
-            "standoffs of the electronics plate: it stands on timber feet": R(696, 703), "mains trunking: cut to 410": [1566, 1567],
+            "standoffs of the electronics plate: it stands on timber feet": R(696, 703), "mains trunking on the bench: a low printed cover instead (D-566)": [1566, 1567],
             "old monitor and controls, hidden in v6.1 already": R(599, 689)}
 EL = [i for i in R(691, 1075) if i not in (693, 1061) and not 696 <= i <= 703]
 MOVED = {"standoffs of the electronics plate, hidden": [(0, 0, 0), R(696, 703)], "electronics, down with the bench top": [(0, 0, -56), [i for i in EL if B[i][7] < 0]], "mini PC, with its plate": [(4, -29, 0), [i for i in EL if B[i][7] > 0]],
          "trunking in the cabinet": [(0, 0, -56), [1560, 1561, 1562, 1563, 1570]], "trunking under the bench top": [(0, 13, -56), [1564, 1565]],
-         "mains trunking: drawn again, 410 long, beside the kerb": [(0, 0, 0), [1566, 1567]], "signal trunking on the bench top": [(0, 0, -74), [1568, 1569]], "cable hood, 74 left of its old place: inside the narrower right cover": [(-74, 0, -74), [1543]],
+         "mains trunking on the bench, hidden": [(0, 0, 0), [1566, 1567]], "signal trunking on the bench top": [(0, 0, -74), [1568, 1569]], "cable hood, 74 left of its old place: inside the narrower right cover": [(-74, 0, -74), [1543]],
          "pneumatics, on the rear apron left of the coolant bucket": [(-345, -38, 42), R(1076, 1104)], "coolant bucket and pump: 15 forward, 10 left, clear of the pneumatics": [(-10, -15, 0), [1137, 1140]], "drain strainer, onto the floor of the tub": [(0, 0, -22), [1142]], "door pulls": [(0, 0, -56), [582, 590]]}
 
 
@@ -45,9 +45,9 @@ def runs():
     add("Y1 motor C13", [(-55, 103.5, -157.5), (-55, 103.5, -120.8), (-300, 103.5, -120.8), (-360, 145, -120.8), (-360, 145, 107), (-356, 190, 107)])
     add("Y2 motor C14", [(-14, 111, -157.5), (-14, 111, -122), (60, 112, -124), (245, 112, -124), (272, 112, -111.5), (317, 145, -111.5), (360, 145, -111.5), (360, 145, 107), (356, 190, 107)])
     # mains, away from everything else: C02 comes up through a hole of its own in the console's pocket, straight under the isolator. The wall lead C01 runs in the
-    # trunking on the bench, outside the right door, stays under the door's lower edge (Z 54) and goes into the pocket through the console back
+    # open on the bench under a printed cover, outside the right door, stays under the door's lower edge (Z 54) and goes into the pocket through the console back
     add("Mains, isolator to cabinet C02", [(150, 91.7, -169), (150, 91.7, -130.5), (425, 91.7, -130.5), (525, 91.7, -165), (525, -46, -165), (525, -46, 85)])
-    add("Mains lead from the wall C01", [(557.5, 830, 10), (557.5, -46, 10), (557.5, -46, 88)])
+    add("Mains lead from the wall C01", [(557.5, 830, 6), (557.5, 60, 6), (557.5, 10, 10), (557.5, -46, 10), (557.5, -46, 88)])
     return out
 
 
@@ -91,6 +91,7 @@ BOXES = json.loads(%(boxes)r); RUNS = json.loads(%(runs)r)
 LEAD = (354, 145, 28)   # the Y2 motor cable bends inside this one
 CROSS = [85, 285, 385, 590]; HOLD = [(x, y) for x in (-356, 270) for y in CROSS]                                        # hold-down screws of the cross tubes
 TOPHOLES = [(0, 660, 65), (456, 80, 65), (489, 740, 35), (525, -46, 14)] + [(x, y, 16) for x, y in ((418, 724), (418, 748), (438, 748), (458, 748))] + [(-360, 35, 14), (-360, 145, 14), (360, 35, 14), LEAD] + [(x, y, 9) for x, y in HOLD]
+COVER = (533.5, 581.5)                                   # printed cover over the mains lead, X
 PIN = {"left": (-336, -104.5), "right": (533, -104.5), "side": (614.5, 708)}                                             # hinge pins of the bench doors
 '''
 
@@ -134,9 +135,14 @@ def run(_context):
     put("Lid of the coolant bucket, 330 across, holes 65 for drain and pump", cut(rod(50, 585, -276, -273, 330), rod(0, 660, -277, -272, 65), rod(91, 544, -277, -272, 65)), "white")
     put("Drain pipe 41 outside, 330 long", cut(rod(0, 660, -256, 74, 41), rod(0, 660, -257, 75, 37)), "white")
     for k, (x, y) in enumerate(s): put("Screw M3x16 countersunk, drain collar #%d" % (k+1), join(rod(x, y, 69, 83.5, 3), T.createCylinderOrCone(P(x/10, y/10, 8.35), .15, P(x/10, y/10, 8.5), .3)))
-    duct = next(c for n, c in comps.items() if n.startswith("Cable trunking")).bRepBodies
-    for n, new in (("Mains, right edge of the bench: GF-DIN-A7/5 50H x 25W, 500 long (floor punching not drawn)", "Mains trunking beside the kerb, GF-DIN-A7/5 50H x 25W, 410 long"), ("Mains, right edge of the bench: GF-DIN-A7/5 50H x 25W, 500 long, lid", "Mains trunking beside the kerb, 410 long, lid")):
-        put(new, cut(away(duct.itemByName(n), -33, 0, -74), box(500, 600, 100, 260, -5, 60)), duct.itemByName(n).appearance)
+    # mains lead beside the right door: under a low printed cover, four pieces (the printer takes 256). The front 20 is open on top, where the cable rises into the console
+    for k in range(4):
+        y0 = -24.5+208.5*k; q = cut(box(*COVER, y0, y0+208.3, 0, 23), box(548.5, 566.5, y0-1, y0+209, -1, 17.5))
+        if not k: cut(q, box(548.5, 566.5, -30, -4.5, 10, 30))
+        for m, (x, y) in enumerate(((540.5, y0+40), (574.5, y0+168))):
+            cut(q, rod(x, y, -1, 24, 4.4), T.createCylinderOrCone(P(x/10, y/10, 2.05), .22, P(x/10, y/10, 2.3), .42))
+            put("Screw 4x30 countersunk, mains cover %d.%d" % (k+1, m+1), join(rod(x, y, -7, 22, 4), T.createCylinderOrCone(P(x/10, y/10, 2.1), .2, P(x/10, y/10, 2.29), .39)))
+        put("Cover over the mains lead %d of 4, printed" % (k+1), q, "white")
     cab = {b.name: b.appearance for n, c in comps.items() if n.startswith(("Signal cables", "Power cables")) for b in c.bRepBodies}
     for name, d, pts in RUNS:
         q = None
@@ -152,7 +158,7 @@ def run(_context):
     t0 = time.time(); doc, D = design(); root = D.rootComponent; comps = comps_of(root); bad = []
     if NAME not in comps: print(json.dumps(dict(result="FAIL", bad=["no bench drawn"]))); return
     mine = {b.name: b for b in comps[NAME].bRepBodies}; L = {n: lim(b) for n, b in mine.items()}
-    if len(mine) != len(BOXES) + 1 + 2 + 12 + 16 + 7 + 2 + len(RUNS): bad.append("%d bodies" % len(mine))
+    if len(mine) != len(BOXES) + 1 + 2 + 12 + 16 + 7 + 4 + 8 + len(RUNS): bad.append("%d bodies" % len(mine))
     # sizes: real timber, tubes stand on the top, floor where it was, inside 1035 x 910
     for n, l in L.items():
         s = sorted((l[1]-l[0], l[3]-l[2], l[5]-l[4]))
@@ -167,7 +173,8 @@ def run(_context):
         if n.startswith("Bolt M8x30") and "Cross tube" in o: return "thread in the cross tube"
         if n.startswith("Screw M3x16") and o.startswith("Drain collar"): return "thread in the collar"
         if n.startswith("Hinge") and o == n + " pin": return "hinge and its own pin, as the maker draws it"
-        if n.startswith("Cable") and ("GF-DIN" in o or "Mains trunking" in o): return "cable in its trunking"
+        if n.startswith("Screw 4x30") and o.startswith("Bench top"): return "wood screw in the bench top"
+        if n.startswith("Cable") and "GF-DIN" in o: return "cable in its trunking"
         if n.startswith("Cable") and "Mains" in n and "Isol" in o: return "cable in the isolator"
     b2, passed, same = overlaps(comps, NAME, {}, ok); bad += b2
     # doors open to 100 degrees, past everything that does not turn with them

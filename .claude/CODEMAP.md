@@ -32,14 +32,14 @@ cad/  (337 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (11 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (303 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (304 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (33 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (6 files)
+  v7c/  (7 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
@@ -246,7 +246,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v7c_bed_build.py` (129) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
 - `tools/fusion/v7c_bed_cad.py` (137) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
-- `tools/fusion/v7c_bench.py` (203) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
+- `tools/fusion/v7c_bench.py` (210) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
   runs(), apart(R)
 - `tools/fusion/v7c_boxes.py` (36) Exports the box, volume and visibility of every body of an open Fusion document (read-only), millimetres.  
   export(out, doc)

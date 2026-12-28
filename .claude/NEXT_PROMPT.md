@@ -10,10 +10,11 @@ Context: a session starts at about 79k tokens and stops at 300k (owner, 28 Dec 2
 - [ ] One cut list for `G16` and `C01` (with the X riser 147 and motor plate 165), and the timber and sheets of `tools/v7c_nest.py`, lengths read from the model: section 5 of `2026-12-26-v7c-design.md` is older than the final v7. Then read the prices and the cuts again.
 - [ ] Drilling sheets. Steps: `git show 0dd13f6:.claude/NEXT_PROMPT.md`.
 - [ ] LinuxCNC limits: X, Y, Z travel of v7; nose 35 to 255, behind Y 290 not under 38; tool holder and coolant ring not down onto the parked rack, its cover and mounts, or the front tub wall (32 pairs, printed by `tools/v7c_travel.py`). Then run the simulation again (D-519).
-- [ ] Print files of the rack cylinder mounts, the X belt cover and the two Y belt cover lids (open at the bottom, D-565): not exported yet. The roller end caps are in `cad/v7c/print/`.
+- [ ] Print files of the rack cylinder mounts, the X belt cover, the two Y belt cover lids (open at the bottom, D-565) and the mains lead cover in 4 pieces (D-566): not exported yet. The roller end caps are in `cad/v7c/print/`.
 - [ ] Rebuild `docs/must-verify.md` and `docs/commissioning-timeline.md` for v7 (no casting).
 
 ## From the owner
+- [ ] Mains connector (D-566): yes to an IEC C20 inlet, about £6 to £7 over plus delivery? Then its part file, place and drawing.
 - [ ] LiMo, before order 4: the questions are in `docs/v7c/orders.md`, order 4.
 - [ ] Look at the enclosure in Fusion (D-565), above all: no head skirt; a Y motor needs a front post off.
 - [ ] 13 A plug or a 16 A circuit, before order 2.

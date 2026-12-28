@@ -123,7 +123,7 @@ In `Type_0_v7C`, by `tools/fusion/v7c_enclosure.py` and `v7c_bench.py`. Outside 
 
 | What | Above | Drawn | Why |
 |---|---|---|---|
-| Right door | 910 x 583 | 800 x 529, from Z 54 | the mains trunking (48 high) stands in its swing; it laps the kerb by 9 |
+| Right door | 910 x 583 | 800 x 529, from Z 54 | drawn to clear a mains trunking 48 high; it laps the kerb by 9. The trunking is now a printed cover 23 high (D-566), so the door could go lower: not done |
 | Right kerb | full length | Y 160 to 715, a strip of sheet at each end | cable hood in front, power cables behind |
 | Head skirt | 300 x 120 | **none** | tried on the solids: 300 wide hits both bellows, 120 high hits the plate and the racked tools. 140 x 30 fits, but hides behind the coolant ring |
 | Beam lip | 30 high | 45, of which 18 on the beam | 3 of overlap cannot be fixed |
