@@ -32,14 +32,14 @@ cad/  (337 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (11 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (304 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (305 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (33 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (7 files)
+  v7c/  (8 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
@@ -246,17 +246,17 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v7c_bed_build.py` (129) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
 - `tools/fusion/v7c_bed_cad.py` (137) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
-- `tools/fusion/v7c_bench.py` (210) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
+- `tools/fusion/v7c_bench.py` (204) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
   runs(), apart(R)
 - `tools/fusion/v7c_boxes.py` (36) Exports the box, volume and visibility of every body of an open Fusion document (read-only), millimetres.  
   export(out, doc)
 - `tools/fusion/v7c_caps.py` (71) Printed roller end caps (D-561): PrintNC's own parts, fitted to v7C's tubes. Writes cad/v7c/print/roller_cap_*  
   parts(path, names), box(x0, x1, y0, y1, z0, z1), rod(ax, u, v, a, b, d), slot(x), y_cap(b), x_cap(b, side)
-- `tools/fusion/v7c_enclosure.py` (168) Type_0_v7C, enclosure (D-563, D-565): a sealed cell round the wet middle, low dry covers on both sides, in "En  
+- `tools/fusion/v7c_enclosure.py` (157) Type_0_v7C, enclosure (D-563, D-565, D-567): a sealed cell round the wet middle, inside one plain box, in "Enc  
   cls(name, x0, x1, y0, y1, z0, z1, long), acm(name, a, b, *box), sizes(names)
 - `tools/fusion/v7c_hide.py` (53) Type_0_v7C, CAD task 2: hides (never deletes) what v7C drops from v6.1, and marks each body with the reason.  
   hide(drop)
-- `tools/fusion/v7c_lib.py` (142) Shared by the v7C drawing scripts: text that runs inside Fusion before each of them (COMMON), and two small he  
+- `tools/fusion/v7c_lib.py` (150) Shared by the v7C drawing scripts: text that runs inside Fusion before each of them (COMMON), and two small he  
   say(message)
 - `tools/fusion/v7c_move.py` (40) Type_0_v7C: moves whole v6.1 bodies that stay as they are but stand somewhere else in v7C, and marks each with  
   move(table)
@@ -402,9 +402,9 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   main()
 - `tools/v7c_loops.py` (46) v7C: the two hanging cable loops of the Y axis (D-547) inside the narrower right cover (D-565): room and tight  
   main(f, quiet)
-- `tools/v7c_nest.py` (83) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
+- `tools/v7c_nest.py` (82) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
-- `tools/v7c_orders.py` (56) The final v7's orders: docs/bom.csv (v6.1, not changed) with the changes of docs/v7c/budget.csv, split into th  
+- `tools/v7c_orders.py` (57) The final v7's orders: docs/bom.csv (v6.1, not changed) with the changes of docs/v7c/budget.csv, split into th  
   lines(), main()
 - `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
   rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)

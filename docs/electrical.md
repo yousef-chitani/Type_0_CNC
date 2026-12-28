@@ -7,7 +7,7 @@ Source for all Mesa details: **7I76EU manual** (owner-supplied PDF). Items marke
 ## 1. Power distribution
 
 ```
-13 A plug (fused 13 A) ──► main isolator on the control panel (E34, 4-pole, 63 A; earth is never switched)
+13 A plug (fused 13 A; v7: 3 m lead with a 10 A fuse ──► C14 inlet, 10 A, in the back of the bench, D-567) ──► main isolator on the control panel (E34, 4-pole, 63 A; earth is never switched)
    ├─► MCB C16 ──► EMC filter (E09) ──► K1 then K2, poles 1 (L) and 2 (N) (E07) ──► VFD (S02) ──► spindle
    ├─► MCB C6  ──► K1 then K2, pole 3 (L) ──► 48 V PSU S-500-48, set to 43 to 45 V (E04, D-461) ──► 4 × CL57T drives (X, Y1, Y2, Z; D-137, D-284)
    └─► MCB C6  ──► 24 V PSU HDR-150-24 (E05)  [ALWAYS ON: never through the contactors]

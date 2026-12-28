@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT 
 from v7c_lib import COMMON, Fusion
 import v7c_boxes, v7c_travel, tempfile
 
-FRONT = ("French Door", "Door Handle Right", "Hinge 38x30, between", "Hinge 2020"); LEFT = ("White left cover",); RIGHT = ("White right door,", "Right Door Handle", "Hinge 38x30, right door")
+FRONT = ("French Door", "Door Handle Right", "Hinge 38x30, between", "Hinge 2020"); LEFT = ("White left side",); RIGHT = ("White right door,", "Right Door Handle", "Hinge 38x30, right door")
 REAR = ("White rear panel",); ROOF = ("White roof",)
 GUN, BRUSH, KEY = (16, 120), (20, 150), (12, 100)
 OUT = dict(front=lambda p: (p[0], -260, p[2]), left=lambda p: (-560, p[1], p[2]), right=lambda p: (760, p[1], p[2]), rear=lambda p: (p[0], 960, p[2]), top=lambda p: (p[0], p[1], 1050), bottom=lambda p: (p[0], p[1], -50))
@@ -47,9 +47,9 @@ SERVICE = [
     ("Z motor, from the front", FRONT, (226, -300, 0), [way((-9, 185, 795), "front", KEY, "front")]),
     ("Z motor, top", ROOF, (300, -300, 0), [way((65, 223, 826), "top", KEY, "top")]),
 ]
-OFF = [("left cover", LEFT, (-1, 0, 0)), ("rear panel", REAR, (0, 1, 0)), ("roof", ROOF, (0, 0, 1)), ("right roof", ("White right roof",), (0, 0, 1)), ("front strip left", ("White front strip left",), (0, -1, 0)),
-       ("rear strip left", ("White rear strip left",), (0, 1, 0)), ("rear strip right", ("White rear strip right",), (0, 1, 0)), ("console cap", ("White console cap",), (0, 0, 1))]
-OUTWARD = [("X belt cover", ("X belt cover lid",), RIGHT, (1, 0, 0), 60), ("X motor on its plate, belt off", ("X motor",), RIGHT + ("X belt", "Belt HTD 5M-300 x 15, X", "Pulley", "Set screw", "HTD", "Screw M", "Washer M"), (1, 0, 0), 200),
+OFF = [("left cover", LEFT, (-1, 0, 0)), ("rear panel", REAR, (0, 1, 0)), ("roof", ROOF, (0, 0, 1)), ("front strip left", ("White front strip left",), (0, -1, 0)),
+       ("back of the bench", ("Back of the bench",), (0, 1, 0)), ("left side of the bench", ("Left side of the bench",), (-1, 0, 0))]
+OUTWARD = [("rear strip right, door off its hinges", ("White rear strip right",), RIGHT, (1, 0, 0), 100), ("front panel right, monitor arm swung aside", ("White front panel right",), ("monTEK",), (0, -1, 0), 25), ("X belt cover", ("X belt cover lid",), RIGHT, (1, 0, 0), 60), ("X motor on its plate, belt off", ("X motor",), RIGHT + ("X belt", "Belt HTD 5M-300 x 15, X", "Pulley", "Set screw", "HTD", "Screw M", "Washer M"), (1, 0, 0), 200),
            *[("%s belt cover, up" % y, (y + " belt cover lid",), side, (0, 0, 1), 170) for y, side in (("Y1", LEFT), ("Y2", RIGHT))],
            *[("%s motor, forward, belt cover off" % y, (y + "_24HS40",), side + (y + " ", "Y1-Y2 Motors", "Screw M6x16 button, belt plate"), (0, -1, 0), 150) for y, side in (("Y1", LEFT), ("Y2", RIGHT))]]
 KNOWN = {"motor, forward, belt cover off": "a Y motor (122 long, inside its tube) only comes out forward, and the front post stands 59 in front of it: that post has to come off first, so it is screwed, not glued"}

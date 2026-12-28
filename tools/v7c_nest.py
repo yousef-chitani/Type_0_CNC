@@ -7,12 +7,11 @@ through cuts (guillotine), as a shop saw needs; KERF is left between parts. The 
 import random, sys
 KERF = 4
 SHEETS = {
-    "ply 18, 2440 x 1220": (1, [("bench top", 1035, 910), ("shelf", 898, 871), ("electronics plate", 820, 310), ("electronics door left", 432, 480), ("electronics door right", 432, 480), ("monitor arm plate", 262, 237)]),
-    "white sheet 3, 2440 x 1220": (2, [("rear panel", 732, 881), ("roof", 910, 732), ("inner upper wall left", 844, 307), ("inner upper wall right", 844, 307), *[("lower cheek %d" % k, 270, 75) for k in range(1, 5)],
-        ("left cover side", 910, 603), ("left cover top", 865, 69), ("left cap", 44, 42), ("front strip left", 580, 69), ("rear strip left", 583, 66),
-        ("right door", 800, 529), ("right door packer", 583, 38), ("kerb strip front", 230, 51), ("kerb strip rear", 95, 51), ("right roof", 802, 149), ("right rear cap", 124, 38), ("rear strip right", 583, 146),
-        ("console back", 580, 95), ("console cap", 219, 63), ("beam lip", 810, 45),
-        ("partition", 985, 484), ("bench side", 663, 253), ("electronics plate face", 820, 310), ("sump door", 538, 498)]),
+    "ply 18, 2440 x 1220": (1, [("bench top", 1047, 910), ("shelf", 898, 871), ("electronics plate", 820, 310), ("electronics door left", 432, 480), ("electronics door right", 432, 480), ("monitor arm plate", 262, 240)]),
+    "ply 12, 2440 x 1220": (1, [("back of the bench", 1047, 663), ("left side of the bench", 898, 663), ("sump door", 538, 498), ("packer front", 663, 63), ("packer rear", 663, 63), ("packer top", 772, 63), ("packer bottom", 772, 63)]),
+    "white sheet 3, 2440 x 1220": (2, [("rear panel", 1041, 881), ("roof", 1047, 910), ("inner upper wall left", 844, 307), ("inner upper wall right", 844, 307), *[("lower cheek %d" % k, 270, 75) for k in range(1, 5)],
+        ("left side", 910, 881), ("front strip left", 881, 46), ("front panel right", 344, 222), ("right door", 876, 866), ("rear strip right", 881, 38), ("beam lip", 810, 45),
+        ("partition", 985, 484), ("electronics plate face", 820, 310)]),
 }
 
 
@@ -23,7 +22,7 @@ KEPT = [("lower rail", "38x63", n) for n in (871, 871, 720, 720)] + [("shelf led
 def timber():
     """Every CLS piece drawn: (name, section, length). "2 x" is two boards glued and screwed together."""
     import re, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "fusion"))
-    import v7c_bench, v7c_enclosure; out = list(KEPT) + [("brace rear", "38x63", 997), ("brace left", "38x63", 723)]
+    import v7c_bench, v7c_enclosure; out = list(KEPT)
     for n in [b[0] for b in v7c_bench.BOXES + v7c_enclosure.BOXES]:
         m = re.match(r"(.*), (2 x )?CLS (38x\d+), ([\d.]+) long", n)
         if m: out += [(m[1], m[3], float(m[4]))] * (2 if m[2] else 1)
@@ -74,8 +73,8 @@ if __name__ == "__main__":
         for k, part, x, y, p, q in sorted(r or []): print("   sheet %d  %-32s at %4d, %4d  size %4d x %4d" % (k+1, part, x, y, p, q))
     T = timber(); import v7c_bench
     drawn = [sorted((b[1]-b[0], b[3]-b[2], b[5]-b[4])) for _, b, _ in v7c_bench.BOXES]
-    for part in ("electronics plate", "electronics door left", "electronics door right", "partition", "bench side", "electronics plate face", "sump door"):
-        a, b, t = next((a, b, 18 if s.startswith("ply") else 3) for s, (_, L) in SHEETS.items() for n, a, b in L if n == part)
+    for part in ("electronics plate", "electronics door left", "electronics door right", "partition", "electronics plate face", "sump door"):
+        a, b, t = next((a, b, int(s[4:6]) if s.startswith("ply") else 3) for s, (_, L) in SHEETS.items() for n, a, b in L if n == part)
         if sorted((a, b, t)) not in drawn: print("BAD: %s is not drawn as %d x %d x %d" % (part, a, b, t)); ok = False
     for sec, n in BARS.items():
         P = [p for p in T if p[1] == sec]; r = bars(P, n); print("CLS %s: %d lengths of 2.4 m, %d pieces, %.1f m: %s" % (sec, n, len(P), sum(p[2] for p in P)/1000, "fits" if r else "DOES NOT FIT")); ok &= bool(r)

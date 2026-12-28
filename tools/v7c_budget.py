@@ -10,7 +10,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CAP, TARGET = 5500.00, 5000.00
-ACCEPTED = 14.00  # over the cap, for the new enclosure with the X motor folded only (owner, 28 Dec 2026, D-563); anything more still fails
+ACCEPTED = 90.00  # over the cap: the owner set it to 5,590 for the one-box enclosure and paint (28 Dec 2026, D-567); anything more still fails
 BASES = {"live", "list", "quote", "estimate", "budget", "none"}
 
 
@@ -62,7 +62,7 @@ def main():
             print(f"  {r['id']:8} {new[r['id']] - money(r['v7c']):8.2f}  {r['what'][:110]}")
     if total > CAP + ACCEPTED + 0.005:
         sys.exit(f"FAIL: over the cap by {total - CAP:.2f}, {ACCEPTED:.2f} accepted")
-    print("PASS: under the cap" if total <= CAP else f"PASS: over the cap by {total - CAP:.2f}, {ACCEPTED:.2f} accepted (D-552)")
+    print("PASS: under the cap" if total <= CAP else f"PASS: over the cap by {total - CAP:.2f}, {ACCEPTED:.2f} accepted (D-567)")
 
 
 if __name__ == "__main__":

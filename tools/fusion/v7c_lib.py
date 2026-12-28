@@ -20,6 +20,14 @@ def design():
     doc = next(d for d in app.documents if d.name.split(" v")[0] == "Type_0_v7C")
     return doc, adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
 
+def paint(D):
+    """Anthracite, RAL 7016, for timber and plywood (D-567)."""
+    a = D.appearances.itemByName("Paint anthracite")
+    if not a:
+        src = next(q for q in D.appearances if q.name.startswith("Opaque(")); a = D.appearances.addByCopy(src, "Paint anthracite")
+        next(adsk.core.ColorProperty.cast(p) for p in a.appearanceProperties if p.id == "opaque_albedo").value = adsk.core.Color.create(56, 62, 66, 255)
+    return a
+
 def box(x0, x1, y0, y1, z0, z1):
     return T.createBox(adsk.core.OrientedBoundingBox3D.create(P((x0+x1)/20, (y0+y1)/20, (z0+z1)/20), V(1,0,0), V(0,1,0), (x1-x0)/10, (y1-y0)/10, (z1-z0)/10))
 

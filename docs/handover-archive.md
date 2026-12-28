@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 28 Dec 2026 (137th session, task 44): enclosure positions corrected, nothing drawn (plan task 2)
+- **Done:** every new timber and sheet of the enclosure has a position tried against the model's boxes: section "Task 2, corrected positions" in `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. Two sheets and ten CLS lengths still do.
+- **Found:** the plan's right front post and console post ran through the control panel's switches, its left front post into the Y1 belt cover, and its 910 long covers into the cell posts.
+- **Not done:** nothing is drawn; tasks 2 to 5 are all open. `Type_0_v7C` and the scripts are unchanged. No v7C checks were run. Box test only, no solids; door swing and head skirt not tried.
+- **Why it stopped:** context limit. Reading the plan, scripts, model lists and skill texts took the session past 130k.
+- **Exact next step:** tasks 2 and 3 together, from `.claude/NEXT_PROMPT.md`.
+
 ## 28 Dec 2026 (136th session, task 44): X motor folded, drawn (plan task 1, D-564)
 - **Done:** task 1 of `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. "X drive (v7C)" is drawn by `tools/fusion/v7c_xfold.py`; the riser is 147 long. `xfold`, `plates`, `screws`, `rollers`, `fasteners`, `travel`, `bench`, `shown` and `nest` pass. Saved in Fusion with a version note.
 - **Found:** the motor ran 1.1 mm into the rear right post. The post stands turned now (D-564), 24 mm clear.

@@ -1,6 +1,6 @@
 # Final v7: enclosure from first principles, X motor folded
 
-**State: approved by the owner on 28 Dec 2026 with the motor folded, cap £5,514 (D-563). Drawn and checked 28 Dec 2026: section 10 is newest (D-565);** plan: `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. The old enclosure is only hidden in `Type_0_v7C`, not deleted. Sketch: `docs/v7c/enclosure_concept.png`. mm, machine coordinates as in `2026-12-26-v7-final-design.md`: X left to right, Y front to back, Z 0 on the bench top.
+**State: approved by the owner on 28 Dec 2026 with the motor folded, cap £5,514 (D-563). Drawn 28 Dec 2026 (section 10, D-565), then made one box with a cap of £5,590: section 11 is newest (D-567);** plan: `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. The old enclosure is only hidden in `Type_0_v7C`, not deleted. Sketch: `docs/v7c/enclosure_concept.png`. mm, machine coordinates as in `2026-12-26-v7-final-design.md`: X left to right, Y front to back, Z 0 on the bench top.
 
 ## 1. What it is for
 The owner, 28 Dec 2026: shield the mechanical and electrical components; easy access to fixturing and maintenance; make it smaller by folding the X motor.
@@ -138,3 +138,16 @@ In `Type_0_v7C`, by `tools/fusion/v7c_enclosure.py` and `v7c_bench.py`. Outside 
 - **Not solved: the Y motors.** They only come out forward, and the front posts stand in the way, as in the enclosure before this one. Those two posts are screwed, not glued.
 - **More than the table in section 6 says:** cleaning the drain strainer needs the rack cover off.
 - **Not proved:** the loop with real hoses, the way from the bench holes up into the fixed clamps, the sag of the doors, the brackets of the clamps, and that it is watertight.
+
+## 11. One box (28 Dec 2026, D-567): this replaces what differs above
+The owner: no seams, gaps or steps; paint; bought parts keep their colour. Mock-up he approved: `docs/v7c/enclosure_look.png`; as drawn: `docs/v7c/box.png`.
+
+**Ways looked at:** paint only (about £30, but gaps, braces and strips still show); flush sides with the steps kept; one box as wide as the enclosure (the electronics plate, 820, and the control panel, 265, do not fit); **one box as wide as the bench: chosen.**
+
+- **Box:** X -437 to 610, Y -100 to 810, 884 high, on a bench top of 1047 x 910. White sheet: roof 1047 x 910, back 1041 x 881, left side 910 x 881, right door 876 x 866 on three hinges, strips and a front panel. The inner cell, front doors, bellows and head are as in section 10.
+- **Bench:** 12 ply back 1047 x 663 and left side 898 x 663 on packers, right door 538 x 498. Calculated 20 to 40 % stiffer than the braces with a screw every 150 (`tools/twin/v7_bench_sides.py`): keep to that spacing.
+- **Holes:** back: 30 for the compressor's hose (it stands outside, behind the machine) and the inlet cut-out; left: 120 for the fan `E18`; right: 72 of 16, 145 cm2, where the electronics need 141.
+- **Mains:** inlet in the back at X 470, 130 under the bench surface; the lead runs under the top beside the right apron and comes up under the isolator.
+- **Paint:** visible timber and plywood, about 3 m2, two coats, anthracite (RAL 7016). Fill joints first. Inside: varnish.
+- **Sheets:** 2 white, 1 of 12 ply, 1 of 18 ply; timber 6 and 10 lengths, no spare (`tools/v7c_nest.py`).
+- **Open:** the C14 inlet and its closed box are only a reserved room of 60 x 50 x 60: read the maker's drawing before cutting. With the right door open the back of the isolator can be reached: it needs a cover over its terminals. The right door is one thin sheet: catches at top and bottom keep it flat.

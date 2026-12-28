@@ -5,22 +5,22 @@ Prices: `docs/bom.csv` and `docs/v7c/budget.csv`, which also says what each line
 
 | Order | Week | What | Lines | Sum | Money left after it |
 |---|---|---|---:|---:|---:|
-| 1 | 18 to 24 Jan 2027 | Bench, steel, Z motor, mini PC, first electronics | 32 | £1,335.36 | £1,164.64 |
-| 2 | 25 to 31 Jan 2027 | Electronics and motors | 16 | £427.09 | £737.55 |
-| 3 | 1 to 7 Mar 2027 | Bolt the bed and gantry frame | 4 | £117.40 | £620.15 |
-| 4 | 26 Apr to 2 May 2027 | Rails, screws, mounts, fixture plate | 12 | £760.28 | £2,959.99 |
-| 5 | 28 Jun to 4 Jul 2027 | Mechanics: screws, chains, rail seats | 6 | £187.33 | £2,772.66 |
-| 6 | 16 to 22 Aug 2027 | Pneumatics and spindle | 12 | £1,799.43 | £973.23 |
-| 7 | 6 to 12 Sep 2027 | System test: tool rack, holders, tooling | 9 | £538.45 | £434.78 |
-| 8 | 27 Sep to 3 Oct 2027 | Enclosure and coolant | 5 | £307.87 | £126.91 |
+| 1 | 18 to 24 Jan 2027 | Bench, steel, Z motor, mini PC, first electronics | 33 | £1,363.01 | £1,136.99 |
+| 2 | 25 to 31 Jan 2027 | Electronics and motors | 17 | £437.32 | £699.67 |
+| 3 | 1 to 7 Mar 2027 | Bolt the bed and gantry frame | 4 | £117.40 | £582.27 |
+| 4 | 26 Apr to 2 May 2027 | Rails, screws, mounts, fixture plate | 12 | £760.28 | £2,922.11 |
+| 5 | 28 Jun to 4 Jul 2027 | Mechanics: screws, chains, rail seats | 6 | £187.33 | £2,734.78 |
+| 6 | 16 to 22 Aug 2027 | Pneumatics and spindle | 12 | £1,799.43 | £935.35 |
+| 7 | 6 to 12 Sep 2027 | System test: tool rack, holders, tooling | 9 | £538.45 | £396.90 |
+| 8 | 27 Sep to 3 Oct 2027 | Enclosure and coolant | 7 | £341.37 | £55.53 |
 
-**Orders £5,473.21 and £40.00 already bought: £5,513.21.** No loan or job is needed if the prices hold.
+**Orders £5,544.59 and £40.00 already bought: £5,584.59.** No loan or job is needed if the prices hold.
 
-Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drilled); `E36` to 1 (same German parcel as M10: that is how both were priced); `C01` to 1 (same delivery as G16); `X27` to 1 (to drill the steel); `B01` to 3 (bolts the bed together); `D01` to 2 (deliveries of E32 and E06; the part for E36 falls in order 1); `M11` to 4 (no longer shares a delivery with E12, so it can wait: eases January); `B02` to 4 (clamps the roller caps); `X01FX` to 4 (exchange rate of the LiMo lines); `X20` to 4 (rails go on as soon as they arrive); `X21` to 3 (the rollers, beam and risers are bolted before the rails come).
+Moved against v6.1: `B03` to 8 (the bench gets varnish first; paint goes on once the box is built); `B04` to 8 (fills the joints before the paint); `E50` to 2 (with the first mains wiring); `S03` to 1 (measure its holes before the tram plate is drilled); `E36` to 1 (same German parcel as M10: that is how both were priced); `C01` to 1 (same delivery as G16); `X27` to 1 (to drill the steel); `B01` to 3 (bolts the bed together); `D01` to 2 (deliveries of E32 and E06; the part for E36 falls in order 1); `M11` to 4 (no longer shares a delivery with E12, so it can wait: eases January); `B02` to 4 (clamps the roller caps); `X01FX` to 4 (exchange rate of the LiMo lines); `X20` to 4 (rails go on as soon as they arrive); `X21` to 3 (the rollers, beam and risers are bolted before the rails come).
 
 **`docs/must-verify.md` was written for v6.1.** For v7 these fall away with the casting and the machined plates: 3.1 to 3.9, 4.9. Of 1.6 the holes are drawn and checked; the height of the rail seats (4.1) is still open. Line 4.7 and the joints: `tools/twin/v7_joints.py`. The boxes below are what still has to be settled; the other lines stay open as written there.
 
-## Order 1: 18 to 24 Jan 2027, £1,335.36
+## Order 1: 18 to 24 Jan 2027, £1,363.01
 - [ ] Read in the basket: `E21` is the 2 NO contact option; `X02` states its sensitivity (if not, do not buy); `E39` is new, not used.
 - [ ] `M10` with `E36`: 1 left in Germany on 26 Dec. Holes are on 50, the mount is drilled 49.5: open them up.
 - [ ] `G16` and `C01`: lengths and allowances are in section 5 of `docs/superpowers/specs/2026-12-26-v7c-design.md`, **with these newer sizes:** Y roller tubes 150, X roller tube 163, rack risers 363, tram plate 130 x 15, three far-end risers 35.5 from the 60 x 30 bar, **X bearing riser 147, X motor plate 80 x 6 x 165 (D-564).**
@@ -44,6 +44,7 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | T03 | CLS 38 x 89, 6 lengths | 34.50 | list | budget.csv |
 | T04 | CLS 38 x 63, 10 lengths | 37.50 | list | budget.csv |
 | T05 | Plywood 18 mm, one sheet | 35.80 | list | budget.csv |
+| T06 | Hardwood plywood 12 mm 2440 x 1220 | 27.65 | live | budget.csv |
 | T07 | M8 x 120 bolts + nuts, washers, M8 barrel nuts | 26.17 | list | [page](https://www.amazon.co.uk/dp/B0F7QXZ2JY) |
 | T09 | M10 × 25 hex-drive threaded wood inserts, zinc-plated carbon steel | 7.59 | list | [page](https://www.amazon.co.uk/dp/B0CZJM4J53) |
 | T10 | Steel corner braces + angle brackets | 4.49 | list | [page](https://www.toolstation.com/light-duty-corner-bracket/p88945) |
@@ -61,9 +62,10 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | E40 | Disk for the mini PC, 128 GB M.2 2280 NVMe | 21.67 | list | [page](https://www.amazon.co.uk/dp/B0GLGJZMPW) |
 | C01 | Flat bar for plates and risers, cut to length | 58.48 | live | budget.csv |
 
-## Order 2: 25 to 31 Jan 2027, £427.09
-- [ ] 13 A plug: a 16 A circuit, or the spindle held to about 900 W (owner).
-- [ ] Electronics bay: draw an inlet and an outlet, about 141 cm2 free each, and read the flow of `E18`.
+## Order 2: 25 to 31 Jan 2027, £437.32
+- [ ] 13 A plug stays (owner, 28 Dec 2026): hold the spindle to about 850 W, because the `E50` inlet and lead carry 10 A.
+- [ ] `E50`: get the maker's drawing of the C14 inlet and check the hole 28 x 20 before cutting.
+- [ ] Electronics bay: fan hole 120 left, 72 holes of 16 right, 145 cm2 (D-567). Read the flow of `E18`: 51 m3/h or more.
 - [ ] The supply and braking at 43 V: accept, then read it on the bench (owner).
 - [ ] `M09` 3 left, `M14` 1 left in the UK on 26 Dec; the wire list still names v6.1's parts.
 
@@ -84,6 +86,7 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | E42 | Screened signal cable, 2 twisted pairs, 10 m | 10.07 | list | [page](https://www.amazon.co.uk/dp/B08HDGGG76) |
 | E44 | M20 gland for the mains flex, 8.5 to 14 mm | 4.56 | list | [page](https://www.amazon.co.uk/dp/B0HX1CWVLH) |
 | E46 | Thicker wire for the spindle circuit, 2 m of 3 x 2.5 mm2 rubber flex to strip | 6.48 | list | [page](https://www.tlc-direct.co.uk/Products/CAHO7RNF2dot5slash3.html) |
+| E50 | Mains inlet C14 with box, 3 m lead | 10.23 | estimate | budget.csv |
 | D01 | Deliveries no page shows | 20.00 | estimate | budget.csv |
 
 ## Order 3: 1 to 7 Mar 2027, £117.40
@@ -161,13 +164,15 @@ Moved against v6.1: `S03` to 1 (measure its holes before the tram plate is drill
 | X28 | 8 mm H7 machine reamer | 9.39 | list | [page](https://www.amazon.co.uk/dp/B0B7D1BNQG) |
 | X23 | 3D touch probe, 6 mm shank, NPN normally closed | 67.79 | list | [page](https://www.aliexpress.com/item/1005012453880147.html) |
 
-## Order 8: 27 Sep to 3 Oct 2027, £307.87
+## Order 8: 27 Sep to 3 Oct 2027, £341.37
 - [ ] Who cuts the white sheets.
 
 | Line | What | £ | Price is | Page |
 |---|---|---:|---|---|
 | E15 | Enclosure door switch | 9.29 | list | [page](https://www.aliexpress.com/item/1005006072968001.html) |
-| N01 | Bellows, hinges, catches, 2 rolls of door strip, M6 wood inserts | 63.13 | live | budget.csv |
+| N01 | Bellows, hinges, catches, 2 rolls of door strip, M6 wood inserts | 64.63 | live | budget.csv |
 | N02 | White sheets, PVC floor and walls, 4 mm doors | 166.81 | estimate | budget.csv |
 | N03 | LED light | 12.59 | list | [page](https://www.aliexpress.com/item/1005013221981188.html) |
 | S10 | Flood-coolant loop: 20 L bucket, pump, filter socks, drain pipe, coolant oil budget | 56.05 | list | [page](https://www.amazon.co.uk/gp/product/B07NY2GQ1P) |
+| B04 | Wood filler and white sealant | 5.00 | estimate | budget.csv |
+| B03 | Paint, anthracite satin, 1 L | 27.00 | live | budget.csv |
