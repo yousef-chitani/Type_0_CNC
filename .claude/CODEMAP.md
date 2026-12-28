@@ -32,24 +32,24 @@ cad/  (337 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (11 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (299 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (300 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (31 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (4 files)
+  v7c/  (5 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (145 files)  # calc scripts, BOM generators, hook
+tools/  (147 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (58 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
-  twin/  (22 files)
+  twin/  (23 files)
 ```
 <!-- /AUTO:tree -->
 
@@ -323,6 +323,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   smear(x, z, t), class Plate, lines(h), disc(c, r0, r1), solve(t, E, nu, held, foot, h, tip, lever, footz), validate(), old(soft)
 - `tools/twin/v7_final.py` (63) Stiffness of the final v7 and its neighbours, on v7_stiffness.py's model plus three things that one leaves out  
   bend(c, slot), one(n), main()
+- `tools/twin/v7_joints.py` (121) Bolted joints of the final v7 with the bolts as drawn: bed, beam to Y rollers, printed end caps with their rod  
+  wall(b, t, pts, d, held, h), joint(pts, w1, w2, d, As, grip, head), frame(soft, J, arm, at), top(j, soft, p), main()
 - `tools/twin/v7_stiffness.py` (139) One stiffness model for v6.1, v7C, v7G and the mix: same assumptions for all, only sizes differ.  
   solid(), sway(b, h, t, L), closed(b, h, t), web(h, t, L), tram(blocks), bed(kind), move(v, soft, i, plates), main()
 - `tools/twin/wires.py` (129) Checks docs/v6-wire-list.csv, one row per core (docs/must-verify.md 2.5). Run: python -X utf8 tools/twin/wires  
@@ -397,6 +399,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   main()
 - `tools/v7c_nest.py` (81) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
+- `tools/v7c_orders.py` (56) The final v7's orders: docs/bom.csv (v6.1, not changed) with the changes of docs/v7c/budget.csv, split into th  
+  lines(), main()
 - `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
   rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)
 - `tools/v7c_travel.py` (146) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  

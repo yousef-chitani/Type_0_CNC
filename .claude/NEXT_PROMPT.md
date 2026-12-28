@@ -5,6 +5,10 @@ The final v7 is drawn in Fusion, `Type_0_v7C`, approved by the owner with clean 
 Design: `docs/superpowers/specs/2026-12-26-v7-final-design.md`; **section 13 is newest, then 12, 11.** Orders: `docs/v7c/orders.md`.
 Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Nothing is ordered. Order 1 is 18 to 24 Jan 2027 and has the steel in it.
 
+## First: the enclosure (waits for the owner)
+- [ ] `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`: approved or not? Then a plan, then draw it. Its section 8 comes before any order. It changes the X screw (850), the X riser and one plate, so do the cut list after it.
+- The old enclosure is switched off in Fusion, unsaved.
+
 ## Do this bundle: before 18 Jan
 - [ ] One cut list for `G16` and `C01`, lengths read from the model: section 5 of `2026-12-26-v7c-design.md` is older than the final v7. Then read the prices and the cuts again.
 - [ ] Drilling sheets. Steps: `git show 0dd13f6:.claude/NEXT_PROMPT.md`.

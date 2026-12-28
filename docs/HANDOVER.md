@@ -6,20 +6,19 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 28 Dec 2026 (135th session, task 44): enclosure from first principles, written up for approval
+- **Done:** the owner asked to hide the enclosure and rebuild it: shield the mechanics and electronics, easy access to fixturing and maintenance, X motor folded. Design: `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`, sketch `docs/v7c/enclosure_concept.png`. **Not approved, nothing drawn.**
+- **In Fusion:** "Enclosure (v7C)" and "Enclosure (smaller)" are switched off in `Type_0_v7C`, not deleted and **not saved** (version 16 still shows them). While they are off, the checks `shown` and `whole` will report it; they were not run.
+- **Found:** the X motor fits behind the screw and outside the wet cell; the enclosure becomes 950 wide, not 885, because of the Y cable loops. £5,513.71, £13.71 over the cap; without the fold £5,497.89.
+- **Not done:** prices read again (Antigravity was not running); everything in the design's section 8.
+- **Exact next step:** the owner's answer on the design; then the plan and the drawing. The cut list waits for it: X screw, riser, one more plate.
+
 ## 28 Dec 2026 (134th session, task 44): clean numbers, bolted joints, v7's own order list (D-562)
 - **Done:** the owner approved D-560 and D-561 and asked for clean numbers: nose 35 to 255, fixture plate 450 x 275, drawn in `Type_0_v7C`. Behind Y 290 the nose stops at 38 (coolant ring against the rack cover's front screws). All v7C checks pass.
 - **Bolted joints:** 62.1 µm at 200 N, not 61.5; nothing slips at 1,000 N (calculated). `tools/twin/v7_joints.py`, design section 13. **Steel may be ordered in the order week.**
 - **Orders:** `docs/v7c/orders.md`, written by `tools/v7c_orders.py`: £5,488.39 in the same eight weeks, £151.73 of the CNC money left at the end, no loan. `docs/phase1-schedule.md`, the wave 1 sheet and `docs/must-verify.md` are still v6.1's.
 - **Not done:** LinuxCNC limits for v7, print files of the rack cylinder mounts, drilling sheets, cut list as one sheet, the timeline without the casting, the simulation run after D-519. The price of the plate at 275 was not asked.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: cut list and drilling sheets before 18 Jan; then the LinuxCNC limits.
-
-## 27 Dec 2026 (133rd session, task 44): printed roller end caps, thicker front rack mounts, all final parts visible (D-561)
-- **Done:** the owner's three wishes are drawn in `Type_0_v7C` version 15: PrintNC's printed end caps instead of the steel plates, 3.75 mm of plastic beside the front cylinder mounts' screws, every final part visible (2,006 shown, 556 replaced ones hidden). All 15 checks pass. Total £5,488.39, £11.61 left.
-- **What the caps cost:** tool moves 12 % less than in v7C, not 19 %; 8 % if the rods work loose (calculated). The owner chose them knowing they are printed; do not propose the steel plates again.
-- **Follows from it:** fixture plate 450 x 277, work area at Y 55 to 305, front row tools Ø36 again. The owner has been told and has not answered. No answer either on D-560's nose range, 35.5 to 255.5.
-- **New:** `tools/fusion/v7c_caps.py` (makes the caps, files in `cad/v7c/print/`), `tools/fusion/v7c_show.py` (visibility), check `shown`; `tools/v7c_travel.py` now folds the bellows and checks the work area beside the rack.
-- **Not proved:** the caps in print and their hold on the rods, LiMo's parts against their drawings, stiffness of the bolted joints, the plate's price at 277, anything measured. The video of 26 Dec still shows the steel plates.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`: the owner's answers and LiMo; then the bolted joints. No steel before that.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).
