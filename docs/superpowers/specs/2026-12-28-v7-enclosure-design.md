@@ -1,6 +1,6 @@
 # Final v7: enclosure from first principles, X motor folded
 
-**State: for the owner's approval. Nothing is drawn.** The old enclosure is only hidden in `Type_0_v7C`, not deleted. Sketch: `docs/v7c/enclosure_concept.png`. mm, machine coordinates as in `2026-12-26-v7-final-design.md`: X left to right, Y front to back, Z 0 on the bench top.
+**State: approved by the owner on 28 Dec 2026 with the motor folded, cap £5,514 (D-563). Not drawn yet;** plan: `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. The old enclosure is only hidden in `Type_0_v7C`, not deleted. Sketch: `docs/v7c/enclosure_concept.png`. mm, machine coordinates as in `2026-12-26-v7-final-design.md`: X left to right, Y front to back, Z 0 on the bench top.
 
 ## 1. What it is for
 The owner, 28 Dec 2026: shield the mechanical and electrical components; easy access to fixturing and maintenance; make it smaller by folding the X motor.
@@ -105,7 +105,7 @@ Timber is CLS 38 x 63, varnished. Sheet is 3 mm white, all rectangles.
 **v7 becomes about £5,513.71: £13.71 over the £5,500 cap.** Without the fold it is about £5,497.89, inside it. Antigravity was not running, so the pulleys, belt, foam and inserts were not read again today.
 
 ## 8. To prove while drawing, before anything is ordered
-1. **The new motor's real length.** 126 is the motor in the model; the UK kit's motor must be no longer.
+1. ~~The new motor's real length.~~ **Checked:** the kit's page (stepperonline.co.uk, 28 Dec 2026) lists 24HS40-5004D-E1000, body 122: the motor in the model.
 2. **The cable loops** at X 442 and 482, 32 thick each, against the belt cover, trunking and door, over the full Y travel. D-547's hose test still stands.
 3. **The cable hood** through the bench (X 474 to 566) now lies half outside. It has to move left, with its hole and trunking.
 4. **Belt pull on the screw end:** the Y layout copied, with room to tension the belt.

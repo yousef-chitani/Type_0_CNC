@@ -32,14 +32,14 @@ cad/  (337 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (11 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (300 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (302 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (31 files)  # specs/ and plans/ (design docs and step plans, dated)
+  superpowers/  (32 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (5 files)
+  v7c/  (6 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)

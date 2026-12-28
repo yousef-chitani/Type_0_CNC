@@ -10,7 +10,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CAP, TARGET = 5500.00, 5000.00
-ACCEPTED = 4.00   # over the cap, for the tub walls only (owner, 26 Dec 2026, D-552); anything more still fails
+ACCEPTED = 14.00  # over the cap, for the new enclosure with the X motor folded only (owner, 28 Dec 2026, D-563); anything more still fails
 BASES = {"live", "list", "quote", "estimate", "budget", "none"}
 
 
