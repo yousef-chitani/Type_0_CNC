@@ -1,13 +1,18 @@
-# Next session: draw the new enclosure and the folded X motor
+# Next session: draw the new enclosure (the folded X motor is done)
 
 ## Context (≤5 lines)
-The final v7 is drawn in Fusion, `Type_0_v7C`, approved by the owner with clean numbers (D-562). Total £5,488.39, £11.61 left.
+The final v7 is drawn in Fusion, `Type_0_v7C`, with the X motor folded; approved by the owner with clean numbers (D-562). Total £5,488.39, £11.61 left.
 Design: `docs/superpowers/specs/2026-12-26-v7-final-design.md`; **section 13 is newest, then 12, 11.** Orders: `docs/v7c/orders.md`.
 Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Nothing is ordered. Order 1 is 18 to 24 Jan 2027 and has the steel in it.
 
-## First: draw the enclosure and the folded X motor (approved, D-563)
-- [ ] `docs/superpowers/plans/2026-12-28-v7-enclosure.md`, Tasks 1 to 5 in order, in one session, with superpowers:executing-plans. The owner has approved design and drawing: do not ask again. Spec: `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`.
-- The old enclosure is switched off in Fusion, unsaved. The cut list below comes after this: X screw, riser and one plate change.
+## First: draw the enclosure (approved, D-563), tasks 2 to 5
+- [x] Task 1, the folded X motor: drawn, checked, saved (`tools/fusion/v7c_xfold.py`, D-564).
+- [ ] `docs/superpowers/plans/2026-12-28-v7-enclosure.md`, tasks 2 to 5 in order, with superpowers:executing-plans. The owner has approved design and drawing: do not ask again. Spec: `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`.
+- To save context read only: plan, spec, `v7c_lib.py`, `v7c_enclosure.py`, `v7c_nest.py`; `v7c_bench.py` at task 3. Ledger with rulings: `.superpowers/sdd/2026-12-28-v7-enclosure/progress.md` (this worktree only).
+- Post rear right (turned, D-564) and middle rail right (828) are already in `BOXES` and drawn. Lower cheek 4 (Y 711 to 786) now has only 17 of post behind it, like the front cheeks.
+- `check enclosure` fails now with 6 overlaps of that post with the old bay and locker: task 2 removes those.
+- Belt cover: X 459 to 493, Y 583 to 754, Z 432 to 518 with the gantry at the back. Task 3's cable loops must clear it by 5.
+- The enclosure groups in Fusion must be on for `travel` (bellows) and `shown`.
 - Cap is £5,514. Open Antigravity for the prices in Task 5.
 
 ## Do this bundle: before 18 Jan

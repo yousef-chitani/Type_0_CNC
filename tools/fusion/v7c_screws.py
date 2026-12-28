@@ -59,7 +59,7 @@ def run(_context):
     a, e = find("M6x12 | M6x12 (3) (2)"), find("M6x12 | M6x12 (2) (2)")                                                         # X 0, Z 372.5 and 387.5
     for what, x, y, z in (("X chain support", -190, 0, 0), ("X chain fixed end", 285, 0, 0), ("X home sensor target", 170, -1, 30)):
         for k, b in enumerate((a, e), 1): put("Screw M6x12, %s #%d" % (what, k), away(b, x, y, z), b)
-    for k in (1, 2): b = find("X HM12-60 Riser to XGantry | M6x25_%d" % k); put("Screw M6x25, X HM12 riser #%d" % k, away(b, 1), b)
+    for k in (1, 2): b = find("X HM12-60 Riser to XGantry | M6x25_%d" % k); put("Screw M6x25, X BK12 riser #%d" % k, away(b, 1), b)
     for k in range(1, 5): b = find("Y Motor Belt Plates to Risers | DIN7984_M6x20_%d" % k); l = lim(b); uv = ((l[0]+l[1])/2, (l[4]+l[5])/2); put("Screw M6x16 button, belt plate #%d" % k, join(bar("Y", uv, l[2]+4, l[2]+20, 6), bar("Y", uv, l[2]+.7, l[2]+4, 10.5)), b)
     for k, n in enumerate(["M4x12"] + ["M4x12 (%d)" % k for k in range(1, 6)]): b = M.itemByName(n); l = lim(b); put("Screw M4x16, ball nut #%d" % (k+1), join(T.copy(b), rod((l[0]+l[1])/2, (l[2]+l[3])/2, l[4]-4, l[4]+2, 4)), b)
     like = M.itemByName("M6x30")

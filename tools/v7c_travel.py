@@ -24,6 +24,7 @@ SEALS = ("Body2 (12)", "Body2 (1) (1)")                                         
 def group(path, name, l):
     x0, x1, y0, y1, z0, z1 = l
     if path.startswith("Rollers"): return "X" if any(w in name for w in ("X roller", "X housing", "X nut", "X home", "X chain", "X lower", "DSG16H, X")) else "Y"
+    if path.startswith("X drive"): return "Y"
     if not path.startswith(("Machine", "Screws", "Plates", "Rails", "Cable chains")): return "fixed"
     if z0 < 204.9 or y1 < 60 or name.startswith(STILL) or "Y BF12" in name or name in ("BF12", "BF12 (2)") or name in COVER and path.startswith("Machine"): return "fixed" if not name.startswith("Body3") or y0 < 600 or z1 < 250 or abs(x0) < 400 else "Y"
     if name.startswith("Body1 (") and z0 < 190: return "fixed"                            # tool holders
@@ -92,7 +93,7 @@ def pieces(rows):
     return out
 
 # v7C's body (start of its name): the v6.1 body or bodies it was drawn from. The same meeting there is not v7C's doing.
-CAME = {"Tram plate": ["Body1 (25)"], "Z plate": ["Body1 (26)"], "X HM12 riser": ["X HM12-60 Riser"], "Beam": ["XGantry Tubing"], "Tub wall front": ["Front Splash Wall 5mm PVC (Z122..190)"],
+CAME = {"Tram plate": ["Body1 (25)"], "Z plate": ["Body1 (26)"], "X BK12 riser": ["X HM12-60 Riser"], "Beam": ["XGantry Tubing"], "Tub wall front": ["Front Splash Wall 5mm PVC (Z122..190)"],
         "Rack cylinder mount left front": ["Body1 (47)"], "Rack cylinder mount right front": ["Body3 (11)"], "Screw M5x60 countersunk, cylinder mount left": ["Body1 (47)", "Body2 (17)"],
         "Screw M5x60 countersunk, cylinder mount right": ["Body3 (11)", "Body4 (9)"], "Z rail left": ["2Z HGR15 Rail"], "Z rail right": ["2Z HGR15 Rail (1)"], "Screw M4x16, Z rail left": ["2Z HGR15 Rail"], "Screw M4x16, Z rail right": ["2Z HGR15 Rail (1)"]}
 

@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 28 Dec 2026 (134th session, task 44): clean numbers, bolted joints, v7's own order list (D-562)
+- **Done:** the owner approved D-560 and D-561 and asked for clean numbers: nose 35 to 255, fixture plate 450 x 275, drawn in `Type_0_v7C`. Behind Y 290 the nose stops at 38 (coolant ring against the rack cover's front screws). All v7C checks pass.
+- **Bolted joints:** 62.1 µm at 200 N, not 61.5; nothing slips at 1,000 N (calculated). `tools/twin/v7_joints.py`, design section 13. **Steel may be ordered in the order week.**
+- **Orders:** `docs/v7c/orders.md`, written by `tools/v7c_orders.py`: £5,488.39 in the same eight weeks, £151.73 of the CNC money left at the end, no loan. `docs/phase1-schedule.md`, the wave 1 sheet and `docs/must-verify.md` are still v6.1's.
+- **Not done:** LinuxCNC limits for v7, print files of the rack cylinder mounts, drilling sheets, cut list as one sheet, the timeline without the casting, the simulation run after D-519. The price of the plate at 275 was not asked.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: cut list and drilling sheets before 18 Jan; then the LinuxCNC limits.
+
 ## 27 Dec 2026 (133rd session, task 44): printed roller end caps, thicker front rack mounts, all final parts visible (D-561)
 - **Done:** the owner's three wishes are drawn in `Type_0_v7C` version 15: PrintNC's printed end caps instead of the steel plates, 3.75 mm of plastic beside the front cylinder mounts' screws, every final part visible (2,006 shown, 556 replaced ones hidden). All 15 checks pass. Total £5,488.39, £11.61 left.
 - **What the caps cost:** tool moves 12 % less than in v7C, not 19 %; 8 % if the rods work loose (calculated). The owner chose them knowing they are printed; do not propose the steel plates again.

@@ -31,6 +31,7 @@ The owner asked for A to be written up, with the X motor folded behind.
 | Motor plate | in the HM12-60 | 80 x 6 steel, like the Y belt plates |
 
 - **Room:** boxes of the motor, and of plate, belt and cover, touch no other part of the machine over the whole travel. The old frame was not in that check: the middle rail (bottom at Z 520) is 21 above the motor.
+- **Corrected while drawing (D-564):** the motor ran 1.1 into the rear right post. That post stands turned now, X 325 to 388, Y 769 to 807, like the front right one: 24 clear.
 - **Stiffness, calculated:** the longer screw gives 0.4 µm more at 200 N, the belt 0.1 (belt stiffness assumed). About 62.6 µm against 62.1.
 - **Screw speed limit, calculated:** about 2,960 rpm with a 20 % margin.
 - **Bellows:** unchanged.

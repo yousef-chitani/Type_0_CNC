@@ -32,12 +32,12 @@ cad/  (337 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (11 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (302 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (303 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
-  superpowers/  (32 files)  # specs/ and plans/ (design docs and step plans, dated)
+  superpowers/  (33 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
   v7c/  (6 files)
 firmware/  (4 files)
@@ -260,7 +260,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   say(message)
 - `tools/fusion/v7c_move.py` (40) Type_0_v7C: moves whole v6.1 bodies that stay as they are but stand somewhere else in v7C, and marks each with  
   move(table)
-- `tools/fusion/v7c_plates.py` (166) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
+- `tools/fusion/v7c_plates.py` (168) Type_0_v7C, CAD task 5: the seven plates sawn from flat bar and drilled by the owner (design section 3.3), com
 - `tools/fusion/v7c_rack.py` (155) Type_0_v7C, CAD task 6: the tool rack without bent sheet (design section 3.4), component "Tool rack (v7C)".
 - `tools/fusion/v7c_rollers.py` (194) Type_0_v7C, CAD task 4 and final v7 (D-561): Y and X rollers from tube with printed end caps, in "Rollers (v7C
 - `tools/fusion/v7c_save.py` (19) Saves Type_0_v7C (and only that document) with a version note, and prints its version and saved state.
@@ -403,7 +403,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   lines(), main()
 - `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
   rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)
-- `tools/v7c_travel.py` (146) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
+- `tools/v7c_travel.py` (147) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
   group(path, name, l), suspects(rows, as_), bellows(rows), area(G), pieces(rows), grid(w, n)
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()

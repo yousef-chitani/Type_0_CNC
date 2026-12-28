@@ -43,17 +43,17 @@ The Y1 drive is the pattern, turned: a Y drive coordinate y becomes X = 453 - y.
 
 Hide: HM12-60 (`Body1 (70)`), motor `Body35 (1)`, coupling, the old riser, their screws.
 
-- [ ] Write `check`: every part in the table at its box within 0.1; belt centres 99.62 ± 0.05; motor wholly at X ≥ 327; bearing height equals the screw's; no body overlaps another (`overlaps`). Run: FAIL, nothing drawn.
-- [ ] Draw it. `v7c_check.py xfold` PASS.
-- [ ] `v7c_check.py plates screws fasteners travel` PASS. Review focus 2 is `travel` with the new group.
-- [ ] Look at a screenshot; check walls beside every hole are at least 3. Commit.
+- [x] Write `check`: every part in the table at its box within 0.1; belt centres 99.62 ± 0.05; motor wholly at X ≥ 327; bearing height equals the screw's; no body overlaps another (`overlaps`). Run: FAIL, nothing drawn.
+- [x] Draw it. `v7c_check.py xfold` PASS.
+- [x] `v7c_check.py plates screws fasteners travel` PASS. Review focus 2 is `travel` with the new group.
+- [x] Look at a screenshot; check walls beside every hole are at least 3. Commit.
 
 ## Task 2: the enclosure
 **Files:** modify `tools/fusion/v7c_enclosure.py` (`BOXES`, `REPLACED`, `MOVED`, checks), `tools/v7c_nest.py` (`SHEETS`).
 
 **Produces:** the names below, used by Tasks 4 and 5.
 
-Timber (CLS 38x63): four cell posts 843 and middle rails as now. Top rails front and rear X -366 to 366 (732). Kerbs front and rear as now. Left outer posts X -432 to -394, 542 long. Right posts X 474 to 512, rear one Y 769 to 807, 542 long. Right rail laid flat, Z 542 to 580, X 449 to 512. Kerbs right. Console post X 528 to 591, Y -100 to -62, 583 long, tied to the right front post.
+Timber (CLS 38x63): four cell posts 843 and middle rails as now, but the rear right post stands turned at X 325 to 388, Y 769 to 807 and the right middle rail is 828 long (both already in `BOXES`, D-564). Top rails front and rear X -366 to 366 (732). Kerbs front and rear as now. Left outer posts X -432 to -394, 542 long. Right posts X 474 to 512, rear one Y 769 to 807, 542 long. Right rail laid flat, Z 542 to 580, X 449 to 512. Kerbs right. Console post X 528 to 591, Y -100 to -62, 583 long, tied to the right front post.
 
 Sheet: rear panel 732x881; roof 910x732; left cover side 910x583 (X -435 to -432) and top 910x72; right door 910x583 (X 512 to 515); right roof 910x152; front strips 583x72 and 583x152; rear strips 583x69 and 583x149; upper inner walls and cheeks unchanged; head skirt 300x120; beam lip 810x30 (Z 427 to 457). Under-bench panels unchanged. These sizes were test-fitted: 78 % of two sheets.
 

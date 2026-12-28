@@ -25,10 +25,10 @@ def acm(name, a, b, *box): return ["White %s, %g x %g" % (name, a, b), list(box)
 
 BOXES = [
     cls("Post front left", -388, -325, -97, -59, 0, 843), cls("Post front right", 325, 388, -97, -59, 0, 843), cls("Post rear left", -363, -325, 744, 807, 0, 843),
-    cls("Post rear right", 325, 363, 744, 807, 0, 843), cls("Post outer rear left", -422, -384, 744, 807, 0, 843), cls("Bay post front", 569, 607, -97, -34, 0, 474), cls("Bay post rear", 569, 607, 744, 807, 0, 474),
+    cls("Post rear right", 325, 388, 769, 807, 0, 843), cls("Post outer rear left", -422, -384, 744, 807, 0, 843), cls("Bay post front", 569, 607, -97, -34, 0, 474), cls("Bay post rear", 569, 607, 744, 807, 0, 474),
     cls("Top rail front", -422, 363, -97, -34, 843, 881), cls("Top rail rear", -422, 363, 744, 807, 843, 881),
     *[cls("Top rail %s" % n, x, x+38, -34, 744, 818, 881) for n, x in (("outer left", -422), ("left", -363), ("right", 325))],
-    *[cls("Middle rail %s" % n, x, x+38, -59, 744, 520, 583) for n, x in (("left", -363), ("right", 325))],
+    *[cls("Middle rail %s" % n, x, x+38, -59, y, 520, 583) for n, x, y in (("left", -363, 744), ("right", 325, 769))],
     cls("Bay rail right", 569, 607, -97, 807, 474, 537), cls("Bay rail front", 388, 569, -97, -59, 474, 537), cls("Bay rail rear", 363, 569, 769, 807, 474, 537),
     cls("Kerb front", -321.5, 321.5, -97, -59, 0, 63), cls("Kerb rear", -321.5, 321.5, 769, 807, 0, 63), cls("Kerb bay front", 388, 569, -97, -59, 0, 63), cls("Kerb bay rear", 363, 569, 769, 807, 0, 63),
     cls("Kerb right", 569, 607, -34, 744, 0, 63), *[cls("Block %d under the left wall" % k, -422, -384, a, b, 0, 63) for k, (a, b) in enumerate(((-57, 38), (131, 239), (431, 544), (636, 744)), 1)],

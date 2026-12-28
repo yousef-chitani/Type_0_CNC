@@ -55,11 +55,12 @@ def holes():
         d[y + " belt plate, 80x6 bar, 155 long"] = (y + " Motor Belt Plate 6mm (Slotted Riser)", (a, b, -6, 0, 120, 275),
             [("Y", 5.5, (c+u, z), -6, 0) for u in (-25, 25) for z in (130, 180)] + [("Y", 38.5, (c, 155), -6, 0)]
             + [("Y", 6.6, (c+u, z), -6, 0) for u in (-20, 20) for z in (211, 219)] + [("Y", 22, (c, z), -6, 0) for z in (251, 259)])
-    d["X HM12 riser, 60x30 bar, 99 long"] = ("X HM12-60 Riser", (306, 405, 586.5, 646.5, 430, 460),
-        [("Z", 5, (x, y), 430, 460) for x in (348.2, 361.2, 391.2) for y in (593.5, 639.5)] + [("Z", e, (x, y), t, 460) for x in (314.5, 376) for y in (601.5, 631.5) for e, t in ((6.6, 430), (11, 448))])
+    d["X BK12 riser, 60x30 bar, 147 long"] = ("X HM12-60 Riser", (306, 453, 586.5, 646.5, 430, 460),          # folded X motor: v7c_xfold.py
+        [("Z", 5, (x, y), 450, 460) for x in (425.25, 438.25) for y in (593.5, 639.5)] + [("X", 5, (y, 445), 443, 453) for y in (596.5, 636.5)] + [("Z", e, (x, y), t, 460) for x in (314.5, 376) for y in (601.5, 631.5) for e, t in ((6.6, 430), (11, 448))])
     return {n: (o, b, [h if len(h) == 6 else h + (0,) for h in hs]) for n, (o, b, hs) in d.items()}
 MOVED = {("X HM12-60 Riser", 314.5): 313.5}                      # 1 along the beam: wall beside the counterbore 3.0, was 2.0
-GONE = {"Body1 (26)": [(x, z) for x in (-267, -203) for z in (429, 453)] + [(-235, 453), (-235, 314), (-258, 618), (-212, 618)]}      # no screw in v6.1 either
+GONE = {"Body1 (26)": [(x, z) for x in (-267, -203) for z in (429, 453)] + [(-235, 453), (-235, 314), (-258, 618), (-212, 618)],
+        "X HM12-60 Riser": [(x, y) for x in (348.2, 361.2, 391.2) for y in (593.5, 639.5)]}      # no screw in v6.1 either
 
 def old_holes(b):
     """(axis letter, exact other two coordinates, diameter) of every round hole of a body."""
@@ -103,7 +104,7 @@ def run(_context):
             cut(b, drill(ax, d, exact(at, old, ax, uv, up), a2, c2))
         if name.startswith("Tram"): cut(b, pocket(-266, -204, 485, 510, 580.3, 630, 6), pocket(-266, -204, 502.47, 510, 540.3, 590, 5))
         if name.startswith("Z plate"): cut(b, pocket(-267, -203, 530, 538.25, 592, 670, 5))
-        if "BK12" in name: cut(b, box(bx[0]-1, bx[1]+1, 34.15, 50, 211.5, 231))
+        if "Y" == name[0] and "BK12" in name: cut(b, box(bx[0]-1, bx[1]+1, 34.15, 50, 211.5, 231))
         if "belt" in name:
             c = (bx[0]+bx[1])/2; cut(b, box(c-11, c+11, -7, 1, 251, 259), *[box(c+u-3.3, c+u+3.3, -7, 1, 211, 219) for u in (-20, 20)])
         n = C.bRepBodies.add(b); n.name = name; n.appearance = M.itemByName("YFrame Tubing").appearance
@@ -142,10 +143,11 @@ def run(_context):
             for u in (-20, 20):
                 p = [(bx[0]+bx[1])/2 + u, -3, 222.3 + 3]
                 if b.pointContainment(P(*(v/10 for v in p))) != IN: bad.append(name + ": wall above the slots")
-    was = {"Tram": "Body1 (25)", "Z plate": "Body1 (26)", "X HM12": "X HM12-60 Riser", **{y + " BK12": y + " Drive-Side BK12 Riser" for y in ("Y1", "Y2")}, **{y + " belt": y + " Motor Belt Plate 6mm (Slotted Riser)" for y in ("Y1", "Y2")}}
+    was = {"Tram": "Body1 (25)", "Z plate": "Body1 (26)", "X BK12": "X HM12-60 Riser", **{y + " BK12": y + " Drive-Side BK12 Riser" for y in ("Y1", "Y2")}, **{y + " belt": y + " Motor Belt Plate 6mm (Slotted Riser)" for y in ("Y1", "Y2")}}
     def ok(n, o):
         if n.startswith("Z plate") and any(x in o for x in ("Screw M4x16, Z rail", "Z motor mount")): return "thread in the Z plate"
         if n.startswith("Z plate") and o == "Machine: Body1": return "0.01 into v6.1's bent bracket, which goes with the rollers: task 4"
+        if n.startswith("X BK12") and any(w in o for w in ("Screw M6x35, X BK12", "Screw M6x16 button, X motor plate", "Screw M6x25, X BK12")): return "thread in the X riser"
         if "BK12" in n and "Screw M6x16 low head" in o: return "thread in the BK12 riser"
     b2, passed, same = overlaps(comps, NAME, was, ok); bad += b2
     # what must touch: a plate that hangs free shows no overlap
@@ -154,7 +156,7 @@ def run(_context):
         if abs(g) > .04: bad.append("%s stands %.2f off %s" % (n, g, o))
     if len(mine) == 7:
         gap("Tram plate, 130x%d bar, 145 long" % TT, "80mm 3 Hole Spindle Clamp", 2, 3); gap("Tram plate, 130x%d bar, 145 long" % TT, "HGH15CA", 3, 2)
-        gap("Z plate, 130x15 bar, 390 long", "2Z HGR15 Rail", 2, 3); gap("Y1 BK12 riser, 60x30 bar, 47.15 long", "Body1 (69)", 5, 4); gap("X HM12 riser, 60x30 bar, 99 long", "XGantry Tubing", 4, 5)
+        gap("Z plate, 130x15 bar, 390 long", "2Z HGR15 Rail", 2, 3); gap("Y1 BK12 riser, 60x30 bar, 47.15 long", "Body1 (69)", 5, 4); gap("X BK12 riser, 60x30 bar, 147 long", "XGantry Tubing", 4, 5)
     print(json.dumps(dict(result="FAIL" if bad else "PASS", bad=bad[:60], passed=passed, same_as_v61=same, v61_holes_kept=seen, holes=len(walls), least_wall=min(walls or [0]), secs=round(time.time()-t0))))
 '''
 
