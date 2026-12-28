@@ -65,7 +65,7 @@ Moved against v6.1: `B03` to 8 (the bench gets varnish first; paint goes on once
 ## Order 2: 25 to 31 Jan 2027, £437.32
 - [ ] 13 A plug stays (owner, 28 Dec 2026): hold the spindle to about 850 W, because the `E50` inlet and lead carry 10 A.
 - [ ] `E50`: get the maker's drawing of the C14 inlet and check the hole 28 x 20 before cutting.
-- [ ] Electronics bay: fan hole 120 left, 72 holes of 16 right, 145 cm2 (D-567). Read the flow of `E18`: 51 m3/h or more.
+- [ ] `E18`: read its flow on the page, 51 m3/h or more; listings of the same model differ (55 to 105). Measure it before the fan panel is printed (D-568).
 - [ ] The supply and braking at 43 V: accept, then read it on the bench (owner).
 - [ ] `M09` 3 left, `M14` 1 left in the UK on 26 Dec; the wire list still names v6.1's parts.
 

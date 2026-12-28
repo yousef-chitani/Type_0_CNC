@@ -74,7 +74,7 @@ BOXES = [
     ("Block over the partition, CLS 38x89, 588 long", (-261, 327, 153, 191, -107, -18), "wood"), ("Block over the partition, CLS 38x89, 169 long", (403, 572, 153, 191, -107, -18), "wood"),
     ("Block over the partition, CLS 38x89, 38 long", (-375, -337, 153, 191, -107, -18), "wood"),
     ("Batten behind the partition, CLS 38x63, 947 long", (-375, 572, 153, 191, -170, -107), "wood"), ("Batten on the shelf, CLS 38x63, 871 long", (-337, 534, 87, 150, -591, -553), "wood"),
-    ("Side infill 1, CLS 38x89, 502 long", (572, 610, -11, 78, -609, -107), "wood"), ("Side infill 2, CLS 38x89, 502 long", (572, 610, 78, 167, -609, -107), "wood"),
+    ("Side infill 1, CLS 38x89, 268 long", (572, 610, -11, 78, -375, -107), "wood"), ("Side infill 2, CLS 38x89, 268 long", (572, 610, 78, 167, -375, -107), "wood"),
     ("Partition, 3 white sheet, 985 x 484", (-413, 572, 150, 153, -591, -107), "white"), ("Back of the bench, 12 ply, 1047 x 663", (-437, 610, 798, 810, -681, -18), "wood"), ("Left side of the bench, 12 ply, 898 x 663", (-437, -425, -100, 798, -681, -18), "wood"),
     *[("Packer %s, 12 ply, %d x 63" % (n, max(y1-y0, z1-z0)), (-425, -413, y0, y1, z0, z1), "wood") for n, y0, y1, z0, z1 in (("front", -100, -37, -681, -18), ("rear", 735, 798, -681, -18), ("top", -37, 735, -81, -18), ("bottom", -37, 735, -681, -618))],
     ("Electronics plate, 18 ply, 820 x 310", (-318, 502, 129, 147, -446, -136), "wood"), ("Face of the electronics plate, 3 white sheet, 820 x 310", (-318, 502, 126, 129, -446, -136), "white"),
@@ -93,7 +93,7 @@ BOXES = json.loads(%(boxes)r); RUNS = json.loads(%(runs)r)
 LEAD = (354, 145, 28)   # the Y2 motor cable bends inside this one
 CROSS = [85, 285, 385, 590]; HOLD = [(x, y) for x in (-356, 270) for y in CROSS]                                        # hold-down screws of the cross tubes
 TOPHOLES = [(0, 660, 65), (456, 80, 65), (489, 740, 35), (525, -46, 14), (503, -46, 14)] + [(x, y, 16) for x, y in ((418, 724), (418, 748), (438, 748), (458, 748))] + [(-360, 35, 14), (-360, 145, 14), (360, 35, 14), LEAD] + [(x, y, 9) for x, y in HOLD]
-FAN = (70, -250)          # middle of the fan hole in the left side, Y and Z
+OUTLET, FAN = (70, -250), (78, -475)          # Y and Z: middle of the four 65 holes in the left side, under one grille; middle of the filter fan E18 at the right, blowing in
 PIN = {"left": (-336, -104.5), "right": (533, -104.5), "side": (614.5, 708)}                                             # hinge pins of the bench doors
 '''
 
@@ -102,7 +102,7 @@ def run(_context):
     t0 = time.time(); doc, D = design(); doc.activate(); root = D.rootComponent; comps = comps_of(root); M = comps["Machine (unchanged)"].bRepBodies
     old = next(c for n, c in comps.items() if n.startswith("Bench (1035")).bRepBodies; enc = next(c for n, c in comps.items() if n.startswith("Enclosure (smaller")).bRepBodies
     steel, white, wood = M.itemByName("YFrame Tubing").appearance, M.itemByName("Left Y Splash Shield 5mm PVC").appearance, None
-    look = dict(steel=steel, white=white, wood=paint(D)); C = fresh(root, NAME)
+    look = dict(steel=steel, white=white, wood=paint(D), black=enc.itemByName("Hinge 2020 38x30 (Vendor Drawing):2").appearance); C = fresh(root, NAME)
     def put(name, b, a="steel"):
         n = C.bRepBodies.add(b); n.name = name
         a = look[a] if isinstance(a, str) else a
@@ -112,14 +112,17 @@ def run(_context):
         q = box(*b)
         if name.startswith("Joist right"): cut(q, rod(360, 35, -110, -10, 14), rod(*LEAD[:2], -110, -10, LEAD[2]))
         if "169 long" in name: cut(q, lay(rod(0, 0, 150, 195, 35), "Y", 473.5, -54.5), lay(rod(0, 0, 150, 195, 14), "Y", 550, -60))
-        # back: hose of the compressor, which stands outside, and the mains inlet (cut-out of IEC C14, 28 x 20: read the maker's drawing first). Air for the electronics: fan 120 at the left, 72 holes at the right
+        # back: hose of the compressor, which stands outside, and the mains inlet (cut-out of IEC C14, 28 x 20: read the maker's drawing first). Air for the electronics: in at the right, out at the left
         if name.startswith("Back of"): cut(q, lay(rod(0, 0, 790, 815, 30), "Y", -181, -120), box(456, 484, 790, 815, -160, -140))
-        if name.startswith("Left side"): cut(q, lay(rod(0, 0, -440, -420, 120), "X", FAN[0], FAN[1]))
-        if name.startswith("Side infill"): cut(q, *[lay(rod(0, 0, 570, 612, 16), "X", b[2]+13.5+20.6*c, -590+22*r) for c in range(4) for r in range(9)])
+        if name.startswith("Left side"): cut(q, *[lay(rod(0, 0, -440, -420, 65), "X", OUTLET[0]+37*a, OUTLET[1]+37*b_) for a in S2 for b_ in S2])
         put(name, q, a)
     for b in old:
         if b.name in ("Side Rail L", "Side Rail R", "Front Rail (38x63)", "Rear Rail (38x63)", "Lower Shelf (18mm Ply)"): b.appearance = look["wood"]
     top = box(-437, 610, -100, 810, -18, 0); cut(top, *[rod(x, y, -20, 2, d) for x, y, d in TOPHOLES]); put("Bench top, 18 ply, 1047 x 910", top, "wood")
+    # right: a printed box in the place of timber, 178 x 234 x 38, holds the filter fan and closes the end of the partition. left: a printed grille over the four holes
+    y, z = FAN; q = cut(box(572, 610, -11, 167, -609, -375), box(571, 606, -7, 148, -605, -379), box(600, 611, y-62, y+62, z-62, z+62)); put("Fan panel, right side of the bench, printed, 178 x 234 x 38", q, "black")
+    put("ROOM for filter fan E18 (9803-230): frame 148.5 square, body 122 square, 60 deep", join(box(610, 618, y-74.25, y+74.25, z-74.25, z+74.25), box(550, 610.1, y-61, y+61, z-61, z+61)), "black")
+    y, z = OUTLET; q = cut(box(-445, -437, y-85, y+85, z-85, z+85), box(-446, -436, y-77, y+77, z-77, z+77)); join(q, *[box(-445, -437, y-78, y+78, z-66+16*k, z-62+16*k) for k in range(9)]); put("Grille over the air outlet, left side of the bench, printed, 170 x 170 x 8", q, "black")
     # hinges: the six 38 x 30 that the enclosure leaves over
     leaf, pin = "Hinge 2020 38x30 (Vendor Drawing):2", "Hinge 2020 38x30 (Vendor Drawing):2 (1)"
     for side, dx in (("left", -11), ("right", 858)):
@@ -152,14 +155,14 @@ def run(_context):
     t0 = time.time(); doc, D = design(); root = D.rootComponent; comps = comps_of(root); bad = []
     if NAME not in comps: print(json.dumps(dict(result="FAIL", bad=["no bench drawn"]))); return
     mine = {b.name: b for b in comps[NAME].bRepBodies}; L = {n: lim(b) for n, b in mine.items()}
-    if len(mine) != len(BOXES) + 1 + 12 + 16 + 7 + len(RUNS): bad.append("%d bodies" % len(mine))
+    if len(mine) != len(BOXES) + 1 + 12 + 16 + 7 + 3 + len(RUNS): bad.append("%d bodies" % len(mine))
     # sizes: real timber, tubes stand on the top, floor where it was, inside 1035 x 910
     for n, l in L.items():
         s = sorted((l[1]-l[0], l[3]-l[2], l[5]-l[4]))
         if "CLS 38x" in n and not n.startswith("Brace"):
             w = float(n.split("CLS 38x")[1].split(",")[0]); long = float(n.split(", ")[-1].split()[0])
             if sorted(round(v) for v in s) != sorted((76 if "2 x" in n else 38, w, long)): bad.append("not a CLS size: %s %s" % (n, s))
-        if not n.startswith(("Cable", "Hinge")) and (l[0] < -437.01 or l[1] > 610.01 or l[2] < -100.01 or l[3] > 810.01): bad.append("outside 1047 x 910: " + n)
+        if not n.startswith(("Cable", "Hinge", "ROOM for filter fan", "Grille over")) and (l[0] < -437.01 or l[1] > 610.01 or l[2] < -100.01 or l[3] > 810.01): bad.append("outside 1047 x 910: " + n)
         if mine[n].lumps.count != 1: bad.append("in pieces: " + n)
     # overlaps
     def ok(n, o): return why(n, o) or why(o, n)

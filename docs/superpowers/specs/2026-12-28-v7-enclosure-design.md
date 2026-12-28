@@ -146,7 +146,8 @@ The owner: no seams, gaps or steps; paint; bought parts keep their colour. Mock-
 
 - **Box:** X -437 to 610, Y -100 to 810, 884 high, on a bench top of 1047 x 910. White sheet: roof 1047 x 910, back 1041 x 881, left side 910 x 881, right door 876 x 866 on three hinges, strips and a front panel. The inner cell, front doors, bellows and head are as in section 10.
 - **Bench:** 12 ply back 1047 x 663 and left side 898 x 663 on packers, right door 538 x 498. Calculated 20 to 40 % stiffer than the braces with a screw every 150 (`tools/twin/v7_bench_sides.py`): keep to that spacing.
-- **Holes:** back: 30 for the compressor's hose (it stands outside, behind the machine) and the inlet cut-out; left: 120 for the fan `E18`; right: 72 of 16, 145 cm2, where the electronics need 141.
+- **Holes:** back: 30 for the compressor's hose (it stands outside, behind the machine) and the inlet cut-out; left: four of 65 (133 cm2) under a printed grille, the way out for the air.
+- **Fan (D-568):** `E18` (9803-230) blows in through its own grille and filter, at the right, in a printed panel 178 x 234 x 38 that takes the place of the lower timber. 51 m3/h is needed. Web listings give 55 to 105 or more, and a cut-out of 122 or 124: measure the fan before printing. Pictures: `docs/v7c/bench_vents.png`.
 - **Mains:** inlet in the back at X 470, 130 under the bench surface; the lead runs under the top beside the right apron and comes up under the isolator.
 - **Paint:** visible timber and plywood, about 3 m2, two coats, anthracite (RAL 7016). Fill joints first. Inside: varnish.
 - **Sheets:** 2 white, 1 of 12 ply, 1 of 18 ply; timber 6 and 10 lengths, no spare (`tools/v7c_nest.py`).

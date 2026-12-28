@@ -9,7 +9,8 @@
 ## 28 Dec 2026 (139th entry, task 44): the enclosure is one painted box (D-567)
 - **Done:** redrawn in `Type_0_v7C` after the owner looked: one box 1047 x 910 x 884 flush with the bench, plywood back and left side for the braces, anthracite timber, mains lead with an inlet under the bench. £5,584.59, cap £5,590 (owner). Every v7C check passes. Picture: `docs/v7c/box.png`.
 - **Read:** section 11 of `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`; D-567.
-- **Open:** C14 inlet and box (room reserved, no part chosen), cover for the isolator terminals; from before: Y motor behind its front post, cable loops with real hoses.
+- **Then (D-568):** the 72 air holes are gone: fan `E18` in a printed panel at the right, four 65 holes under a printed grille at the left.
+- **Open:** size and flow of `E18`; C14 inlet and box (room reserved, no part chosen), cover for the isolator terminals; from before: Y motor behind its front post, cable loops with real hoses.
 - **Exact next step:** the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
 
 ## 28 Dec 2026 (138th session, task 44): enclosure drawn, checked and priced (plan done, D-565)

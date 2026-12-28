@@ -1,7 +1,7 @@
 # Next session: v7, what order 1 needs (the enclosure is drawn)
 
 ## Context (≤5 lines)
-The final v7 is drawn in Fusion, `Type_0_v7C`, with the folded X motor and the new enclosure, one painted box (D-563 to D-567). £5,584.59, cap £5,590.
+The final v7 is drawn in Fusion, `Type_0_v7C`, with the folded X motor and the new enclosure, one painted box (D-563 to D-568). £5,584.59, cap £5,590.
 Design: `docs/superpowers/specs/2026-12-26-v7-final-design.md` (section 13, then 12, 11); enclosure: `2026-12-28-v7-enclosure-design.md`, **section 11, then 10**. Orders: `docs/v7c/orders.md`.
 Branch `claude/v7c`, in `D:/Repos/Type_0_CNC/.claude/worktrees/v7c`. Nothing is ordered. Order 1 is 18 to 24 Jan 2027 and has the steel in it.
 Context: a session starts at about 79k tokens and stops at 300k (owner, 28 Dec 2026).
@@ -11,7 +11,7 @@ Context: a session starts at about 79k tokens and stops at 300k (owner, 28 Dec 2
 - [ ] Drilling sheets. Steps: `git show 0dd13f6:.claude/NEXT_PROMPT.md`.
 - [ ] LinuxCNC limits: X, Y, Z travel of v7; nose 35 to 255, behind Y 290 not under 38; tool holder and coolant ring not down onto the parked rack, its cover and mounts, or the front tub wall (32 pairs, printed by `tools/v7c_travel.py`). Then run the simulation again (D-519).
 - [ ] C14 inlet with a closed box (`E50`): choose one, get its drawing, then draw it in the reserved room; a cover for the isolator terminals.
-- [ ] Print files of the rack cylinder mounts, the X belt cover, the two Y belt cover lids (open at the bottom, D-565): not exported yet. The roller end caps are in `cad/v7c/print/`.
+- [ ] Print files of the rack cylinder mounts, the X belt cover, the two Y belt cover lids (open at the bottom, D-565), the fan panel (measure `E18` first) and the air grille (D-568): not exported yet. The roller end caps are in `cad/v7c/print/`.
 - [ ] Rebuild `docs/must-verify.md` and `docs/commissioning-timeline.md` for v7 (no casting).
 
 ## From the owner
