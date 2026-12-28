@@ -48,7 +48,7 @@ SERVICE = [
     ("Z motor, top", ROOF, (300, -300, 0), [way((65, 223, 826), "top", KEY, "top")]),
 ]
 OFF = [("left cover", LEFT, (-1, 0, 0)), ("rear panel", REAR, (0, 1, 0)), ("roof", ROOF, (0, 0, 1)), ("front strip left", ("White front strip left",), (0, -1, 0)),
-       ("back of the bench", ("Back of the bench",), (0, 1, 0)), ("left side of the bench", ("Left side of the bench",), (-1, 0, 0))]
+       ("back of the bench", ("Back of the bench",), (0, 1, 0)), ("left side of the bench", ("Left side of the bench", "Grille over the air outlet"), (-1, 0, 0))]
 OUTWARD = [("rear strip right, door off its hinges", ("White rear strip right",), RIGHT, (1, 0, 0), 100), ("front panel right, monitor arm swung aside", ("White front panel right",), ("monTEK",), (0, -1, 0), 25), ("X belt cover", ("X belt cover lid",), RIGHT, (1, 0, 0), 60), ("X motor on its plate, belt off", ("X motor",), RIGHT + ("X belt", "Belt HTD 5M-300 x 15, X", "Pulley", "Set screw", "HTD", "Screw M", "Washer M"), (1, 0, 0), 200),
            *[("%s belt cover, up" % y, (y + " belt cover lid",), side, (0, 0, 1), 170) for y, side in (("Y1", LEFT), ("Y2", RIGHT))],
            *[("%s motor, forward, belt cover off" % y, (y + "_24HS40",), side + (y + " ", "Y1-Y2 Motors", "Screw M6x16 button, belt plate"), (0, -1, 0), 150) for y, side in (("Y1", LEFT), ("Y2", RIGHT))]]
