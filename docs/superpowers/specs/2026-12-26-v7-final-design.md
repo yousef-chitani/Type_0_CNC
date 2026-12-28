@@ -1,7 +1,7 @@
 # Final v7: v7C, stiffened
 
 **State: approved by the owner with 14 sliding tools (26 Dec 2026, D-559). Drawn in `Type_0_v7C`, all checks pass (D-560, D-561); nothing ordered.**
-**What is drawn differs: sections 11 and 12. Where sections disagree, the later one is right: 12, then 11.**
+**What is drawn differs: sections 11 and 12. Where sections disagree, the later one is right: 13, 12, then 11.**
 Owner's task: the best of v7C and v7G, most performance inside £5,500. How it was compared: `docs/v7-compare.md`.
 
 ## 1. In short
@@ -183,3 +183,12 @@ Two of its figures rest on a slip in Claude's message (tram plate 17 higher; it 
 - **Visible:** 2,006 parts of the final design; 556 replaced ones stay hidden (`tools/fusion/v7c_show.py`, check `shown`).
 - **For LinuxCNC's limits:** in the two rear corners of the work area the last 1.7 mm of Z would put the nose on the rack cover's four front M3 screws (8.2 in v6.1). Everywhere else the work area is free down to the lowest nose. The 28 pairs of section 11 stay.
 - **Not proved:** the caps in print, their hold on the rods, anything measured.
+
+## 13. Clean numbers and the bolted joints (D-562, 28 Dec 2026)
+- **Nose 35 to 255** above the plate, travel 220. Nothing moves in the model: it stands 0.5 over the top limit, at 255.5.
+- **Fixture plate 450 x 275 x 25**, Y 47 to 322. Holes are at least 8 from every edge. Price still that of 280.
+- **Behind Y 290 the nose goes no lower than 38.** At 35 the coolant ring touches the rack cover's four front M3 heads (4 mm3 each). Tested on solids: free to 35 in front of Y 290, to 38 behind.
+- **Bolted joints** (`tools/twin/v7_joints.py`, calculated, not measured): **62.1 µm** at 200 N, against 61.5 with the old assumptions; 65.1 if the Y caps' rods work loose. v6.1 is 67.7 and v7C 70.0, both still on the old assumptions, so the gains (8 and 11 %) are a little flattered.
+- Softest joint: beam on the Y rollers, nose pitching: up to 16 µm in Z at 200 N in the soft limit. The braces halve it: do not leave them out. The bed gives up to 11 in Y and 5 in Z.
+- Nothing slips or gaps at 200 N, nor at 1,000 N.
+- **End cap rods:** about 1 Nm on each nut, no more: 800 N a rod is 10 N/mm2 under a 12 mm washer on PETG (creep limit assumed). Wider washers would allow more.

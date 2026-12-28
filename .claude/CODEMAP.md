@@ -244,7 +244,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - `tools/fusion/v6_zplate_15.py` (197) 15 mm steel Z plate in Type_0_v6 (D-457, 14 Dec 2026). Run inside Fusion after exec of this file, one step per  
   design(), occ(path), movers(), unhealthy(), table(), compare(before_json), link(name), shift(occs, dy), plate(), sensor(), relink(), pocket()
 - `tools/fusion/v7c_bed_build.py` (129) Drawing part of v7c_bed_cad.py (run that one). BUILD runs inside Fusion after COMMON; REPLACED: rows of before
-- `tools/fusion/v7c_bed_cad.py` (136) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
+- `tools/fusion/v7c_bed_cad.py` (137) Type_0_v7C, CAD task 3: the bolted steel bed (design section 3.1), drawn in the component "Bed (v7C)".  
   show(message)
 - `tools/fusion/v7c_bench.py` (184) Type_0_v7C, CAD task 7, first half: bench, electronics bay, drain and cables, in the component "Bench (v7C)".  
   runs()
@@ -399,7 +399,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   timber(), bars(parts, n, length, tries), place(parts, W, H, n, rng), nest(parts, W, H, n, tries)
 - `tools/v7c_rollers_sketch.py` (54) Sketch of the v7C rollers for the owner, from the model's own sizes (cad/v7c/roller_boxes.json) -> docs/v7c/ro  
   rect(ax, y0, y1, z0, z1, c, k), part(ax, name, c, k), say(ax, text, at, to, ha)
-- `tools/v7c_travel.py` (144) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
+- `tools/v7c_travel.py` (146) v7C, CAD task 9: does anything touch over the full travel? Boxes first (outside Fusion), then the few suspects  
   group(path, name, l), suspects(rows, as_), bellows(rows), area(G), pieces(rows), grid(w, n)
 - `tools/z_plate_stiffness.py` (208) Z fixed plate stiffness (D-184): how far the tool moves because the plate bends.  
   grid(lo, hi, keys, step), element(a, b, E, nu, t), class Plate, check(), main()
@@ -450,7 +450,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
 - Epoxy granite (V3/V4 history) → `docs/eg-*.md`, `docs/curing-heat.md`, `docs/v4-pour.md`
 
 ## Docs map (`docs/`; read only what a task names)
-- **Final v7 (task 44):** `docs/superpowers/specs/2026-12-26-v7-final-design.md` (the design, D-559, approved); how it was found: `docs/v7-compare.md`; numbers: `tools/twin/v7_final.py`, `tools/v7_matrix.py`, `tools/v7_options.py`.
+- **Final v7 (task 44):** `docs/superpowers/specs/2026-12-26-v7-final-design.md` (the design, D-559, approved); how it was found: `docs/v7-compare.md`; **orders: `docs/v7c/orders.md` (from `tools/v7c_orders.py`)**; numbers: `tools/twin/v7_final.py`, bolted joints `tools/twin/v7_joints.py`, `tools/v7_matrix.py`, `tools/v7_options.py`.
 - **Live:** `must-verify.md` (what must be proved before each order, D-511), `decisions.md`, `bom.csv` (+ generated `bom.md`, `phase1-*`, `wave1-order-sheet.md`),
   `requirements.md`, `owner-todo.txt`, `open-questions.md`, `design-issues.md`, `spec-gaps.md`,
   `v5-*.md` (idea-matrix, sizes, parts, model), `price-check-v5.md`, `printnc-assessment.md`, `cnc-course-review.md`, `cnc-books-review.md` (Kief and Overby books: window, taper, commissioning notes), `printnc-community-review.md`, `v6-improvements.md` (ranked list), `cad-check-list.md` (run on every CAD change: thin walls, holes, motion), `run-up-to-order.md` (order of work to 15 Jan 2027; purchase order review and just-in-time draft), `tooling-list.md` (workholding and cutting tools, preliminary, not priced), `commissioning-timeline.md` (dated plan 16 Dec 2026 to commissioning, exams blocked out, critical path), `pre-order-audit-2026-12-24.md` (110 checked findings on BOM, waves, CAD, wiring and LinuxCNC; owner questions; bench cutting plan), `v6-part-a-checks.md` (Z plate sum, taller roller, error budget, hose, A10 to A12, prices 14 Dec), `v6-night-check-2026-12-14.md` (measured rail gaps, Z screw, Z plate), `knowledge/` (its 8 source reports),

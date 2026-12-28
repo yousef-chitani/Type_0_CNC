@@ -73,7 +73,7 @@ def run(_context):
     m = adsk.core.Matrix3D.create(); m.translation = V(0, 70.5, 0); T.transform(r, m)
     put("Tub wall rear, 5 mm PVC, 634 x 105 (new)", r, "white")
 
-    p = old("Fixture Plate 6082 450x280x25"); look["plate"] = M.itemByName("Fixture Plate 6082 450x280x25").appearance; put("Fixture plate 6082, 450x277x25", cut(p, box(-300, 300, PE, 340, 130, 170)), "plate")
+    p = old("Fixture Plate 6082 450x280x25"); look["plate"] = M.itemByName("Fixture Plate 6082 450x280x25").appearance; put("Fixture plate 6082, 450x275x25", cut(p, box(-300, 300, PE, 340, 130, 170), box(-300, 300, 30, PF, 130, 170)), "plate")
 
     # rack cylinder mounts: the legs that hung beside the casting are cut off at Z 140
     for n, what in (("Body1 (47)", "left front"), ("Body2 (17)", "left rear"), ("Body3 (11)", "right front"), ("Body4 (9)", "right rear")):

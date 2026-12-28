@@ -35,7 +35,7 @@ T04,plan,7.50,37.50,list,"CLS 38 x 63: 10 lengths at 3.75 for bench rails, enclo
 N01,plan,184.62,54.27,live,"Bellows 35.60, hinges 11.38, catches 2.79 kept; foam door strip 4.50; the aluminium extrusion becomes CLS",N01 line; Amazon UK B0H8D1Y86Z 26 Dec 2026
 N02,plan,159.30,166.81,estimate,"Plus a 5 mm foam PVC floor 650 x 710 (17.40), side and front walls down to the floor and a new rear wall (4.73, D-552), by area from the four panels already priced. Final v7 (D-559): the two doors 776 x 323 in 4 mm polycarbonate, not 6: 19.43 each against 26.74",N02 line
 M12,plan,229.31,0,none,No JLCCNC order: plates come cut to size (C01),design 3.3
-M11,plan,90.62,108.56,list,"Same fixture plate, now with its own delivery (17.94). Order it 450 x 277, not 280 (D-561); price is that of 280","M11 line, 26 Dec 2026"
+M11,plan,90.62,108.56,list,"Same fixture plate, now with its own delivery (17.94). Order it 450 x 275, not 280 (D-562); price is that of 280","M11 line, 26 Dec 2026"
 C01,plan,,52.48,live,"Plates and risers sawn from flat bar, same delivery as G16: Z plate, tram plate, 3 bearing risers, 2 belt plates; owner drills them. 130 x 12 and 80 x 6 by weight at the same price per kg. Final v7 (D-559): tram plate 130 x 15 not 12 (1.31), three BF12 risers from the 60 x 30 bar (8.04)",K I Metals live prices 26 Dec 2026: table in design section 5
 S01,plan,1154.36,1172.85,quote,Same Jianken quote of 1500 USD at the exchange rate of 26 Dec 2026,docs/bom-cost-cut.md item 8
 X01FX,plan,,20.56,estimate,LiMo rails and screws at the exchange rate of 26 Dec 2026,docs/bom-cost-cut.md item 8

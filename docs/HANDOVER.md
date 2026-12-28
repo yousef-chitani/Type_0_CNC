@@ -6,6 +6,13 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 28 Dec 2026 (134th session, task 44): clean numbers, bolted joints, v7's own order list (D-562)
+- **Done:** the owner approved D-560 and D-561 and asked for clean numbers: nose 35 to 255, fixture plate 450 x 275, drawn in `Type_0_v7C`. Behind Y 290 the nose stops at 38 (coolant ring against the rack cover's front screws). All v7C checks pass.
+- **Bolted joints:** 62.1 µm at 200 N, not 61.5; nothing slips at 1,000 N (calculated). `tools/twin/v7_joints.py`, design section 13. **Steel may be ordered in the order week.**
+- **Orders:** `docs/v7c/orders.md`, written by `tools/v7c_orders.py`: £5,488.39 in the same eight weeks, £151.73 of the CNC money left at the end, no loan. `docs/phase1-schedule.md`, the wave 1 sheet and `docs/must-verify.md` are still v6.1's.
+- **Not done:** LinuxCNC limits for v7, print files of the rack cylinder mounts, drilling sheets, cut list as one sheet, the timeline without the casting, the simulation run after D-519. The price of the plate at 275 was not asked.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: cut list and drilling sheets before 18 Jan; then the LinuxCNC limits.
+
 ## 27 Dec 2026 (133rd session, task 44): printed roller end caps, thicker front rack mounts, all final parts visible (D-561)
 - **Done:** the owner's three wishes are drawn in `Type_0_v7C` version 15: PrintNC's printed end caps instead of the steel plates, 3.75 mm of plastic beside the front cylinder mounts' screws, every final part visible (2,006 shown, 556 replaced ones hidden). All 15 checks pass. Total £5,488.39, £11.61 left.
 - **What the caps cost:** tool moves 12 % less than in v7C, not 19 %; 8 % if the rods work loose (calculated). The owner chose them knowing they are printed; do not propose the steel plates again.
@@ -13,14 +20,6 @@
 - **New:** `tools/fusion/v7c_caps.py` (makes the caps, files in `cad/v7c/print/`), `tools/fusion/v7c_show.py` (visibility), check `shown`; `tools/v7c_travel.py` now folds the bellows and checks the work area beside the rack.
 - **Not proved:** the caps in print and their hold on the rods, LiMo's parts against their drawings, stiffness of the bolted joints, the plate's price at 277, anything measured. The video of 26 Dec still shows the steel plates.
 - **Exact next step:** `.claude/NEXT_PROMPT.md`: the owner's answers and LiMo; then the bolted joints. No steel before that.
-
-## 26 Dec 2026 (132nd session, task 44): final v7 drawn, all checks pass; five changes to the approved design (D-560)
-- **Done:** `Type_0_v7C` version 14 holds the final v7: closed Y and X rollers, 400 Z rails, blocks 80 apart, 15 mm tram plate, rack stroke 158.3. Every v7C check passes on solids. Total £5,499.02.
-- **Changed against the approved design:** the clamp and the coolant ring stay as in v7C, because lower the ring hits the rack cover at the 7 rear tools. So the head goes 6.5 up, not 17: nose 35.5 to 255.5, not 46 to 266. Tool moves 19 % less than in v7C, not 22 % (calculated). X end plates 80 high, tram blocks just over the clamp. All in the design's section 11.
-- **For the owner:** front row tools hanging more than 48 below the nose at most Ø30; the two front rack cylinder mounts printed solid (2.25 mm of plastic beside the screws). The owner has not seen D-560 yet.
-- **New tools:** `tools/v7c_change.py` (tool change with the whole machine, 11 s). `tools/twin/fusion_export.py` no longer loses Fusion's print output after many scripts.
-- **Not proved:** LiMo's parts against their drawings, stiffness of the bolted joints, anything measured. The roller tubes must be filed to 153 and 159.
-- **Exact next step:** `.claude/NEXT_PROMPT.md`: the owner looks at D-560 and asks LiMo; then the bolted joints. No steel before that.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

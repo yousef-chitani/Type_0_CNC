@@ -1,5 +1,8 @@
 TYPE 0 CNC - WHAT I NEED YOU TO DO (rewritten 26 Dec 2026)
 
+*** 28 Dec 2026: the final v7 replaces v6.1. ORDER FROM docs/v7c/orders.md, not from
+the sums and lists below: those are still v6.1 (GBP 6,851; v7 is GBP 5,488). ***
+
 The CAD is Type_0_v6.1 in Fusion. The dated plan is
 docs/commissioning-timeline.md; the orders are in docs/phase1-schedule.md.
 There are no phases or waves any more: eight orders, one for each stage of

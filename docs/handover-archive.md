@@ -2,6 +2,14 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (132nd session, task 44): final v7 drawn, all checks pass; five changes to the approved design (D-560)
+- **Done:** `Type_0_v7C` version 14 holds the final v7: closed Y and X rollers, 400 Z rails, blocks 80 apart, 15 mm tram plate, rack stroke 158.3. Every v7C check passes on solids. Total £5,499.02.
+- **Changed against the approved design:** the clamp and the coolant ring stay as in v7C, because lower the ring hits the rack cover at the 7 rear tools. So the head goes 6.5 up, not 17: nose 35.5 to 255.5, not 46 to 266. Tool moves 19 % less than in v7C, not 22 % (calculated). X end plates 80 high, tram blocks just over the clamp. All in the design's section 11.
+- **For the owner:** front row tools hanging more than 48 below the nose at most Ø30; the two front rack cylinder mounts printed solid (2.25 mm of plastic beside the screws). The owner has not seen D-560 yet.
+- **New tools:** `tools/v7c_change.py` (tool change with the whole machine, 11 s). `tools/twin/fusion_export.py` no longer loses Fusion's print output after many scripts.
+- **Not proved:** LiMo's parts against their drawings, stiffness of the bolted joints, anything measured. The roller tubes must be filed to 153 and 159.
+- **Exact next step:** `.claude/NEXT_PROMPT.md`: the owner looks at D-560 and asks LiMo; then the bolted joints. No steel before that.
+
 ## 26 Dec 2026 (131st session, task 44): final v7 approved with 14 sliding tools, price list done, CAD next
 - **Done:** `docs/superpowers/specs/2026-12-26-v7-final-design.md`: v7C with closed Y and X rollers, Z blocks 80 apart on 400 rails, the clamp 10.5 lower on the spindle, the head 17 higher, a 15 mm tram plate if it fits. Tool moves 19 to 22 % less than in v7C (calculated, not measured). Total £5,499.03 with the three BF12 risers in steel; no reserve.
 - **Matrix** (`tools/v7_matrix.py`): final 7.16, v7C 6.50, v7G 5.60 of 10; wins every time when the weights vary by up to half.

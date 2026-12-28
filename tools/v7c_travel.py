@@ -3,16 +3,17 @@
     python -X utf8 tools/v7c_travel.py            # reads the open Type_0_v7C (about a minute), changes nothing
     python -X utf8 tools/v7c_travel.py BOXES.json # boxes exported before (tools/fusion/v7c_boxes.py); solids still come from Fusion
 
-Drawn: gantry at the back, X far left, Z up. Travel from there: X +452, Y -452 (2 more than the 450 asked for), Z -220. The rack stays
+Drawn: gantry at the back, X far left, Z up. Travel from there: X +452, Y -452 (2 more than the 450 asked for), Z -220.5
+(the nose runs 35 to 255 above the plate; drawn it stands at 255.5, half a millimetre over its top limit, D-562). The rack stays
 parked (its stroke: v7c_rack.py). Hoses and the hanging loop are not in the model; the bellows fold with the gantry (bellows()). Stops with FAIL (exit 1) if solids
 meet, unless both are v6.1's own and meet there too. The whole work area must be free down to the lowest nose, also beside the rack (AREA)."""
 import json, pathlib, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "tools/fusion"))
 from v7c_lib import COMMON, TT, Fusion
 import v7c_boxes
-TX, TY, TZ = 452, -452, -220
+TX, TY, TZ = 452, -452, -220.5
 AREA = (-200, 200, 55, 305)                                                              # work area 400 x 250 of the spindle's axis: X, Y (60 to 310 until D-561)
-SCREWS = 1.75                                                                           # the nose may not go this last bit down over the cover's four front M3 heads (Z 202; 8.2 in v6.1): for LinuxCNC's limits
+REAR = (290, 3.)                                                                        # behind this Y of the spindle the nose stays 3 higher, 38 above the plate and not 35: nose and coolant ring would touch the four front M3 heads of the rack cover (Z 202). For LinuxCNC's limits (D-562)
 GROWN = {"Rack cylinder mount left front": (2.6, 4.7), "Rack cylinder mount right front": (2.6, 4.7)}   # this much bigger than v6.1's in X and Y (D-561)
 RIDE = {"fixed": (0, 0, 0), "Y": (0, 1, 0), "X": (1, 1, 0), "Z": (1, 1, 1)}
 STILL = ("Y HGR20 Rail", "Y 1610 Ballscrew", "Y BF12", "Y1 ", "Y2 ")                   # beside the gantry, but on the Y tubes
@@ -71,11 +72,12 @@ def bellows(rows):
 def area(G):
     """Pairs of the head and what stands still whose boxes meet with the spindle inside AREA, at any height."""
     s = next(q for q in G["Z"] if q[1] == "Body1 (33)"); ax, ay = (s[3]+s[4])/2, (s[5]+s[6])/2; R = [(AREA[0]-ax, AREA[1]-ax), (AREA[2]-ay, AREA[3]-ay), (TZ, 0)]; out = []
-    for p in G["fixed"]:
-        for q in G["Z"]:
-            z = SCREWS if p[1].startswith("ATC Way Covers | M3x10") and q[1] == "Body1 (27)" else 0
-            w = [(max(p[3+2*k] - q[4+2*k] + .05, R[k][0] + z*(k == 2)), min(p[4+2*k] - q[3+2*k] - .05, R[k][1])) for k in range(3)]
-            if all(lo <= hi for lo, hi in w): out.append((p, q, w))
+    for y0, y1, z in ((R[1][0], REAR[0]-ay, 0), (REAR[0]-ay, R[1][1], REAR[1])):
+        Q = [R[0], (y0, y1), (TZ + z, 0)]
+        for p in G["fixed"]:
+            for q in G["Z"]:
+                w = [(max(p[3+2*k] - q[4+2*k] + .05, Q[k][0]), min(p[4+2*k] - q[3+2*k] - .05, Q[k][1])) for k in range(3)]
+                if all(lo <= hi for lo, hi in w): out.append((p, q, w))
     return out
 
 def pieces(rows):
@@ -140,5 +142,5 @@ if __name__ == "__main__":
     print("  tried on the solids: %d pairs clear, %d are blocks on their own rail, %d meet as they did in v6.1" % (clear, rail, known))
     A = area(G); hit = [(A[i], v, d) for i, v, d, k in (json.loads(Fusion().script(SOLID.replace("ASKED", repr(json.dumps([[[p[0][:9], p[1]], [q[0][:9], q[1]], grid(w)] for p, q, w in A]))))) if A else []) if v > 1]
     for (p, q, w), v, d in hit: print("  MEET in the work area: %s / %s, %.0f mm3 at shift %s" % (p[1][:44], q[1][:30], v, d))
-    print("  work area X %d to %d, Y %d to %d:" % AREA, "%d pairs tried on the solids, %d meet; not the last %.2f of Z over the cover's front screws" % (len(A), len(hit), SCREWS))
-    n = len(bad) + len(fold) + len(hit); print("FAIL, %d" % n if n else "PASS: X %d, Y %d, Z %d, rack parked, doors closed" % (TX, TY, TZ)); sys.exit(bool(n))
+    print("  work area X %d to %d, Y %d to %d:" % AREA, "%d pairs tried on the solids, %d meet; nose down to 35, behind Y %d to %d" % (len(A), len(hit), REAR[0], 35 + REAR[1]))
+    n = len(bad) + len(fold) + len(hit); print("FAIL, %d" % n if n else "PASS: X %d, Y %d, Z %.1f, rack parked, doors closed" % (TX, TY, TZ)); sys.exit(bool(n))

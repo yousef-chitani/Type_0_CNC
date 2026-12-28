@@ -16,7 +16,7 @@ TAPS = [(350, 40.65), (380, 40.65), (365, 15.6)]; SHIELD = [160, 330, 500, 670] 
 YB = [345, 385]                          # X of the bolts into a Y tube, both sides; 20 each side of the cross tube centre in Y
 PR = [125, 200]                          # X of the bolts of a plate riser, both sides; 14 each side of its centre in Y
 RX, RY0, RY1 = 210, 323, 686             # rack risers: X centre, ends in Y (3 longer in front than v6.1, D-561)
-PE = 322                                 # rear edge of the fixture plate: cut 277, not 280 (D-561)
+PF, PE = 47, 322                         # front and rear edge of the fixture plate: 275 long, 2 off v6.1's front and 3 off its rear (D-562)
 LEAD = [35, 145]                         # Y of the motor lead holes in the Y tubes (145 was 112: over cross tube 1)
 # STOP: Y of the rack's front stop, a recess in the front cylinder mounts; 3 further forward for the 15 mm tram plate (stroke 158.3). The fixture plate is 3 shorter, so the
 # mounts start at Y 323: 3.75 of plastic on each side of the M5 at MY; above the plate a lip goes on to Y 321.4 and in to X 186.5, so that 3 stay
@@ -51,8 +51,9 @@ def run(_context):
     p = next((b for n, b in bed.items() if n.startswith("Fixture plate")), None)
     if p:
         z(p, 140, 165); l = lim(p)
-        if abs(l[2]-45) > .01 or abs(l[3]-PE) > .01 or abs(common(p, M.itemByName("Fixture Plate 6082 450x280x25")) - p.volume*1000) > 1: bad.append("fixture plate: %s" % l)
+        if abs(l[2]-PF) > .01 or abs(l[3]-PE) > .01 or abs(common(p, M.itemByName("Fixture Plate 6082 450x280x25")) - p.volume*1000) > 1: bad.append("fixture plate: %s" % l)
         if wall(p, "Z", (0, 310), 141, 164, 3.4, 8) < 8: bad.append("fixture plate: rear row of holes less than 8 from the edge")
+        if common(p, box(-226, 226, PF, PF+8, 141, 164)) < 450*8*23 - 1: bad.append("fixture plate: a hole less than 8 from the front edge")
     # 2. overlaps: bed against bed, and against everything v7C keeps (hidden enclosure and doors too)
     names = sorted(bed); pairs = 0
     screw = lambda n: n.startswith(("Bolt M8x16", "Screw M8x20"))
