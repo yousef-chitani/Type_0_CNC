@@ -2,6 +2,14 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 28 Dec 2026 (136th session, task 44): X motor folded, drawn (plan task 1, D-564)
+- **Done:** task 1 of `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. "X drive (v7C)" is drawn by `tools/fusion/v7c_xfold.py`; the riser is 147 long. `xfold`, `plates`, `screws`, `rollers`, `fasteners`, `travel`, `bench`, `shown` and `nest` pass. Saved in Fusion with a version note.
+- **Found:** the motor ran 1.1 mm into the rear right post. The post stands turned now (D-564), 24 mm clear.
+- **Fails until task 2 is drawn:** `enclosure`, 6 overlaps of the turned post with the old bay and locker, which task 2 removes. Not run: `whole`, `change`, `budget`, `orders`.
+- **In Fusion:** the two enclosure groups are switched on again; `travel` needs their bellows.
+- **Not done:** tasks 2 to 5 (enclosure, cables, access, money). The session reached its context limit.
+- **Exact next step:** task 2 of the plan, from `.claude/NEXT_PROMPT.md`.
+
 ## 28 Dec 2026 (135th session, task 44): enclosure from first principles, approved, plan written (D-563)
 - **Done:** the owner asked to hide the enclosure and rebuild it: shield the mechanics and electronics, easy access to fixturing and maintenance, X motor folded. Design: `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`, sketch `docs/v7c/enclosure_concept.png`. **Approved with the motor folded, cap £5,514. Nothing drawn.** Plan: `docs/superpowers/plans/2026-12-28-v7-enclosure.md`.
 - **In Fusion:** "Enclosure (v7C)" and "Enclosure (smaller)" are switched off in `Type_0_v7C`, not deleted and **not saved** (version 16 still shows them). While they are off, the checks `shown` and `whole` will report it; they were not run.

@@ -6,20 +6,18 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 28 Dec 2026 (138th session, task 44): enclosure not drawn again, notes for the script written
+- **Done:** read the scripts, and wrote down what has to change in them: section "Task 2, what to change in the script" in `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. Found by reading only; not run.
+- **Not done:** nothing is drawn; tasks 2 to 5 are all open. `Type_0_v7C` and the scripts are unchanged. No v7C checks were run.
+- **Why it stopped:** context limit, the second time running. The session measured 79k tokens before it read any project file, so the 130k limit leaves about 50k for work. This session then used about 100k on reading, part of it on files that `NEXT_PROMPT.md` says to skip (the executing-plans skill, CODEMAP).
+- **Exact next step:** step A in `.claude/NEXT_PROMPT.md`.
+
 ## 28 Dec 2026 (137th session, task 44): enclosure positions corrected, nothing drawn (plan task 2)
 - **Done:** every new timber and sheet of the enclosure has a position tried against the model's boxes: section "Task 2, corrected positions" in `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. Two sheets and ten CLS lengths still do.
 - **Found:** the plan's right front post and console post ran through the control panel's switches, its left front post into the Y1 belt cover, and its 910 long covers into the cell posts.
 - **Not done:** nothing is drawn; tasks 2 to 5 are all open. `Type_0_v7C` and the scripts are unchanged. No v7C checks were run. Box test only, no solids; door swing and head skirt not tried.
 - **Why it stopped:** context limit. Reading the plan, scripts, model lists and skill texts took the session past 130k.
 - **Exact next step:** tasks 2 and 3 together, from `.claude/NEXT_PROMPT.md`.
-
-## 28 Dec 2026 (136th session, task 44): X motor folded, drawn (plan task 1, D-564)
-- **Done:** task 1 of `docs/superpowers/plans/2026-12-28-v7-enclosure.md`. "X drive (v7C)" is drawn by `tools/fusion/v7c_xfold.py`; the riser is 147 long. `xfold`, `plates`, `screws`, `rollers`, `fasteners`, `travel`, `bench`, `shown` and `nest` pass. Saved in Fusion with a version note.
-- **Found:** the motor ran 1.1 mm into the rear right post. The post stands turned now (D-564), 24 mm clear.
-- **Fails until task 2 is drawn:** `enclosure`, 6 overlaps of the turned post with the old bay and locker, which task 2 removes. Not run: `whole`, `change`, `budget`, `orders`.
-- **In Fusion:** the two enclosure groups are switched on again; `travel` needs their bellows.
-- **Not done:** tasks 2 to 5 (enclosure, cables, access, money). The session reached its context limit.
-- **Exact next step:** task 2 of the plan, from `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

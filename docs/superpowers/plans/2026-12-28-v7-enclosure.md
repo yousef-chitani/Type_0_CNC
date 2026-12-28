@@ -108,6 +108,17 @@ Unchanged from `BOXES`: four cell posts, side top rails, middle rails, front and
 - Head skirt 300 x 120: position still open. Lip and skirt ride with the gantry and head: `group()` in `v7c_travel.py` calls everything in "Enclosure (v7C)" fixed, so put them in a component of their own and add it there.
 - **`enclosure` cannot pass before Task 3's cables are moved.** Do Tasks 2 and 3 together, one commit. Two mains cables run at X 562, now outside the cover, and must enter the pocket through holes in the back sheet. The right front post (X 449 to 512, Y -38 to 0) stands in the way of the console cables. The loop at X 482 needs a look against the right kerb (X 474 to 512, up to Z 63).
 
+### Task 2, what to change in the script (28 Dec 2026, 138th session)
+Found by reading `v7c_enclosure.py`, `v7c_move.py`, `v7c_hide.py`, `v7c_nest.py`; nothing run.
+
+- **Hiding a body that was moved stops with an error:** `hide` compares its box with v6.1's. First give it (0, 0, 0) in `MOVED`, as the old front doors have. This goes for the right hinges (rows 555 to 560) and the left handle (528). `home()` still gives v6.1's place for the turned copies.
+- **`MOVED`, v6.1 row numbers:** interlock 518 to (302, 3, -31); right handle 530 to (266, 3, -31); left hinges 549 to 554 stay at (0, 3, -31). Keep the old reason texts as keys: `moved.json` and `dropped.json` are updated by key, so a renamed key leaves the old entry behind.
+- **To delete with the locker:** `PIN0`, `PIN`, `TILT`, `FRONT`, `LOCK`, `lean`, `slab`, the triangles, the corner strips, ledges, and the "locker lid" row in `turns`. The v6.1 locker bodies are hidden already.
+- **Old numbers in `CHECK`:** the count `want`; the limits -425, 612.6 and 887; `turns` (left leaf now carries the right one; right door pin X 519.5, Y 771). `sizes()` compares only the first 15 white parts of `SHEETS`.
+- **`v7c_nest.py`:** the white list gets the new sheets; `BARS` 38x63 from 12 to 10.
+- **Monitor arm plate** (Z 300 to 537) was screwed to the old rail at Z 474 to 537. The new front rail is at Z 517 to 580, so only 20 of height is left to screw into: look at it while drawing.
+- **Task 3:** hood row 1543 goes to (-74, 0, -74) in all, its hole from X 520 to 456. Trunking 5 stands at X 546 to 569, outside the new cover (X 515). `tools/v6_hanging_loop.py` reads v6.1's boxes: give it v7C's (`now.json`), clamps at Z 430.
+
 - [ ] Write the new sizes into the check first. FAIL.
 - [ ] Add checks: outside is X -435 to 515, Y -100 to 810, top 884, sides 583; left cover at least 10 from the Y home sensor (X -420); door leaves at 0, 45, 90 and 180 degrees touch nothing with the monitor in place; each panel's lower edge laps the kerb, tub or bench.
 - [ ] Draw. `v7c_check.py enclosure nest bench travel` PASS.
