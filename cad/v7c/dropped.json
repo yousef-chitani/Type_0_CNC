@@ -44,5 +44,8 @@
 "fixture plate: 3 shorter at the back": ["Fixture Plate 6082 450x280x25"],
 "front doors: 4 mm, not 6": ["PC French Door Left (6mm)", "PC French Door Right (6mm)"],
 "X motor in line: HM12-60, coupling, motor and their screws (folded, D-563)": ["D30L40 8-10mm Coupler", "Body2 (3)", "Body3 (1)", "Body4 (2)", "Body5 (2)", "Body1 (70)", "Body2 (24)", "Body3 (16)", "Body4 (14)", "Body5 (9)", "Body6 (7)", "Body7 (3)", "Body8 (3)", "Body9 (3)", "Body10 (3)", "Body11 (3)", "Body12 (3)", "Body13 (1)", "Body14 (1)", "Body15 (1)", "Body16 (1)", "Body17 (1)", "Body18 (2)", "Body19 (1)", "Body20 (1)", "Body21 (1)", "Body22 (1)", "Body23 (1)", "Body24 (1)", "Body25 (1)", "Body26 (2)", "Body27 (1)", "Body28 (1)", "Body29 (1)", "Body30 (1)", "Body31 (1)", "Body32 (1)", "Body35 (1)", "X HM12-60 to Riser | M6x45_1", "X HM12-60 to Riser | M6x45_2", "X HM12-60 to Riser | M6x45_3", "X HM12-60 to Riser | M6x45_4", "X HM12-60 to Riser | M6x35_1", "X HM12-60 to Riser | M6x35_2", "X Motor to HM12-60 | M5x20_1", "X Motor to HM12-60 | M5x20_2", "X Motor to HM12-60 | M5x20_3", "X Motor to HM12-60 | M5x20_4"],
-"X screw: 825 long, not 725": ["X 1610 Ballscrew"]
+"X screw: 825 long, not 725": ["X 1610 Ballscrew"],
+"right door hinges: drawn again between the two leaves": ["Hinge 2020 38x30 (Vendor Drawing):5", "Hinge 2020 38x30 (Vendor Drawing):5 (1)", "Hinge 2020 38x30 (Vendor Drawing):6", "Hinge 2020 38x30 (Vendor Drawing):6 (1)", "Hinge 2020 38x30 (Vendor Drawing):7", "Hinge 2020 38x30 (Vendor Drawing):7 (1)"],
+"left door handle: would hit the front strip; a copy is on the right door": ["Door Handle Left"],
+"Y belt cover lids: open at the bottom, so that they lift off upwards; only 19 free in front of them": ["Y1 Belt Cover Lid (PETG)", "Y2 Belt Cover Lid (PETG)"]
 }

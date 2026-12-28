@@ -8,13 +8,15 @@ import random, sys
 KERF = 4
 SHEETS = {
     "ply 18, 2440 x 1220": (1, [("bench top", 1035, 910), ("shelf", 898, 871), ("electronics plate", 820, 310), ("electronics door left", 432, 480), ("electronics door right", 432, 480), ("monitor arm plate", 262, 237)]),
-    "white sheet 3, 2440 x 1220": (2, [("left wall", 904, 881), ("rear wall", 788, 881), ("roof", 910, 788), ("front left strip", 881, 79), ("inner upper wall left", 844, 307), ("inner upper wall right", 844, 307),
-        *[("lower cheek %d" % k, 270, 75) for k in range(1, 5)], ("bay roof", 866, 244), ("bay side door", 830, 430), ("bay rear", 537, 247), ("locker lid", 910, 417), ("locker triangles, two from one", 380, 290),
+    "white sheet 3, 2440 x 1220": (2, [("rear panel", 732, 881), ("roof", 910, 732), ("inner upper wall left", 844, 307), ("inner upper wall right", 844, 307), *[("lower cheek %d" % k, 270, 75) for k in range(1, 5)],
+        ("left cover side", 910, 603), ("left cover top", 865, 69), ("left cap", 44, 42), ("front strip left", 580, 69), ("rear strip left", 583, 66),
+        ("right door", 800, 529), ("right door packer", 583, 38), ("kerb strip front", 230, 51), ("kerb strip rear", 95, 51), ("right roof", 802, 149), ("right rear cap", 124, 38), ("rear strip right", 583, 146),
+        ("console back", 580, 95), ("console cap", 219, 63), ("beam lip", 810, 45),
         ("partition", 985, 484), ("bench side", 663, 253), ("electronics plate face", 820, 310), ("sump door", 538, 498)]),
 }
 
 
-BARS = {"38x89": 6, "38x63": 12}      # lengths of 2.4 m that the budget pays for (T03, T04)
+BARS = {"38x89": 6, "38x63": 10}      # lengths of 2.4 m that the budget pays for (T03, T04)
 KEPT = [("lower rail", "38x63", n) for n in (871, 871, 720, 720)] + [("shelf ledge", "38x63", n) for n in (720, 720)]     # v6.1's own, unchanged
 
 

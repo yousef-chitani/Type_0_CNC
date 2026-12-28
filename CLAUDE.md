@@ -2,7 +2,7 @@
 
 **At the end of every task: hand over.** Commit what is done, write the handover (a new entry at the top of `docs/HANDOVER.md`: what is done, what is left, the exact next step; and the task's state in `docs/tasks/README.md`), and push. Keep only the two newest entries in `docs/HANDOVER.md`: move older ones, unchanged, to the top of the entries in `docs/handover-archive.md`.
 
-**At about 130k tokens of context: stop the task.** Hand over as above, and tell the owner to start a new session.
+**At about 300k tokens of context (owner, 28 Dec 2026; was 130k): stop the task.** Hand over as above, and tell the owner to start a new session.
 
 **Web prices: use curl first; the browser only to double-check.** Fetch with `curl -sL --compressed` and parse with a short Python script (Shopify: `/products.json`; WooCommerce: `/wp-json/wc/store/products`). If curl is blocked or rate-limited, wait and retry slowly, then ask Antigravity. **When only Antigravity could see a price, double-check it yourself** in the app's built-in browser (owner, 26 Dec 2026): read-only, one page at a time, read only the price, stock and part number, no basket or account changes, no sign-in; stop at a CAPTCHA or login wall and report the price as read by Antigravity only.
 

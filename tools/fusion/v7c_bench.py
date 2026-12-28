@@ -7,8 +7,9 @@ The bench top is at Z 0 (v6.1: 74) and is one 18 ply sheet, not two; the floor s
 hangs under the top comes down 56. All sheet parts fit the sheets that are paid for: one 18 ply, the rest 3 mm white sheet.
 Back and left side of the wet half are open, stiffened by a diagonal each (v6.1: 12 ply panels). Eight M8 screws from below hold the
 cross tubes. Cables: routes of tools/fusion/v6_cable_entry.py, changed for the new heights; the Y chain is gone (D-547), so the bundles end
-where the hanging loop will start; the loop itself waits for the owner's hose test."""
-import json, pathlib, sys
+where the hanging loop will start; the loop itself waits for the owner's hose test
+(sums: tools/v7c_loops.py). Four holes of 16 behind the loops take the three hoses (12 across) and the air tubes, one hole of 65 before."""
+import json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from v7c_lib import COMMON, Fusion, say
 from v6_cable_entry import C as RUNS, HI, LO, fil
@@ -25,7 +26,7 @@ REPLACED = {"bench: 56 lower, one 18 ply top, white sheet for the 12 ply": [1105
 EL = [i for i in R(691, 1075) if i not in (693, 1061) and not 696 <= i <= 703]
 MOVED = {"standoffs of the electronics plate, hidden": [(0, 0, 0), R(696, 703)], "electronics, down with the bench top": [(0, 0, -56), [i for i in EL if B[i][7] < 0]], "mini PC, with its plate": [(4, -29, 0), [i for i in EL if B[i][7] > 0]],
          "trunking in the cabinet": [(0, 0, -56), [1560, 1561, 1562, 1563, 1570]], "trunking under the bench top": [(0, 13, -56), [1564, 1565]],
-         "mains trunking: drawn again, 410 long, beside the kerb": [(0, 0, 0), [1566, 1567]], "signal trunking on the bench top": [(0, 0, -74), [1568, 1569]], "cable hood, 10 left of its old place: the kerb is there": [(-10, 0, -74), [1543]],
+         "mains trunking: drawn again, 410 long, beside the kerb": [(0, 0, 0), [1566, 1567]], "signal trunking on the bench top": [(0, 0, -74), [1568, 1569]], "cable hood, 74 left of its old place: inside the narrower right cover": [(-74, 0, -74), [1543]],
          "pneumatics, on the rear apron left of the coolant bucket": [(-345, -38, 42), R(1076, 1104)], "coolant bucket and pump: 15 forward, 10 left, clear of the pneumatics": [(-10, -15, 0), [1137, 1140]], "drain strainer, onto the floor of the tub": [(0, 0, -22), [1142]], "door pulls": [(0, 0, -56), [582, 590]]}
 
 
@@ -33,18 +34,34 @@ def runs():
     """[old body name, diameter, points] of every cable."""
     out = []; old = {c[0]: c for c in RUNS}; up = 420.0
     def add(name, pts): n, d, _, r, _, _ = old[name]; q, tight = fil(pts, r); assert tight > .8*r, (n, tight, r); out.append(["%s d %g" % (n, d), d, [[round(v, 2) for v in p] for p in q]])
-    for n, d, _, r, p, _ in RUNS[:4]: add(n, [(q[0]-(10 if i > 3 else 0), q[1], q[2]-56) for i, q in enumerate(p[:6])] + [(q[0]-(10 if i < 2 else 0), q[1], q[2]-74) for i, q in enumerate(p[6:10])] + [(*p[10][:2], up)])
+    # the spindle cable passes right of the hood's hole now, not through where the signal cables rise
+    spindle = [(446.5, 35, -145), (486, 40, -94), (483.5, 120, -3.2), *old["Spindle C10"][4][3:]]
+    for n, d, _, r, p, _ in RUNS[:4]: add(n, [(q[0]-(74 if i > 3 else 0), q[1], q[2]-56) for i, q in enumerate(p[:6])] + [(q[0]-(74 if i < 2 else 0), q[1], q[2]-74) for i, q in enumerate(p[6:10])] + [(*p[10][:2], up)])
     for n, at in (("X motor C12", (487.5, 736)), ("Z motor C15", (479.7, 735)), ("Gantry earth C42", (474.5, 741.5)), ("Spindle C10", (500, 741))):
-        p = [(x, 664. if y == 652 else y, z-56) for x, y, z in old[n][4]]; add(n, p[:-3] + [(*at, p[-3][2]), (*at, up)])
-    p = old["Flow switch C60"][4]; add("Flow switch C60", [(q[0]-(10 if 3 < i < 8 else 0), q[1], q[2]-(56 if i < 6 else 74)) for i, q in enumerate(p)])
-    p = old["Console C30"][4]; add("Console C30", [(q[0]-(10 if i > 3 else 0), q[1], q[2]-(56 if i < 6 else 74)) for i, q in enumerate(p[:-1])] + [(463, -60, 109)])
+        p = [(x, 664. if y == 652 else y, z-56) for x, y, z in (spindle if n == "Spindle C10" else old[n][4])]; add(n, p[:-3] + [(*at, p[-3][2]), (*at, up)])
+    p = old["Flow switch C60"][4]; add("Flow switch C60", [(q[0]-(74 if 3 < i < 8 else 68 if i == 10 else 0), q[1], q[2]-(56 if i < 6 else 74)) for i, q in enumerate(p)])
+    p = old["Console C30"][4]; add("Console C30", [(q[0]-(74 if i > 3 else 0), q[1], q[2]-(56 if i < 6 else 74)) for i, q in enumerate(p[:-1])] + [(431, -44, 45), (463, -60, 109)])
     for n in ("Y1 encoder C51", "Y2 encoder C52"): add(n, [(x, y, z-56 if z < 0 else z) for x, y, z in old[n][4]])
     add("Y1 motor C13", [(-55, 103.5, -157.5), (-55, 103.5, -120.8), (-300, 103.5, -120.8), (-360, 145, -120.8), (-360, 145, 107), (-356, 190, 107)])
     add("Y2 motor C14", [(-14, 111, -157.5), (-14, 111, -122), (60, 112, -124), (245, 112, -124), (272, 112, -111.5), (317, 145, -111.5), (360, 145, -111.5), (360, 145, 107), (356, 190, 107)])
-    # the mains cable has a hole of its own at (462, 750) and lies on the far side of the trunking, so the two mains cables never cross
-    add("Mains, isolator to cabinet C02", [(150, 91.7, -169), (150, 91.7, -130.5), (432, 91.7, -130.5), (472, 101, -58.3), (472, 664, -58.3), (462, 750, -58.3), (462, 750, 100), (561.1, 757, 100), (561.1, 690, 18.2), (561.1, 262, 18.2), (562.5, 170, 60), (562.5, -4, 60), (555, -51, 108)])
-    add("Mains lead from the wall C01", [(540, 830, 72), (540, 745, 72), (553.9, 690, 8.2), (553.9, 243, 8.2), (562.5, 170, 44.6), (562.5, -24, 44.6), (555, -71, 95)])
+    # mains, away from everything else: C02 comes up through a hole of its own in the console's pocket, straight under the isolator. The wall lead C01 runs in the
+    # trunking on the bench, outside the right door, stays under the door's lower edge (Z 54) and goes into the pocket through the console back
+    add("Mains, isolator to cabinet C02", [(150, 91.7, -169), (150, 91.7, -130.5), (425, 91.7, -130.5), (525, 91.7, -165), (525, -46, -165), (525, -46, 85)])
+    add("Mains lead from the wall C01", [(557.5, 830, 10), (557.5, -46, 10), (557.5, -46, 88)])
     return out
+
+
+
+def apart(R=None):
+    """Least distance, surface to surface, from a power cable to a signal cable, outside the electronics bay (behind Y 153 or above the bench). Not Y1 and Y2: motor and encoder cable share a frame tube, 9 apart (D-508)."""
+    R = R or runs(); P = {}; kind = {c[0]: c[5] for c in RUNS}
+    for n, d, pts in R:
+        if n.startswith(("Y1", "Y2")): continue
+        q = []
+        for a, b in zip(pts, pts[1:]):
+            k = max(1, int(math.dist(a, b)/3)); q += [[a[j]+(b[j]-a[j])*m/k for j in range(3)] for m in range(k+1)]
+        P[n] = (kind[n.rsplit(" d ", 1)[0]], d, [v for v in q if v[1] > 153 or v[2] > -18])
+    return min((math.dist(a, b)-(d+e)/2, n, m, [round(v) for v in a]) for n, (k, d, A) in P.items() if k == "P" for m, (h, e, C) in P.items() if h == "S" for a in A for b in C if abs(a[0]-b[0]) < 90 and abs(a[1]-b[1]) < 90)
 
 
 # name, box, look. CLS timber must come out 38 x 63 or 38 x 89 (a leg: two of those)
@@ -73,7 +90,7 @@ NAME = "Bench (v7C)"
 BOXES = json.loads(%(boxes)r); RUNS = json.loads(%(runs)r)
 LEAD = (354, 145, 28)   # the Y2 motor cable bends inside this one
 CROSS = [85, 285, 385, 590]; HOLD = [(x, y) for x in (-356, 270) for y in CROSS]                                        # hold-down screws of the cross tubes
-TOPHOLES = [(0, 660, 65), (520, 80, 65), (535, 600, 65), (489, 740, 35), (462, 750, 16)] + [(-360, 35, 14), (-360, 145, 14), (360, 35, 14), LEAD] + [(x, y, 9) for x, y in HOLD]
+TOPHOLES = [(0, 660, 65), (456, 80, 65), (489, 740, 35), (525, -46, 14)] + [(x, y, 16) for x, y in ((418, 724), (418, 748), (438, 748), (458, 748))] + [(-360, 35, 14), (-360, 145, 14), (360, 35, 14), LEAD] + [(x, y, 9) for x, y in HOLD]
 PIN = {"left": (-336, -104.5), "right": (533, -104.5), "side": (614.5, 708)}                                             # hinge pins of the bench doors
 '''
 
@@ -181,4 +198,6 @@ if __name__ == "__main__":
         from v7c_hide import hide
         from v7c_move import move
         print(move(MOVED), "v6.1 bodies moved;", Fusion().script(fill(BUILD), read_only=False).strip()); print(hide(REPLACED), "v6.1 bodies hidden")
-    sys.exit(0 if say(Fusion().script(fill(CHECK))) else 1)
+    g = apart(); print("  power to signal, outside the electronics bay: %.1f, %s / %s at %s" % tuple(g)); near = g[0] < 23
+    if near: print("  BAD: power less than 23 from signal")
+    sys.exit(0 if say(Fusion().script(fill(CHECK))) and not near else 1)

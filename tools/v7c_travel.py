@@ -24,7 +24,7 @@ SEALS = ("Body2 (12)", "Body2 (1) (1)")                                         
 def group(path, name, l):
     x0, x1, y0, y1, z0, z1 = l
     if path.startswith("Rollers"): return "X" if any(w in name for w in ("X roller", "X housing", "X nut", "X home", "X chain", "X lower", "DSG16H, X")) else "Y"
-    if path.startswith("X drive"): return "Y"
+    if path.startswith("X drive") or name.startswith("White beam lip"): return "Y"
     if not path.startswith(("Machine", "Screws", "Plates", "Rails", "Cable chains")): return "fixed"
     if z0 < 204.9 or y1 < 60 or name.startswith(STILL) or "Y BF12" in name or name in ("BF12", "BF12 (2)") or name in COVER and path.startswith("Machine"): return "fixed" if not name.startswith("Body3") or y0 < 600 or z1 < 250 or abs(x0) < 400 else "Y"
     if name.startswith("Body1 (") and z0 < 190: return "fixed"                            # tool holders
