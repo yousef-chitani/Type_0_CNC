@@ -6,9 +6,10 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
-## 31 Dec 2026 (140th entry, task 44): vise upgrade noted (D-569)
+## 31 Dec 2026 (140th entry, task 44): vise upgrade noted (D-569), fixture plate in steel (D-570)
 - **Done:** Xindian H90X-100ZT noted as the preferred vise for order 7 if money is left. Budget, parts list and model not changed.
-- **Open:** the owner is thinking again about the fixture plate and workholding as a whole; nothing decided. `cad/drawings/fixture-plate-450x275x25.pdf` is on `claude/hopeful-sagan-28twty`, not here.
+- **Then:** the owner chose a steel plate; four pallet places and the H54L-8-88 vise are sketched, `docs/v7c/pallets_sketch.png` (`tools/v7c_pallets_sketch.py`), not approved, not in the model or the budget.
+- **Open:** steel grade, flatness, a shop's price for the finished plate; the vise. The 6082 drawing `cad/drawings/fixture-plate-450x275x25.pdf` (on `claude/hopeful-sagan-28twty`) is out of date: do not send it.
 - **Exact next step:** not changed: the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
 
 ## 28 Dec 2026 (139th entry, task 44): the enclosure is one painted box (D-567)
