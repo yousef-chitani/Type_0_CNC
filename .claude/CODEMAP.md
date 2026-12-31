@@ -32,20 +32,20 @@ cad/  (337 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (11 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (310 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (311 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (33 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (13 files)
+  v7c/  (14 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (153 files)  # calc scripts, BOM generators, hook
+tools/  (154 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (59 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
@@ -396,6 +396,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   rect(ax, l, i, j, c, z)
 - `tools/v7c_budget.py` (69) v7C budget: docs/bom.csv (v6.1, not changed) plus the changes in docs/v7c/budget.csv.  
   money(text), load(), check(bom, rows), main()
+- `tools/v7c_cap_pallet_sketch.py` (81) Sketch for the owner: the 8-seat pallet for headset top caps -> docs/v7c/cap_pallet_sketch.png.  
+  need(what, v, least), R(q, x0, x1, y0, y1, fc, k), O(q, x, y, d, fc, k), tx(q, x, y, s), note(q, p, t, s), dim(q, p, t, s, off)
 - `tools/v7c_change.py` (78) v7C / final v7 (D-559, design section 8): tool change with the whole machine, on the solids. Changes nothing;   
   rides(q), main()
 - `tools/v7c_check.py` (84) v7C, CAD task 9: every check of Type_0_v7C in one go. Changes nothing. Fusion must be open with the document l  
