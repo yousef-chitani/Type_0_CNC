@@ -6,21 +6,16 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 31 Dec 2026 (140th entry, task 44): vise upgrade noted (D-569)
+- **Done:** Xindian H90X-100ZT noted as the preferred vise for order 7 if money is left. Budget, parts list and model not changed.
+- **Open:** the owner is thinking again about the fixture plate and workholding as a whole; nothing decided. `cad/drawings/fixture-plate-450x275x25.pdf` is on `claude/hopeful-sagan-28twty`, not here.
+- **Exact next step:** not changed: the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
+
 ## 28 Dec 2026 (139th entry, task 44): the enclosure is one painted box (D-567)
 - **Done:** redrawn in `Type_0_v7C` after the owner looked: one box 1047 x 910 x 884 flush with the bench, plywood back and left side for the braces, anthracite timber, mains lead with an inlet under the bench. £5,584.59, cap £5,590 (owner). Every v7C check passes. Picture: `docs/v7c/box.png`.
 - **Read:** section 11 of `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`; D-567.
 - **Then (D-568):** the 72 air holes are gone: fan `E18` in a printed panel at the right, four 65 holes under a printed grille at the left.
 - **Open:** size and flow of `E18`; C14 inlet and box (room reserved, no part chosen), cover for the isolator terminals; from before: Y motor behind its front post, cable loops with real hoses.
-- **Exact next step:** the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
-
-## 28 Dec 2026 (138th session, task 44): enclosure drawn, checked and priced (plan done, D-565)
-- **Done:** tasks 2 to 5 of `docs/superpowers/plans/2026-12-28-v7-enclosure.md`, in `Type_0_v7C`, saved. £5,513.21 against the cap of £5,514. Every v7C check passes. Picture: `docs/v7c/enclosure_drawn.png`.
-- **Differs from the approved design:** the table in section 10 of `docs/superpowers/specs/2026-12-28-v7-enclosure-design.md`. The head skirt is gone; the right door is 529 high.
-- **After the owner looked (D-566):** the mains trunking is now a low printed cover, `docs/v7c/mains_cover.png`. **Open:** a mains connector. Proposed: IEC C20 inlet, screw fixing, about £2 to £3, and a C19 lead 3 m with 13 A plug, £6.30 (kenable, 28 Dec), less the plug of `E35`, £2.04; plus delivery, so over the cap. The inlet prices are from a web search, not read on the shop pages. It needs a place and a real part file before drawing.
-- **New checks:** `loops` (hanging cable loops) and `access` (a hand with its tool at every service point).
-- **Not solved:** a Y motor only comes out after its front post. **Not proved:** the loops with real hoses, sag of the folding doors, watertightness; tool sizes in `access` are assumed.
-- **Prices:** Antigravity was not running. Foam and inserts were read by curl on 28 Dec; pulleys and belt are the readings of 26 Dec.
-- **Context limit is 300k now** (owner, 28 Dec 2026).
 - **Exact next step:** the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
 
 ## 5. Owner's rules

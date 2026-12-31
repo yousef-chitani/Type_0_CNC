@@ -151,6 +151,7 @@ Moved against v6.1: `B03` to 8 (the bench gets varnish first; paint goes on once
 
 ## Order 7: 6 to 12 Sep 2027, £538.45
 - [ ] The vise fits the plate's holes; the touch probe's signal type.
+- [ ] Money left? Then the Xindian H90X-100ZT vise instead of the FUYUMIC (D-569); ask its UK delivery and duty first.
 
 | Line | What | £ | Price is | Page |
 |---|---|---:|---|---|
