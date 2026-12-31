@@ -32,20 +32,20 @@ cad/  (337 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (hi
   v7c/  (11 files)
   vendor/  (70 files)  # manufacturer STEP/PDF (real parts: use these, never stand-ins), README inside
     drawings/  (13 files)  # supplier drawings (LiMo ends, HM12-60, MH coupling, spindle clamp)
-docs/  (309 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
+docs/  (310 files)  # the project: decisions, BOM, design notes, price checks (see Docs map)
   archive/  (10 files)
   img/  (34 files)
   knowledge/  (9 files)
   sketches/  (67 files)  # SVG sketches from tools/task28_sketches.py
   superpowers/  (33 files)  # specs/ and plans/ (design docs and step plans, dated)
   tasks/  (27 files)  # one file per task + README.md (task table, rules, state)
-  v7c/  (12 files)
+  v7c/  (13 files)
 firmware/  (4 files)
   keyboard/  (4 files)
 linuxcnc/  (15 files)
   type0/  (15 files)  # LinuxCNC 2.9 config: type0.ini + HAL, Mesa 7I76EU
     sim/  (6 files)  # simulator ini builder + checks
-tools/  (152 files)  # calc scripts, BOM generators, hook
+tools/  (153 files)  # calc scripts, BOM generators, hook
   blender/  (4 files)  # scripts run inside Blender 5.3 via the Blender MCP (exec(open(...).read()))
   fusion/  (59 files)  # scripts run inside Fusion via fusion_mcp_execute (not python)
   pcb/  (1 files)
@@ -402,6 +402,8 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   whole(), order(rows), run(n)
 - `tools/v7c_fasteners.py` (54) v7C, CAD task 8: does every screw in Type_0_v7C sit in a hole, reach a thread or nut and have a seat; is any j  
   main()
+- `tools/v7c_keyboard_sketch.py` (98) Sketch for the owner: how a 75 % keyboard is held on the v7 fixture plate, setup by setup -> docs/v7c/keyboard  
+  need(what, v, least), R(a, x0, x1, y0, y1, fc, k), B(a, w, d, fc, k), O(a, x, y, d, fc, k), tx(a, x, y, s), note(a, p, q, s), dim(a, p, q, s, off), plate(a), fixture(a...
 - `tools/v7c_loops.py` (46) v7C: the two hanging cable loops of the Y axis (D-547) inside the narrower right cover (D-565): room and tight  
   main(f, quiet)
 - `tools/v7c_nest.py` (82) Do the sheet and timber parts of v7C fit what the budget pays for? Prints one layout per sheet and per bar.  
