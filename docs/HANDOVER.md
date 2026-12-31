@@ -6,17 +6,15 @@
 
 > **Older entries and sections 1-4, 6 and 7 are in `docs/handover-archive.md`.** Read it only if a task needs the history. Keep the two newest entries here.
 
+## 31 Dec 2026: quote drawing of the fixture plate
+- **Done:** `cad/drawings/fixture-plate-450x275x25.pdf`, one A4 page at 1:2, holes read from `Type_0_v7C` (body `Fixture plate 6082, 450x275x25`; Fusion not changed). 54 x M8 through, 32 x Ø8 H7 through, 8 x Ø9 with counterbore Ø14 x 9; sizes from D-385 and D-562 (`claude/v7c`).
+- **Left:** no flatness, position tolerance or surface finish is on the drawing; none is decided. Not sent to a shop. `M11` in this branch's `docs/bom.csv` still says 280, not 275.
+- **Exact next step:** the owner sends the PDF to a shop. For the machine: `.claude/NEXT_PROMPT.md` (not changed).
+
 ## 26 Dec 2026 (126th session): MATLAB's service runs only on command
 - **Done:** the MathWorks service that held Fusion's port 27182 since the 24 Dec boot is closed. `C:/Users/FQN/claude-matlab/matlab.ps1` (on the PC, not in the repo) runs MATLAB code and closes the service afterwards, unless another MATLAB is open. Tested with a good run and a failing run: port free after both.
 - **Left:** Fusion was started while the port was taken, so it is still on another port until it is restarted. Not checked after a restart.
 - **Exact next step:** not changed: `.claude/NEXT_PROMPT.md` (task 40).
-
-## 26 Dec 2026 (125th session): second check put into the parts list, £6,851.05 (D-548)
-- **Done, on the owner's yes:** screws, moved prices, `E36` VAT, new gravel (`F03`) and tape (`F22`), wrong link of `E13`. Antigravity found the replacements; Claude read them again. Totals changed in every file that quotes them. Details: `docs/price-check-2026-12-26.md`.
-- **Money:** £118.03 left after order 3, £170.61 short at order 6, £1,210.93 short in all.
-- **Left:** lengths of 8 M5 (rack cylinder mounts) and 2 M6 (Z motor mount, motor side); `F37` and `F39` have no price; the crimper and wire of `E13` have no listing.
-- **Owner's decision, not taken:** the curing tent fails its calculation as bought (`docs/must-verify.md` 3.7): it needs PIR board all round.
-- **Exact next step (parts list):** find the crimper and the 18 AWG wire of `E13` before order 1 (18 Jan). For the machine: `.claude/NEXT_PROMPT.md` (task 40, not changed).
 
 ## 5. Owner's rules
 - **Use the Q&A tool heavily** before decisions. Ask, don't assume. The owner pushes back on design details: take it seriously and check mouldability and casting orientation (e.g. D-113).

@@ -2,6 +2,13 @@
 
 Older entries moved unchanged from `docs/HANDOVER.md` on 18 Nov 2026, newest first. Much of this describes superseded designs: `docs/decisions.md` and the current `docs/HANDOVER.md` take priority.
 
+## 26 Dec 2026 (125th session): second check put into the parts list, £6,851.05 (D-548)
+- **Done, on the owner's yes:** screws, moved prices, `E36` VAT, new gravel (`F03`) and tape (`F22`), wrong link of `E13`. Antigravity found the replacements; Claude read them again. Totals changed in every file that quotes them. Details: `docs/price-check-2026-12-26.md`.
+- **Money:** £118.03 left after order 3, £170.61 short at order 6, £1,210.93 short in all.
+- **Left:** lengths of 8 M5 (rack cylinder mounts) and 2 M6 (Z motor mount, motor side); `F37` and `F39` have no price; the crimper and wire of `E13` have no listing.
+- **Owner's decision, not taken:** the curing tent fails its calculation as bought (`docs/must-verify.md` 3.7): it needs PIR board all round.
+- **Exact next step (parts list):** find the crimper and the 18 AWG wire of `E13` before order 1 (18 Jan). For the machine: `.claude/NEXT_PROMPT.md` (task 40, not changed).
+
 ## 26 Dec 2026 (124th session): cost pass and missing screws checked a second time
 - **Done:** every line of the cost pass with a readable page, and the short screws, read again by curl and in the app's built-in browser: `docs/price-check-2026-12-26.md`. The cost pass holds; the sum is right (£6,829.16). Prices moved by +£1.77 in all, the screws add £3.36.
 - **Owner's new rule (in `CLAUDE.md`):** Claude double-checks in the built-in browser any price only Antigravity could see. AliExpress opens there too.

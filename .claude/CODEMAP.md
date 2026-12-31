@@ -21,7 +21,8 @@ because they grow every session.
 <!-- AUTO:tree -->
 ```
 .claude/  (4 files)  # settings.json (BOM hook), this map, TASKS.md, NEXT_PROMPT.md
-cad/  (325 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+cad/  (326 files)  # type0_layout.py / type0_drawings.py: v1 CadQuery layout (history)
+  drawings/  (1 files)
   out/  (14 files)  # v1 outputs (history)
   pcb/  (17 files)
   v2/  (104 files)  # CadQuery fixed-gantry design (history, D-137); bench, enclosure, printed parts still used
