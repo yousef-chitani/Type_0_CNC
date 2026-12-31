@@ -402,7 +402,7 @@ linuxcnc/type0/type0.ini → sim/make_sim_ini.py → type0_sim.ini (sim_*.hal) �
   whole(), order(rows), run(n)
 - `tools/v7c_fasteners.py` (54) v7C, CAD task 8: does every screw in Type_0_v7C sit in a hole, reach a thread or nut and have a seat; is any j  
   main()
-- `tools/v7c_keyboard_sketch.py` (98) Sketch for the owner: how a 75 % keyboard is held on the v7 fixture plate, setup by setup -> docs/v7c/keyboard  
+- `tools/v7c_keyboard_sketch.py` (105) Sketch for the owner: how a 75 % keyboard is held on the v7 fixture plate, setup by setup -> docs/v7c/keyboard  
   need(what, v, least), R(a, x0, x1, y0, y1, fc, k), B(a, w, d, fc, k), O(a, x, y, d, fc, k), tx(a, x, y, s), note(a, p, q, s), dim(a, p, q, s, off), plate(a), fixture(a...
 - `tools/v7c_loops.py` (46) v7C: the two hanging cable loops of the Y axis (D-547) inside the narrower right cover (D-565): room and tight  
   main(f, quiet)

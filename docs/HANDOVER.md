@@ -9,7 +9,7 @@
 ## 31 Dec 2026 (140th entry, task 44): vise upgrade noted (D-569), fixture plate in steel (D-570)
 - **Done:** Xindian H90X-100ZT noted as the preferred vise for order 7 if money is left. Budget, parts list and model not changed.
 - **Then:** the owner chose a steel plate; four pallet places and the H54L-8-88 vise are sketched, `docs/v7c/pallets_sketch.png` (`tools/v7c_pallets_sketch.py`), not approved, not in the model or the budget.
-- **Then:** how a 75 % keyboard is held, setup by setup: `docs/v7c/keyboard_sketch.png` (`tools/v7c_keyboard_sketch.py`). Case sizes are assumed; nothing decided. It needs 4 clamps (the kit has 2) and an aluminium fixture 430 x 220 x 15 of its own; neither is in the budget.
+- **Then:** how a 75 % keyboard is held: `docs/v7c/keyboard_sketch.png` (`tools/v7c_keyboard_sketch.py`), redrawn with the owner's yes: rough both sides, rest, finish both sides (4 loads a half), scrap board under the block, one fixture for every case, switch plate laser cut. Case sizes are assumed. It needs 4 clamps (the kit has 2), M8 x 60 clamp screws and an aluminium fixture 430 x 220 x 15; none is in the budget.
 - **Open:** steel grade, flatness, a shop's price for the finished plate; the vise. The 6082 drawing `cad/drawings/fixture-plate-450x275x25.pdf` (on `claude/hopeful-sagan-28twty`) is out of date: do not send it.
 - **Exact next step:** not changed: the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
 
