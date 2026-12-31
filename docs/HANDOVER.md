@@ -11,6 +11,7 @@
 - **Then:** the owner chose a steel plate; four pallet places and the H54L-8-88 vise are sketched, `docs/v7c/pallets_sketch.png` (`tools/v7c_pallets_sketch.py`), not approved, not in the model or the budget.
 - **Then:** how a 75 % keyboard is held: `docs/v7c/keyboard_sketch.png` (`tools/v7c_keyboard_sketch.py`), redrawn with the owner's yes: rough both sides, rest, finish both sides (4 loads a half), scrap board under the block, one fixture for every case, switch plate laser cut. Case sizes are assumed. It needs 4 clamps (the kit has 2), M8 x 60 clamp screws and an aluminium fixture 430 x 220 x 15; none is in the budget.
 - **Then:** pallet for 8 headset top caps: `docs/v7c/cap_pallet_sketch.png` (`tools/v7c_cap_pallet_sketch.py`). Cap sizes are assumed: measure a blank, change `CAP`, run it again. Pallet, M6 inserts and screws are not in the budget.
+- **Then:** fly cutter asked for by the owner: priced in `docs/tooling-list.md` (Sorotec 16 mm carbide, €71.50). Not in the budget: £5.41 is left under the cap. Owner to say where the money comes from.
 - **Open:** steel grade, flatness, a shop's price for the finished plate; the vise. The 6082 drawing `cad/drawings/fixture-plate-450x275x25.pdf` (on `claude/hopeful-sagan-28twty`) is out of date: do not send it.
 - **Exact next step:** not changed: the cut list for order 1, from `.claude/NEXT_PROMPT.md`.
 
